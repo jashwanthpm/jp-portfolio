@@ -607,9 +607,9 @@ function designControls(c){
 function settingsForm(c){
   const url=shareUrl(c),H=(t,d)=>`<h2 class="sh">${t}</h2><p class="hp">${d}</p>`,card=x=>`<div class="scard">${x}</div>`;
   const sec=['general','privacy','download'].concat(isCloud?['favorites','email']:[]).includes(sSec)?sSec:'general';
-  if(sec==='general')return H('General Settings','Name, event date and links.')+card(`<div class="two">${F('Gallery name','name',c.name||'')}${F('Event date','date',c.date||'')}</div>${F('Short story','story',c.story||'',true)}`)
+  if(sec==='general')return H('General Settings','Name, event date and links.')+card(`<div class="two">${F('Gallery name','name',c.name||'')}${F('Event date','date',c.date||'')}</div>${F('Short story','story',c.story||'',true)}${F('WhatsApp message','shareMessage',c.shareMessage||defaultGalleryShare,true)}<small>Personalize the message before sharing. Use {gallery} for the gallery name and {url} for its link. The person receiving it can edit the message in WhatsApp before sending.</small>`)
     +(isCloud?card(SW('Show file names','showFileNames',!!c.showFileNames,'Display each photo’s original file name below it in the shared gallery.')):'')
-    +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><a class="btn2" href="https://wa.me/?text=${encodeURIComponent((c.name||'Gallery')+' '+url)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="mailto:?subject=${encodeURIComponent(c.name||'Gallery')}&body=${encodeURIComponent(url)}">Email</a><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
+    +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><a class="btn2" id="waShareBtn" href="https://wa.me/?text=${encodeURIComponent(galleryShareText(c,url))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="mailto:?subject=${encodeURIComponent(c.name||'Gallery')}&body=${encodeURIComponent(url)}">Email</a><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
     +(isCloud?card(`<div class="field"><label>Logo link</label><input data-f="homeUrl" value="${esc(c.homeUrl||'')}" placeholder="https://jp.sakkhi.co.in"><small>Visitors who click your JP. logo on the client gallery go to this page. Leave empty to use your website home.</small></div>`):'')
     +card(`<div class="swrow"><span><b>Delete this gallery</b><small>Photo files stay in your repository storage.</small></span><button class="ghost danger" data-act="delclient">Delete</button></div>`);
   if(sec==='privacy')return H('Privacy','Control who can open this gallery.')+card(`<div class="swrow"><span><b>PIN protection</b><small>${c.pinHash?'Visitors must enter a PIN to open this gallery.':'Anyone with the link can open this gallery.'}</small></span><span class="pill ${c.pinHash?'g':''}">${c.pinHash?'Protected':'Open'}</span></div><div class="field"><label>${c.pinHash?'Set a new PIN':'Choose a PIN'}</label><div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="4–10 characters"><button class="primary" data-act="setpin">${c.pinHash?'Change':'Set'} PIN</button></div></div>${c.pinHash?'<button class="ghost danger" data-act="rmpin">Remove PIN protection</button>':''}`)
@@ -875,7 +875,7 @@ V.addEventListener('input',e=>{
     return;
   }
   let v=t.value;if(f.startsWith('lay.')&&f!=='lay.style')v=+v;if(f==='favLimit')v=Math.max(0,parseInt(v)||0);setf(c,f,v);
-  if(f==='lay.gap')$('#gapval').textContent=v;
+  if(f==='lay.gap')$('#gapval').textContent=v;if(f==='shareMessage'){const wa=$('#waShareBtn');if(wa)wa.href='https://wa.me/?text='+encodeURIComponent(galleryShareText(c,shareUrl(c)));}
   if(f==='name'){const i=$('#nameIn');if(i)i.value=v}
   if(f==='date'){const i=$('#dateIn');if(i)i.value=v}
   mark();refreshPv();
@@ -995,6 +995,7 @@ function dlOne(p){
   const a=document.createElement('a');a.href=u;a.download=(p.split('/').pop()||'photo').replace(/=w\d+$/,'')+(isDrive(p)?'.jpg':'');a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
 }
 const shareUrl=c=>location.origin+'/g/'+c.slug+'/';
+const defaultGalleryShare='Hi! Sharing the gallery "{gallery}" with you ✨\\n\\nHave a look at the pictures here:\\n{url}\\n\\nHope you love them!';\nconst galleryShareText=(c,url)=>String(c.shareMessage||defaultGalleryShare).replaceAll('{gallery}',c.name||'your gallery').replaceAll('{url}',url);
 function setsBar(c){return `<div class="sets">${c.sets.map((x,i)=>`<button data-act="set" data-i="${i}" class="${i===setIdx?'on':''}">${esc(x.name)} <i>${x.photos.length}</i></button>`).join('')}<button class="ghost" data-act="addset">＋ Add set</button><div class="sp"></div><button class="ghost" data-act="renset">Rename</button><button class="ghost danger" data-act="delset">Delete set</button></div>`}
 function cloudPanel(c){
   const L=c.lay=c.lay||{};
