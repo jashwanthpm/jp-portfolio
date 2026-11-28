@@ -7,6 +7,7 @@ const NV=()=>NAV.filter(n=>n[2]=='home'||!((C.vis||{})['nav_'+n[2]]===false));
 const P=document.body.dataset.p;let C={},LB=[],LI=0;
 const waNumber=()=>String(C.phone||'').replace(/\D/g,'');
 const waHref=(message='')=>{const n=waNumber();return n?`https://wa.me/${n}${message?'?text='+encodeURIComponent(message):''}`:''};
+const galleryShareText=(c,url)=>{const d='Hi! Sharing the gallery "{gallery}" with you ✨\\n\\nHave a look at the pictures here:\\n{url}\\n\\nHope you love them!';return String(c.shareMessage||d).replaceAll('{gallery}',c.name||'your gallery').replaceAll('{url}',url)};
 const DFL={story:"I didn't pick up a camera to make perfect pictures. I picked it up to keep real moments from slipping away.\n\nOn a wedding day I stay close but quiet, watching for the glances, the nervous laughs, the blessings of elders and the tears nobody planned. Those are the frames families return to years later.\n\nMy style is natural, candid and unhurried. I work with the light and the moment as they are, and I edit honestly, so your gallery feels like your day, nothing more and nothing less.",services:[{"t": "Weddings", "d": "Full-day coverage of rituals, family and the small in-between moments."}, {"t": "Pre-wedding & engagement", "d": "Relaxed, story-led shoots in places that mean something to you."}, {"t": "Haldi, Mehendi & Sangeet", "d": "Colour, music and energy, captured as it happens."}, {"t": "Portraits", "d": "Honest portraits for brides, grooms, families and brands."}],note:"Tell me about your day: date, venue and what matters most. I reply personally."};
 const wk=()=>(C.portfolio||[]).length?C.portfolio.map(s=>({src:s})):pics();
 const ME=[['.hero h1','b:name'],['.logo','lg:logoText'],['#portrait','b:portrait'],['#mq','r'],['#igsec','i'],['#feat','pf'],['#gal','c'],['#apics','a']];
@@ -96,7 +97,7 @@ function cgBar(c){
  q('cgnext').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n==='top')setTab(0);else setTab(si+1)};
  if(q('cgf'))q('cgf').onclick=async()=>{let em='';try{em=localStorage.getItem('em_'+c.slug)||''}catch{}if(!em){if(!(await needEmail(true)))return;await loadFavs()}favDrawer()};
  if(q('cgd'))q('cgd').onclick=dlModal;
- q('cgs').onclick=()=>{const url=location.href.split('#')[0];if(navigator.share)navigator.share({title:c.name,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>sToast('Link copied'));else sToast('Copy the link from the address bar')};
+ q('cgs').onclick=()=>{const url=location.href.split('#')[0],message=galleryShareText(c,url);if(navigator.share)navigator.share({title:c.name,text:message}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener')};
  let ss=null;q('cgp').onclick=()=>{if(ss){clearInterval(ss);ss=null;return}LB=listOf().filter(Boolean);if(!LB.length)return;LI=0;show();ss=setInterval(()=>{if(!document.getElementById('lb').classList.contains('o')){clearInterval(ss);ss=null;return}LI=(LI+1)%LB.length;show()},3500)};
  draw();
 }
