@@ -684,7 +684,7 @@
       "lay": {
         "style": "masonry",
         "gap": 11,
-        "cols": 3,
+        "cols": 4,
         "mcols": 2,
         "round": 0
       },
