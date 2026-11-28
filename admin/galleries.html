@@ -772,6 +772,8 @@ function togglePick(k){picked.has(k)?picked.delete(k):picked.add(k);lastPick=k;r
 
 /* ---------- actions ---------- */
 async function act(a,el){
+ if(a==='brandLogoRemove'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.logo='';mark();render();toast('Logo removed. Publish to update client galleries.');return}
+
   const cx=['client','portfolio'].includes(view)?ctx():null,c=view==='client'?CUR():null;
   if(a==='back')go('clients');
   else if(a==='panel'){panelOpen=!panelOpen;$('.cpanel')?.classList.toggle('open',panelOpen)}
@@ -856,6 +858,7 @@ V.addEventListener('input',e=>{
   if(t.id==='size'){size=+t.value;localStorage.setItem('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px');layout();return}
   if(t.id==='gq'){gq=t.value.toLowerCase();const L=ctx().list;$$('.th').forEach(th=>{th.hidden=!!gq&&!fname(L[+th.dataset.k]).toLowerCase().includes(gq)});return}
   if(t.id==='skey'){localStorage.setItem('gm_gkey',t.value.trim());D.cloudSettings=D.cloudSettings||{};D.cloudSettings.driveKey=t.value.trim();mark();return}
+  if(t.id==='brandName'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.companyName=t.value;mark();return}
   if(t.id==='q'){q=t.value;$('#cards').innerHTML=cardsHTML();return}
   if(view!=='client'||cur<0)return;const c=CUR();
   if(t.id==='nameIn'){c.name=t.value;mark();refreshPv();const d=$('[data-f="name"]');if(d)d.value=t.value;return}
@@ -879,6 +882,7 @@ V.addEventListener('input',e=>{
 });
 V.addEventListener('change',e=>{
   const t=e.target;
+  if(t.id==='brandLogoFile'){if(t.files&&t.files[0])uploadBrandLogo(t.files[0]);return}
   if(t.id==='dlsw'){const c=CUR();if(t.checked)c.download=c.dlq||(isCloud?'orig':'std');else{c.dlq=c.download;c.download='off'}mark();render();return}
   if(t.id==='optim')localStorage.setItem('gm_opt',t.checked?'1':'0');
   else if(t.id==='pkey'){localStorage.setItem('gm_pkey',t.value);render()}
@@ -1005,6 +1009,7 @@ function cloudPanel(c){
 }
 function viewSettings(){
   return `<div class="page" style="max-width:720px"><div class="pagehead"><div><h1 class="big">Settings</h1><p class="muted">Connections used by the gallery manager and client galleries.</p></div></div>
+  <div class="panel"><h2>Client gallery branding</h2><p class="muted" style="margin:0 0 14px">Shown below each client name and on the client-gallery cover.</p><div class="field"><label>Company name</label><input id="brandName" value="${esc((D.galleryBrand||{}).companyName||'')}" placeholder="Your studio or company name"></div><div class="field"><label>Company logo</label><input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><img id="brandLogoPreview" src="${esc((D.galleryBrand||{}).logo||'')}" alt="Current company logo" style="display:${(D.galleryBrand||{}).logo?'block':'none'};max-width:100px;max-height:56px;object-fit:contain;margin-top:12px;background:#28231e;border-radius:8px;padding:8px"><button class="ghost danger" data-act="brandLogoRemove" style="display:${(D.galleryBrand||{}).logo?'inline-flex':'none'};margin-top:8px">Remove logo</button><small>Transparent PNG or SVG works best.</small></div></div>
   <div class="panel"><h2>Google Drive</h2><div class="field"><label>Google API key</label><input id="skey" value="${esc(localStorage.getItem('gm_gkey')||'')}" placeholder="Paste your API key"><small>Used to import Drive folders, and so clients can download ZIPs of original photos. Enable the Google Drive API in Google Cloud Console, create an API key and limit it to your site address. Publish after changing it.</small></div></div>
   <div class="panel"><h2>Client emails</h2><p class="muted" style="margin:0">Emails collected before downloads are saved in your Supabase project “jp-portfolio”, in the table <b>gallery_emails</b>. Open it from the Supabase dashboard under Table Editor.</p></div></div>`;
 }
@@ -1099,6 +1104,7 @@ async function shrink(f){
   if(blob&&(k<1||blob.size<f.size))return{blob,ext:'jpg',w:cv.width,h:cv.height};
   return{blob:f,ext,w:w0,h:h0};
 }
+async function uploadBrandLogo(file){if(!file||!file.type.startsWith('image/')){toast('Choose an image logo');return}if(file.size>5*1024*1024){toast('Logo must be 5 MB or smaller');return}const ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/svg+xml':'svg'}[file.type];if(!ext){toast('Use PNG, JPG, WebP or SVG');return}try{const path='images/studio-logo-'+Date.now()+'.'+ext;await put(path,await b64(file),'Upload studio gallery logo');D.galleryBrand=D.galleryBrand||{};D.galleryBrand.logo='/'+path;mark();render();toast('Logo uploaded. Publish to make it live.')}catch(e){toast(e.message)}}
 async function put(path,content,msg){
   for(let t=0;t<3;t++){
     const r=await fetch(API+'/contents/'+path.split('/').map(encodeURIComponent).join('/'),{method:'PUT',headers:hdr(),body:JSON.stringify({message:msg,content,branch:BR})});
@@ -1214,7 +1220,7 @@ async function publish(){
 
     // Gallery Manager owns client galleries and the selected portfolio image
     // collection. Preserve other fields updated through the main Studio editor.
-    latest.clients=D.clients;latest.cloudSettings=D.cloudSettings;
+    latest.clients=D.clients;latest.cloudSettings=D.cloudSettings;latest.galleryBrand=D.galleryBrand||latest.galleryBrand||{};
     latest[key]=D[key]||[];
     for(const field of ['dims','focus','hi','names']){
       latest[field]=Object.assign({},latest[field]||{},D[field]||{});
