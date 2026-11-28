@@ -388,7 +388,8 @@ $('#workspaceBody').addEventListener('change',async e=>{const i=e.target.closest
 
 /* ---------- boot ---------- */
 function start(){$('#login').hidden=true;$('#app').hidden=false;setTop(true);first=true;load();showNotifyPrompt()}
-setInterval(()=>{if(document.visibilityState==='visible'&&!$('#app').hidden)load()},15000);
+/* Keep checking while the dashboard is open, even in a background tab. */
+setInterval(()=>{if(!$('#app').hidden)load()},15000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('#app').hidden)load()});
 (async()=>{try{const r=await fetch('/content.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const c=await r.json();ownerName=String(c.name||'').split(' ')[0]}}catch(e){}
  if(ENQDB.session())start();else showLogin('Open Studio Admin first. This dashboard reuses its GitHub access.')})();
