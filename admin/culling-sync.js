@@ -47,3 +47,5 @@ async function loadCleanSessions(){
 }
 
 setInterval(()=>{if(!document.hidden&&token&&!document.getElementById('cleanAdmin').hidden&&!new URLSearchParams(location.search).has('share'))loadCleanSessions()},30000);
+
+if(token&&!document.getElementById('cleanAdmin').hidden)loadCleanSessions();
