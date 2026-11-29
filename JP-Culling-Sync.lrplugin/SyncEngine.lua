@@ -1,5 +1,6 @@
 local LrApplication = import "LrApplication"
 local LrHttp = import "LrHttp"
+local LrFunctionContext = import "LrFunctionContext"
 local LrJson = import "LrJson"
 local LrPrefs = import "LrPrefs"
 local LrTasks = import "LrTasks"
@@ -20,9 +21,23 @@ local function request(action, code, extra)
   if not sessionId then error("Connection code should look like session-id|sync-key.") end
   local body = { action = action, session_id = sessionId, sync_key = syncKey }
   for k, v in pairs(extra or {}) do body[k] = v end
-  local response, headers = LrHttp.post(API, LrJson.encode(body), {
-    { field = "Content-Type", value = "application/json" },
-  }, "POST", 60)
+  local finished, response, headers, networkError = false, nil, nil, nil
+  LrFunctionContext.postAsyncTaskWithContext("JP Culling Sync HTTP", function()
+    local ok, a, b = pcall(function()
+      return LrHttp.post(API, LrJson.encode(body), {
+        { field = "Content-Type", value = "application/json" },
+      }, "POST", 60)
+    end)
+    if ok then response, headers = a, b else networkError = a end
+    finished = true
+  end)
+  local elapsed = 0
+  while not finished and elapsed < 90 do
+    LrTasks.sleep(0.1)
+    elapsed = elapsed + 0.1
+  end
+  if not finished then error("HTTP request timed out.") end
+  if networkError then error("Network error: " .. tostring(networkError)) end
   if not response then error("Network error: " .. tostring(headers and headers.error and headers.error.name or "no response")) end
   local status = headers and headers.status or 0
   local decoded = LrJson.decode(response)
@@ -117,6 +132,9 @@ function M.sync(showProgress)
     if not catalog then error("No active Lightroom catalog.") end
     local remoteInfo = request("ping", prefs.connectionCode)
     local catalogPath = catalog:getPath()
+    if prefs.catalogPath and prefs.catalogPath ~= catalogPath then
+      error("This plug-in is connected to a different Lightroom catalog path. Reconnect from Plug-in Extras while the correct catalog is open.")
+    end
     local catalogName = catalogPath and catalogPath:match("([^/]+)$") or ""
     local function norm(s) return tostring(s or ""):lower():gsub("[^a-z0-9]", "") end
     if remoteInfo.catalog_name and norm(catalogName) ~= norm(remoteInfo.catalog_name) then
@@ -132,7 +150,7 @@ function M.sync(showProgress)
     prefs.syncState = prefs.syncState or {}
     local state = prefs.syncState
     local changes, pushes = {}, {}
-    local scope = showProgress and LrProgressScope({ title = "JP Culling Sync", functionContext = nil }) or nil
+    local scope = showProgress and LrProgressScope({ title = "JP Culling Sync" }) or nil
     if scope then scope:setCancelable(true) end
 
     for i, p in ipairs(photos) do
