@@ -83,6 +83,6 @@ local function runSync()
   end
 end
 
-LrTasks.startAsyncTask(function()
+LrFunctionContext.postAsyncTaskWithContext("JP Culling Sync menu", function()
   if connectDialog() then runSync() end
 end)
