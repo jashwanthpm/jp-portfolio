@@ -36,6 +36,17 @@ Deno.serve(async req=>{
    if(error)return J({error:error.message},500);
    return J({upload:data});
   }
+  if(action==="delete"){
+   const path=String(body.path||"");
+   if(!path.startsWith(username+"/"))return J({error:"Invalid catalog path"},403);
+   const {data:row,error:findErr}=await db.from("jp_culling_catalog_uploads").select("id,storage_path").eq("storage_path",path).eq("uploaded_by",username).maybeSingle();
+   if(findErr||!row)return J({error:findErr?.message||"Catalog upload not found."},404);
+   const {error:removeErr}=await db.storage.from("culling-catalogs").remove([path]);
+   if(removeErr)return J({error:"Could not delete catalog file: "+removeErr.message},500);
+   const {error:deleteErr}=await db.from("jp_culling_catalog_uploads").delete().eq("id",row.id).eq("uploaded_by",username);
+   if(deleteErr)return J({error:deleteErr.message},500);
+   return J({deleted:true});
+  }
   if(action==="list"){
    const {data,error}=await db.from("jp_culling_catalog_uploads").select("id,storage_path,file_name,content_type,file_size,created_at").eq("uploaded_by",username).order("created_at",{ascending:false}).limit(50);
    if(error)return J({error:error.message},500);return J({uploads:data||[]});
