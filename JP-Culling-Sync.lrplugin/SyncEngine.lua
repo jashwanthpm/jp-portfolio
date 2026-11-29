@@ -167,24 +167,16 @@ local function request(action, code, extra)
   if not sessionId then error("Connection code should look like session-id|sync-key.") end
   local body = { action = action, session_id = sessionId, sync_key = syncKey }
   for k, v in pairs(extra or {}) do body[k] = v end
-  local finished, response, headers, networkError = false, nil, nil, nil
-  LrFunctionContext.postAsyncTaskWithContext("JP Culling Sync HTTP", function()
-    local ok, a, b = pcall(function()
-      return LrHttp.post(API, Json.encode(body), {
-        { field = "Content-Type", value = "application/json" },
-      }, "POST", 60)
-    end)
-    if ok then response, headers = a, b else networkError = a end
-    finished = true
-  end)
-  local elapsed = 0
-  while not finished and elapsed < 90 do
-    LrTasks.sleep(0.1)
-    elapsed = elapsed + 0.1
+  -- All callers (connect validation, heartbeat and sync) run in a Lightroom
+  -- LrTasks.startAsyncTask coroutine. Use the synchronous LrHttp.post here:
+  -- postAsyncTaskWithContext + polling/sleep can resume inside Lightroom's
+  -- C/metamethod callback and trigger "Yielding is not allowed".
+  local response, headers = LrHttp.post(API, Json.encode(body), {
+    { field = "Content-Type", value = "application/json" },
+  }, "POST", 60)
+  if not response then
+    error("Network error: " .. tostring(headers and headers.error and headers.error.name or "no response"))
   end
-  if not finished then error("HTTP request timed out.") end
-  if networkError then error("Network error: " .. tostring(networkError)) end
-  if not response then error("Network error: " .. tostring(headers and headers.error and headers.error.name or "no response")) end
   local status = headers and headers.status or 0
   local decoded = Json.decode(response)
   if status < 200 or status >= 300 then error(decoded.error or ("Sync API returned HTTP " .. tostring(status))) end
