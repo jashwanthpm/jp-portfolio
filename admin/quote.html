@@ -181,7 +181,7 @@ async function markSent(){await syncEnquiry();if(!st.sent){st.sent=true;pill();u
 function refText(){const r=st.rev||0,n=String(st.f.n||'');if(r<1)return n;const h=st.hist||[],prev=h.length?h[h.length-1].total:0,first=h.length?h[0].total:0;return (n+' · R'+r+' · was '+inr(prev)+(h.length>1?' · first '+inr(first):'')).slice(0,60)}
 let enqSyncTimer=null,enqSyncBusy=false;
 function scheduleEnquirySync(){clearTimeout(enqSyncTimer);enqSyncTimer=setTimeout(()=>{if(!enqSyncBusy)syncEnquiry(false).catch(e=>toast('Enquiries sync: '+e.message))},900)}
-async function markSent(){const was=st.sent;st.sent=true;try{await syncEnquiry(true);if(!was){pill();upd()}}catch(e){st.sent=was;throw e}}
+async function markSent(){const was=st.sent;st.sent=true;if(!was){pill();upd()}try{await syncEnquiry(false);return ''}catch(e){return e.message||'Enquiry sync failed'}}
 async function syncEnquiry(required=false){
  const name=String(st.f.c||'').trim(),ph=String(st.f.ph||'').trim();
  if(!name||!ph){if(required)throw new Error(!name?'Add the client name before sending.':'Add the client WhatsApp number before sending.');return false}
@@ -227,10 +227,41 @@ $('#add').onclick=()=>addRow();
 /* actions */
 const msg=url=>{const r=st.rev||0,nm=String(st.f.c).trim()||'there',t=String(st.f.t).trim()||'your shoot';return r>0?`Hi ${nm}, here is your revised quotation (R${r}) for ${t}:\n${url}`:`Hi ${nm}, here is your quotation for ${t}:\n${url}`};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();return true}};
-async function makeShortLink(){if(shareUrl)return shareUrl;const r=await fetch('https://q.sakkhi.co.in/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())});let d={};try{d=await r.json()}catch{}if(!r.ok||!d.url)throw new Error(d.error||'Could not create a short link');shareUrl=d.url;st.link=d.url;$('#lnk').value=shareUrl;LS.set('q_cur',JSON.stringify(st));upsert();return shareUrl}
- const cpl=async()=>{try{const url=await makeShortLink();await markSent();await copy(url);toast('Short link copied')}catch(e){toast(e.message||'Could not create link')}};
+let linkMode='short';
+async function makeShortLink(){
+ if(shareUrl)return shareUrl;
+ /* Refresh the encoded quote first so a click immediately after editing never shares stale data. */
+ await upd();
+ try{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);
+  let r,d={};
+  try{r=await fetch('https://q.sakkhi.co.in/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload()),signal:controller.signal});try{d=await r.json()}catch{}}
+  finally{clearTimeout(timer)}
+  if(!r.ok||!d.url)throw new Error(d.error||'Short-link service unavailable');
+  shareUrl=d.url;linkMode='short';
+ }catch(e){
+  /* The quote page already supports a self-contained encoded URL; keep send/copy working even if the short-link service is down. */
+  const direct=new URL('/q.html',location.origin);direct.hash=cur;
+  shareUrl=direct.href;linkMode='direct';
+ }
+ st.link=shareUrl;$('#lnk').value=shareUrl;LS.set('q_cur',JSON.stringify(st));upsert();return shareUrl
+}
+const cpl=async()=>{try{const url=await makeShortLink();const syncWarning=await markSent();await copy(url);toast(linkMode==='direct'?'Quotation link copied (direct link)':'Quotation link copied');if(syncWarning)console.warn('Quote link copied; enquiry sync did not complete:',syncWarning)}catch(e){toast(e.message||'Could not create link')}};
 $('#cp').onclick=cpl;$('#cp2').onclick=cpl;
-$('#wa').onclick=async()=>{const tab=window.open('about:blank','_blank');try{const url=await makeShortLink();await markSent();const p=phone(st.f.ph),target=(p?'https://wa.me/'+p:'https://wa.me/')+'?text='+encodeURIComponent(msg(url));if(tab)tab.location.href=target;else location.href=target}catch(e){if(tab)tab.close();toast(e.message||'Could not create link')}};
+$('#wa').onclick=async()=>{
+ const tab=window.open('about:blank','_blank');
+ try{
+  const url=await makeShortLink(),syncWarning=await markSent();
+  const raw=String(st.f.ph||'').trim(),p=phone(raw);
+  if(raw&&(!p||p.length<10||p.length>15)){if(tab)tab.close();toast('Check the WhatsApp number (include country code if needed)');return}
+  const target=(p?'https://wa.me/'+p:'https://wa.me/')+'?text='+encodeURIComponent(msg(url));
+  if(tab)tab.location.href=target;else location.href=target;
+  if(syncWarning)toast('WhatsApp opened; Enquiry sync needs checking');
+ }catch(e){
+  /* Do not leave an empty popup behind; the fallback direct quotation link is available if short links fail. */
+  if(tab)tab.close();toast(e.message||'Could not prepare quotation')
+ }
+};
 $('#op').onclick=()=>window.open(shareUrl||location.origin+'/q.html#'+cur,'_blank');
 $('#nw').onclick=()=>{st=blank();load();upd();$('#f_c').focus()};
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key=='s'){e.preventDefault();upd();toast('Saved')}});
