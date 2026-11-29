@@ -1,4 +1,5 @@
 local LrTasks = import "LrTasks"
+local LrFunctionContext = import "LrFunctionContext"
 local LrPrefs = import "LrPrefs"
 local SyncEngine = require "SyncEngine"
 
@@ -18,7 +19,10 @@ function LrInitPlugin()
       LrTasks.sleep(15)
       local prefs = LrPrefs.prefsForPlugin()
       if prefs.connectionCode then
-        LrTasks.pcall(function() SyncEngine.heartbeat() end)
+        LrFunctionContext.postAsyncTaskWithContext("JP Culling heartbeat", function()
+          local ok, err = LrTasks.pcall(function() SyncEngine.heartbeat() end)
+          if not ok then logSyncError(err) end
+        end)
       end
     end
   end)
@@ -29,8 +33,10 @@ function LrInitPlugin()
       LrTasks.sleep(30)
       local prefs = LrPrefs.prefsForPlugin()
       if prefs.autoSync and prefs.connectionCode and not prefs.syncBusy then
-        local ok, err = LrTasks.pcall(function() SyncEngine.sync(false) end)
-        if not ok then logSyncError(err) end
+        LrFunctionContext.postAsyncTaskWithContext("JP Culling auto sync", function()
+          local ok, err = LrTasks.pcall(function() SyncEngine.sync(false) end)
+          if not ok then logSyncError(err) end
+        end)
       end
     end
   end)
