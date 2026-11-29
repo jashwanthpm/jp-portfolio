@@ -138,7 +138,12 @@ function M.heartbeat()
   if prefs.catalogPath and prefs.catalogPath ~= path then
     return false, "Different Lightroom catalog is open."
   end
-  local ok, result = pcall(function() return request("ping", prefs.connectionCode) end)
+  local ok, result = pcall(function()
+    return request("ping", prefs.connectionCode, {
+      last_sync_at = prefs.lastSyncAt,
+      last_sync_error = prefs.lastSyncError,
+    })
+  end)
   if not ok then return false, tostring(result) end
   local localName = path and path:match("([^/]+)$") or ""
   local function norm(s) return tostring(s or ""):lower():gsub("[^a-z0-9]", "") end
@@ -243,7 +248,8 @@ function M.sync(showProgress)
     for key, timestamp in pairs(pushResults) do
       if state[key] then state[key].remoteUpdatedAt = timestamp end
     end
-    prefs.lastSyncAt = os.date("%Y-%m-%d %H:%M:%S")
+    prefs.lastSyncAt = os.date("!%Y-%m-%dT%H:%M:%SZ")
+    prefs.lastSyncError = nil
     return "Synced " .. tostring(#photos) .. " Lightroom photos. " .. tostring(#pushes) .. " updates sent; " .. tostring(#changes) .. " website ratings applied."
   end)
   if scope then scope:done() end
