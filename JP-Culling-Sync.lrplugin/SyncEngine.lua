@@ -185,8 +185,10 @@ function M.sync(showProgress)
 
       local localChanged = not previous or not sameState(current, previous.catalogState)
       local editChanged = not previous or p.editTime ~= (previous.editTime or 0)
+      local metadataChanged = not previous or p.path ~= previous.path or p.name ~= previous.name or p.order ~= previous.order
       local needsPreview = not remote or editChanged
-      if not remote or localChanged or editChanged then
+      local savedEditTime = p.editTime
+      if not remote or localChanged or editChanged or metadataChanged then
         local item = {
           photo_key = p.key, file_name = p.name, source_path = p.path,
           local_identifier = tostring(p.photo.localIdentifier), rating = current.rating,
@@ -196,13 +198,16 @@ function M.sync(showProgress)
           local b64, err = requestPreview(p.photo)
           if b64 then item.preview_b64 = b64 else
             if not remote then error("Could not make preview for " .. p.name .. ": " .. tostring(err)) end
+            savedEditTime = previous and previous.editTime or 0
+            item.lightroom_edit_time = savedEditTime
           end
         end
         pushes[#pushes + 1] = item
       end
       state[p.key] = {
         catalogState = { rating = current.rating, rejected = current.rejected },
-        editTime = p.editTime,
+        editTime = savedEditTime,
+        path = p.path, name = p.name, order = p.order,
         remoteUpdatedAt = remote and remote.updated_at or "",
       }
     end
