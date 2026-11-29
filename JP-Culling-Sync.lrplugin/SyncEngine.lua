@@ -48,6 +48,13 @@ end
 function M.test(code)
   local ok, result = pcall(function() return request("ping", code) end)
   if not ok then return false, tostring(result) end
+  local catalog = LrApplication.activeCatalog()
+  local path = catalog and catalog:getPath() or ""
+  local localName = path:match("([^/]+)$") or ""
+  local function norm(s) return tostring(s or ""):lower():gsub("[^a-z0-9]", "") end
+  if result.catalog_name and norm(localName) ~= norm(result.catalog_name) then
+    return false, "Open the matching Lightroom catalog: " .. tostring(result.catalog_name)
+  end
   return true, result.name
 end
 
