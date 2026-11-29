@@ -45,3 +45,5 @@ async function loadCleanSessions(){
   el.querySelectorAll('[data-open-share]').forEach(b=>b.onclick=()=>location.href=location.pathname+'?share='+encodeURIComponent(b.dataset.openShare));
  }catch(e){el.innerHTML='<div class="clean-box">'+esc(e.message)+'</div>'}
 }
+
+setInterval(()=>{if(!document.hidden&&token&&!document.getElementById('cleanAdmin').hidden&&!new URLSearchParams(location.search).has('share'))loadCleanSessions()},30000);
