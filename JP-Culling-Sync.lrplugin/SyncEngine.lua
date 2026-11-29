@@ -184,7 +184,7 @@ local function request(action, code, extra)
 end
 
 function M.test(code)
-  local ok, result = pcall(function() return request("ping", code) end)
+  local ok, result = LrTasks.pcall(function() return request("ping", code) end)
   if not ok then return false, tostring(result) end
   local catalog = LrApplication.activeCatalog()
   local path = catalog and catalog:getPath() or ""
@@ -276,7 +276,7 @@ function M.heartbeat()
   if prefs.catalogPath and prefs.catalogPath ~= path then
     return false, "Different Lightroom catalog is open."
   end
-  local ok, result = pcall(function()
+  local ok, result = LrTasks.pcall(function()
     return request("ping", prefs.connectionCode, {
       last_sync_at = prefs.lastSyncAt,
       last_sync_error = prefs.lastSyncError,
@@ -298,7 +298,7 @@ function M.sync(showProgress)
   if not prefs.connectionCode then error("Connect Culling Master first.") end
   prefs.syncBusy = true
   local scope = nil
-  local ok, result = pcall(function()
+  local ok, result = LrTasks.pcall(function()
     local catalog = LrApplication.activeCatalog()
     if not catalog then error("No active Lightroom catalog.") end
     local remoteInfo = request("ping", prefs.connectionCode)
