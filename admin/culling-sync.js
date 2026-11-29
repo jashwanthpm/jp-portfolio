@@ -38,14 +38,24 @@ async function loadCleanSessions(){
   if(!ss.length){el.innerHTML='<div class="clean-box">Drop your Lightroom .lrcat catalog above to begin.</div>';return}
   el.innerHTML=ss.map(s=>{
    const code=jpSyncCode(s.id),total=s.counts?.total||0;
-   return '<div class="clean-session"><div><b>'+esc(s.name)+'</b><small>'+(total?total+' photos · '+(s.counts?.selected||0)+' selected · '+(s.counts?.rejects||0)+' rejected · '+(s.counts?.stars||[]).map((n,i)=>i+'★ '+n).join(' · '):'Waiting for Lightroom Classic to sync photos and ratings')+'</small><small>'+new Date(s.created_at).toLocaleString()+'</small></div><div class="clean-actions"><button data-copy-share="'+esc(s.share_token)+'">Copy link</button><button data-sync-code="'+esc(s.id)+'">'+(code?'Copy Lightroom code':'Create Lightroom code')+'</button><button class="primary" data-open-share="'+esc(s.share_token)+'">Open</button></div></div>'
+   const online=!!s.last_seen_at&&(Date.now()-Date.parse(s.last_seen_at)<75000);
+   return '<div class="clean-session"><div><b>'+esc(s.name)+'</b><small><span class="connection-pill '+(online?'online':'offline')+'">'+(online?'● Lightroom connected':'○ Lightroom offline')+'</span>'+(s.last_seen_at?' · last seen '+new Date(s.last_seen_at).toLocaleTimeString():' · waiting for first connection')+'</small><small>'+(total?total+' photos · '+(s.counts?.selected||0)+' selected · '+(s.counts?.rejects||0)+' rejected · '+(s.counts?.stars||[]).map((n,i)=>i+'★ '+n).join(' · '):'Waiting for Lightroom Classic to sync photos and ratings')+'</small><small>'+new Date(s.created_at).toLocaleString()+'</small></div><div class="clean-actions"><button data-copy-share="'+esc(s.share_token)+'">Copy link</button><button data-sync-code="'+esc(s.id)+'">'+(code?'Copy Lightroom code':'Create Lightroom code')+'</button><button class="primary" data-open-share="'+esc(s.share_token)+'">Open</button><button class="danger" data-delete-session="'+esc(s.id)+'">Delete</button></div></div>'
   }).join('');
   el.querySelectorAll('[data-copy-share]').forEach(b=>b.onclick=async()=>{const link=location.origin+location.pathname+'?share='+encodeURIComponent(b.dataset.copyShare);try{await navigator.clipboard.writeText(link);toast('Share link copied')}catch{prompt('Copy link:',link)}});
   el.querySelectorAll('[data-sync-code]').forEach(b=>b.onclick=async()=>{try{let code=jpSyncCode(b.dataset.syncCode);if(!code){const r=await jpSyncCall('rotate',{session_id:b.dataset.syncCode});localStorage.setItem(jpSyncKeyStorage(b.dataset.syncCode),r.sync_key);code=b.dataset.syncCode+'|'+r.sync_key;await loadCleanSessions()}await navigator.clipboard.writeText(code);toast('Lightroom connection code copied')}catch(e){prompt('Copy Lightroom connection code:',jpSyncCode(b.dataset.syncCode));if(!jpSyncCode(b.dataset.syncCode))toast(e.message)}});
   el.querySelectorAll('[data-open-share]').forEach(b=>b.onclick=()=>location.href=location.pathname+'?share='+encodeURIComponent(b.dataset.openShare));
+  el.querySelectorAll('[data-delete-session]').forEach(b=>b.onclick=async()=>{const row=b.closest('.clean-session'),name=row?.querySelector('b')?.textContent||'this catalog';if(!confirm('Delete “'+name+'” and its cloud culling data? This removes the share link, uploaded .lrcat and synced previews from the cloud. Ratings already written to Lightroom remain in your local catalog.'))return;b.disabled=true;try{await cleanCall('delete',{session_id:b.dataset.deleteSession});localStorage.removeItem(jpSyncKeyStorage(b.dataset.deleteSession));toast('Catalog and sync files deleted');await loadCleanSessions();await loadCleanCatalogUploads()}catch(e){b.disabled=false;toast(e.message)}});
  }catch(e){el.innerHTML='<div class="clean-box">'+esc(e.message)+'</div>'}
 }
 
-setInterval(()=>{if(!document.hidden&&token&&!document.getElementById('cleanAdmin').hidden&&!new URLSearchParams(location.search).has('share'))loadCleanSessions()},30000);
-
-if(token&&!document.getElementById('cleanAdmin').hidden)loadCleanSessions();
+async function loadCleanCatalogUploads(){
+ const el=document.getElementById('cleanCatalogFiles');if(!el)return;
+ el.innerHTML='<div class="clean-box">Loading…</div>';
+ try{const j=await catalogApi('list'),uploads=j.uploads||[];
+  if(!uploads.length){el.innerHTML='<div class="clean-box">No separately uploaded catalog files.</div>';return}
+  el.innerHTML=uploads.map(u=>'<div class="clean-session"><div><b>'+esc(u.file_name)+'</b><small>'+fmtSize(u.file_size)+' · uploaded '+new Date(u.created_at).toLocaleString()+'</small></div><div class="clean-actions"><button data-delete-upload="'+esc(u.storage_path)+'">Delete file</button></div></div>').join('');
+  el.querySelectorAll('[data-delete-upload]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this uploaded .lrcat file from cloud storage? Any existing culling session and synced previews will remain until you delete that session separately.'))return;b.disabled=true;try{await catalogApi('delete',{path:b.dataset.deleteUpload});toast('Uploaded catalog file deleted');await loadCleanCatalogUploads()}catch(e){b.disabled=false;toast(e.message)}});
+ }catch(e){el.innerHTML='<div class="clean-box">'+esc(e.message)+'</div>'}
+}
+setInterval(()=>{if(!document.hidden&&token&&!document.getElementById('cleanAdmin').hidden&&!new URLSearchParams(location.search).has('share')){loadCleanSessions();loadCleanCatalogUploads()}},15000);
+if(token&&!document.getElementById('cleanAdmin').hidden){loadCleanSessions();loadCleanCatalogUploads()}
