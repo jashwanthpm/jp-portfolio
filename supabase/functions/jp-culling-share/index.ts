@@ -48,6 +48,37 @@ Deno.serve(async req=>{
   }
   const username=await owner(req.headers.get("x-gh-token")||"");
   if(!username)return J({error:"Admin GitHub access required."},403);
+  if(action==="delete"){
+   const username=await owner(req.headers.get("x-gh-token")||"");
+   if(!username)return J({error:"Admin GitHub access required."},403);
+   const id=String(body.session_id||"");
+   const {data:s,error:se}=await db.from("jp_culling_shared_sessions").select("id,catalog_path,catalog_upload_id,uploaded_by").eq("id",id).eq("uploaded_by",username).maybeSingle();
+   if(se||!s)return J({error:se?.message||"Catalog session not found."},404);
+   const {data:photos,error:pe}=await db.from("jp_culling_shared_photos").select("storage_path").eq("session_id",id);
+   if(pe)return J({error:pe.message},500);
+   const paths=(photos||[]).map(x=>x.storage_path).filter(Boolean);
+   if(s.catalog_path)paths.push(s.catalog_path);
+   for(let i=0;i<paths.length;i+=100){
+    const {error:re}=await db.storage.from("culling-catalogs").remove(paths.slice(i,i+100));
+    if(re)return J({error:"Could not remove catalog storage: "+re.message},500);
+   }
+   const {error:photoDelete}=await db.from("jp_culling_shared_photos").delete().eq("session_id",id);
+   if(photoDelete)return J({error:photoDelete.message},500);
+   if(s.catalog_upload_id){
+    const {data:u}=await db.from("jp_culling_catalog_uploads").select("id,storage_path").eq("id",s.catalog_upload_id).eq("uploaded_by",username).maybeSingle();
+    if(u){
+     if(u.storage_path&&u.storage_path!==s.catalog_path){
+      const {error:ue}=await db.storage.from("culling-catalogs").remove([u.storage_path]);
+      if(ue)return J({error:"Catalog upload cleanup failed: "+ue.message},500);
+     }
+     const {error:ud}=await db.from("jp_culling_catalog_uploads").delete().eq("id",u.id).eq("uploaded_by",username);
+     if(ud)return J({error:ud.message},500);
+    }
+   }
+   const {error:sd}=await db.from("jp_culling_shared_sessions").delete().eq("id",id).eq("uploaded_by",username);
+   if(sd)return J({error:sd.message},500);
+   return J({deleted:true,removed_files:paths.length});
+  }
   if(action==="create"){
    const name=String(body.name||"Culling session").slice(0,160),photos=Array.isArray(body.photos)?body.photos:[];
    if(!photos.length||photos.length>500)return J({error:"Package must contain between 1 and 500 preview images."},400);
@@ -81,7 +112,7 @@ Deno.serve(async req=>{
    return J({share_token:s.share_token});
   }
   if(action==="list"){
-   const {data,error}=await db.from("jp_culling_shared_sessions").select("id,name,share_token,created_at,updated_at,ready").eq("uploaded_by",username).order("created_at",{ascending:false}).limit(40);
+   const {data,error}=await db.from("jp_culling_shared_sessions").select("id,name,share_token,created_at,updated_at,ready,last_seen_at,catalog_path,catalog_upload_id").eq("uploaded_by",username).order("created_at",{ascending:false}).limit(40);
    if(error)return J({error:error.message},500);
    const sessions=[];
    for(const s of data||[]){
