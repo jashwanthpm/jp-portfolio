@@ -1,0 +1,204 @@
+local LrApplication = import "LrApplication"
+local LrHttp = import "LrHttp"
+local LrJson = import "LrJson"
+local LrPrefs = import "LrPrefs"
+local LrTasks = import "LrTasks"
+local LrStringUtils = import "LrStringUtils"
+local LrProgressScope = import "LrProgressScope"
+
+local API = "https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/jp-culling-sync"
+local M = {}
+
+local function parseCode(code)
+  local id, key = tostring(code or ""):match("^([^|]+)|(.+)$")
+  if not id or not key then return nil, nil end
+  return id, key
+end
+
+local function request(action, code, extra)
+  local sessionId, syncKey = parseCode(code)
+  if not sessionId then error("Connection code should look like session-id|sync-key.") end
+  local body = { action = action, session_id = sessionId, sync_key = syncKey }
+  for k, v in pairs(extra or {}) do body[k] = v end
+  local response, headers = LrHttp.post(API, LrJson.encode(body), {
+    { field = "Content-Type", value = "application/json" },
+  }, "POST", 60)
+  if not response then error("Network error: " .. tostring(headers and headers.error and headers.error.name or "no response")) end
+  local status = headers and headers.status or 0
+  local decoded = LrJson.decode(response)
+  if status < 200 or status >= 300 then error(decoded.error or ("Sync API returned HTTP " .. tostring(status))) end
+  return decoded
+end
+
+function M.test(code)
+  local ok, result = pcall(function() return request("ping", code) end)
+  if not ok then return false, tostring(result) end
+  return true, result.name
+end
+
+local function ratingValue(v)
+  if v == nil then return 0 end
+  return math.max(0, math.min(5, tonumber(v) or 0))
+end
+
+local function rejectedValue(v)
+  return tonumber(v) == -1
+end
+
+local function sameState(a, b)
+  return a and b and ratingValue(a.rating) == ratingValue(b.rating) and not not a.rejected == not not b.rejected
+end
+
+local function applyStates(catalog, changes)
+  if #changes == 0 then return end
+  catalog:withWriteAccessDo("Apply Culling Master ratings", function()
+    for _, change in ipairs(changes) do
+      local rating = tonumber(change.rating) or 0
+      if rating <= 0 then
+        change.photo:setRawMetadata("rating", nil)
+      else
+        change.photo:setRawMetadata("rating", rating)
+      end
+      change.photo:setRawMetadata("pickStatus", change.rejected and -1 or 0)
+    end
+  end)
+end
+
+local function requestPreview(photo)
+  local finished, jpeg, err = false, nil, nil
+  local requestObject = photo:requestJpegThumbnail(900, 900, function(data, errorMessage)
+    if finished then return end
+    jpeg, err, finished = data, errorMessage, true
+  end)
+  local elapsed = 0
+  while not finished and elapsed < 120 do
+    LrTasks.sleep(0.1)
+    elapsed = elapsed + 0.1
+  end
+  requestObject = nil
+  if not finished then return nil, "Preview request timed out." end
+  if not jpeg then return nil, err or "Preview unavailable." end
+  return LrStringUtils.encodeBase64(jpeg)
+end
+
+local function photoKey(photo, raw)
+  local uuid = raw.uuid
+  if uuid and tostring(uuid) ~= "" then return "u-" .. tostring(uuid):gsub("[^a-zA-Z0-9._-]", "") end
+  return "l-" .. tostring(photo.localIdentifier)
+end
+
+local function catalogPhotos(catalog)
+  local photos = catalog:getAllPhotos()
+  local raw = catalog:batchGetRawMetadata(photos, {
+    "uuid", "fileName", "path", "rating", "pickStatus", "lastEditTime", "fileSize", "width", "height",
+  })
+  local out = {}
+  for order, photo in ipairs(photos) do
+    local m = raw[photo] or {}
+    if m.path and m.fileName then
+      out[#out + 1] = {
+        photo = photo, key = photoKey(photo, m), name = m.fileName,
+        path = m.path, rating = ratingValue(m.rating),
+        rejected = rejectedValue(m.pickStatus), editTime = tonumber(m.lastEditTime) or 0,
+        order = order, fileSize = tonumber(m.fileSize) or 0,
+      }
+    end
+  end
+  return out
+end
+
+function M.sync(showProgress)
+  local prefs = LrPrefs.prefsForPlugin()
+  if prefs.syncBusy then return "Sync is already running." end
+  if not prefs.connectionCode then error("Connect Culling Master first.") end
+  prefs.syncBusy = true
+  local ok, result = pcall(function()
+    local catalog = LrApplication.activeCatalog()
+    if not catalog then error("No active Lightroom catalog.") end
+    local remoteInfo = request("ping", prefs.connectionCode)
+    local catalogPath = catalog:getPath()
+    local catalogName = catalogPath and catalogPath:match("([^/]+)$") or ""
+    local function norm(s) return tostring(s or ""):lower():gsub("[^a-z0-9]", "") end
+    if remoteInfo.catalog_name and norm(catalogName) ~= norm(remoteInfo.catalog_name) then
+      error("This sync session is for " .. tostring(remoteInfo.catalog_name) .. ". Open that catalog in Lightroom Classic, then sync again.")
+    end
+
+    local photos = catalogPhotos(catalog)
+    local remoteResponse = request("pull", prefs.connectionCode)
+    local remoteByKey = {}
+    for _, item in ipairs(remoteResponse.items or {}) do
+      if item.photo_key then remoteByKey[item.photo_key] = item end
+    end
+    prefs.syncState = prefs.syncState or {}
+    local state = prefs.syncState
+    local changes, pushes = {}, {}
+    local scope = showProgress and LrProgressScope({ title = "JP Culling Sync", functionContext = nil }) or nil
+    if scope then scope:setCancelable(true) end
+
+    for i, p in ipairs(photos) do
+      if scope then
+        scope:setPortionComplete(i, #photos)
+        scope:setCaption("Checking " .. p.name .. " (" .. i .. " / " .. #photos .. ")")
+        if scope:isCanceled() then break end
+      end
+      local remote = remoteByKey[p.key]
+      local previous = state[p.key]
+      local current = { rating = p.rating, rejected = p.rejected }
+      local remoteState = remote and { rating = ratingValue(remote.rating), rejected = not not remote.rejected } or nil
+      local applyRemote = false
+      if remote and not previous then
+        applyRemote = true
+      elseif remote and previous and remote.updated_at and remote.updated_at > (previous.remoteUpdatedAt or "") and sameState(current, previous.catalogState) then
+        applyRemote = true
+      end
+      if applyRemote and remoteState and not sameState(current, remoteState) then
+        changes[#changes + 1] = { photo = p.photo, rating = remoteState.rating, rejected = remoteState.rejected }
+        current = remoteState
+        p.rating, p.rejected = current.rating, current.rejected
+      end
+
+      local localChanged = not previous or not sameState(current, previous.catalogState)
+      local editChanged = not previous or p.editTime ~= (previous.editTime or 0)
+      local needsPreview = not remote or editChanged
+      if not remote or localChanged or editChanged then
+        local item = {
+          photo_key = p.key, file_name = p.name, source_path = p.path,
+          local_identifier = tostring(p.photo.localIdentifier), rating = current.rating,
+          rejected = current.rejected, sort_order = p.order, lightroom_edit_time = p.editTime,
+        }
+        if needsPreview then
+          local b64, err = requestPreview(p.photo)
+          if b64 then item.preview_b64 = b64 else
+            if not remote then error("Could not make preview for " .. p.name .. ": " .. tostring(err)) end
+          end
+        end
+        pushes[#pushes + 1] = item
+      end
+      state[p.key] = {
+        catalogState = { rating = current.rating, rejected = current.rejected },
+        editTime = p.editTime,
+        remoteUpdatedAt = remote and remote.updated_at or "",
+      }
+    end
+
+    applyStates(catalog, changes)
+    local pushResults = {}
+    for start = 1, #pushes, 5 do
+      local batch = {}
+      for j = start, math.min(start + 4, #pushes) do batch[#batch + 1] = pushes[j] end
+      local saved = request("push", prefs.connectionCode, { items = batch })
+      for _, item in ipairs(saved.items or {}) do pushResults[item.photo_key] = item.updated_at end
+    end
+    for key, timestamp in pairs(pushResults) do
+      if state[key] then state[key].remoteUpdatedAt = timestamp end
+    end
+    prefs.lastSyncAt = os.date("%Y-%m-%d %H:%M:%S")
+    if scope then scope:done() end
+    return "Synced " .. tostring(#photos) .. " Lightroom photos. " .. tostring(#pushes) .. " updates sent; " .. tostring(#changes) .. " website ratings applied."
+  end)
+  prefs.syncBusy = false
+  if not ok then error(result) end
+  return result
+end
+
+return M
