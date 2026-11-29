@@ -18,7 +18,7 @@ function LrInitPlugin()
       LrTasks.sleep(15)
       local prefs = LrPrefs.prefsForPlugin()
       if prefs.connectionCode then
-        pcall(function() SyncEngine.heartbeat() end)
+        LrTasks.pcall(function() SyncEngine.heartbeat() end)
       end
     end
   end)
@@ -29,7 +29,7 @@ function LrInitPlugin()
       LrTasks.sleep(30)
       local prefs = LrPrefs.prefsForPlugin()
       if prefs.autoSync and prefs.connectionCode and not prefs.syncBusy then
-        local ok, err = pcall(function() SyncEngine.sync(false) end)
+        local ok, err = LrTasks.pcall(function() SyncEngine.sync(false) end)
         if not ok then logSyncError(err) end
       end
     end
