@@ -68,7 +68,7 @@ local function rejectedValue(v)
 end
 
 local function sameState(a, b)
-  return a and b and ratingValue(a.rating) == ratingValue(b.rating) and not not a.rejected == not not b.rejected
+  return a and b and ratingValue(a.rating) == ratingValue(b.rating) and (not not a.rejected) == (not not b.rejected)
 end
 
 local function applyStates(catalog, changes)
@@ -134,6 +134,7 @@ function M.sync(showProgress)
   if prefs.syncBusy then return "Sync is already running." end
   if not prefs.connectionCode then error("Connect Culling Master first.") end
   prefs.syncBusy = true
+  local scope = nil
   local ok, result = pcall(function()
     local catalog = LrApplication.activeCatalog()
     if not catalog then error("No active Lightroom catalog.") end
@@ -157,7 +158,7 @@ function M.sync(showProgress)
     prefs.syncState = prefs.syncState or {}
     local state = prefs.syncState
     local changes, pushes = {}, {}
-    local scope = showProgress and LrProgressScope({ title = "JP Culling Sync" }) or nil
+    scope = showProgress and LrProgressScope({ title = "JP Culling Sync" }) or nil
     if scope then scope:setCancelable(true) end
 
     for i, p in ipairs(photos) do
@@ -218,9 +219,9 @@ function M.sync(showProgress)
       if state[key] then state[key].remoteUpdatedAt = timestamp end
     end
     prefs.lastSyncAt = os.date("%Y-%m-%d %H:%M:%S")
-    if scope then scope:done() end
     return "Synced " .. tostring(#photos) .. " Lightroom photos. " .. tostring(#pushes) .. " updates sent; " .. tostring(#changes) .. " website ratings applied."
   end)
+  if scope then scope:done() end
   prefs.syncBusy = false
   if not ok then error(result) end
   return result
