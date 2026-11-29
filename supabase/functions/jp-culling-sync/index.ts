@@ -37,7 +37,9 @@ Deno.serve(async req=>{
    if(!s)return J({error:"Lightroom connection code is invalid or has been reset."},403);
    if(action==="ping"){
     const seen=new Date().toISOString();
-    const {error:heartbeatError}=await db.from("jp_culling_shared_sessions").update({last_seen_at:seen}).eq("id",s.id);
+    const heartbeatUpdate:Record<string,unknown>={last_seen_at:seen,last_sync_error:String(body.last_sync_error||"").slice(0,500)||null};
+    if(body.last_sync_at&&Number.isFinite(Date.parse(String(body.last_sync_at))))heartbeatUpdate.last_sync_at=new Date(String(body.last_sync_at)).toISOString();
+    const {error:heartbeatError}=await db.from("jp_culling_shared_sessions").update(heartbeatUpdate).eq("id",s.id);
     if(heartbeatError)return J({error:"Connection heartbeat failed: "+heartbeatError.message},500);
     return J({connected:true,name:s.name,catalog_name:s.catalog_name,last_seen_at:seen});
    }
