@@ -5,7 +5,7 @@ local LrFunctionContext = import "LrFunctionContext"
 local LrTasks = import "LrTasks"
 local LrView = import "LrView"
 local LrPrefs = import "LrPrefs"
-local SyncEngine = import "SyncEngine"
+local SyncEngine = require "SyncEngine"
 
 local prefs = LrPrefs.prefsForPlugin()
 
