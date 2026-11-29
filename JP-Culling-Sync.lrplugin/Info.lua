@@ -9,5 +9,5 @@ return {
   LrLibraryMenuItems = {
     { title = "JP Culling Sync — Connect / Sync Now", file = "Sync.lua" },
   },
-  VERSION = { major = 1, minor = 0, revision = 0, build = "2026-11-29" },
+  VERSION = { major = 1, minor = 1, revision = 0, build = "2026-11-29" },
 }
