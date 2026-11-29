@@ -5,7 +5,7 @@ const db=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_SERVI
 async function owner(token:string){if(!token)return null;const r=await fetch("https://api.github.com/repos/jashwanthpm/jp-portfolio",{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","User-Agent":"jp-culling-sync"}});if(!r.ok)return null;const j=await r.json();return j.permissions?.push?j.owner?.login:null;}
 function randomToken(bytes=32){const b=new Uint8Array(bytes);crypto.getRandomValues(b);return btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");}
 async function hash(s:string){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,"0")).join("");}
-async function syncSession(id:string,key:string){if(!id||!key)return null;const h=await hash(key);const {data,error}=await db.from("jp_culling_shared_sessions").select("id,name,uploaded_by,ready,sync_key_hash").eq("id",id).eq("sync_key_hash",h).maybeSingle();return error||!data?null:data;}
+async function syncSession(id:string,key:string){if(!id||!key)return null;const h=await hash(key);const {data,error}=await db.from("jp_culling_shared_sessions").select("id,name,catalog_name,uploaded_by,ready,sync_key_hash").eq("id",id).eq("sync_key_hash",h).maybeSingle();return error||!data?null:data;}
 const safe=(s:string)=>s.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"_").replace(/^\.+/,"").slice(-180)||"photo.jpg";
 Deno.serve(async req=>{
  if(req.method==="OPTIONS")return new Response(null,{headers:cors});
@@ -35,7 +35,7 @@ Deno.serve(async req=>{
   if(action==="pull"||action==="push"||action==="ping"){
    const s=await syncSession(String(body.session_id||""),String(body.sync_key||""));
    if(!s)return J({error:"Lightroom connection code is invalid or has been reset."},403);
-   if(action==="ping")return J({connected:true,name:s.name});
+   if(action==="ping")return J({connected:true,name:s.name,catalog_name:s.catalog_name});
    if(action==="pull"){
     const {data,error}=await db.from("jp_culling_shared_photos").select("id,photo_key,file_name,sort_order,rating,rejected,updated_at,source_path,local_identifier,lightroom_edit_time").eq("session_id",s.id).not("photo_key","is",null).order("sort_order").limit(10000);
     if(error)return J({error:error.message},500);
