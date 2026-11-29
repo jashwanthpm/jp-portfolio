@@ -13,7 +13,7 @@ This plug-in connects the active Lightroom Classic catalog to the JP Culling Mas
 
 ## Install on macOS
 
-1. Download the `JP-Culling-Sync.lrplugin` folder from the repository (or the ZIP provided with the setup).
+1. Open the [plug-in packaging workflow](https://github.com/jashwanthpm/jp-portfolio/actions/workflows/culling-plugin-package.yml), select the latest successful run, and download the `JP-Culling-Sync.lrplugin` artifact. Extract the ZIP; it contains the `JP-Culling-Sync.lrplugin` folder.
 2. In Lightroom Classic, open **File → Plug-in Manager → Add**.
 3. Select the `JP-Culling-Sync.lrplugin` folder.
 4. In Culling Master, upload your actual `.lrcat` file and copy the **Lightroom connection code** for that session.
