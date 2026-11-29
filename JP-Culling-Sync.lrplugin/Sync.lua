@@ -62,18 +62,14 @@ local function connectDialog()
 end
 
 local function runSync()
-  LrTasks.startAsyncTask(function()
-    local ok, message = pcall(function() return SyncEngine.sync(true) end)
-    if ok then
-      LrDialogs.message("JP Culling Sync", tostring(message or "Sync complete."), "info")
-    else
-      LrDialogs.message("JP Culling Sync", tostring(message), "critical")
-    end
-  end)
+  local ok, message = pcall(function() return SyncEngine.sync(true) end)
+  if ok then
+    LrDialogs.message("JP Culling Sync", tostring(message or "Sync complete."), "info")
+  else
+    LrDialogs.message("JP Culling Sync", tostring(message), "critical")
+  end
 end
 
-if not prefs.connectionCode then
+LrTasks.startAsyncTask(function()
   if connectDialog() then runSync() end
-else
-  if connectDialog() then runSync() end
-end
+end)
