@@ -1,6 +1,6 @@
 local LrTasks = import "LrTasks"
 local LrPrefs = import "LrPrefs"
-local SyncEngine = import "SyncEngine"
+local SyncEngine = require "SyncEngine"
 
 function LrInitPlugin()
   LrTasks.startAsyncTask(function()
