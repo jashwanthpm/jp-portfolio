@@ -1,7 +1,7 @@
 local LrApplication = import "LrApplication"
 local LrHttp = import "LrHttp"
 local LrFunctionContext = import "LrFunctionContext"
-local LrJson = import "LrJson"
+local Json = require "Json"
 local LrPrefs = import "LrPrefs"
 local LrTasks = import "LrTasks"
 local LrStringUtils = import "LrStringUtils"
@@ -24,7 +24,7 @@ local function request(action, code, extra)
   local finished, response, headers, networkError = false, nil, nil, nil
   LrFunctionContext.postAsyncTaskWithContext("JP Culling Sync HTTP", function()
     local ok, a, b = pcall(function()
-      return LrHttp.post(API, LrJson.encode(body), {
+      return LrHttp.post(API, Json.encode(body), {
         { field = "Content-Type", value = "application/json" },
       }, "POST", 60)
     end)
@@ -40,7 +40,7 @@ local function request(action, code, extra)
   if networkError then error("Network error: " .. tostring(networkError)) end
   if not response then error("Network error: " .. tostring(headers and headers.error and headers.error.name or "no response")) end
   local status = headers and headers.status or 0
-  local decoded = LrJson.decode(response)
+  local decoded = Json.decode(response)
   if status < 200 or status >= 300 then error(decoded.error or ("Sync API returned HTTP " .. tostring(status))) end
   return decoded
 end
