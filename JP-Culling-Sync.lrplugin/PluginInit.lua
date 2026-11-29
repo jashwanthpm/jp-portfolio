@@ -15,7 +15,7 @@ function LrInitPlugin()
   -- A lightweight heartbeat drives the website's Connected / Offline indicator.
   LrTasks.startAsyncTask(function()
     while true do
-      LrTasks.sleep(15000)
+      LrTasks.sleep(15)
       local prefs = LrPrefs.prefsForPlugin()
       if prefs.connectionCode then
         pcall(function() SyncEngine.heartbeat() end)
@@ -26,7 +26,7 @@ function LrInitPlugin()
   -- Sync ratings in the background. Do not overlap sync jobs.
   LrTasks.startAsyncTask(function()
     while true do
-      LrTasks.sleep(30000)
+      LrTasks.sleep(30)
       local prefs = LrPrefs.prefsForPlugin()
       if prefs.autoSync and prefs.connectionCode and not prefs.syncBusy then
         local ok, err = pcall(function() SyncEngine.sync(false) end)
