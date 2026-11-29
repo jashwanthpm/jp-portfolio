@@ -48,6 +48,35 @@ Deno.serve(async req=>{
   }
   const username=await owner(req.headers.get("x-gh-token")||"");
   if(!username)return J({error:"Admin GitHub access required."},403);
+  if(action==="create-web"){
+   const name=String(body.name||"Web culling session").slice(0,160);
+   const photos=Array.isArray(body.photos)?body.photos:[];
+   if(!photos.length||photos.length>500)return J({error:"Choose between 1 and 500 image previews."},400);
+   const total=photos.reduce((n,p)=>n+Number(p.size||0),0);
+   if(photos.some(p=>!Number.isFinite(Number(p.size))||Number(p.size)<1||Number(p.size)>25000000)||total>800000000)return J({error:"Each image must be under 25 MB and the session under 800 MB."},413);
+   const share_token=token();
+   const {data:s,error}=await db.from("jp_culling_shared_sessions").insert({share_token,name,uploaded_by:username,ready:false}).select("id").single();
+   if(error||!s)return J({error:error?.message||"Could not create web culling session."},500);
+   const output=[],paths=[];
+   for(let i=0;i<photos.length;i++){
+    const p=photos[i],file_name=clean(String(p.name||("preview-"+(i+1)+".jpg"))),storage_path=username+"/shared/"+s.id+"/"+String(i).padStart(4,"0")+"-"+crypto.randomUUID()+"-"+file_name;
+    const {data:u,error:ue}=await db.storage.from("culling-catalogs").createSignedUploadUrl(storage_path);
+    if(ue||!u){
+     if(paths.length)await db.storage.from("culling-catalogs").remove(paths);
+     await db.from("jp_culling_shared_sessions").delete().eq("id",s.id);
+     return J({error:ue?.message||"Could not prepare image upload."},500);
+    }
+    paths.push(storage_path);
+    const {error:pe}=await db.from("jp_culling_shared_photos").insert({session_id:s.id,storage_path,file_name,file_size:Number(p.size),sort_order:i});
+    if(pe){
+     await db.storage.from("culling-catalogs").remove(paths);
+     await db.from("jp_culling_shared_sessions").delete().eq("id",s.id);
+     return J({error:pe.message},500);
+    }
+    output.push({name:file_name,size:Number(p.size),signedUrl:u.signedUrl,token:u.token,path:storage_path});
+   }
+   return J({session_id:s.id,share_token,photos:output});
+  }
   if(action==="delete"){
    const username=await owner(req.headers.get("x-gh-token")||"");
    if(!username)return J({error:"Admin GitHub access required."},403);
