@@ -50,6 +50,8 @@ local function connectDialog()
         result = "cancel"
       else
         prefs.connectionCode = code
+        local activeCatalog = LrApplication.activeCatalog()
+        prefs.catalogPath = activeCatalog and activeCatalog:getPath() or nil
         prefs.autoSync = props.autoSync
         prefs.syncState = prefs.syncState or {}
         LrDialogs.message("Connected to " .. tostring(message or "catalog"), "Lightroom sync is ready.", "info")
