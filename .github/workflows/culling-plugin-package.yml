@@ -15,8 +15,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify plug-in bundle
         run: test -f JP-Culling-Sync.lrplugin/Info.lua && test -f JP-Culling-Sync.lrplugin/SyncEngine.lua
+      - name: Preserve plug-in bundle folder
+        run: mkdir -p dist && cp -R JP-Culling-Sync.lrplugin dist/
       - uses: actions/upload-artifact@v4
         with:
           name: JP-Culling-Sync.lrplugin
-          path: JP-Culling-Sync.lrplugin/
+          path: dist/
           retention-days: 30
