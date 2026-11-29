@@ -75,7 +75,7 @@ local function connectDialog()
 end
 
 local function runSync()
-  local ok, message = pcall(function() return SyncEngine.sync(true) end)
+  local ok, message = LrTasks.pcall(function() return SyncEngine.sync(true) end)
   if ok then
     LrDialogs.message("JP Culling Sync", tostring(message or "Sync complete."), "info")
   else
