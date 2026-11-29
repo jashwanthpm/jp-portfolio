@@ -167,10 +167,9 @@ local function request(action, code, extra)
   if not sessionId then error("Connection code should look like session-id|sync-key.") end
   local body = { action = action, session_id = sessionId, sync_key = syncKey }
   for k, v in pairs(extra or {}) do body[k] = v end
-  -- All callers (connect validation, heartbeat and sync) run in a Lightroom
-  -- LrTasks.startAsyncTask coroutine. Use the synchronous LrHttp.post here:
-  -- postAsyncTaskWithContext + polling/sleep can resume inside Lightroom's
-  -- C/metamethod callback and trigger "Yielding is not allowed".
+  -- Every request caller is dispatched through
+  -- LrFunctionContext.postAsyncTaskWithContext, and yielding SDK work is
+  -- protected with LrTasks.pcall (never Lua's standard pcall).
   local response, headers = LrHttp.post(API, Json.encode(body), {
     { field = "Content-Type", value = "application/json" },
   }, "POST", 60)
