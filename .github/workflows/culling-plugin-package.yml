@@ -7,16 +7,26 @@ on:
       - ".github/workflows/culling-plugin-package.yml"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Verify plug-in bundle
-        run: test -f JP-Culling-Sync.lrplugin/Info.lua && test -f JP-Culling-Sync.lrplugin/SyncEngine.lua
+        run: test -f JP-Culling-Sync.lrplugin/Info.lua && test -f JP-Culling-Sync.lrplugin/SyncEngine.lua && test -f JP-Culling-Sync.lrplugin/PluginInit.lua
+      - name: Build website download
+        run: |
+          mkdir -p downloads
+          rm -f downloads/JP-Culling-Sync.lrplugin.zip
+          zip -r downloads/JP-Culling-Sync.lrplugin.zip JP-Culling-Sync.lrplugin
       - uses: actions/upload-artifact@v4
         with:
           name: JP-Culling-Sync-plugin
-          path: JP-Culling-Sync.lrplugin/
+          path: downloads/JP-Culling-Sync.lrplugin.zip
           retention-days: 30
+      - name: Publish direct download to the website repository
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Publish latest JP Culling Sync plug-in download"
+          file_pattern: downloads/JP-Culling-Sync.lrplugin.zip
