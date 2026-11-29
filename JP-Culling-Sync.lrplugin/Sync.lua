@@ -12,6 +12,9 @@ local prefs = LrPrefs.prefsForPlugin()
 local function connectDialog()
   local f = LrView.osFactory()
   local result = "cancel"
+  local code, autoSync
+  -- Keep the modal callback UI-only. Lightroom SDK network calls can yield,
+  -- and must not be made from inside callWithContext's C/metamethod callback.
   LrFunctionContext.callWithContext("JP Culling Sync connection", function(context)
     local props = LrBinding.makePropertyTable(context)
     props.connectionCode = prefs.connectionCode or ""
@@ -43,22 +46,32 @@ local function connectDialog()
       actionVerb = "Connect",
     }
     if result == "ok" then
-      local code = tostring(props.connectionCode or ""):gsub("%s+", "")
-      local ok, message = SyncEngine.test(code)
-      if not ok then
-        LrDialogs.message("Could not connect", message or "Check the connection code.", "critical")
-        result = "cancel"
-      else
-        prefs.connectionCode = code
-        local activeCatalog = LrApplication.activeCatalog()
-        prefs.catalogPath = activeCatalog and activeCatalog:getPath() or nil
-        prefs.autoSync = props.autoSync
-        prefs.syncState = prefs.syncState or {}
-        LrDialogs.message("Connected to " .. tostring(message or "catalog"), "Lightroom sync is ready.", "info")
-      end
+      code = tostring(props.connectionCode or ""):gsub("%s+", "")
+      autoSync = props.autoSync
     end
   end)
-  return result == "ok"
+
+  if result ~= "ok" then return false end
+  if not code or code == "" then
+    LrDialogs.message("Could not connect", "Paste the connection code from Culling Master.", "critical")
+    return false
+  end
+
+  -- This validation is deliberately outside the modal UI callback so the
+  -- asynchronous HTTP wait can yield safely on Lightroom's task scheduler.
+  local ok, message = SyncEngine.test(code)
+  if not ok then
+    LrDialogs.message("Could not connect", message or "Check the connection code.", "critical")
+    return false
+  end
+
+  prefs.connectionCode = code
+  local activeCatalog = LrApplication.activeCatalog()
+  prefs.catalogPath = activeCatalog and activeCatalog:getPath() or nil
+  prefs.autoSync = autoSync
+  prefs.syncState = prefs.syncState or {}
+  LrDialogs.message("Connected to " .. tostring(message or "catalog"), "Lightroom sync is ready.", "info")
+  return true
 end
 
 local function runSync()
