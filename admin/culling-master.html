@@ -146,8 +146,62 @@ async function cleanCall(action,data={}){const r=await fetch(cleanEndpoint,{meth
 function cleanStorageUrl(raw){const u=new URL(raw,'https://kcihpkcpmklzytbsekhy.supabase.co');if(u.pathname.startsWith('/object/'))u.pathname='/storage/v1'+u.pathname;else if(!u.pathname.startsWith('/storage/v1/'))throw Error('Unexpected storage URL');return u.toString()}
 function cleanStatHTML(c){const a=c.stars||[0,0,0,0,0,0];return '<div class="clean-stat"><small>Photos</small><b>'+c.total+'</b></div><div class="clean-stat sel"><small>Selected</small><b>'+c.selected+'</b></div><div class="clean-stat rej"><small>Rejected</small><b>'+c.rejects+'</b></div>'+a.map((n,i)=>'<div class="clean-stat star"><small>'+i+' Star</small><b>'+n+'</b></div>').join('')}
 async function loadCleanSessions(){const el=document.getElementById('cleanSessions');el.innerHTML='<div class="clean-box">Loading…</div>';try{const j=await cleanCall('list'),ss=j.sessions||[],sum=ss.reduce((a,s)=>{const x=s.counts||{};a.total+=x.total||0;a.selected+=x.selected||0;a.rejects+=x.rejects||0;(x.stars||[0,0,0,0,0,0]).forEach((n,i)=>a.stars[i]+=n);return a},{total:0,selected:0,rejects:0,stars:[0,0,0,0,0,0]});document.getElementById('cleanStats').innerHTML=cleanStatHTML(sum);if(!ss.length){el.innerHTML='<div class="clean-box">No shared sessions yet. Upload your first catalog package.</div>';return}el.innerHTML=ss.map(s=>'<div class="clean-session"><div><b>'+esc(s.name)+'</b><small>'+(s.counts?.total||0)+' photos · '+(s.counts?.selected||0)+' selected · '+(s.counts?.rejects||0)+' rejected · '+(s.counts?.stars||[]).map((n,i)=>i+'★ '+n).join(' · ')+'</small><small>'+new Date(s.created_at).toLocaleString()+'</small></div><div class="clean-actions"><button data-copy-share="'+esc(s.share_token)+'">Copy link</button><button class="primary" data-open-share="'+esc(s.share_token)+'">Open</button></div></div>').join('');el.querySelectorAll('[data-copy-share]').forEach(b=>b.onclick=async()=>{const link=location.origin+location.pathname+'?share='+encodeURIComponent(b.dataset.copyShare);try{await navigator.clipboard.writeText(link);toast('Share link copied')}catch{prompt('Copy link:',link)}});el.querySelectorAll('[data-open-share]').forEach(b=>b.onclick=()=>location.href=location.pathname+'?share='+encodeURIComponent(b.dataset.openShare))}catch(e){el.innerHTML='<div class="clean-box">'+esc(e.message)+'</div>'}}
-async function cleanPackage(file){const btn=document.getElementById('cleanChoose'),p=document.getElementById('cleanProgress');btn.disabled=true;p.className='clean-progress';try{if(!/\.zip$/i.test(file.name))throw Error('Choose one ZIP catalog package');if(file.size>1000000000)throw Error('ZIP must be under 1 GB');p.textContent='Reading package…';const zip=await JSZip.loadAsync(file),entries=Object.values(zip.files).filter(x=>!x.dir),catalog=entries.find(x=>/\.lrcat$/i.test(x.name)),images=entries.filter(x=>/\.(jpe?g|png|webp)$/i.test(x.name));if(!catalog)throw Error('ZIP must contain a Lightroom .lrcat');if(!images.length)throw Error('Add JPEG preview images to the same ZIP');if(images.length>500)throw Error('Maximum 500 preview images per session');const cb=await catalog.async('blob');if(cb.size>100000000)throw Error('Catalog must be under 100 MB');const list=[];let total=0;for(let i=0;i<images.length;i++){if(i%15===0)p.textContent='Preparing previews '+(i+1)+' / '+images.length;const blob=await images[i].async('blob');if(blob.size>25000000)throw Error('A preview exceeds 25 MB');total+=blob.size;list.push({name:images[i].name.split('/').pop(),size:blob.size,blob})}if(total>800000000)throw Error('Preview images must total less than 800 MB');p.textContent='Creating secure share…';const created=await cleanCall('create',{name:file.name.replace(/\.zip$/i,''),catalog:{name:catalog.name.split('/').pop(),size:cb.size},photos:list.map(x=>({name:x.name,size:x.size}))});const cat=await fetch(cleanStorageUrl(created.catalog.signedUrl),{method:'PUT',headers:{'Content-Type':'application/octet-stream','x-upsert':'false'},body:cb});if(!cat.ok)throw Error('Catalog upload failed ('+cat.status+')');for(let i=0;i<list.length;i++){p.textContent='Uploading previews '+(i+1)+' / '+list.length;const r=await fetch(cleanStorageUrl(created.photos[i].signedUrl),{method:'PUT',headers:{'Content-Type':list[i].blob.type||'image/jpeg','x-upsert':'false'},body:list[i].blob});if(!r.ok)throw Error('Preview upload failed: '+list[i].name)}p.textContent='Publishing link…';const done=await cleanCall('finish',{session_id:created.session_id});const link=location.origin+location.pathname+'?share='+encodeURIComponent(done.share_token);p.className='clean-progress ok';p.textContent='Published · '+list.length+' photos · '+(total/1048576).toFixed(1)+' MB';try{await navigator.clipboard.writeText(link);toast('Share link copied')}catch{prompt('Copy share link:',link)}await loadCleanSessions()}catch(e){p.className='clean-progress error';p.textContent=e.message;toast(e.message)}finally{btn.disabled=false}}
-document.getElementById('cleanChoose').onclick=()=>document.getElementById('cleanPackage').click();document.getElementById('cleanPackage').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)cleanPackage(f)};document.getElementById('cleanDrop').addEventListener('dragover',e=>{e.preventDefault();e.currentTarget.style.borderColor='var(--a)'});document.getElementById('cleanDrop').addEventListener('dragleave',e=>e.currentTarget.style.borderColor='');document.getElementById('cleanDrop').addEventListener('drop',e=>{e.preventDefault();e.currentTarget.style.borderColor='';if(e.dataTransfer.files[0])cleanPackage(e.dataTransfer.files[0])});
+async function cleanPackage(fileList){
+ const btn=document.getElementById('cleanChoose'),p=document.getElementById('cleanProgress');btn.disabled=true;document.getElementById('cleanChooseFolder').disabled=true;p.className='clean-progress';let created=null;
+ try{
+  const files=Array.from(fileList||[]).filter(f=>/\.(jpe?g|png|webp|lrprev)$/i.test(f.name));
+  if(!files.length){
+   const picked=Array.from(fileList||[]).map(f=>f.name).find(n=>/\.lrcat$/i.test(n));
+   throw Error(picked?'.lrcat is the catalog database, not the photos. Choose the photo folder or Lightroom Previews.lrdata folder instead.':'Choose image previews (JPEG, PNG, WebP or .lrprev).');
+  }
+  if(files.length>500)throw Error('Choose up to 500 images for one web culling session.');
+  const sorted=files.sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name));
+  let total=0;
+  for(const f of sorted){if(f.size<1||f.size>25000000)throw Error('Each image must be under 25 MB: '+f.name);total+=f.size}
+  if(total>800000000)throw Error('The selected images total more than 800 MB.');
+  const folderName=sorted[0].webkitRelativePath?.split('/')[0]||'';
+  const name=(document.getElementById('cleanName').value||folderName||'Web culling').trim().slice(0,160);
+  p.textContent='Preparing cloud culling session…';
+  created=await cleanCall('create-web',{name,photos:sorted.map((f,i)=>({name:(f.name.replace(/\.lrprev$/i,'.jpg')||('preview-'+i+'.jpg')),size:f.size}))});
+  for(let i=0;i<sorted.length;i++){
+   p.textContent='Uploading previews '+(i+1)+' / '+sorted.length;
+   const f=sorted[i],ext=f.name.split('.').pop().toLowerCase(),type=f.type&&f.type.startsWith('image/')?f.type:(ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg');
+   const res=await fetch(cleanStorageUrl(created.photos[i].signedUrl),{method:'PUT',headers:{'Content-Type':type,'x-upsert':'false'},body:f});
+   if(!res.ok)throw Error('Preview upload failed for '+f.name+' ('+res.status+')');
+  }
+  p.textContent='Saving and publishing your share link…';
+  const done=await cleanCall('finish',{session_id:created.session_id});
+  const link=location.origin+location.pathname+'?share='+encodeURIComponent(done.share_token);
+  p.className='clean-progress ok';p.textContent='Ready · '+sorted.length+' photos · ratings save to this link';
+  try{await navigator.clipboard.writeText(link);toast('Culling link copied — open it on your phone or iPad')}catch{prompt('Copy your culling link:',link)}
+  await loadCleanSessions();
+ }catch(e){
+  if(created?.session_id){try{await cleanCall('delete',{session_id:created.session_id})}catch{}}
+  p.className='clean-progress error';p.textContent=e.message;toast(e.message);
+ }finally{btn.disabled=false;document.getElementById('cleanChooseFolder').disabled=false}
+}
+async function collectDroppedFiles(dt){
+ const items=Array.from(dt.items||[]),entries=items.map(x=>x.webkitGetAsEntry?.()).filter(Boolean);
+ if(!entries.length)return Array.from(dt.files||[]);
+ async function walk(entry){
+  if(entry.isFile)return new Promise(resolve=>entry.file(resolve,()=>resolve([])));
+  if(entry.isDirectory){
+   const reader=entry.createReader(),children=[];
+   while(true){const batch=await new Promise(resolve=>reader.readEntries(resolve,()=>resolve([])));if(!batch.length)break;children.push(...batch)}
+   const nested=await Promise.all(children.map(walk));return nested.flat();
+  }
+  return [];
+ }
+ return (await Promise.all(entries.map(walk))).flat();
+}
+document.getElementById('cleanChoose').onclick=()=>document.getElementById('cleanPackage').click();
+document.getElementById('cleanChooseFolder').onclick=()=>document.getElementById('cleanFolder').click();
+document.getElementById('cleanPackage').onchange=e=>{const files=e.target.files;e.target.value='';if(files.length)cleanPackage(files)};
+document.getElementById('cleanFolder').onchange=e=>{const files=e.target.files;e.target.value='';if(files.length)cleanPackage(files)};
+const cleanDrop=document.getElementById('cleanDrop');
+cleanDrop.addEventListener('dragover',e=>{e.preventDefault();cleanDrop.style.borderColor='var(--a)'});
+cleanDrop.addEventListener('dragleave',()=>cleanDrop.style.borderColor='');
+cleanDrop.addEventListener('drop',async e=>{e.preventDefault();cleanDrop.style.borderColor='';try{const files=await collectDroppedFiles(e.dataTransfer);if(files.length)cleanPackage(files);else{const p=document.getElementById('cleanProgress');p.className='clean-progress error';p.textContent='Drop image files here, or use Choose folder for a photo / preview folder.'}}catch(err){document.getElementById('cleanProgress').textContent=err.message}});
 </script><script src="culling-sync.js"></script><script>
 const guide=document.getElementById('cleanGuide');
 document.getElementById('openCleanGuide').onclick=()=>{guide.open=true;guide.querySelector('summary').focus?.()};
