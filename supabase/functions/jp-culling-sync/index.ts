@@ -52,6 +52,7 @@ Deno.serve(async req=>{
     if(rating!==null&&(!Number.isInteger(rating)||rating<0||rating>5))return J({error:"Rating must be 0–5 or null."},400);
     const rejected=!!item.rejected,order=Math.max(0,Math.min(1000000,Number(item.sort_order)||0));
     const path="sync/"+s.id+"/"+key+".jpg";
+    const {data:existingPhoto}=await db.from("jp_culling_shared_photos").select("file_size").eq("session_id",s.id).eq("photo_key",key).maybeSingle();
     let bytes=0;
     if(item.preview_b64){
      const b64=String(item.preview_b64);
@@ -60,7 +61,7 @@ Deno.serve(async req=>{
      const {error:se}=await db.storage.from("culling-catalogs").upload(path,raw,{contentType:"image/jpeg",upsert:true,cacheControl:"3600"});
      if(se)return J({error:"Preview upload failed: "+se.message},500);
     }
-    const row={session_id:s.id,photo_key:key,storage_path:path,file_name:name,file_size:bytes,sort_order:order,rating,rejected,source_path:String(item.source_path||"").slice(0,2000),local_identifier:String(item.local_identifier||"").slice(0,100),lightroom_edit_time:Number(item.lightroom_edit_time)||null,updated_at:new Date().toISOString()};
+    const row={session_id:s.id,photo_key:key,storage_path:path,file_name:name,file_size:bytes||Number(existingPhoto?.file_size)||0,sort_order:order,rating,rejected,source_path:String(item.source_path||"").slice(0,2000),local_identifier:String(item.local_identifier||"").slice(0,100),lightroom_edit_time:Number(item.lightroom_edit_time)||null,updated_at:new Date().toISOString()};
     const {data,error}=await db.from("jp_culling_shared_photos").upsert(row,{onConflict:"session_id,photo_key"}).select("photo_key,updated_at").single();
     if(error)return J({error:error.message},500);
     output.push(data);
