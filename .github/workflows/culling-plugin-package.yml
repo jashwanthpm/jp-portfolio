@@ -1,0 +1,22 @@
+name: Package JP Culling Sync Lightroom plug-in
+on:
+  push:
+    branches: [main]
+    paths:
+      - "JP-Culling-Sync.lrplugin/**"
+      - ".github/workflows/culling-plugin-package.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package Lightroom plug-in
+        run: zip -r JP-Culling-Sync.lrplugin.zip JP-Culling-Sync.lrplugin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JP-Culling-Sync.lrplugin
+          path: JP-Culling-Sync.lrplugin.zip
+          retention-days: 30
