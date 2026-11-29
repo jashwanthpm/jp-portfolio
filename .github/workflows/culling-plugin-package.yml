@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Package Lightroom plug-in
-        run: zip -r JP-Culling-Sync.lrplugin.zip JP-Culling-Sync.lrplugin
+      - name: Verify plug-in bundle
+        run: test -f JP-Culling-Sync.lrplugin/Info.lua && test -f JP-Culling-Sync.lrplugin/SyncEngine.lua
       - uses: actions/upload-artifact@v4
         with:
           name: JP-Culling-Sync.lrplugin
-          path: JP-Culling-Sync.lrplugin.zip
+          path: JP-Culling-Sync.lrplugin/
           retention-days: 30
