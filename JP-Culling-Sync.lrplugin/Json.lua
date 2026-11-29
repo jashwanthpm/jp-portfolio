@@ -131,7 +131,7 @@ function M.decode(source)
     if source:sub(i,i+3) == "true" then i=i+4; return true end
     if source:sub(i,i+4) == "false" then i=i+5; return false end
     if source:sub(i,i+3) == "null" then i=i+4; return M.null end
-    local num = source:match("^-?%d+%.?%d*[eE]?[+-]?%d*", i)
+    local num = source:sub(i):match("^-?%d+%.?%d*[eE]?[+-]?%d*")
     if num and num ~= "" then i=i+#num; return tonumber(num) end
     error("Invalid JSON value at " .. i)
   end
