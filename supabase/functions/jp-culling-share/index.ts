@@ -11,7 +11,7 @@ Deno.serve(async req=>{
  try{
   const body=await req.json(),action=String(body.action||""),share=String(body.share_token||"");
   if(action==="view"){
-   const {data:s,error}=await db.from("jp_culling_shared_sessions").select("id,name,created_at,updated_at,ready").eq("share_token",share).eq("ready",true).maybeSingle();
+   const {data:s,error}=await db.from("jp_culling_shared_sessions").select("id,name,created_at,updated_at,ready,last_seen_at,last_sync_at").eq("share_token",share).eq("ready",true).maybeSingle();
    if(error||!s)return J({error:"This shared culling link is unavailable."},404);
    const {data:photos,error:pe}=await db.from("jp_culling_shared_photos").select("id,file_name,file_size,sort_order,rating,rejected,storage_path,updated_at").eq("session_id",s.id).order("sort_order");
    if(pe)return J({error:pe.message},500);
@@ -20,10 +20,10 @@ Deno.serve(async req=>{
     const batch=await Promise.all(list.slice(i,i+40).map(async p=>{const {data:u}=await db.storage.from("culling-catalogs").createSignedUrl(p.storage_path,3600);return {...p,url:u?.signedUrl||null};}));
     rows.push(...batch);
    }
-   return J({session:{id:s.id,name:s.name,created_at:s.created_at,updated_at:s.updated_at},photos:rows,server_time:new Date().toISOString()});
+   return J({session:{id:s.id,name:s.name,created_at:s.created_at,updated_at:s.updated_at,last_seen_at:s.last_seen_at,last_sync_at:s.last_sync_at},photos:rows,server_time:new Date().toISOString()});
   }
   if(action==="updates"){
-   const {data:s,error}=await db.from("jp_culling_shared_sessions").select("id,name,created_at,updated_at,ready").eq("share_token",share).eq("ready",true).maybeSingle();
+   const {data:s,error}=await db.from("jp_culling_shared_sessions").select("id,name,created_at,updated_at,ready,last_seen_at,last_sync_at").eq("share_token",share).eq("ready",true).maybeSingle();
    if(error||!s)return J({error:"This shared culling link is unavailable."},404);
    const since=String(body.since||s.created_at),known=new Set((Array.isArray(body.known_ids)?body.known_ids:[]).map(String));
    const {data:photos,error:pe}=await db.from("jp_culling_shared_photos").select("id,file_name,file_size,sort_order,rating,rejected,storage_path,updated_at").eq("session_id",s.id).gte("updated_at",since).order("sort_order").limit(10000);
@@ -34,7 +34,7 @@ Deno.serve(async req=>{
     const {data:u}=await db.storage.from("culling-catalogs").createSignedUrl(p.storage_path,3600);url=u?.signedUrl||null;
     items.push({...p,url});
    }
-   return J({session:{id:s.id,name:s.name},items,server_time:new Date().toISOString()});
+   return J({session:{id:s.id,name:s.name,last_seen_at:s.last_seen_at,last_sync_at:s.last_sync_at},items,server_time:new Date().toISOString()});
   }
   if(action==="rate"){
    const {data:s,error}=await db.from("jp_culling_shared_sessions").select("id").eq("share_token",share).eq("ready",true).maybeSingle();
@@ -112,7 +112,7 @@ Deno.serve(async req=>{
    return J({share_token:s.share_token});
   }
   if(action==="list"){
-   const {data,error}=await db.from("jp_culling_shared_sessions").select("id,name,share_token,created_at,updated_at,ready,last_seen_at,catalog_path,catalog_upload_id").eq("uploaded_by",username).order("created_at",{ascending:false}).limit(40);
+   const {data,error}=await db.from("jp_culling_shared_sessions").select("id,name,share_token,created_at,updated_at,ready,last_seen_at,last_sync_at,last_sync_error,catalog_path,catalog_upload_id").eq("uploaded_by",username).order("created_at",{ascending:false}).limit(40);
    if(error)return J({error:error.message},500);
    const sessions=[];
    for(const s of data||[]){
