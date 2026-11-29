@@ -129,6 +129,26 @@ local function catalogPhotos(catalog)
   return out
 end
 
+function M.heartbeat()
+  local prefs = LrPrefs.prefsForPlugin()
+  if not prefs.connectionCode then return false, "Not connected." end
+  local catalog = LrApplication.activeCatalog()
+  if not catalog then return false, "No active Lightroom catalog." end
+  local path = catalog:getPath()
+  if prefs.catalogPath and prefs.catalogPath ~= path then
+    return false, "Different Lightroom catalog is open."
+  end
+  local ok, result = pcall(function() return request("ping", prefs.connectionCode) end)
+  if not ok then return false, tostring(result) end
+  local localName = path and path:match("([^/]+)$") or ""
+  local function norm(s) return tostring(s or ""):lower():gsub("[^a-z0-9]", "") end
+  if result.catalog_name and norm(localName) ~= norm(result.catalog_name) then
+    return false, "Open the matching Lightroom catalog: " .. tostring(result.catalog_name)
+  end
+  prefs.lastHeartbeatAt = os.time()
+  return true, result.name
+end
+
 function M.sync(showProgress)
   local prefs = LrPrefs.prefsForPlugin()
   if prefs.syncBusy then return "Sync is already running." end
