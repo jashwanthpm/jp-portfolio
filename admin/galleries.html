@@ -1162,10 +1162,11 @@ async function load(){
     D.clients=D.clients||[];D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});D.clients.forEach(c=>{c.sets=c.sets&&c.sets.length?c.sets:[{id:'s1',name:c.type==='client'?'Photos':'All photos',photos:c.photos||[]}];c.photos=c.sets.flatMap(x=>x.photos)});D.cloudSettings=D.cloudSettings||{};deployExpectedClients=JSON.stringify(D.clients);
     $('#login').hidden=true;$('#status').textContent='All changes saved';
     fetch(API,{headers:hdr()}).then(r=>r.ok?r.json():null).then(j=>{if(j){repoKB=j.size;repoText()}}).catch(()=>{});
+    // Render the gallery dashboard immediately after content.json loads.
+    // Do not run a repository-wide page repair during startup: it can make the
+    // admin feel stuck and can consume GitHub API rate limit. Page repair is
+    // handled by the explicit Publish flow.
     route();loadFeed();if(!window.__feedT)window.__feedT=setInterval(loadFeed,60000);
-    // Background self-heal: if a client has a slug but its public page is missing
-    // or stale, regenerate it without requiring a manual publish.
-    setTimeout(()=>syncPublicGalleryPages(D,{repairOnly:true}).then(()=>{if(!dirty)$('#status').textContent='Gallery pages checked'}).catch(e=>{if(!dirty)$('#status').textContent='Gallery link repair pending';console.warn('Gallery auto-repair:',e)}),0);
   }catch(e){$('#login').hidden=false;$('#err').textContent=e.message}
 }
 async function syncPublicGalleryPages(data,options={}){
