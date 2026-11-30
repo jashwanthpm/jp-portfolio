@@ -490,6 +490,8 @@ function render(reset){
   document.body.classList.toggle('ingal',view==='client');
   $$('.rb').forEach(b=>b.classList.toggle('on',b.dataset.go===(view==='client'?'clients':view)));
   $('#view').innerHTML=view==='client'?viewClient():view==='portfolio'?viewPortfolio():view==='storage'?viewStorage():view==='settings'?viewSettings():viewClients();
+  // Initialize the Drive panel synchronously after the Settings view is rendered.
+  if(view==='settings')window.__jpDriveV2InstallSettings?.();
   if(!reset)keep.forEach(([s,t])=>{const e=$(s);if(e)e.scrollTop=t});
   selbar();repoText();layout();
 }
