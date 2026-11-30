@@ -673,7 +673,8 @@
         "https://lh3.googleusercontent.com/d/1CSYHs5U6-Xbre2u2NefUfLw_KTQdr-9q=w2000",
         "https://lh3.googleusercontent.com/d/196kpVuo1mF9tJMQEbcfB29GGfP_AiHSC=w2000",
         "https://lh3.googleusercontent.com/d/19XEK16ikt4dwTxS84U3CNoPM-DFvG6Xi=w2000",
-        "https://lh3.googleusercontent.com/d/1kHk_dktS0IpgMsbBayQYxX7DvqqVgy3m=w2000"
+        "https://lh3.googleusercontent.com/d/1kHk_dktS0IpgMsbBayQYxX7DvqqVgy3m=w2000",
+        "/images/1796046037348-gs6g.jpg"
       ],
       "private": true,
       "onHome": false,
@@ -1251,14 +1252,15 @@
             "https://lh3.googleusercontent.com/d/1CSYHs5U6-Xbre2u2NefUfLw_KTQdr-9q=w2000",
             "https://lh3.googleusercontent.com/d/196kpVuo1mF9tJMQEbcfB29GGfP_AiHSC=w2000",
             "https://lh3.googleusercontent.com/d/19XEK16ikt4dwTxS84U3CNoPM-DFvG6Xi=w2000",
-            "https://lh3.googleusercontent.com/d/1kHk_dktS0IpgMsbBayQYxX7DvqqVgy3m=w2000"
+            "https://lh3.googleusercontent.com/d/1kHk_dktS0IpgMsbBayQYxX7DvqqVgy3m=w2000",
+            "/images/1796046037348-gs6g.jpg"
           ]
         }
       ],
       "type": "client",
       "emailGate": true,
       "shareMessage": "Hey, hi {gallery}!\n\nThe moments are yours, the memories are forever.\n\nYour pictures are ready! Take a little trip back through them. Hope you love every frame.\n\nHave a look here:\n{url}",
-      "showFileNames": false
+      "showFileNames": true
     },
     {
       "name": "Abhay & Sanjivani",
@@ -6607,6 +6609,10 @@
     "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000": [
       1600,
       2400
+    ],
+    "/images/1796046037348-gs6g.jpg": [
+      2400,
+      1600
     ]
   },
   "hi": {
@@ -8337,11 +8343,13 @@
     "https://lh3.googleusercontent.com/d/196kpVuo1mF9tJMQEbcfB29GGfP_AiHSC=w2000": "DSC01020.JPG",
     "https://lh3.googleusercontent.com/d/19XEK16ikt4dwTxS84U3CNoPM-DFvG6Xi=w2000": "DSC01021.JPG",
     "https://lh3.googleusercontent.com/d/1kHk_dktS0IpgMsbBayQYxX7DvqqVgy3m=w2000": "DSC01022.JPG",
-    "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000": "JPM05944.jpg"
+    "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000": "JPM05944.jpg",
+    "/images/1796046037348-gs6g.jpg": "DSC05771.jpg"
   },
   "galleryBrand": {
     "logo": "/images/studio-logo-1795875272517.png",
     "companyName": "Off beat by JP",
     "link": "https://www.instagram.com/offbeat_by_jp/"
-  }
+  },
+  "driveOriginals": {}
 }
