@@ -413,25 +413,29 @@ const REPO='jashwanthpm/jp-portfolio',BR='main',API='https://api.github.com/repo
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hdr=()=>({Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'});
+// Safari privacy settings can make localStorage throw. Keep the manager usable for this session.
+const lsGet=(k,d='')=>{try{return localStorage.getItem(k)??d}catch{return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const lsRemove=k=>{try{localStorage.removeItem(k)}catch{}};
 const imgUrl=p=>p?(/^https?:\/\//.test(p)?p:p.startsWith('/')?p:'/'+p):'';
 const norm=p=>{p=String(p||'').replace(/^\/+/,'');try{return decodeURIComponent(p)}catch(e){return p}};
 const fmt=b=>b>=1024**3?(b/1024**3).toFixed(2)+' GB':b>=1024**2?(b/1024**2).toFixed(1)+' MB':Math.round(b/1024)+' KB';
 function setf(o,k,v){const ks=k.split('.');const last=ks.pop();ks.forEach(x=>o=o[x]=o[x]||{});o[last]=v}
 
-let token=localStorage.getItem('jp_tok')||'',D=null,sha='',dirty=false;
+let token=lsGet('jp_tok')||'',D=null,sha='',dirty=false;
 // Bind the login action before the rest of the manager initializes. If a later dashboard
 // component throws during startup, the Connect button must still remain usable.
-$('#connect').addEventListener('click',()=>{token=$('#token').value.trim();localStorage.setItem('jp_tok',token);load()});
-let view='clients',cur=-1,q='',filter='all',fit=localStorage.getItem('gm_fit')==='square'?'square':'full';
+$('#connect').addEventListener('click',async()=>{const btn=$('#connect'),err=$('#err');token=$('#token').value.trim();if(!token){err.textContent='Paste your GitHub token, then click Connect.';$('#token').focus();return}lsSet('jp_tok',token);btn.disabled=true;btn.textContent='Connecting…';err.textContent='';try{await load()}finally{btn.disabled=false;btn.textContent='Connect'}});
+let view='clients',cur=-1,q='',filter='all',fit=lsGet('gm_fit')==='square'?'square':'full';
 let picked=new Set(),photoIdx=-1,dragFrom=-1,panelOpen=false;
-let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='cover',sSec='general',aSec='download',dlTab='gallery',favRows=[],favOpen=-1,pendingTab='',feed=null,seenAt=+localStorage.getItem('gm_seen')||0,clearedAt=+localStorage.getItem('gm_cleared')||0;
+let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='cover',sSec='general',aSec='download',dlTab='gallery',favRows=[],favOpen=-1,pendingTab='',feed=null,seenAt=+lsGet('gm_seen')||0,clearedAt=+lsGet('gm_cleared')||0;
 let gTab='photos',actData=null,actFor='',actErr='',favGroups=[];
 const TABSEC={design:['cover','layout'],settings:['details','access']};
 let isCloud=false,setIdx=0;const CUR=()=>D.clients[cur];
 let tree=null,sizeMap={},repoKB=null,storLoading=false,storErr='';
-let ratio={};try{ratio=JSON.parse(localStorage.getItem('gm_ratio')||'{}')}catch(e){}
+let ratio={};try{ratio=JSON.parse(lsGet('gm_ratio')||'{}')}catch(e){}
 const ROWH=[100,140,190,250,330],COLW=[150,190,240,300,380];
-let size=Math.min(5,Math.max(1,+localStorage.getItem('gm_size')||3));
+let size=Math.min(5,Math.max(1,+lsGet('gm_size')||3));
 const DRIVE_W=2000;
 const isDrive=p=>/googleusercontent\.com\/d\//.test(p||'');
 const tsrc=(p,w=520)=>{const u=imgUrl(p);return isDrive(u)?u.replace(/=w\d+$/,'=w'+w):u};
@@ -443,7 +447,7 @@ const ratioOf=p=>{const d=D.dims?.[p];return d&&d[0]&&d[1]?d[0]/d[1]:(ratio[p]||
 const toast=s=>{const t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200)};
 function mark(){D.clients.forEach(c=>{if(c.sets)c.photos=c.sets.flatMap(x=>x.photos)});dirty=true;$('#save').disabled=false;$('#status').textContent='Changes not published';$('#dot').classList.add('dirty')}
 const focusOf=p=>(D.focus||{})[p]||'50% 50%';
-const optim=()=>localStorage.getItem('gm_opt')!=='0';
+const optim=()=>lsGet('gm_opt')!=='0';
 function repoText(){$('#repo').textContent=repoKB?'Repo ~'+Math.round(repoKB/1024)+' MB / 1 GB':''}
 
 /* ---------- portfolio data: auto-detects the list of pictures in content.json ---------- */
@@ -452,7 +456,7 @@ const IMGRE=/\.(jpe?g|png|webp|gif|avif)/i;
 const KEYS=['src','image','img','url','photo','path'];
 const srcOf=it=>typeof it==='string'?it:(it&&KEYS.map(k=>it[k]).find(Boolean))||'';
 const arrays=()=>Object.keys(D).filter(k=>k!=='clients'&&Array.isArray(D[k])&&D[k].some(x=>IMGRE.test(srcOf(x))));
-function pKey(){const k=localStorage.getItem('gm_pkey'),a=arrays();if(k&&Array.isArray(D[k]))return k;return a.find(x=>CAND.includes(x))||a[0]||'portfolio'}
+function pKey(){const k=lsGet('gm_pkey'),a=arrays();if(k&&Array.isArray(D[k]))return k;return a.find(x=>CAND.includes(x))||a[0]||'portfolio'}
 function pArr(){const k=pKey();if(!Array.isArray(D[k]))D[k]=[];return D[k]}
 function ctx(){
   if(view==='client'){const c=CUR(),a=c.sets[Math.min(setIdx,c.sets.length-1)].photos;return{kind:'client',c,arr:a,list:a}}
@@ -654,7 +658,7 @@ function bellBadge(){const n=feedItems().filter(i=>new Date(i.t).getTime()>seenA
 async function loadFeed(){try{const r=await fetch(FN+'?feed=1',{headers:{'x-gh-token':token}});if(r.ok){feed=await r.json();bellBadge()}}catch(e){}}
 const ago=t=>{const m=Math.max(1,Math.round((Date.now()-new Date(t))/60000));return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'};
 const NI={dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',fav:'<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1l1.7 1.7L12 21.5l7.1-7.1 1.7-1.7a5 5 0 0 0 0-7.1z"/>',reg:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'};
-document.addEventListener('click',e=>{const b=e.target.closest('#bell');if(!b)return;const it=feedItems(),unseen=seenAt;seenAt=Date.now();localStorage.setItem('gm_seen',seenAt);bellBadge();
+document.addEventListener('click',e=>{const b=e.target.closest('#bell');if(!b)return;const it=feedItems(),unseen=seenAt;seenAt=Date.now();lsSet('gm_seen',seenAt);bellBadge();
   openPop(b,`<div class="feed"><div class="feedh"><b>Notifications</b><span>${it.length?'<button class="lnk" data-act="feedclear">Clear all</button>':''}</span></div><div class="feedl">${it.length?it.map(i=>`<button class="fitem ${new Date(i.t).getTime()>unseen?'new':''}" data-act="feedgo" data-s="${esc(i.s)}"><span class="fic ${i.k}"><svg viewBox="0 0 24 24">${NI[i.k]}</svg></span><span class="ftx"><b>${esc(i.w)}</b> ${esc(i.x)} <em>${esc(i.g)}</em></span><time>${ago(i.t)}</time></button>`).join(''):'<div class="fempty"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b>You are all caught up</b><small>Downloads, favorites and registrations from your client galleries appear here.</small></div>'}</div></div>`,'bell',380)});
 function closePop(){if(popEl){popEl.remove();popEl=null}}
 function openPop(btn,html,key,w=230){
@@ -677,8 +681,8 @@ document.addEventListener('click',e=>{
   if(popEl&&!popEl.contains(e.target)&&!e.target.closest('[data-act="pop"],[data-act="setmenu"],#bell'))closePop();
   const pa=e.target.closest('.pop [data-act]');if(pa){act(pa.dataset.act,pa);if(!pa.dataset.keep)closePop()}
 },true);
-document.addEventListener('input',e=>{if(e.target.id==='size'&&e.target.closest('.pop')){size=+e.target.value;localStorage.setItem('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px')}});
-document.addEventListener('change',e=>{if(e.target.id==='optim')localStorage.setItem('gm_opt',e.target.checked?'1':'0')});
+document.addEventListener('input',e=>{if(e.target.id==='size'&&e.target.closest('.pop')){size=+e.target.value;lsSet('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px')}});
+document.addEventListener('change',e=>{if(e.target.id==='optim')lsSet('gm_opt',e.target.checked?'1':'0')});
 const GI={"photos": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21\"/>", "design": "<circle cx=\"13.5\" cy=\"6.5\" r=\"1.5\"/><circle cx=\"17.5\" cy=\"10.5\" r=\"1.5\"/><circle cx=\"8.5\" cy=\"7.5\" r=\"1.5\"/><circle cx=\"6.5\" cy=\"12.5\" r=\"1.5\"/><path d=\"M12 2a10 10 0 1 0 0 20 2 2 0 0 0 1.4-3.4 2 2 0 0 1 1.4-3.4H17a5 5 0 0 0 5-5C22 6 17.5 2 12 2z\"/>", "settings": "<path d=\"M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"8\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>", "activity": "<path d=\"M3 12h4l3-8 4 16 3-8h4\"/>"};
 const FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/gallery';
 async function loadActivity(){const c=CUR();actFor=c.slug;actData=null;actErr='';render(true);
@@ -791,8 +795,8 @@ async function act(a,el){
   else if(a==='fixshapes'){toast('Checking photo shapes…');const L=[...new Set(c?c.photos:cx.list)].filter(isDrive);let n=0;D.dims=D.dims||{};
     for(let i=0;i<L.length;i+=6){await Promise.all(L.slice(i,i+6).map(async p=>{const wh=await measure(tsrc(p,320));if(!wh)return;const r=wh[0]/wh[1],o=D.dims[p];if(!o||Math.abs(o[0]/o[1]-r)/r>.03){D.dims[p]=[Math.round(r*1000),1000];n++}}))}
     if(n){mark();render()}toast(n?n+' photo shapes fixed. Publish to apply.':'All photo shapes already look right.')}
-  else if(a==='feedclear'){clearedAt=Date.now();localStorage.setItem('gm_cleared',clearedAt);seenAt=clearedAt;localStorage.setItem('gm_seen',seenAt);bellBadge();toast('Notifications cleared')}
-  else if(a==='feedread'){seenAt=Date.now();localStorage.setItem('gm_seen',seenAt);bellBadge()}
+  else if(a==='feedclear'){clearedAt=Date.now();lsSet('gm_cleared',clearedAt);seenAt=clearedAt;lsSet('gm_seen',seenAt);bellBadge();toast('Notifications cleared')}
+  else if(a==='feedread'){seenAt=Date.now();lsSet('gm_seen',seenAt);bellBadge()}
   else if(a==='dltab'){dlTab=el.dataset.v;render()}
   else if(a==='dlexport'){const ev=(actData?.events||[]).filter(e=>dlTab==='gallery'?e.kind==='zip':e.kind==='download');csv([['Email','Photo set / file','Resolution','Photos','Date downloaded']].concat(ev.map(e=>[e.email,dlTab==='gallery'?(e.set_name||e.file):fname(e.file),e.resolution||'original',e.n,e.created_at])),'download-activity.csv')}
   else if(a==='emexport'){csv([['Name','Email','Phone','Registered']].concat((actData?.emails||[]).map(e=>[e.visitor_name||'',e.email,e.phone||'',e.created_at])),'email-registration.csv')}
@@ -830,7 +834,7 @@ async function act(a,el){
   else if(a==='laystyle'){c.lay=c.lay||{};c.lay.style=el.dataset.v;mark();render()}
   else if(a==='copylink')navigator.clipboard.writeText(location.origin+'/g/'+c.slug+'/').then(()=>toast('Gallery link copied'));
   else if(a==='filter'){filter=el.dataset.v;render()}
-  else if(a==='fit'){fit=el.dataset.v;localStorage.setItem('gm_fit',fit);render()}
+  else if(a==='fit'){fit=el.dataset.v;lsSet('gm_fit',fit);render()}
   else if(a==='pick')togglePick(+el.dataset.k);
   else if(a==='clearpick'){picked.clear();render()}
   else if(a==='selectall'){cx.list.forEach((_,i)=>picked.add(i));render()}
@@ -858,9 +862,9 @@ V.addEventListener('click',e=>{
 });
 V.addEventListener('input',e=>{
   const t=e.target,f=t.dataset.f;
-  if(t.id==='size'){size=+t.value;localStorage.setItem('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px');layout();return}
+  if(t.id==='size'){size=+t.value;lsSet('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px');layout();return}
   if(t.id==='gq'){gq=t.value.toLowerCase();const L=ctx().list;$$('.th').forEach(th=>{th.hidden=!!gq&&!fname(L[+th.dataset.k]).toLowerCase().includes(gq)});return}
-  if(t.id==='skey'){localStorage.setItem('gm_gkey',t.value.trim());D.cloudSettings=D.cloudSettings||{};D.cloudSettings.driveKey=t.value.trim();mark();return}
+  if(t.id==='skey'){lsSet('gm_gkey',t.value.trim());D.cloudSettings=D.cloudSettings||{};D.cloudSettings.driveKey=t.value.trim();mark();return}
   if(t.id==='brandName'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.companyName=t.value;mark();return}if(t.id==='brandLink'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.link=t.value.trim();mark();return}
   if(t.id==='q'){q=t.value;$('#cards').innerHTML=cardsHTML();return}
   if(view!=='client'||cur<0)return;const c=CUR();
@@ -887,8 +891,8 @@ V.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='brandLogoFile'){if(t.files&&t.files[0])uploadBrandLogo(t.files[0]);return}
   if(t.id==='dlsw'){const c=CUR();if(t.checked)c.download=c.dlq||(isCloud?'orig':'std');else{c.dlq=c.download;c.download='off'}mark();render();return}
-  if(t.id==='optim')localStorage.setItem('gm_opt',t.checked?'1':'0');
-  else if(t.id==='pkey'){localStorage.setItem('gm_pkey',t.value);render()}
+  if(t.id==='optim')lsSet('gm_opt',t.checked?'1':'0');
+  else if(t.id==='pkey'){lsSet('gm_pkey',t.value);render()}
   else if(t.dataset.c&&view==='client'){const c=CUR();if(['askName','askEmail','askPhone'].includes(t.dataset.c)){c.askName=c.askName??!!c.emailGate;c.askEmail=c.askEmail??!!c.emailGate;c.askPhone=!!c.askPhone}c[t.dataset.c]=t.checked;if(['askName','askEmail','askPhone'].includes(t.dataset.c))c.emailGate=!!(c.askName||c.askEmail||c.askPhone);mark();render()}
 });
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
@@ -922,7 +926,7 @@ let rsave;
 addEventListener('load',e=>{
   const im=e.target;if(!(im instanceof HTMLImageElement))return;const th=im.closest?.('.th');if(!th||!im.naturalWidth||!['client','portfolio'].includes(view))return;
   const p=ctx().list[+th.dataset.k];if(!p||D.dims?.[p])return;const r=+(im.naturalWidth/im.naturalHeight).toFixed(3);
-  if(Math.abs((ratio[p]||0)-r)>.001){ratio[p]=r;clearTimeout(rsave);rsave=setTimeout(()=>{localStorage.setItem('gm_ratio',JSON.stringify(ratio));layout()},300)}
+  if(Math.abs((ratio[p]||0)-r)>.001){ratio[p]=r;clearTimeout(rsave);rsave=setTimeout(()=>{lsSet('gm_ratio',JSON.stringify(ratio));layout()},300)}
 },true);
 
 /* drag to reorder */
@@ -1015,7 +1019,7 @@ function cloudPanel(c){
 function viewSettings(){
   return `<div class="page" style="max-width:720px"><div class="pagehead"><div><h1 class="big">Settings</h1><p class="muted">Connections used by the gallery manager and client galleries.</p></div></div>
   <div class="panel"><h2>Client gallery branding</h2><p class="muted" style="margin:0 0 14px">Set the logo, studio name and the Instagram link clients open when they tap your branding.</p><div class="field"><label>Company name</label><input id="brandName" value="${esc((D.galleryBrand||{}).companyName||'')}" placeholder="Offbeat by JP"></div><div class="field"><label>Instagram or website link</label><input id="brandLink" type="url" value="${esc((D.galleryBrand||{}).link||'')}" placeholder="https://www.instagram.com/yourstudio/"><small>When provided, the logo and company name become clickable.</small></div><div class="field"><label>Company logo</label><input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><img id="brandLogoPreview" src="${esc((D.galleryBrand||{}).logo||'')}" alt="Current company logo" style="display:${(D.galleryBrand||{}).logo?'block':'none'};max-width:100px;max-height:56px;object-fit:contain;margin-top:12px;background:#28231e;border-radius:8px;padding:8px"><button class="ghost danger" data-act="brandLogoRemove" style="display:${(D.galleryBrand||{}).logo?'inline-flex':'none'};margin-top:8px">Remove logo</button><small>Transparent PNG or SVG works best.</small></div></div>
-  <div class="panel"><h2>Google Drive</h2><div class="field"><label>Google API key</label><input id="skey" value="${esc(localStorage.getItem('gm_gkey')||'')}" placeholder="Paste your API key"><small>Used to import Drive folders, and so clients can download ZIPs of original photos. Enable the Google Drive API in Google Cloud Console, create an API key and limit it to your site address. Publish after changing it.</small></div></div>
+  <div class="panel"><h2>Google Drive</h2><div class="field"><label>Google API key</label><input id="skey" value="${esc(lsGet('gm_gkey')||'')}" placeholder="Paste your API key"><small>Used to import Drive folders, and so clients can download ZIPs of original photos. Enable the Google Drive API in Google Cloud Console, create an API key and limit it to your site address. Publish after changing it.</small></div></div>
   <div class="panel"><h2>Client emails</h2><p class="muted" style="margin:0">Emails collected before downloads are saved in your Supabase project “jp-portfolio”, in the table <b>gallery_emails</b>. Open it from the Supabase dashboard under Table Editor.</p></div></div>`;
 }
 function newClient(){
@@ -1062,7 +1066,7 @@ function driveDialog(){
   $('#dgo').onclick=()=>{const lines=$('#dl').value.split(/\s+/).filter(Boolean);if(!lines.length){toast('Paste a Drive folder link');return}close();addFromDrive(lines,view==='client'&&!!$('#dsub')?.checked)};
 }
 async function addFromDrive(lines,subs){
-  const key=localStorage.getItem('gm_gkey')||'',c=view==='client'?CUR():null,cx=ctx(),P=$('#prog');
+  const key=lsGet('gm_gkey')||'',c=view==='client'?CUR():null,cx=ctx(),P=$('#prog');
   if(lines.some(l=>folderId(l))&&!key){toast('Add your Google API key in Settings first');go('settings');return}
   P.classList.add('on');$('#progtitle').textContent='Reading Google Drive…';$('#progsub').textContent='';$('#progbar').style.width='5%';
   try{
