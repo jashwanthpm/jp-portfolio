@@ -197,10 +197,12 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 
 .login{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:50}
 .login[hidden]{display:none}
-.loginbox{width:min(400px,92vw);background:var(--p);border:1px solid var(--line);border-radius:15px;padding:24px}
+.loginbox{position:relative;z-index:1;pointer-events:auto;width:min(400px,92vw);background:var(--p);border:1px solid var(--line);border-radius:15px;padding:24px}
 .loginbox h1{font:500 32px var(--serif);margin:0 0 6px}
 .loginbox p{color:var(--muted);font-size:13px}
 .loginbox input{margin:10px 0}
+#login,#login *{pointer-events:auto}
+#connect{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation}
 
 @media(max-width:900px){
   .cwrap{grid-template-columns:1fr}
@@ -405,7 +407,7 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 <div class="dropov" id="dropov">Drop photos to upload</div>
 <div class="toast" id="toast" role="status"></div>
 
-<div class="login" id="login"><div class="loginbox"><h1>Gallery manager</h1><p>Use the same GitHub token as Studio. It stays in this browser, under the same key as the Studio editor.</p><input id="token" type="password" placeholder="GitHub token" autocomplete="off"><button class="primary" id="connect" style="width:100%">Connect</button><p id="err" style="color:var(--red)"></p></div></div>
+<div class="login" id="login"><form class="loginbox" id="connectform"><h1>Gallery manager</h1><p>Use the same GitHub token as Studio. It stays in this browser, under the same key as the Studio editor.</p><input id="token" type="password" placeholder="GitHub token" autocomplete="off" aria-label="GitHub token"><button class="primary" id="connect" type="submit" style="width:100%">Connect / Continue</button><p id="err" role="status" aria-live="polite" style="color:var(--red)"></p></form></div>
 <input type="file" id="files" accept="image/*" multiple hidden>
 
 <script>
@@ -429,14 +431,14 @@ let token=lsGet('jp_tok')||'',D=null,sha='',dirty=false;
 let connectPromise=null;
 const connectManager=()=>{if(connectPromise)return connectPromise;connectPromise=load().finally(()=>{connectPromise=null});return connectPromise};
 // Bind the login action before dashboard initialization.
-$('#connect').addEventListener('click',async()=>{
+$('#connectform').addEventListener('submit',async e=>{
+  e.preventDefault();
   const btn=$('#connect'),err=$('#err');
   token=$('#token').value.trim();
-  if(!token){err.textContent='Paste your GitHub token, then click Connect.';$('#token').focus();return}
+  if(!token){err.textContent='Enter your GitHub token to continue.';$('#token').focus();return}
   lsSet('jp_tok',token);btn.disabled=true;btn.textContent='Connecting…';err.textContent='';
-  try{await connectManager()}finally{btn.disabled=false;btn.textContent='Connect'}
+  try{await connectManager()}finally{btn.disabled=false;btn.textContent='Connect / Continue'}
 });
-$('#token').addEventListener('keydown',e=>{if(e.key==='Enter')$('#connect').click()});
 let view='clients',cur=-1,q='',filter='all',fit=lsGet('gm_fit')==='square'?'square':'full';
 let picked=new Set(),photoIdx=-1,dragFrom=-1,panelOpen=false;
 let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='cover',sSec='general',aSec='download',dlTab='gallery',favRows=[],favOpen=-1,pendingTab='',feed=null,seenAt=+lsGet('gm_seen')||0,clearedAt=+lsGet('gm_cleared')||0;
