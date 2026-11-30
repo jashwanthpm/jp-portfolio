@@ -32,7 +32,7 @@ local function connectDialog()
         height_in_lines = 2,
       },
       f:checkbox {
-        title = "Keep Lightroom and the website syncing automatically (about every 30 seconds)",
+        title = "Keep Lightroom and the website syncing automatically (checks about every 5 seconds)",
         value = LrView.bind("autoSync"),
       },
       f:static_text {
