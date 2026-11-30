@@ -1,0 +1,142 @@
+/* Sakkhi gallery manager — Google Drive upload integration.
+   OAuth access tokens are kept in memory only. Originals are private; only
+   optimized preview files receive an anyone-with-the-link reader permission. */
+(()=>{
+  'use strict';
+  let accessToken='',tokenClient=null,connecting=false;
+  const SCOPE='https://www.googleapis.com/auth/drive.file';
+  const bridge=()=>window.__galleryDriveBridge;
+  const $=s=>document.querySelector(s);
+  const toast=m=>{const t=$('#toast');if(t){t.textContent=m;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',4500)}else alert(m)};
+  const progress=(title,sub,pct)=>{const box=$('#prog');if(box)box.classList.add('on');if($('#progtitle'))$('#progtitle').textContent=title;if($('#progsub'))$('#progsub').textContent=sub||'';if($('#progbar'))$('#progbar').style.width=(pct||0)+'%'};
+  const closeProgress=()=>{$('#prog')?.classList.remove('on')};
+  function ensureGIS(){
+    if(window.google?.accounts?.oauth2)return Promise.resolve();
+    return new Promise((resolve,reject)=>{
+      let sc=document.querySelector('script[data-sakkhi-gis]');
+      if(!sc){sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.dataset.sakkhiGis='1';document.head.appendChild(sc)}
+      sc.addEventListener('load',()=>window.google?.accounts?.oauth2?resolve():reject(Error('Google sign-in failed to initialize')),{once:true});
+      sc.addEventListener('error',()=>reject(Error('Could not load Google sign-in. Check your internet connection.')),{once:true});
+    });
+  }
+  async function connect(){
+    if(connecting)return;connecting=true;
+    const id=(localStorage.getItem('gm_drive_client_id')||'').trim();
+    if(!id){connecting=false;toast('Enter your Google OAuth web client ID in Drive setup first.');return}
+    try{
+      await ensureGIS();
+      tokenClient=google.accounts.oauth2.initTokenClient({client_id:id,scope:SCOPE,callback:r=>{
+        connecting=false;
+        if(r.error){toast('Google Drive connection failed: '+r.error);return}
+        accessToken=r.access_token||'';
+        setStatus(accessToken?'Connected — Drive uploads enabled':'Not connected');
+        if(accessToken)toast('Google Drive connected. New uploads will go to Drive.');
+      }});
+      tokenClient.requestAccessToken({prompt:'consent'});
+    }catch(e){connecting=false;toast(e.message||'Could not connect Google Drive')}
+  }
+  function setStatus(v){const n=$('#sakkhiDriveStatus');if(n)n.textContent=v}
+  async function api(url,opts={}){
+    const r=await fetch(url,{...opts,headers:{Authorization:'Bearer '+accessToken,...(opts.headers||{})}});
+    if(!r.ok){
+      let m='Drive API request failed ('+r.status+')';try{const j=await r.json();m=j.error?.message||m}catch{}
+      if(r.status===401){accessToken='';setStatus('Authorization expired — reconnect');m='Google Drive authorization expired. Reconnect in Settings.'}
+      throw Error(m);
+    }
+    return r;
+  }
+  const quote=s=>String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+  async function findFolder(name,parent){
+    const q="name='"+quote(name)+"' and mimeType='application/vnd.google-apps.folder' and trashed=false"+(parent?" and '"+parent+"' in parents":" and 'root' in parents");
+    const r=await api('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+'&pageSize=100&fields=files(id,name)');
+    const j=await r.json();return j.files?.[0]?.id||'';
+  }
+  async function createFolder(name,parent){
+    const meta={name,mimeType:'application/vnd.google-apps.folder'};if(parent)meta.parents=[parent];
+    const r=await api('https://www.googleapis.com/drive/v3/files?fields=id,name',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(meta)});
+    return (await r.json()).id;
+  }
+  async function getFolder(name,parent){return await findFolder(name,parent)||await createFolder(name,parent)}
+  async function folders(){
+    const b=bridge(),key=b.folderKey(),cache=JSON.parse(localStorage.getItem('gm_drive_folders')||'{}');
+    let root=localStorage.getItem('gm_drive_root')||'';
+    if(!root){root=await getFolder('Sakkhi Galleries','root');localStorage.setItem('gm_drive_root',root)}
+    let row=cache[key]||{},gallery=row.gallery||await getFolder(b.galleryName()||'Gallery',root);
+    let originals=row.originals||await getFolder('Originals',gallery),previews=row.previews||await getFolder('Gallery Previews',gallery);
+    cache[key]={gallery,originals,previews};localStorage.setItem('gm_drive_folders',JSON.stringify(cache));
+    const setName=b.setName();
+    if(setName&&setName!=='Photos'&&setName!=='All photos'){
+      originals=await getFolder(setName,originals);previews=await getFolder(setName,previews);
+    }
+    return{originals,previews};
+  }
+  async function uploadFile(file,parent,name,mime){
+    const boundary='sakkhi_'+Math.random().toString(36).slice(2);
+    const meta={name,parents:[parent],mimeType:mime||file.type||'application/octet-stream'};
+    const head='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+boundary+'\r\nContent-Type: '+(mime||file.type||'application/octet-stream')+'\r\n\r\n';
+    const body=new Blob([head,file,'\r\n--'+boundary+'--'],{type:'multipart/related; boundary='+boundary});
+    const r=await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,mimeType',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body});
+    return r.json();
+  }
+  async function preview(file){
+    try{
+      const bmp=await createImageBitmap(file),scale=Math.min(1,2400/Math.max(bmp.width,bmp.height)),w=Math.max(1,Math.round(bmp.width*scale)),h=Math.max(1,Math.round(bmp.height*scale)),canvas=document.createElement('canvas');
+      canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(bmp,0,0,w,h);
+      const blob=await new Promise(res=>canvas.toBlob(res,'image/jpeg',.86));
+      if(blob)return{blob,name:file.name.replace(/\.[^.]+$/,'')+'-preview.jpg',w,h,mime:'image/jpeg'};
+    }catch{}
+    return{blob:file,name:file.name,w:0,h:0,mime:file.type||'application/octet-stream'};
+  }
+  async function publicPreview(id){
+    await api('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id)+'/permissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'anyone',role:'reader'})});
+  }
+  async function upload(files){
+    const b=bridge();if(!b){toast('Gallery editor is still loading. Try again.');return}
+    const chosen=[...files].filter(f=>f.type&&f.type.startsWith('image/'));
+    if(!chosen.length){toast('Choose image files');return}
+    const cx=b.ctx(),data=b.data();let complete=0;const errors=[];
+    progress('Preparing Google Drive folders','',3);
+    try{
+      const dest=await folders();
+      for(let i=0;i<chosen.length;i++){
+        const f=chosen[i];progress('Uploading '+(i+1)+' of '+chosen.length+' to Drive',f.name,Math.round(i/chosen.length*100));
+        try{
+          // Keep the camera original private in Drive.
+          const original=await uploadFile(f,dest.originals,f.name,f.type);
+          const p=await preview(f),remote=await uploadFile(p.blob,dest.previews,p.name,p.mime);
+          if(p.mime.startsWith('image/'))await publicPreview(remote.id);
+          const url=b.driveSrc(remote.id),hi=b.driveDl(remote.id);
+          data.hi=data.hi||{};data.hi[url]=hi;data.names=data.names||{};data.names[url]=f.name;
+          if(p.w&&p.h){data.dims=data.dims||{};data.dims[url]=[p.w,p.h]}
+          const originals=JSON.parse(localStorage.getItem('gm_drive_original_files')||'{}');originals[remote.id]=original.id;localStorage.setItem('gm_drive_original_files',JSON.stringify(originals));
+          if(cx.kind==='client')cx.arr.push(url);
+          else{const first=cx.arr[0];if(first&&typeof first==='object'){const k=['src','image','img','url','photo','path'].find(x=>first[x])||'src';cx.arr.push({[k]:url})}else cx.arr.push(url)}
+          complete++;
+        }catch(e){errors.push(f.name+': '+e.message)}
+      }
+      if(complete){b.mark();if(cx.kind==='client'&&!cx.c.cover)cx.c.cover=cx.arr[0]||'';b.render()}
+      progress('Upload finished','',100);
+      toast(complete+' preview(s) added to the gallery. Full-resolution originals are private in Drive. Publish to update the client link.'+(errors.length?' '+errors.length+' file(s) failed.':''));
+    }catch(e){toast(e.message||'Drive upload failed')}
+    finally{closeProgress();const input=$('#files');if(input)input.value=''}
+  }
+  function installSettings(){
+    const view=$('#view');if(!view||!view.querySelector('.pagehead h1.big')||view.querySelector('.pagehead h1.big').textContent.trim()!=='Settings')return;
+    if($('#sakkhiDriveSetup'))return;
+    const page=view.querySelector('.page');if(!page)return;
+    const panel=document.createElement('section');panel.className='panel';panel.id='sakkhiDriveSetup';
+    panel.innerHTML='<h2>Upload directly to Google Drive</h2><p class="muted">Connect once in this browser. When connected, drag-and-drop and Upload photos save full-resolution files privately in Drive and add optimized previews to the gallery.</p><div class="field"><label>Google OAuth web client ID</label><input id="sakkhiDriveClientId" placeholder="xxxx.apps.googleusercontent.com"><small>Google Cloud Console: enable Google Drive API, configure OAuth consent, create a Web application OAuth client, and add <b>https://jp.sakkhi.co.in</b> as an authorized JavaScript origin. Client ID only—never enter a client secret.</small></div><div class="deploystate"><b id="sakkhiDriveStatus">Not connected</b><span class="muted">Folder structure: Sakkhi Galleries / Gallery name / Originals (private) and Gallery Previews (link-viewable). Anyone with a preview URL can view that preview; original files stay private.</span></div><div class="actions"><button class="primary" id="sakkhiDriveConnect">Connect Google Drive</button><button class="ghost" id="sakkhiDriveDisconnect">Disconnect</button></div>';
+    page.appendChild(panel);
+    const input=$('#sakkhiDriveClientId');input.value=localStorage.getItem('gm_drive_client_id')||'';
+    input.addEventListener('change',()=>localStorage.setItem('gm_drive_client_id',input.value.trim()));
+    $('#sakkhiDriveConnect').onclick=connect;
+    $('#sakkhiDriveDisconnect').onclick=()=>{accessToken='';tokenClient=null;setStatus('Disconnected');toast('Google Drive disconnected in this browser')};
+    setStatus(accessToken?'Connected — Drive uploads enabled':'Not connected');
+  }
+  const observer=new MutationObserver(()=>{installSettings()});
+  const start=()=>{const view=$('#view');if(view)observer.observe(view,{childList:true,subtree:true});installSettings()};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+  // Existing gallery code calls the global upload() for both the file picker and drag/drop.
+  const previous=window.upload;
+  if(typeof previous==='function')window.upload=function(files){return accessToken?upload(files):previous(files)};
+})();
