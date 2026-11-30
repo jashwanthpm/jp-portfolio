@@ -197,10 +197,12 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 
 .login{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:50}
 .login[hidden]{display:none}
-.loginbox{width:min(400px,92vw);background:var(--p);border:1px solid var(--line);border-radius:15px;padding:24px}
+.loginbox{position:relative;z-index:1;pointer-events:auto;width:min(400px,92vw);background:var(--p);border:1px solid var(--line);border-radius:15px;padding:24px}
 .loginbox h1{font:500 32px var(--serif);margin:0 0 6px}
 .loginbox p{color:var(--muted);font-size:13px}
 .loginbox input{margin:10px 0}
+#login,#login *{pointer-events:auto}
+#connect{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation}
 
 @media(max-width:900px){
   .cwrap{grid-template-columns:1fr}
@@ -375,23 +377,7 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 .ftx{line-height:1.4;font-size:13px;color:var(--muted)}.ftx b{color:var(--fg);font-weight:600}.ftx em{font-style:normal;color:var(--gold)}
 .fitem time{font-size:11.5px;color:var(--muted)}
 .fempty{display:grid;justify-items:center;gap:6px;padding:34px 20px;text-align:center}.fempty svg{width:30px;height:30px;stroke:var(--muted);fill:none;stroke-width:1.5}.fempty small{max-width:260px}
-.pop{border-radius:15px;padding:8px;box-shadow:0 18px 48px #0009;border-color:var(--line2)}.feed{max-height:min(64vh,520px);min-width:0}.feedh{padding:8px 10px 12px}.feedh b{font-size:19px}.feedl{padding:5px 0}.fitem{grid-template-columns:30px minmax(0,1fr) auto;gap:9px;padding:9px 10px!important;border-radius:9px!important}.fic{width:30px;height:30px}.ftx{font-size:12.5px;line-height:1.45}.fitem time{font-size:10.5px}.fitem.new:before{left:1px;width:5px;height:5px}@media(max-width:600px){.pop{max-width:calc(100vw - 16px)!important}.feed{max-height:65vh}}\n
-.fsamp{font-size:28px;line-height:1.1}
-.sws{display:flex;gap:4px;margin:4px 0}.sws i{width:22px;height:22px;border-radius:50%;border:1px solid #ffffff2e;display:block}
-.clr{width:100%;height:40px;padding:3px;cursor:pointer}
-.wmed{position:relative;margin-top:12px;border-radius:12px;overflow:hidden;background:#100e0d;cursor:crosshair;touch-action:none;line-height:0;max-width:640px;border:1px solid var(--line)}
-.wmbase{width:100%;height:auto;display:block;pointer-events:none;max-height:460px;object-fit:contain;margin:0 auto}.wmnone{padding:80px 20px;text-align:center;color:var(--muted);line-height:1.4}
-.wmmark{position:absolute;transform:translate(-50%,-50%);pointer-events:none;height:auto;max-width:none;outline:1px dashed #ffffff55;outline-offset:2px}
-.wmpos{display:grid;grid-template-columns:repeat(3,44px);gap:6px;margin:12px 0}.wmpos button{padding:8px 0;font-size:14px}
-.pvpage{background:var(--pb,#0e0d0c)!important;color:var(--pf,#efe9df)}
-.pvt h3,.pvt2 h3{font-family:var(--pfont,var(--serif))!important;text-transform:var(--pcase,none)}
-.pvs-left .pvt{place-content:end start;text-align:left;padding:6%}
-.pvs-novel{background:var(--pb)}.pvs-novel img{position:absolute;left:46%;top:0;width:54%!important;height:100%}.pvs-novel:after{display:none}.pvs-novel .pvt{right:54%}.pvs-novel h3,.pvs-novel small,.pvs-vintage h3,.pvs-vintage small{color:var(--pf)!important}
-.pvs-vintage{background:var(--pb);padding:5% 5% 0}.pvs-vintage img{height:70%!important;object-fit:cover}.pvs-vintage:after{display:none}.pvs-vintage .pvt{inset:auto 0 2% 0;position:absolute}
-.pvs-frame:before{content:"";position:absolute;inset:7%;border:1px solid #fff;z-index:2;pointer-events:none}
-.pvs-stripe .pvt:before,.pvs-stripe .pvt:after{content:"";display:block;height:1px;width:60%;background:#fff;margin:8px auto}
-.pvs-divider .pvt:before,.pvs-divider .pvt:after{content:"";display:block;width:1px;height:14px;background:#fff;margin:6px auto}
-</style></head><body>
+.pop{border-radius:15px;padding:8px;box-shadow:0 18px 48px #0009;border-color:var(--line2)}.feed{max-height:min(64vh,520px);min-width:0}.feedh{padding:8px 10px 12px}.feedh b{font-size:19px}.feedl{padding:5px 0}.fitem{grid-template-columns:30px minmax(0,1fr) auto;gap:9px;padding:9px 10px!important;border-radius:9px!important}.fic{width:30px;height:30px}.ftx{font-size:12.5px;line-height:1.45}.fitem time{font-size:10.5px}.fitem.new:before{left:1px;width:5px;height:5px}@media(max-width:600px){.pop{max-width:calc(100vw - 16px)!important}.feed{max-height:65vh}}\n</style></head><body>
 
 <header class="top">
   <div class="brand">Studio</div><span class="tsub">Gallery manager</span>
@@ -410,7 +396,7 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
     <button class="rb" data-go="storage"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Storage</button>
     <div class="sp"></div><button class="rb" data-go="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
   </nav>
-  <div id="view"></div>
+  <div id="view"><div class="empty" style="margin:28px"><h2>Opening Gallery Manager</h2><p>Loading your galleries from Studio…</p></div></div>
 </div>
 
 <section class="deploypanel" id="deploypanel" aria-live="polite"><div class="deployhead"><h2>Site deployment</h2><button id="deployclose" aria-label="Close">✕</button></div><div class="deploystate"><b id="deploytitle">Checking live site…</b><span class="muted" id="deploydesc">Gallery updates publish to GitHub first, then GitHub Pages deploys in the background.</span></div><div class="deploylist" id="deploylist"></div><div class="deployactions"><button id="deploycheck">Check now</button><button id="deploybackground" class="ghost">Continue in background</button></div></section>
@@ -421,7 +407,7 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 <div class="dropov" id="dropov">Drop photos to upload</div>
 <div class="toast" id="toast" role="status"></div>
 
-<div class="login" id="login"><div class="loginbox"><h1>Gallery manager</h1><p>Use the same GitHub token as Studio. It stays in this browser, under the same key as the Studio editor.</p><input id="token" type="password" placeholder="GitHub token" autocomplete="off"><button class="primary" id="connect" style="width:100%">Connect</button><p id="err" style="color:var(--red)"></p></div></div>
+<div class="login" id="login" hidden><form class="loginbox" id="connectform"><h1>Gallery manager</h1><p>Use the same GitHub token as Studio. It stays in this browser, under the same key as the Studio editor.</p><input id="token" type="password" placeholder="GitHub token" autocomplete="off" aria-label="GitHub token"><button class="primary" id="connect" type="submit" style="width:100%">Connect / Continue</button><p id="err" role="status" aria-live="polite" style="color:var(--red)"></p></form></div>
 <input type="file" id="files" accept="image/*" multiple hidden>
 
 <script>
@@ -429,22 +415,40 @@ const REPO='jashwanthpm/jp-portfolio',BR='main',API='https://api.github.com/repo
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hdr=()=>({Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'});
+// Safari privacy settings can make localStorage throw. Keep the manager usable for this session.
+const lsGet=(k,d='')=>{try{return localStorage.getItem(k)??d}catch{return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const lsRemove=k=>{try{localStorage.removeItem(k)}catch{}};
 const imgUrl=p=>p?(/^https?:\/\//.test(p)?p:p.startsWith('/')?p:'/'+p):'';
 const norm=p=>{p=String(p||'').replace(/^\/+/,'');try{return decodeURIComponent(p)}catch(e){return p}};
 const fmt=b=>b>=1024**3?(b/1024**3).toFixed(2)+' GB':b>=1024**2?(b/1024**2).toFixed(1)+' MB':Math.round(b/1024)+' KB';
 function setf(o,k,v){const ks=k.split('.');const last=ks.pop();ks.forEach(x=>o=o[x]=o[x]||{});o[last]=v}
 
-let token=localStorage.getItem('jp_tok')||'',D=null,sha='',dirty=false;
-let view='clients',cur=-1,q='',filter='all',fit=localStorage.getItem('gm_fit')==='square'?'square':'full';
+let token=lsGet('jp_tok')||'',D=null,sha='',dirty=false;
+// Share one connection attempt between automatic startup and the Connect button.
+// Previously both could call load() at once: the slower failed startup request
+// could re-show the login overlay after a successful manual connection.
+let connectPromise=null;
+const connectManager=()=>{if(connectPromise)return connectPromise;connectPromise=load().finally(()=>{connectPromise=null});return connectPromise};
+// Bind the login action before dashboard initialization.
+$('#connectform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=$('#connect'),err=$('#err');
+  token=$('#token').value.trim();
+  if(!token){err.textContent='Enter your GitHub token to continue.';$('#token').focus();return}
+  lsSet('jp_tok',token);btn.disabled=true;btn.textContent='Connecting…';err.textContent='';
+  try{await connectManager()}finally{btn.disabled=false;btn.textContent='Connect / Continue'}
+});
+let view='clients',cur=-1,q='',filter='all',fit=lsGet('gm_fit')==='square'?'square':'full';
 let picked=new Set(),photoIdx=-1,dragFrom=-1,panelOpen=false;
-let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='cover',sSec='general',aSec='download',dlTab='gallery',favRows=[],favOpen=-1,pendingTab='',feed=null,seenAt=+localStorage.getItem('gm_seen')||0,clearedAt=+localStorage.getItem('gm_cleared')||0;
-let gTab='photos',actData=null,actFor='',actErr='',favGroups=[];
+let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='cover',sSec='general',aSec='download',dlTab='gallery',favRows=[],favOpen=-1,pendingTab='',feed=null,seenAt=+lsGet('gm_seen')||0,clearedAt=+lsGet('gm_cleared')||0;
+let gTab='photos',actData=null,actFor='',actErr='',favGroups=[],photoPageSize=120;
 const TABSEC={design:['cover','layout'],settings:['details','access']};
 let isCloud=false,setIdx=0;const CUR=()=>D.clients[cur];
 let tree=null,sizeMap={},repoKB=null,storLoading=false,storErr='';
-let ratio={};try{ratio=JSON.parse(localStorage.getItem('gm_ratio')||'{}')}catch(e){}
+let ratio={};try{ratio=JSON.parse(lsGet('gm_ratio')||'{}')}catch(e){}
 const ROWH=[100,140,190,250,330],COLW=[150,190,240,300,380];
-let size=Math.min(5,Math.max(1,+localStorage.getItem('gm_size')||3));
+let size=Math.min(5,Math.max(1,+lsGet('gm_size')||3));
 const DRIVE_W=2000;
 const isDrive=p=>/googleusercontent\.com\/d\//.test(p||'');
 const tsrc=(p,w=520)=>{const u=imgUrl(p);return isDrive(u)?u.replace(/=w\d+$/,'=w'+w):u};
@@ -456,7 +460,7 @@ const ratioOf=p=>{const d=D.dims?.[p];return d&&d[0]&&d[1]?d[0]/d[1]:(ratio[p]||
 const toast=s=>{const t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200)};
 function mark(){D.clients.forEach(c=>{if(c.sets)c.photos=c.sets.flatMap(x=>x.photos)});dirty=true;$('#save').disabled=false;$('#status').textContent='Changes not published';$('#dot').classList.add('dirty')}
 const focusOf=p=>(D.focus||{})[p]||'50% 50%';
-const optim=()=>localStorage.getItem('gm_opt')!=='0';
+const optim=()=>lsGet('gm_opt')!=='0';
 function repoText(){$('#repo').textContent=repoKB?'Repo ~'+Math.round(repoKB/1024)+' MB / 1 GB':''}
 
 /* ---------- portfolio data: auto-detects the list of pictures in content.json ---------- */
@@ -465,7 +469,7 @@ const IMGRE=/\.(jpe?g|png|webp|gif|avif)/i;
 const KEYS=['src','image','img','url','photo','path'];
 const srcOf=it=>typeof it==='string'?it:(it&&KEYS.map(k=>it[k]).find(Boolean))||'';
 const arrays=()=>Object.keys(D).filter(k=>k!=='clients'&&Array.isArray(D[k])&&D[k].some(x=>IMGRE.test(srcOf(x))));
-function pKey(){const k=localStorage.getItem('gm_pkey'),a=arrays();if(k&&Array.isArray(D[k]))return k;return a.find(x=>CAND.includes(x))||a[0]||'portfolio'}
+function pKey(){const k=lsGet('gm_pkey'),a=arrays();if(k&&Array.isArray(D[k]))return k;return a.find(x=>CAND.includes(x))||a[0]||'portfolio'}
 function pArr(){const k=pKey();if(!Array.isArray(D[k]))D[k]=[];return D[k]}
 function ctx(){
   if(view==='client'){const c=CUR(),a=c.sets[Math.min(setIdx,c.sets.length-1)].photos;return{kind:'client',c,arr:a,list:a}}
@@ -474,6 +478,7 @@ function ctx(){
 
 /* ---------- routing ---------- */
 function route(){
+  photoPageSize=120;
   const h=location.hash.slice(1)||'clients';
   setIdx=0;isCloud=false;gTab='photos';gq='';closePop();
   if(h.startsWith('client/')){const slug=decodeURIComponent(h.slice(7));cur=D.clients.findIndex(c=>c.slug===slug);view=cur<0?'clients':'client';isCloud=cur>=0&&D.clients[cur].type==='client'}
@@ -490,8 +495,6 @@ function render(reset){
   document.body.classList.toggle('ingal',view==='client');
   $$('.rb').forEach(b=>b.classList.toggle('on',b.dataset.go===(view==='client'?'clients':view)));
   $('#view').innerHTML=view==='client'?viewClient():view==='portfolio'?viewPortfolio():view==='storage'?viewStorage():view==='settings'?viewSettings():viewClients();
-  // Initialize the Drive panel synchronously after the Settings view is rendered.
-  if(view==='settings')
   if(!reset)keep.forEach(([s,t])=>{const e=$(s);if(e)e.scrollTop=t});
   selbar();repoText();layout();
 }
@@ -521,10 +524,14 @@ function viewClients(cl=false){
 const fitSeg=()=>`<label class="size">Size<input type="range" id="size" min="1" max="5" value="${size}" aria-label="Thumbnail size"></label><div class="seg" role="group" aria-label="Thumbnail view"><button data-act="fit" data-v="square" class="${fit==='square'?'on':''}">Square</button><button data-act="fit" data-v="full" class="${fit==='full'?'on':''}">Full photo</button></div>`;
 function gridHTML(cx){
   if(!cx.list.length)return `<div class="empty"><h2>No photos yet</h2><p>Drag photos anywhere on this page, upload them, or import a Google Drive folder.</p><button class="primary" data-act="upload">Upload photos</button> <button data-act="drive">Add from Google Drive</button></div>`;
-  return `<div class="grid cell" style="--col:${COLW[size-1]}px">`+cx.list.map((p,k)=>`<div class="th ${picked.has(k)?'sel':''}" draggable="true" data-k="${k}" ${gq&&!fname(p).toLowerCase().includes(gq)?'hidden':''}>
-    <img loading="lazy" src="${esc(tsrc(p,520))}" ${cx.kind==='client'?`style="object-position:${focusOf(p)}"`:''} draggable="false" alt="Photo ${k+1}">
+  // Render photos in batches. Some galleries contain hundreds of originals;
+  // creating every thumbnail at once can freeze the browser during startup.
+  const matches=cx.list.map((p,k)=>({p,k})).filter(({p})=>!gq||fname(p).toLowerCase().includes(gq));
+  const visible=matches.slice(0,photoPageSize);
+  return `<div class="grid cell" style="--col:${COLW[size-1]}px">`+visible.map(({p,k})=>`<div class="th ${picked.has(k)?'sel':''}" draggable="true" data-k="${k}">
+    <img loading="lazy" decoding="async" src="${esc(tsrc(p,520))}" ${cx.kind==='client'?`style="object-position:${focusOf(p)}"`:''} draggable="false" alt="Photo ${k+1}">
     <button class="chk" data-act="pick" data-k="${k}" aria-label="Select photo ${k+1}"></button>
-    ${cx.kind==='client'&&p===cx.c.cover?'<span class="badge">Cover</span>':''}<span class="n">${k+1}</span></div>`).join('')+'</div>';
+    ${cx.kind==='client'&&p===cx.c.cover?'<span class="badge">Cover</span>':''}<span class="n">${k+1}</span></div>`).join('')+`</div>`+(matches.length>visible.length?`<div class="empty" style="margin:18px 0"><p>Showing ${visible.length} of ${matches.length} photos</p><button class="primary" data-act="morephotos">Load next ${Math.min(photoPageSize,matches.length-visible.length)} photos</button></div>`:'');
 }
 const hintBar=t=>`<div class="hintbar"><span>${t}</span><div class="sp"></div><label class="opt"><input type="checkbox" id="optim" ${optim()?'checked':''}> Resize big photos on upload</label></div>`;
 
@@ -580,14 +587,14 @@ function sideHTML(c){
   const tabs=[['photos','Photos'],['design','Design'],['settings','Settings'],['activity','Activity']].map(([t,l])=>`<button data-act="gtab" data-t="${t}" class="${gTab===t?'on':''}" aria-label="${l}" title="${l}"><svg viewBox="0 0 24 24">${GI[t]}</svg></button>`).join('');
   let body;
   if(gTab==='photos')body=`<div class="slabel"><span>FOLDERS</span><button class="tb gold" data-act="addset">＋ Add Folder</button></div>`+c.sets.map((x,i)=>`<div class="srow2 ${i===setIdx?'on':''}" data-act="set" data-i="${i}" draggable="true"><span class="grip">≡</span><span class="sn">${esc(x.name)} (${x.photos.length})</span><button class="dots" data-act="setdrive" data-i="${i}" aria-label="Add from Google Drive" title="Add from Google Drive">☁</button><button class="dots" data-act="setmenu" data-i="${i}" aria-label="Folder options">⋯</button></div>`).join('');
-  else if(gTab==='design')body=[['cover','Cover','Style, photo and height'],['type','Typography','Fonts and case'],['color','Color','Themes and custom colors'],['look','Grid','Layout, spacing and corners'],['crop','Crop','Focus for thumbnail and banner'],['link','Link preview','How the link looks when shared']].map(r=>NROW('dsec',r[0],dSec,r[1],r[2])).join('');
+  else if(gTab==='design')body=[['cover','Cover','Photo, height and visibility'],['crop','Crop','Focus for thumbnail and banner'],['look','Look','Layout, spacing and corners'],['link','Link preview','How the link looks when shared']].map(r=>NROW('dsec',r[0],dSec,r[1],r[2])).join('');
   else if(gTab==='settings'){const bd=on=>`<em class="onb ${on?'on':''}">${on?'ON':'OFF'}</em>`;
-    body=[['general','General','Name, date and links'],['privacy','Privacy','PIN and visibility'],['download','Download','Quality, PIN and access',bd((c.download||'off')!=='off')],['watermark','Watermark','Photos and downloads',bd(!!(c.wmOn||c.wmDl))]].concat(isCloud?[['favorites','Favorites','Client picks and limits',bd(c.favorites!==false)],['email','Client registration','Name, email and phone fields',bd(!!(c.emailGate||c.askName||c.askEmail||c.askPhone))]]:[]).map(r=>NROW('ssec',r[0],sSec,r[1],r[2],r[3])).join('')}
+    body=[['general','General','Name, date and links'],['privacy','Privacy','PIN and visibility'],['download','Download','Quality and access',bd((c.download||'off')!=='off')]].concat(isCloud?[['favorites','Favorites','Client picks and limits',bd(c.favorites!==false)],['email','Client registration','Name, email and phone fields',bd(!!(c.emailGate||c.askName||c.askEmail||c.askPhone))]]:[]).map(r=>NROW('ssec',r[0],sSec,r[1],r[2],r[3])).join('')}
   else body=isCloud?(actStatsHTML||'<small style="padding:0 18px">Loading…</small>')+[['download','Download Activity','Who downloaded what'],['favorites','Favorite Activity','Lists from your clients'],['email','Client Registration','Names and contact details']].map(r=>NROW('asec',r[0],aSec,r[1],r[2])).join(''):'<small style="padding:0 18px">Activity is tracked for client sharing galleries.</small>';
   return cover+`<div class="stabs">${tabs}</div><div class="sbody">${body}</div>`;
 }
 const refreshPv=()=>{const pv=$('#dzpv');if(pv&&CUR())pv.innerHTML=previewHTML(CUR())};
-function previewHTMLOld(c){
+function previewHTML(c){
   const cv=c.cover||c.photos[0],L=c.lay||{},ph=c.photos.slice(0,14),g=Math.round((L.gap??14)/3),rd=Math.round((L.round||0)/3),cols=+L.cols||3,st=L.style||'masonry';
   const ar={full:'16/9.5',tall:'16/6.5',half:'16/4'}[c.coverSize||'full'];
   const ttl=`<small>${esc(c.date||'')}</small><h3>${esc(c.name||'Gallery name')}</h3>`;
@@ -609,7 +616,7 @@ const MSVG=(r,rx=1.5)=>`<svg viewBox="0 0 60 44" aria-hidden="true">${r.map(([x,
 const TL=(k,v,cur,svg,t,d)=>`<button class="otile ${String(cur)===String(v)?'on':''}" data-act="setval" data-k="${k}" data-v="${v}">${svg||''}<b>${t}</b>${d?`<small>${d}</small>`:''}</button>`;
 const CHIPS=(k,cur,vals)=>`<div class="chips">${vals.map(v=>`<button class="chip ${String(cur)===String(v)?'on':''}" data-act="setval" data-k="${k}" data-v="${v}">${v}</button>`).join('')}</div>`;
 const SW=(l,k,on,h)=>`<label class="swrow"><span><b>${l}</b>${h?`<small>${h}</small>`:''}</span><span class="sw"><input type="checkbox" data-c="${k}" ${on?'checked':''}><i></i></span></label>`;
-function designControlsOld(c){
+function designControls(c){
   c.lay=c.lay||{};const L=c.lay,cv=c.cover||c.photos[0];
   if(dSec==='cover')return `<h2 class="sh">Cover</h2><p class="hp">The first thing visitors see.</p>${cv?`<img class="dzimg" src="${esc(tsrc(cv,700))}" alt="Cover">`:'<div class="covph2" style="aspect-ratio:3/2;border-radius:8px">No cover yet</div>'}<div class="actions"><button class="primary" data-act="pickcover">${cv?'Change cover':'Choose cover'}</button></div>`
     +SW('Show large cover','showCover',c.showCover!==false,'Turn off to start straight with the photos.')
@@ -624,7 +631,7 @@ function designControlsOld(c){
 }
 function settingsForm(c){
   const url=shareUrl(c),H=(t,d)=>`<h2 class="sh">${t}</h2><p class="hp">${d}</p>`,card=x=>`<div class="scard">${x}</div>`;
-  const sec=['general','privacy','download','watermark'].concat(isCloud?['favorites','email']:[]).includes(sSec)?sSec:'general';
+  const sec=['general','privacy','download'].concat(isCloud?['favorites','email']:[]).includes(sSec)?sSec:'general';
   if(sec==='general')return H('General Settings','Name, event date and links.')+card(`<div class="two">${F('Gallery name','name',c.name||'')}${F('Event date','date',c.date||'')}</div>${F('Short story','story',c.story||'',true)}${F('WhatsApp message','shareMessage',c.shareMessage||defaultGalleryShare,true)}<small>Personalize the message before sharing. Use {gallery} for the gallery name and {url} for its link. The person receiving it can edit the message in WhatsApp before sending.</small>`)
     +(isCloud?card(SW('Show file names','showFileNames',!!c.showFileNames,'Display each photo’s original file name below it in the shared gallery.')):'')
     +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><a class="btn2" id="waShareBtn" href="https://wa.me/?text=${encodeURIComponent(galleryShareText(c,url))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="mailto:?subject=${encodeURIComponent(c.name||'Gallery')}&body=${encodeURIComponent(url)}">Email</a><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
@@ -633,8 +640,7 @@ function settingsForm(c){
   if(sec==='privacy')return H('Privacy','Control who can open this gallery.')+card(`<div class="swrow"><span><b>PIN protection</b><small>${c.pinHash?'Visitors must enter a PIN to open this gallery.':'Anyone with the link can open this gallery.'}</small></span><span class="pill ${c.pinHash?'g':''}">${c.pinHash?'Protected':'Open'}</span></div><div class="field"><label>${c.pinHash?'Set a new PIN':'Choose a PIN'}</label><div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="4–10 characters"><button class="primary" data-act="setpin">${c.pinHash?'Change':'Set'} PIN</button></div></div>${c.pinHash?'<button class="ghost danger" data-act="rmpin">Remove PIN protection</button>':''}`)
     +(isCloud?'':card(SW('Hide from the public galleries page','private',c.private,'The direct link keeps working.')+SW('Show on the home page','onHome',c.onHome)));
   if(sec==='download'){const cur=c.download||'off',on=cur!=='off',o=isCloud?[['std','Standard','Web size'],['orig','Original','Full quality']]:[['std','Standard','Web size'],['high','High','High resolution'],['orig','Original','Original files']];
-    return H('Download','Let visitors download photos.')+card(`<label class="swrow"><span><b>Download</b><small>${on?'Visitors can download photos.':'Downloads are turned off.'}</small></span><span class="sw"><input type="checkbox" id="dlsw" ${on?'checked':''}><i></i></span></label>`)+(on?card(`<div class="lbl" style="margin-top:0">Download size</div><div class="otiles three">${o.map(([v,t,d])=>TL('download',v,cur,'',t,d)).join('')}</div>`):'')+(on?card(dlPinCard(c)):'')}
-  if(sec==='watermark'){const w=wmCfg();return H('Watermark','Protect your photos with your own watermark.')+(w&&w.src?card(SW('Show watermark on photos','wmOn',c.wmOn,'Overlays your watermark on photos in the gallery and in the big photo view.')+SW('Add watermark to downloads','wmDl',c.wmDl,'Downloads are saved as JPG with the watermark baked in. Turn off to let visitors download clean originals.')):card('<b>No watermark yet</b><small>Upload a PNG and set its position once in Settings, then turn it on for each gallery here.</small><div class="actions"><button class="primary" data-go="settings">Open watermark settings</button></div>'))}
+    return H('Download','Let visitors download photos.')+card(`<label class="swrow"><span><b>Download</b><small>${on?'Visitors can download photos.':'Downloads are turned off.'}</small></span><span class="sw"><input type="checkbox" id="dlsw" ${on?'checked':''}><i></i></span></label>`)+(on?card(`<div class="lbl" style="margin-top:0">Download size</div><div class="otiles three">${o.map(([v,t,d])=>TL('download',v,cur,'',t,d)).join('')}</div>`):'')}
   if(sec==='favorites')return H('Favorites','Let clients pick their favorite photos.')+card(SW('Favorites','favorites',c.favorites!==false,'Clients save their picks into named lists. The selected registration fields are requested first.')+`<div class="field"><label>Maximum favorites per client</label><input type="number" min="0" data-f="favLimit" value="${c.favLimit||0}" style="width:120px"><small>0 means no limit. Useful when clients choose photos for an album.</small></div>`);
   const askName=c.askName??!!c.emailGate,askEmail=c.askEmail??!!c.emailGate,askPhone=!!c.askPhone;
   return H('Client registration','Choose which details clients should provide before downloading or saving favorites.')+card(SW('Ask for name','askName',askName,'Collect the client’s name.')+SW('Ask for email address','askEmail',askEmail,'Use email to identify a client across devices.')+SW('Ask for phone number','askPhone',askPhone,'Collect a phone number without requiring email.'));
@@ -670,7 +676,7 @@ function bellBadge(){const n=feedItems().filter(i=>new Date(i.t).getTime()>seenA
 async function loadFeed(){try{const r=await fetch(FN+'?feed=1',{headers:{'x-gh-token':token}});if(r.ok){feed=await r.json();bellBadge()}}catch(e){}}
 const ago=t=>{const m=Math.max(1,Math.round((Date.now()-new Date(t))/60000));return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'};
 const NI={dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',fav:'<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1l1.7 1.7L12 21.5l7.1-7.1 1.7-1.7a5 5 0 0 0 0-7.1z"/>',reg:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'};
-document.addEventListener('click',e=>{const b=e.target.closest('#bell');if(!b)return;const it=feedItems(),unseen=seenAt;seenAt=Date.now();localStorage.setItem('gm_seen',seenAt);bellBadge();
+document.addEventListener('click',e=>{const b=e.target.closest('#bell');if(!b)return;const it=feedItems(),unseen=seenAt;seenAt=Date.now();lsSet('gm_seen',seenAt);bellBadge();
   openPop(b,`<div class="feed"><div class="feedh"><b>Notifications</b><span>${it.length?'<button class="lnk" data-act="feedclear">Clear all</button>':''}</span></div><div class="feedl">${it.length?it.map(i=>`<button class="fitem ${new Date(i.t).getTime()>unseen?'new':''}" data-act="feedgo" data-s="${esc(i.s)}"><span class="fic ${i.k}"><svg viewBox="0 0 24 24">${NI[i.k]}</svg></span><span class="ftx"><b>${esc(i.w)}</b> ${esc(i.x)} <em>${esc(i.g)}</em></span><time>${ago(i.t)}</time></button>`).join(''):'<div class="fempty"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b>You are all caught up</b><small>Downloads, favorites and registrations from your client galleries appear here.</small></div>'}</div></div>`,'bell',380)});
 function closePop(){if(popEl){popEl.remove();popEl=null}}
 function openPop(btn,html,key,w=230){
@@ -693,8 +699,8 @@ document.addEventListener('click',e=>{
   if(popEl&&!popEl.contains(e.target)&&!e.target.closest('[data-act="pop"],[data-act="setmenu"],#bell'))closePop();
   const pa=e.target.closest('.pop [data-act]');if(pa){act(pa.dataset.act,pa);if(!pa.dataset.keep)closePop()}
 },true);
-document.addEventListener('input',e=>{if(e.target.id==='size'&&e.target.closest('.pop')){size=+e.target.value;localStorage.setItem('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px')}});
-document.addEventListener('change',e=>{if(e.target.id==='optim')localStorage.setItem('gm_opt',e.target.checked?'1':'0')});
+document.addEventListener('input',e=>{if(e.target.id==='size'&&e.target.closest('.pop')){size=+e.target.value;lsSet('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px')}});
+document.addEventListener('change',e=>{if(e.target.id==='optim')lsSet('gm_opt',e.target.checked?'1':'0')});
 const GI={"photos": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21\"/>", "design": "<circle cx=\"13.5\" cy=\"6.5\" r=\"1.5\"/><circle cx=\"17.5\" cy=\"10.5\" r=\"1.5\"/><circle cx=\"8.5\" cy=\"7.5\" r=\"1.5\"/><circle cx=\"6.5\" cy=\"12.5\" r=\"1.5\"/><path d=\"M12 2a10 10 0 1 0 0 20 2 2 0 0 0 1.4-3.4 2 2 0 0 1 1.4-3.4H17a5 5 0 0 0 5-5C22 6 17.5 2 12 2z\"/>", "settings": "<path d=\"M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"8\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>", "activity": "<path d=\"M3 12h4l3-8 4 16 3-8h4\"/>"};
 const FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/gallery';
 async function loadActivity(){const c=CUR();actFor=c.slug;actData=null;actErr='';render(true);
@@ -791,7 +797,7 @@ function togglePick(k){picked.has(k)?picked.delete(k):picked.add(k);lastPick=k;r
 
 /* ---------- actions ---------- */
 async function act(a,el){
- {const pr=proAct(a,el);if(pr===true)return;if(pr&&pr.then&&await pr)return}
+ if(a==='morephotos'){photoPageSize+=120;render();return}
  if(a==='brandLogoRemove'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.logo='';mark();render();toast('Logo removed. Publish to update client galleries.');return}
 
   const cx=['client','portfolio'].includes(view)?ctx():null,c=view==='client'?CUR():null;
@@ -808,8 +814,8 @@ async function act(a,el){
   else if(a==='fixshapes'){toast('Checking photo shapes…');const L=[...new Set(c?c.photos:cx.list)].filter(isDrive);let n=0;D.dims=D.dims||{};
     for(let i=0;i<L.length;i+=6){await Promise.all(L.slice(i,i+6).map(async p=>{const wh=await measure(tsrc(p,320));if(!wh)return;const r=wh[0]/wh[1],o=D.dims[p];if(!o||Math.abs(o[0]/o[1]-r)/r>.03){D.dims[p]=[Math.round(r*1000),1000];n++}}))}
     if(n){mark();render()}toast(n?n+' photo shapes fixed. Publish to apply.':'All photo shapes already look right.')}
-  else if(a==='feedclear'){clearedAt=Date.now();localStorage.setItem('gm_cleared',clearedAt);seenAt=clearedAt;localStorage.setItem('gm_seen',seenAt);bellBadge();toast('Notifications cleared')}
-  else if(a==='feedread'){seenAt=Date.now();localStorage.setItem('gm_seen',seenAt);bellBadge()}
+  else if(a==='feedclear'){clearedAt=Date.now();lsSet('gm_cleared',clearedAt);seenAt=clearedAt;lsSet('gm_seen',seenAt);bellBadge();toast('Notifications cleared')}
+  else if(a==='feedread'){seenAt=Date.now();lsSet('gm_seen',seenAt);bellBadge()}
   else if(a==='dltab'){dlTab=el.dataset.v;render()}
   else if(a==='dlexport'){const ev=(actData?.events||[]).filter(e=>dlTab==='gallery'?e.kind==='zip':e.kind==='download');csv([['Email','Photo set / file','Resolution','Photos','Date downloaded']].concat(ev.map(e=>[e.email,dlTab==='gallery'?(e.set_name||e.file):fname(e.file),e.resolution||'original',e.n,e.created_at])),'download-activity.csv')}
   else if(a==='emexport'){csv([['Name','Email','Phone','Registered']].concat((actData?.emails||[]).map(e=>[e.visitor_name||'',e.email,e.phone||'',e.created_at])),'email-registration.csv')}
@@ -847,7 +853,7 @@ async function act(a,el){
   else if(a==='laystyle'){c.lay=c.lay||{};c.lay.style=el.dataset.v;mark();render()}
   else if(a==='copylink')navigator.clipboard.writeText(location.origin+'/g/'+c.slug+'/').then(()=>toast('Gallery link copied'));
   else if(a==='filter'){filter=el.dataset.v;render()}
-  else if(a==='fit'){fit=el.dataset.v;localStorage.setItem('gm_fit',fit);render()}
+  else if(a==='fit'){fit=el.dataset.v;lsSet('gm_fit',fit);render()}
   else if(a==='pick')togglePick(+el.dataset.k);
   else if(a==='clearpick'){picked.clear();render()}
   else if(a==='selectall'){cx.list.forEach((_,i)=>picked.add(i));render()}
@@ -875,9 +881,9 @@ V.addEventListener('click',e=>{
 });
 V.addEventListener('input',e=>{
   const t=e.target,f=t.dataset.f;
-  if(t.id==='size'){size=+t.value;localStorage.setItem('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px');layout();return}
-  if(t.id==='gq'){gq=t.value.toLowerCase();const L=ctx().list;$$('.th').forEach(th=>{th.hidden=!!gq&&!fname(L[+th.dataset.k]).toLowerCase().includes(gq)});return}
-  if(t.id==='skey'){localStorage.setItem('gm_gkey',t.value.trim());D.cloudSettings=D.cloudSettings||{};D.cloudSettings.driveKey=t.value.trim();mark();return}
+  if(t.id==='size'){size=+t.value;lsSet('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px');layout();return}
+  if(t.id==='gq'){const pos=t.selectionStart;gq=t.value.toLowerCase();photoPageSize=120;render();const input=$('#gq');if(input){input.focus();input.setSelectionRange(pos,pos)}return}
+  if(t.id==='skey'){lsSet('gm_gkey',t.value.trim());D.cloudSettings=D.cloudSettings||{};D.cloudSettings.driveKey=t.value.trim();mark();return}
   if(t.id==='brandName'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.companyName=t.value;mark();return}if(t.id==='brandLink'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.link=t.value.trim();mark();return}
   if(t.id==='q'){q=t.value;$('#cards').innerHTML=cardsHTML();return}
   if(view!=='client'||cur<0)return;const c=CUR();
@@ -904,8 +910,8 @@ V.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='brandLogoFile'){if(t.files&&t.files[0])uploadBrandLogo(t.files[0]);return}
   if(t.id==='dlsw'){const c=CUR();if(t.checked)c.download=c.dlq||(isCloud?'orig':'std');else{c.dlq=c.download;c.download='off'}mark();render();return}
-  if(t.id==='optim')localStorage.setItem('gm_opt',t.checked?'1':'0');
-  else if(t.id==='pkey'){localStorage.setItem('gm_pkey',t.value);render()}
+  if(t.id==='optim')lsSet('gm_opt',t.checked?'1':'0');
+  else if(t.id==='pkey'){lsSet('gm_pkey',t.value);render()}
   else if(t.dataset.c&&view==='client'){const c=CUR();if(['askName','askEmail','askPhone'].includes(t.dataset.c)){c.askName=c.askName??!!c.emailGate;c.askEmail=c.askEmail??!!c.emailGate;c.askPhone=!!c.askPhone}c[t.dataset.c]=t.checked;if(['askName','askEmail','askPhone'].includes(t.dataset.c))c.emailGate=!!(c.askName||c.askEmail||c.askPhone);mark();render()}
 });
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
@@ -939,7 +945,7 @@ let rsave;
 addEventListener('load',e=>{
   const im=e.target;if(!(im instanceof HTMLImageElement))return;const th=im.closest?.('.th');if(!th||!im.naturalWidth||!['client','portfolio'].includes(view))return;
   const p=ctx().list[+th.dataset.k];if(!p||D.dims?.[p])return;const r=+(im.naturalWidth/im.naturalHeight).toFixed(3);
-  if(Math.abs((ratio[p]||0)-r)>.001){ratio[p]=r;clearTimeout(rsave);rsave=setTimeout(()=>{localStorage.setItem('gm_ratio',JSON.stringify(ratio));layout()},300)}
+  if(Math.abs((ratio[p]||0)-r)>.001){ratio[p]=r;clearTimeout(rsave);rsave=setTimeout(()=>{lsSet('gm_ratio',JSON.stringify(ratio));layout()},300)}
 },true);
 
 /* drag to reorder */
@@ -999,7 +1005,8 @@ $('#modal').addEventListener('click',e=>{
 });
 
 /* ---------- dialogs ---------- */
-function pickCover(){  const c=CUR();if(!c.photos.length){toast('Upload photos first');return}
+function pickCover(){
+  const c=CUR();if(!c.photos.length){toast('Upload photos first');return}
   const d=$('#dlg');
   d.innerHTML=`<div class="dbox wide"><div class="dh"><h2>Choose a cover</h2><button class="x" id="pcx" aria-label="Close">✕</button></div><div class="pkgrid">${c.photos.map((p,k)=>`<button class="pk ${p===(c.cover||c.photos[0])?'on':''}" data-k="${k}" aria-label="Photo ${k+1}"><img loading="lazy" src="${esc(tsrc(p,300))}" alt=""></button>`).join('')}</div></div>`;
   d.classList.add('on');
@@ -1010,9 +1017,8 @@ function pickCover(){  const c=CUR();if(!c.photos.length){toast('Upload photos f
   };
 }
 function dlOne(p){
-  if(!p)return;const name=(D.names||{})[p]||(p.split('/').pop()||'photo').replace(/=w\d+$/,'')+(isDrive(p)?'.jpg':'');
-  if(isDrive(p)&&window.jpGalleryDrive?.downloadOriginal){window.jpGalleryDrive.downloadOriginal(p,name).then(handled=>{if(handled)return;const id=(p.match(/\/d\/([\w-]+)/)||[])[1],u=(D.hi||{})[p]||(id?driveDl(id):imgUrl(p)),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});return}
-  const u=(D.hi||{})[p]||imgUrl(p),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  if(!p)return;const id=isDrive(p)?(p.match(/\/d\/([\w-]+)/)||[])[1]:null,u=(D.hi||{})[p]||(id?driveDl(id):imgUrl(p));
+  const a=document.createElement('a');a.href=u;a.download=(p.split('/').pop()||'photo').replace(/=w\d+$/,'')+(isDrive(p)?'.jpg':'');a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
 }
 const shareUrl=c=>location.origin+'/g/'+c.slug+'/';
 const defaultGalleryShare='Hi! Sharing the gallery "{gallery}" with you ✨\n\nHave a look at the pictures here:\n{url}\n\nHope you love them!';
@@ -1032,8 +1038,7 @@ function cloudPanel(c){
 function viewSettings(){
   return `<div class="page" style="max-width:720px"><div class="pagehead"><div><h1 class="big">Settings</h1><p class="muted">Connections used by the gallery manager and client galleries.</p></div></div>
   <div class="panel"><h2>Client gallery branding</h2><p class="muted" style="margin:0 0 14px">Set the logo, studio name and the Instagram link clients open when they tap your branding.</p><div class="field"><label>Company name</label><input id="brandName" value="${esc((D.galleryBrand||{}).companyName||'')}" placeholder="Offbeat by JP"></div><div class="field"><label>Instagram or website link</label><input id="brandLink" type="url" value="${esc((D.galleryBrand||{}).link||'')}" placeholder="https://www.instagram.com/yourstudio/"><small>When provided, the logo and company name become clickable.</small></div><div class="field"><label>Company logo</label><input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><img id="brandLogoPreview" src="${esc((D.galleryBrand||{}).logo||'')}" alt="Current company logo" style="display:${(D.galleryBrand||{}).logo?'block':'none'};max-width:100px;max-height:56px;object-fit:contain;margin-top:12px;background:#28231e;border-radius:8px;padding:8px"><button class="ghost danger" data-act="brandLogoRemove" style="display:${(D.galleryBrand||{}).logo?'inline-flex':'none'};margin-top:8px">Remove logo</button><small>Transparent PNG or SVG works best.</small></div></div>
-  ${wmPanel()}<div class="panel"><h2>Google Drive</h2><div class="field"><label>Google API key</label><input id="skey" value="${esc(localStorage.getItem('gm_gkey')||'')}" placeholder="Paste your API key"><small>Used to import Drive folders, and so clients can download ZIPs of original photos. Enable the Google Drive API in Google Cloud Console, create an API key and limit it to your site address. Publish after changing it.</small></div></div>
-  <section class="panel" id="jpGalleryDriveSettings"><h2>Google Drive uploads</h2><p class="muted">Connect Google Drive to upload full-resolution originals privately and optimized previews for your galleries.</p><div class="field"><label for="jpGalleryDriveClientId">OAuth Web Client ID</label><input id="jpGalleryDriveClientId" autocomplete="off" placeholder="xxxx.apps.googleusercontent.com"><small>Use an OAuth client of type Web application. Add this site as an authorized JavaScript origin in Google Cloud Console. Enter the Client ID only — never a client secret.</small></div><div class="deploystate"><b id="jpGalleryDriveStatus">Drive is not connected</b><span class="muted">Files go to My Drive / JP Gallery Uploads / gallery name. Originals remain private; optimized previews are link-viewable.</span></div><div class="actions"><button class="primary" id="jpGalleryDriveConnect">Connect Google Drive</button><button id="jpGalleryDriveDisconnect">Disconnect</button></div></section>
+  <div class="panel"><h2>Google Drive</h2><div class="field"><label>Google API key</label><input id="skey" value="${esc(lsGet('gm_gkey')||'')}" placeholder="Paste your API key"><small>Used to import Drive folders, and so clients can download ZIPs of original photos. Enable the Google Drive API in Google Cloud Console, create an API key and limit it to your site address. Publish after changing it.</small></div></div>
   <div class="panel"><h2>Client emails</h2><p class="muted" style="margin:0">Emails collected before downloads are saved in your Supabase project “jp-portfolio”, in the table <b>gallery_emails</b>. Open it from the Supabase dashboard under Table Editor.</p></div></div>`;
 }
 function newClient(){
@@ -1080,7 +1085,7 @@ function driveDialog(){
   $('#dgo').onclick=()=>{const lines=$('#dl').value.split(/\s+/).filter(Boolean);if(!lines.length){toast('Paste a Drive folder link');return}close();addFromDrive(lines,view==='client'&&!!$('#dsub')?.checked)};
 }
 async function addFromDrive(lines,subs){
-  const key=localStorage.getItem('gm_gkey')||'',c=view==='client'?CUR():null,cx=ctx(),P=$('#prog');
+  const key=lsGet('gm_gkey')||'',c=view==='client'?CUR():null,cx=ctx(),P=$('#prog');
   if(lines.some(l=>folderId(l))&&!key){toast('Add your Google API key in Settings first');go('settings');return}
   P.classList.add('on');$('#progtitle').textContent='Reading Google Drive…';$('#progsub').textContent='';$('#progbar').style.width='5%';
   try{
@@ -1142,7 +1147,7 @@ function folderFor(list,fallback){
   return fallback;
 }
 async function upload(files){
-  if(window.jpGalleryDrive?.isConnected())return window.jpGalleryDrive.upload(files);
+  if(window.__jpDriveV2?.isConnected())return window.__jpDriveV2.upload(files);
   files=[...files].filter(f=>f.type.startsWith('image/'));
   if(!files.length){toast('Choose image files to upload');return}
   const cx=ctx(),isC=cx.kind==='client';
@@ -1176,19 +1181,64 @@ addEventListener('drop',e=>{if(hasFiles(e)){e.preventDefault();dc=0;$('#dropov')
 
 /* ---------- load / publish ---------- */
 async function load(){
+  const login=$('#login'),err=$('#err'),status=$('#status');
+  if(token){login.hidden=true;$('#token').value=token;if(status)status.textContent='Opening your galleries…'}
+  else{login.hidden=false;if(status)status.textContent='Not connected'}
+  if(err)err.textContent='';
+  const timedJSON=async(url,options={},ms=10000)=>{
+    const controller=new AbortController();let timer;
+    const request=fetch(url,{...options,signal:controller.signal}).then(async r=>({r,j:await r.json()}));
+    const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Request timed out'))},ms)});
+    try{return await Promise.race([request,timeout])}finally{clearTimeout(timer)}
+  };
   try{
-    const r=await fetch(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{headers:hdr()});
-    if(!r.ok)throw Error('Could not read content.json ('+r.status+'). Check token permissions.');
-    const j=await r.json();sha=j.sha;
-    D=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
-    D.clients=D.clients||[];D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});D.clients.forEach(c=>{c.sets=c.sets&&c.sets.length?c.sets:[{id:'s1',name:c.type==='client'?'Photos':'All photos',photos:c.photos||[]}];c.photos=c.sets.flatMap(x=>x.photos)});D.cloudSettings=D.cloudSettings||{};deployExpectedClients=JSON.stringify(D.clients);
-    $('#login').hidden=true;$('#status').textContent='All changes saved';
-    fetch(API,{headers:hdr()}).then(r=>r.ok?r.json():null).then(j=>{if(j){repoKB=j.size;repoText()}}).catch(()=>{});
-    route();loadFeed();if(!window.__feedT)window.__feedT=setInterval(loadFeed,60000);
-    // Background self-heal: if a client has a slug but its public page is missing
-    // or stale, regenerate it without requiring a manual publish.
-    setTimeout(()=>syncPublicGalleryPages(D,{repairOnly:true}).then(()=>{if(!dirty)$('#status').textContent='Gallery pages checked'}).catch(e=>{if(!dirty)$('#status').textContent='Gallery link repair pending';console.warn('Gallery auto-repair:',e)}),0);
-  }catch(e){$('#login').hidden=false;$('#err').textContent=e.message}
+    let j=null,apiOK=false,apiMessage='';
+    try{
+      const result=await timedJSON(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{
+        headers:hdr(),cache:'no-store'
+      },10000);
+      if(result.r.status===401)throw Error('GitHub rejected the saved token (401). Click Connect and enter a valid token with repository Contents read/write access.');
+      if(result.r.ok){j=result.j;apiOK=true;sha=j.sha}
+      else apiMessage='GitHub API returned '+result.r.status;
+    }catch(e){
+      if((e.message||'').includes('401'))throw e;
+      apiMessage=e.message||'GitHub API connection unavailable';
+    }
+    let rawData=null;
+    if(apiOK){
+      rawData=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\\n/g,'')))));
+    }else{
+      // GitHub's API can stall or rate-limit in some Brave/network setups.
+      // The public raw file lets the manager open instead of remaining blank.
+      const rawURL='https://raw.githubusercontent.com/'+REPO+'/'+BR+'/content.json?galleryload='+Date.now();
+      const result=await timedJSON(rawURL,{cache:'no-store'},10000);
+      if(!result.r.ok)throw Error('Could not load gallery data from GitHub ('+result.r.status+'). '+apiMessage);
+      rawData=result.j;
+      sha='';
+    }
+    D=rawData;
+    D.clients=D.clients||[];
+    D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});
+    D.clients.forEach(c=>{
+      c.sets=c.sets&&c.sets.length?c.sets:[{id:'s1',name:c.type==='client'?'Photos':'All photos',photos:c.photos||[]}];
+      c.photos=c.sets.flatMap(x=>x.photos||[]);
+    });
+    D.cloudSettings=D.cloudSettings||{};
+    deployExpectedClients=JSON.stringify(D.clients);
+    if(login)login.hidden=true;
+    if(status)status.textContent=apiOK?'Connected to GitHub':'Gallery opened · GitHub API is slow';
+    fetch(API,{headers:hdr(),cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){repoKB=j.size;repoText()}}).catch(()=>{});
+    try{route()}catch(e){console.error('Gallery dashboard render failed:',e);if(status)status.textContent='Gallery data loaded, but the dashboard could not render';toast('Gallery dashboard error: '+(e.message||e))}
+    try{loadFeed();if(!window.__feedT)window.__feedT=setInterval(loadFeed,60000)}catch(e){console.warn('Gallery notifications unavailable:',e)}
+  }catch(e){
+    if(login)login.hidden=false;
+    const message=e.name==='AbortError'||e.message==='Request timed out'
+      ?'GitHub is taking too long. Check your connection and click Connect to retry.'
+      :(e.message||'Could not connect to GitHub.');
+    if(err)err.textContent=message;
+    if(status)status.textContent='Gallery connection needs attention';
+    $('#view').innerHTML='<div class="empty" style="margin:28px"><h2>Gallery manager could not open</h2><p>'+esc(message)+'</p><p>Reconnect using your Studio token, or reload when GitHub is responding.</p></div>';
+  }
 }
 async function syncPublicGalleryPages(data,options={}){
   const repairOnly=!!options.repairOnly;
@@ -1285,7 +1335,7 @@ addEventListener('keydown',e=>{
     if(e.key==='ArrowRight'&&photoIdx<n-1){photoIdx++;renderModal()}
   }
 });
-$('#connect').onclick=()=>{token=$('#token').value.trim();localStorage.setItem('jp_tok',token);load()};
+// Connect listener is installed near the token declaration, before dashboard startup.
 
 /* ---------- live deployment status ---------- */
 let deployTimer=null,deployBusy=false,deployShown=false,deployExpectedClients=null;
@@ -1323,64 +1373,7 @@ $('#deployclose').onclick=()=>{$('#deploypanel').classList.remove('on');deploySh
 $('#deploybackground').onclick=()=>{$('#deploypanel').classList.remove('on');deployShown=false};
 $('#deploycheck').onclick=checkLiveGalleryPages;
 
-
-/* ===== gallery pro (admin): watermark, download PIN, cover styles, typography, colour ===== */
-const FONTS={elegant:['Cormorant Garamond','Elegant'],classic:['Playfair Display','Classic'],modern:['Montserrat','Modern'],minimal:['Jost','Minimal'],editorial:['DM Serif Display','Editorial'],script:['Pinyon Script','Script']};
-const SCHEMES={dark:{n:'Dark',bg:'#0d0c0b',fg:'#efe9df',acc:'#c9a46a'},light:{n:'Light',bg:'#faf8f5',fg:'#1b1a18',acc:'#a8793f'},sand:{n:'Sand',bg:'#efe6d9',fg:'#33281e',acc:'#9b5a34'},midnight:{n:'Midnight',bg:'#0b1220',fg:'#e8eef9',acc:'#8fb3ff'},forest:{n:'Forest',bg:'#0f1a14',fg:'#e6efe4',acc:'#9cc59a'},rose:{n:'Rose',bg:'#1a1113',fg:'#f6e9ec',acc:'#e59ab0'}};
-function ensureFonts(){if(document.getElementById('dzfonts'))return;document.head.insertAdjacentHTML('beforeend','<link id="dzfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@400;500&family=Jost:wght@400;500&family=DM+Serif+Display&family=Pinyon+Script&display=swap">')}
-const COVERS=[['center','Center'],['left','Left'],['novel','Novel'],['vintage','Vintage'],['frame','Frame'],['stripe','Stripe'],['divider','Divider']];
-function cvSvg(k){const P='<rect x="2" y="2" width="56" height="40" rx="2" fill="#6b6055"/>',W='fill="#f3ecdf"';
- return `<svg viewBox="0 0 60 44" aria-hidden="true">${({
- center:P+`<rect ${W} x="20" y="19" width="20" height="3" rx="1.5"/>`,
- left:P+`<rect ${W} x="6" y="31" width="20" height="3" rx="1.5"/><rect x="43" y="31" width="12" height="4" fill="none" stroke="#f3ecdf" stroke-width=".8"/>`,
- novel:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#2a251f"/><rect x="31" y="2" width="27" height="40" rx="2" fill="#6b6055"/><rect ${W} x="7" y="19" width="17" height="3" rx="1.5"/>`,
- vintage:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#2a251f"/><rect x="8" y="6" width="44" height="25" fill="#6b6055"/><rect ${W} x="21" y="36" width="18" height="3" rx="1.5"/>`,
- frame:P+`<rect x="7" y="7" width="46" height="30" fill="none" stroke="#f3ecdf" stroke-width=".9"/><rect ${W} x="21" y="20" width="18" height="3" rx="1.5"/>`,
- stripe:P+`<rect ${W} x="14" y="14" width="32" height=".9"/><rect ${W} x="20" y="21" width="20" height="3" rx="1.5"/><rect ${W} x="14" y="30" width="32" height=".9"/>`,
- divider:P+`<rect ${W} x="29.5" y="8" width=".9" height="9"/><rect ${W} x="20" y="20" width="20" height="3" rx="1.5"/><rect ${W} x="29.5" y="26" width=".9" height="9"/>`})[k]}</svg>`}
-const schOf=(c,d)=>d.scheme&&d.scheme!=='dark'&&c.type==='client'?(d.scheme==='custom'?{bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'}:SCHEMES[d.scheme]):SCHEMES.dark;
-const swHtml=s=>`<span class="sws"><i style="background:${s.bg}"></i><i style="background:${s.fg}"></i><i style="background:${s.acc}"></i></span>`;
-function designControls(c){
-  const d=c.dz=c.dz||{};ensureFonts();
-  if(dSec==='cover')return designControlsOld(c).replace('<p class="hp">The first thing visitors see.</p>','<p class="hp">Pick a cover style, then choose the photo.</p><div class="otiles">'+COVERS.map(([v,t])=>TL('dz.cover',v,d.cover||'center',cvSvg(v),t)).join('')+'</div>');
-  if(dSec==='type'){const fs=Object.entries(FONTS).map(([k,[f,n]])=>TL('dz.font',k,d.font||'',`<span class="fsamp" style="font-family:'${f}',serif">Aa</span>`,n));
-    return `<h2 class="sh">Typography</h2><p class="hp">The font used for the gallery title and name.</p><div class="otiles">${TL('dz.font','',d.font||'','<span class="fsamp">Aa</span>','Default')}${fs.join('')}</div><div class="lbl">Title case</div><div class="otiles">${TL('dz.tcase','normal',d.tcase||'normal','','Normal')}${TL('dz.tcase','upper',d.tcase||'normal','','UPPERCASE')}</div><div class="lbl">Title size</div><div class="otiles three">${[['s','Small'],['m','Medium'],['l','Large']].map(([v,t])=>TL('dz.tsize',v,d.tsize||'m','',t)).join('')}</div>`}
-  if(dSec==='color'){const cur=d.scheme||'dark';
-    return `<h2 class="sh">Color</h2><p class="hp">${isCloud?'Colors for the client gallery page.':'Colors apply to client sharing galleries.'}</p><div class="otiles">${Object.entries(SCHEMES).map(([k,s])=>TL('dz.scheme',k,cur,swHtml(s),s.n)).join('')}${TL('dz.scheme','custom',cur,swHtml({bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'}),'Custom')}</div>`
-    +(cur==='custom'?`<div class="two"><div class="field"><label>Background</label><input type="color" class="clr" data-f="dz.bg" value="${d.bg||'#0d0c0b'}"></div><div class="field"><label>Text</label><input type="color" class="clr" data-f="dz.fg" value="${d.fg||'#efe9df'}"></div></div><div class="field"><label>Accent</label><input type="color" class="clr" style="width:120px" data-f="dz.acc" value="${d.acc||'#c9a46a'}"></div>`:'')}
-  return designControlsOld(c).replace('<h2 class="sh">Look</h2>','<h2 class="sh">Grid</h2>');
-}
-function previewHTML(c){const d=c.dz||{},sc=schOf(c,d),f=FONTS[d.font];
-  return previewHTMLOld(c).replace('<div class="pvframe">',`<div class="pvframe" style="--pb:${sc.bg};--pf:${sc.fg};--pa:${sc.acc};${f?`--pfont:'${f[0]}',serif;`:''}${d.tcase==='upper'?'--pcase:uppercase;':''}">`).replace('<div class="pvh" ',`<div class="pvh pvs-${d.cover||'center'}" `)}
-const dlPinCard=c=>`<div class="swrow"><span><b>Download PIN</b><small>${c.dlPinHash?'Visitors must enter this PIN before downloading.':'Anyone who can open the gallery can download.'}</small></span><span class="pill ${c.dlPinHash?'g':''}">${c.dlPinHash?'On':'Off'}</span></div><div class="field"><label>${c.dlPinHash?'Set a new download PIN':'Choose a download PIN'}</label><div class="row"><input id="dlpin" type="password" inputmode="numeric" placeholder="4–10 characters"><button class="primary" data-act="setdlpin">${c.dlPinHash?'Change':'Set'} PIN</button></div></div>${c.dlPinHash?'<button class="ghost danger" data-act="rmdlpin">Remove download PIN</button>':''}`;
-const wmCfg=()=>{D.cloudSettings=D.cloudSettings||{};return D.cloudSettings.watermark||null};
-function wmPanel(){const w=wmCfg(),smp=(D.clients.find(c=>c.photos.length)||{photos:[]}).photos[0]||(pArr()[0]&&srcOf(pArr()[0]));
- return `<div class="panel"><h2>Watermark</h2><p class="muted" style="margin:0 0 14px">Upload a transparent PNG, then drag it where you want it. The position is saved once and used by every gallery that has the watermark turned on.</p><div class="field"><label>Watermark image (PNG)</label><input id="wmFile" type="file" accept="image/png"></div>`
- +(w&&w.src?`<div class="wmed" id="wmed">${smp?`<img class="wmbase" src="${esc(tsrc(smp,900))}" alt="" draggable="false">`:'<div class="wmbase wmnone">Add a photo to a gallery to preview</div>'}<img class="wmmark" id="wmmark" src="${esc(imgUrl(w.src))}" alt="" draggable="false" style="left:${w.x}%;top:${w.y}%;width:${w.size}%;opacity:${(w.opacity??80)/100}"></div>
- <div class="wmpos" aria-label="Quick positions">${[['tl','↖'],['tc','↑'],['tr','↗'],['ml','←'],['c','●'],['mr','→'],['bl','↙'],['bc','↓'],['br','↘']].map(([k,i])=>`<button data-act="wmpos" data-k="${k}" aria-label="Position ${k}">${i}</button>`).join('')}</div>
- <div class="two"><div class="field"><label>Size: <span id="wmSv">${w.size}</span>% of photo width</label><input id="wmSize" type="range" min="5" max="70" value="${w.size}" style="accent-color:var(--gold)"></div><div class="field"><label>Opacity: <span id="wmOv">${w.opacity??80}</span>%</label><input id="wmOp" type="range" min="10" max="100" value="${w.opacity??80}" style="accent-color:var(--gold)"></div></div>
- <div class="actions"><button data-act="wmreset">Reset position</button><button class="ghost danger" data-act="wmremove">Remove watermark</button></div><small>Drag the watermark on the preview, then Publish. Turn it on for each gallery under Settings, then Watermark.</small>`:'<small>No watermark yet. Choose a PNG to begin.</small>')+'</div>'}
-function proAct(a,el){
- if(a==='wmpos'){const w=wmCfg();if(!w)return true;const k=el.dataset.k,ky=k==='c'?'m':k[0],kx=k==='c'?'c':k[1],h=w.size/2+3,X={l:h,c:50,r:100-h},Y={t:7,m:50,b:93};w.x=Math.round(X[kx]);w.y=Y[ky];mark();render();return true}
- if(a==='wmreset'){const w=wmCfg();if(w){w.x=92;w.y=92;w.size=22;w.opacity=80;mark();render()}return true}
- if(a==='wmremove'){if(confirm('Remove the watermark? Galleries will stop showing it.')){delete D.cloudSettings.watermark;mark();render()}return true}
- if(a==='setdlpin')return (async()=>{const c=CUR(),v=$('#dlpin').value.trim();if(v.length<4||v.length>10){toast('PIN must be 4–10 characters');return true}
-  const salt=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join(''),dg=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+v));
-  c.dlPinSalt=salt;c.dlPinHash=Array.from(new Uint8Array(dg)).map(x=>x.toString(16).padStart(2,'0')).join('');mark();toast('Download PIN set. Publish to apply.');render();return true})();
- if(a==='rmdlpin'){const c=CUR();if(confirm('Remove the download PIN?')){delete c.dlPinHash;delete c.dlPinSalt;mark();render()}return true}
- return false}
-const setWm=(k,v)=>{const w=wmCfg();if(!w)return;w[k]=v;mark();const m=$('#wmmark');if(m){m.style.left=w.x+'%';m.style.top=w.y+'%';m.style.width=w.size+'%';m.style.opacity=(w.opacity??80)/100}};
-async function uploadWatermark(file){if(file.type!=='image/png'){toast('Please choose a PNG file');return}if(file.size>3*1024*1024){toast('Watermark must be 3 MB or smaller');return}
- try{const path='images/watermark-'+Date.now()+'.png';await put(path,await b64(file),'Upload watermark');D.cloudSettings=D.cloudSettings||{};const o=D.cloudSettings.watermark||{};D.cloudSettings.watermark={x:o.x??92,y:o.y??92,size:o.size??22,opacity:o.opacity??80,src:'/'+path};mark();render();toast('Watermark uploaded. Drag it into place, then publish.')}catch(e){toast(e.message)}}
-V.addEventListener('input',e=>{const t=e.target;if(t.id==='wmSize'){setWm('size',+t.value);$('#wmSv').textContent=t.value}else if(t.id==='wmOp'){setWm('opacity',+t.value);$('#wmOv').textContent=t.value}});
-V.addEventListener('change',e=>{if(e.target.id==='wmFile'&&e.target.files[0])uploadWatermark(e.target.files[0])});
-let wmDrag=false;
-const wmMove=e=>{const box=$('#wmed');if(!box)return;const r=box.getBoundingClientRect();setWm('x',Math.round(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))));setWm('y',Math.round(Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))))};
-V.addEventListener('pointerdown',e=>{const b=e.target.closest('#wmed');if(!b)return;wmDrag=true;b.setPointerCapture(e.pointerId);wmMove(e)});
-V.addEventListener('pointermove',e=>{if(wmDrag)wmMove(e)});
-V.addEventListener('pointerup',()=>{wmDrag=false});V.addEventListener('pointercancel',()=>{wmDrag=false});
-
-window.jpGalleryDriveBridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,driveSrc:driveSrc,driveDl:driveDl};
 $('#token').value=token;$('#save').onclick=publish;
-load();
-</script><script src="google-drive-connect.js"></script></body></html>
+window.__jpDriveV2Bridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,driveSrc:driveSrc,driveDl:driveDl};
+if(token)connectManager();else{$('#login').hidden=false;$('#status').textContent='Not connected'}
+</script><script src="gallery-drive-v2.js"></script></body></html>
