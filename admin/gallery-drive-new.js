@@ -37,7 +37,19 @@ async function publishOriginals(){
  if(!access)throw Error('Connect Google Drive before publishing original-photo download links.');
  for(const [previewId,originalId] of entries){
   const src=Object.keys(D.hi||{}).find(u=>u.includes('/d/'+previewId))||b.driveSrc(previewId);
-  await share(originalId);D.hi[src]=b.driveDl(originalId);
+  try{
+   await share(originalId);
+   D.hi[src]=b.driveDl(originalId);
+  }catch(e){
+   // A source original may have been deleted directly in Drive. Drop its stale
+   // mapping/download link and continue publishing the remaining gallery.
+   if(!/file not found|not found.*drive|404/i.test(String(e.message||e)))throw e;
+   delete map[previewId];
+   for(const key of Object.keys(D.hi||{})){
+    if(String(D.hi[key]||'').includes('/d/'+originalId)||String(D.hi[key]||'').includes('id='+originalId))delete D.hi[key];
+   }
+   toast('A deleted Google Drive original was skipped. Publish can continue.');
+  }
   const nk=Object.keys(D.names||{}).find(u=>u.includes('/d/'+previewId));
   if(nk&&D.names[nk])D.names[nk]=String(D.names[nk]).replace(/[-_ ]?preview(?=\.[^.]+$)/i,'');
  }
