@@ -361,7 +361,9 @@ function M.sync(showProgress)
       local localChanged = not previous or not sameState(current, previous.catalogState)
       local editChanged = not previous or p.editTime ~= (previous.editTime or 0)
       local metadataChanged = not previous or p.path ~= previous.path or p.name ~= previous.name or p.order ~= previous.order
-      local needsPreview = not remote or editChanged
+      -- A photo row can exist even if its first preview upload failed. Retry
+      -- whenever the server reports no stored preview, not just on edits.
+      local needsPreview = not remote or editChanged or tonumber(remote.file_size or 0) <= 0
       local savedEditTime = p.editTime
       if not remote or localChanged or editChanged or metadataChanged then
         local item = {
