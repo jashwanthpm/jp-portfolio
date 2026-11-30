@@ -491,7 +491,7 @@ function render(reset){
   $$('.rb').forEach(b=>b.classList.toggle('on',b.dataset.go===(view==='client'?'clients':view)));
   $('#view').innerHTML=view==='client'?viewClient():view==='portfolio'?viewPortfolio():view==='storage'?viewStorage():view==='settings'?viewSettings():viewClients();
   // Initialize the Drive panel synchronously after the Settings view is rendered.
-  if(view==='settings')window.__jpDriveV2InstallSettings?.();
+  if(view==='settings')
   if(!reset)keep.forEach(([s,t])=>{const e=$(s);if(e)e.scrollTop=t});
   selbar();repoText();layout();
 }
@@ -1011,7 +1011,7 @@ function pickCover(){  const c=CUR();if(!c.photos.length){toast('Upload photos f
 }
 function dlOne(p){
   if(!p)return;const name=(D.names||{})[p]||(p.split('/').pop()||'photo').replace(/=w\d+$/,'')+(isDrive(p)?'.jpg':'');
-  if(isDrive(p)&&window.__jpDriveV2?.downloadOriginal){window.__jpDriveV2.downloadOriginal(p,name).then(handled=>{if(handled)return;const id=(p.match(/\/d\/([\w-]+)/)||[])[1],u=(D.hi||{})[p]||(id?driveDl(id):imgUrl(p)),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});return}
+  if(isDrive(p)&&window.jpGalleryDrive?.downloadOriginal){window.jpGalleryDrive.downloadOriginal(p,name).then(handled=>{if(handled)return;const id=(p.match(/\/d\/([\w-]+)/)||[])[1],u=(D.hi||{})[p]||(id?driveDl(id):imgUrl(p)),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});return}
   const u=(D.hi||{})[p]||imgUrl(p),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
 }
 const shareUrl=c=>location.origin+'/g/'+c.slug+'/';
@@ -1033,7 +1033,7 @@ function viewSettings(){
   return `<div class="page" style="max-width:720px"><div class="pagehead"><div><h1 class="big">Settings</h1><p class="muted">Connections used by the gallery manager and client galleries.</p></div></div>
   <div class="panel"><h2>Client gallery branding</h2><p class="muted" style="margin:0 0 14px">Set the logo, studio name and the Instagram link clients open when they tap your branding.</p><div class="field"><label>Company name</label><input id="brandName" value="${esc((D.galleryBrand||{}).companyName||'')}" placeholder="Offbeat by JP"></div><div class="field"><label>Instagram or website link</label><input id="brandLink" type="url" value="${esc((D.galleryBrand||{}).link||'')}" placeholder="https://www.instagram.com/yourstudio/"><small>When provided, the logo and company name become clickable.</small></div><div class="field"><label>Company logo</label><input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><img id="brandLogoPreview" src="${esc((D.galleryBrand||{}).logo||'')}" alt="Current company logo" style="display:${(D.galleryBrand||{}).logo?'block':'none'};max-width:100px;max-height:56px;object-fit:contain;margin-top:12px;background:#28231e;border-radius:8px;padding:8px"><button class="ghost danger" data-act="brandLogoRemove" style="display:${(D.galleryBrand||{}).logo?'inline-flex':'none'};margin-top:8px">Remove logo</button><small>Transparent PNG or SVG works best.</small></div></div>
   ${wmPanel()}<div class="panel"><h2>Google Drive</h2><div class="field"><label>Google API key</label><input id="skey" value="${esc(localStorage.getItem('gm_gkey')||'')}" placeholder="Paste your API key"><small>Used to import Drive folders, and so clients can download ZIPs of original photos. Enable the Google Drive API in Google Cloud Console, create an API key and limit it to your site address. Publish after changing it.</small></div></div>
-  <div id="jpDriveV2Mount"></div>
+  <section class="panel" id="jpGalleryDriveSettings"><h2>Google Drive uploads</h2><p class="muted">Connect Google Drive to upload full-resolution originals privately and optimized previews for your galleries.</p><div class="field"><label for="jpGalleryDriveClientId">OAuth Web Client ID</label><input id="jpGalleryDriveClientId" autocomplete="off" placeholder="xxxx.apps.googleusercontent.com"><small>Use an OAuth client of type Web application. Add this site as an authorized JavaScript origin in Google Cloud Console. Enter the Client ID only — never a client secret.</small></div><div class="deploystate"><b id="jpGalleryDriveStatus">Drive is not connected</b><span class="muted">Files go to My Drive / JP Gallery Uploads / gallery name. Originals remain private; optimized previews are link-viewable.</span></div><div class="actions"><button class="primary" id="jpGalleryDriveConnect">Connect Google Drive</button><button id="jpGalleryDriveDisconnect">Disconnect</button></div></section>
   <div class="panel"><h2>Client emails</h2><p class="muted" style="margin:0">Emails collected before downloads are saved in your Supabase project “jp-portfolio”, in the table <b>gallery_emails</b>. Open it from the Supabase dashboard under Table Editor.</p></div></div>`;
 }
 function newClient(){
@@ -1142,7 +1142,7 @@ function folderFor(list,fallback){
   return fallback;
 }
 async function upload(files){
-  if(window.__jpDriveV2?.isConnected())return window.__jpDriveV2.upload(files);
+  if(window.jpGalleryDrive?.isConnected())return window.jpGalleryDrive.upload(files);
   files=[...files].filter(f=>f.type.startsWith('image/'));
   if(!files.length){toast('Choose image files to upload');return}
   const cx=ctx(),isC=cx.kind==='client';
@@ -1380,7 +1380,7 @@ V.addEventListener('pointerdown',e=>{const b=e.target.closest('#wmed');if(!b)ret
 V.addEventListener('pointermove',e=>{if(wmDrag)wmMove(e)});
 V.addEventListener('pointerup',()=>{wmDrag=false});V.addEventListener('pointercancel',()=>{wmDrag=false});
 
-window.__jpDriveV2Bridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,driveSrc:driveSrc,driveDl:driveDl};
+window.jpGalleryDriveBridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,driveSrc:driveSrc,driveDl:driveDl};
 $('#token').value=token;$('#save').onclick=publish;
 load();
-</script><script src="gallery-drive-v2.js"></script></body></html>
+</script><script src="google-drive-connect.js"></script></body></html>
