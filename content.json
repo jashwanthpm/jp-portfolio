@@ -119,7 +119,7 @@
       "slug": "gagan-vihari-naming-ceremoney-twkpa",
       "date": "Naming Ceremoney",
       "story": "",
-      "cover": "https://lh3.googleusercontent.com/d/16a2rGPaqed7ePioXLoS3ZskOxIoA3B2R=w2000",
+      "cover": "https://lh3.googleusercontent.com/d/15NlsGWT4fjTb_PsGw6oULjK4DFSNR15w=w2000",
       "photos": [
         "https://lh3.googleusercontent.com/d/17Ob_HPldl3-oScYSPCnko_ZYpMvB46gT=w2000",
         "https://lh3.googleusercontent.com/d/1jWz6FA1poukN0Yi3eM8fEBKIrJvbLyYa=w2000",
@@ -426,7 +426,8 @@
         }
       ],
       "type": "client",
-      "emailGate": true
+      "emailGate": true,
+      "ogs": ""
     },
     {
       "name": "Divya",
