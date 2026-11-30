@@ -1029,10 +1029,11 @@ function dlOne(p){
  const id=isDrive(p)?(p.match(/\/d\/([\w-]+)/)||[])[1]:null,u=(D.hi||{})[p]||(id?driveDl(id):imgUrl(p)),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
 }
 const shareUrl=c=>location.origin+'/g/'+c.slug+'/';
-const defaultGalleryShare='Hi! Here is your gallery ✨\n{url}\nPIN: {pin}';
+const defaultGalleryShare='Heyyy! The {gallery} gallery is here!\n\nHave a look at the pictures here:\n{url}\n\nClient PIN: {pin}\n\nHope you love it!';
 const previousDefaultGalleryShare='Hi! Sharing the gallery "{gallery}" with you ✨\n\nHave a look at the pictures here:\n{url}\n\nClient PIN: {pin}\n\nHope you love them!';
+const legacyDefaultGalleryShare='Hi! Here is your gallery ✨\n{url}\nPIN: {pin}';
 const pinKey=c=>'jp_gallery_pin_'+(c.slug||c.id||'gallery');
-const galleryShareText=(c,url,pin=localStorage.getItem(pinKey(c))||'')=>{let template=String(c.shareMessage||defaultGalleryShare);if(template===previousDefaultGalleryShare)template=defaultGalleryShare;let message=template.replaceAll('{gallery}',c.name||'your gallery').replaceAll('{url}',url).replaceAll('{pin}',pin||'{pin}');if(c.pinHash&&!template.includes('{pin}'))message+='\n\nClient PIN: '+(pin||'{pin}');if(!c.pinHash)message=message.replace(/^[^\n]*\{pin\}[^\n]*(?:\n|$)/gm,'').replaceAll('{pin}','');return message.trim()};
+const galleryShareText=(c,url,pin=localStorage.getItem(pinKey(c))||'')=>{let template=String(c.shareMessage||defaultGalleryShare);if(template===previousDefaultGalleryShare||template===legacyDefaultGalleryShare)template=defaultGalleryShare;let message=template.replaceAll('{gallery}',c.name||'your gallery').replaceAll('{url}',url).replaceAll('{pin}',pin||'{pin}');if(c.pinHash&&!template.includes('{pin}'))message+='\n\nClient PIN: '+(pin||'{pin}');if(!c.pinHash)message=message.replace(/^[^\n]*\{pin\}[^\n]*(?:\n|$)/gm,'').replaceAll('{pin}','');return message.trim()};
 function setsBar(c){return `<div class="sets">${c.sets.map((x,i)=>`<button data-act="set" data-i="${i}" class="${i===setIdx?'on':''}">${esc(x.name)} <i>${x.photos.length}</i></button>`).join('')}<button class="ghost" data-act="addset">＋ Add set</button><div class="sp"></div><button class="ghost" data-act="renset">Rename</button><button class="ghost danger" data-act="delset">Delete set</button></div>`}
 function cloudPanel(c){
   const L=c.lay=c.lay||{};
