@@ -1147,6 +1147,7 @@ function folderFor(list,fallback){
   return fallback;
 }
 async function upload(files){
+  if(window.__jpDriveV2?.isConnected())return window.__jpDriveV2.upload(files);
   files=[...files].filter(f=>f.type.startsWith('image/'));
   if(!files.length){toast('Choose image files to upload');return}
   const cx=ctx(),isC=cx.kind==='client';
@@ -1373,6 +1374,6 @@ $('#deploybackground').onclick=()=>{$('#deploypanel').classList.remove('on');dep
 $('#deploycheck').onclick=checkLiveGalleryPages;
 
 $('#token').value=token;$('#save').onclick=publish;
-window.__galleryDriveBridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,folderKey:()=>view==='client'?'client:'+CUR().slug:'portfolio:'+pKey(),galleryName:()=>view==='client'?((CUR().name||CUR().slug)+' — '+CUR().slug):'Website Portfolio',setName:()=>view==='client'?CUR().sets[Math.min(setIdx,CUR().sets.length-1)]?.name:'',driveSrc:driveSrc,driveDl:driveDl};
+window.__jpDriveV2Bridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,driveSrc:driveSrc,driveDl:driveDl};
 if(token)connectManager();else{$('#login').hidden=false;$('#status').textContent='Not connected'}
-</script><script src="gallery-drive-upload.js"></script></body></html>
+</script><script src="gallery-drive-v2.js"></script></body></html>
