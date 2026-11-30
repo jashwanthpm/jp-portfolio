@@ -427,7 +427,8 @@
       ],
       "type": "client",
       "emailGate": true,
-      "ogs": ""
+      "ogs": "",
+      "shareMessage": "Hi! Sharing the gallery \"{gallery}\" with you\n\nHave a look at the pictures here:\n{url}\n\nHope you love them!"
     },
     {
       "name": "Divya",
@@ -2525,7 +2526,8 @@
     "/images/1791739469410-2em5.jpg": "38% 18%",
     "https://lh3.googleusercontent.com/d/1JJnAa36Ze5CKOrZv_4ktcPRPE0f_9mHo=w2000": "54% 33%",
     "https://lh3.googleusercontent.com/d/1cWv3ozVpSJk__adiT7_ApWXEYdb_vMMR=w2000": "47% 35%",
-    "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000": "49% 55%"
+    "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000": "49% 55%",
+    "https://lh3.googleusercontent.com/d/15NlsGWT4fjTb_PsGw6oULjK4DFSNR15w=w2000": "64% 68%"
   },
   "favicon": "/images/favicon-1791284648615.png",
   "dims": {
