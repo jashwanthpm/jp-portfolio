@@ -442,7 +442,7 @@ $('#connectform').addEventListener('submit',async e=>{
 let view='clients',cur=-1,q='',filter='all',fit=lsGet('gm_fit')==='square'?'square':'full';
 let picked=new Set(),photoIdx=-1,dragFrom=-1,panelOpen=false;
 let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='cover',sSec='general',aSec='download',dlTab='gallery',favRows=[],favOpen=-1,pendingTab='',feed=null,seenAt=+lsGet('gm_seen')||0,clearedAt=+lsGet('gm_cleared')||0;
-let gTab='photos',actData=null,actFor='',actErr='',favGroups=[];
+let gTab='photos',actData=null,actFor='',actErr='',favGroups=[],photoPageSize=120;
 const TABSEC={design:['cover','layout'],settings:['details','access']};
 let isCloud=false,setIdx=0;const CUR=()=>D.clients[cur];
 let tree=null,sizeMap={},repoKB=null,storLoading=false,storErr='';
@@ -478,6 +478,7 @@ function ctx(){
 
 /* ---------- routing ---------- */
 function route(){
+  photoPageSize=120;
   const h=location.hash.slice(1)||'clients';
   setIdx=0;isCloud=false;gTab='photos';gq='';closePop();
   if(h.startsWith('client/')){const slug=decodeURIComponent(h.slice(7));cur=D.clients.findIndex(c=>c.slug===slug);view=cur<0?'clients':'client';isCloud=cur>=0&&D.clients[cur].type==='client'}
@@ -523,10 +524,14 @@ function viewClients(cl=false){
 const fitSeg=()=>`<label class="size">Size<input type="range" id="size" min="1" max="5" value="${size}" aria-label="Thumbnail size"></label><div class="seg" role="group" aria-label="Thumbnail view"><button data-act="fit" data-v="square" class="${fit==='square'?'on':''}">Square</button><button data-act="fit" data-v="full" class="${fit==='full'?'on':''}">Full photo</button></div>`;
 function gridHTML(cx){
   if(!cx.list.length)return `<div class="empty"><h2>No photos yet</h2><p>Drag photos anywhere on this page, upload them, or import a Google Drive folder.</p><button class="primary" data-act="upload">Upload photos</button> <button data-act="drive">Add from Google Drive</button></div>`;
-  return `<div class="grid cell" style="--col:${COLW[size-1]}px">`+cx.list.map((p,k)=>`<div class="th ${picked.has(k)?'sel':''}" draggable="true" data-k="${k}" ${gq&&!fname(p).toLowerCase().includes(gq)?'hidden':''}>
-    <img loading="lazy" src="${esc(tsrc(p,520))}" ${cx.kind==='client'?`style="object-position:${focusOf(p)}"`:''} draggable="false" alt="Photo ${k+1}">
+  // Render photos in batches. Some galleries contain hundreds of originals;
+  // creating every thumbnail at once can freeze the browser during startup.
+  const matches=cx.list.map((p,k)=>({p,k})).filter(({p})=>!gq||fname(p).toLowerCase().includes(gq));
+  const visible=matches.slice(0,photoPageSize);
+  return `<div class="grid cell" style="--col:${COLW[size-1]}px">`+visible.map(({p,k})=>`<div class="th ${picked.has(k)?'sel':''}" draggable="true" data-k="${k}">
+    <img loading="lazy" decoding="async" src="${esc(tsrc(p,520))}" ${cx.kind==='client'?`style="object-position:${focusOf(p)}"`:''} draggable="false" alt="Photo ${k+1}">
     <button class="chk" data-act="pick" data-k="${k}" aria-label="Select photo ${k+1}"></button>
-    ${cx.kind==='client'&&p===cx.c.cover?'<span class="badge">Cover</span>':''}<span class="n">${k+1}</span></div>`).join('')+'</div>';
+    ${cx.kind==='client'&&p===cx.c.cover?'<span class="badge">Cover</span>':''}<span class="n">${k+1}</span></div>`).join('')+`</div>`+(matches.length>visible.length?`<div class="empty" style="margin:18px 0"><p>Showing ${visible.length} of ${matches.length} photos</p><button class="primary" data-act="morephotos">Load next ${Math.min(photoPageSize,matches.length-visible.length)} photos</button></div>`:'');
 }
 const hintBar=t=>`<div class="hintbar"><span>${t}</span><div class="sp"></div><label class="opt"><input type="checkbox" id="optim" ${optim()?'checked':''}> Resize big photos on upload</label></div>`;
 
@@ -792,6 +797,7 @@ function togglePick(k){picked.has(k)?picked.delete(k):picked.add(k);lastPick=k;r
 
 /* ---------- actions ---------- */
 async function act(a,el){
+ if(a==='morephotos'){photoPageSize+=120;render();return}
  if(a==='brandLogoRemove'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.logo='';mark();render();toast('Logo removed. Publish to update client galleries.');return}
 
   const cx=['client','portfolio'].includes(view)?ctx():null,c=view==='client'?CUR():null;
