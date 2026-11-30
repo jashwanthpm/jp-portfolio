@@ -115,6 +115,42 @@
   ],
   "clients": [
     {
+      "name": "DEMO",
+      "slug": "demo-3iwcp",
+      "date": "",
+      "story": "",
+      "cover": "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000",
+      "photos": [
+        "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000"
+      ],
+      "private": true,
+      "onHome": false,
+      "ogOn": true,
+      "showCover": true,
+      "coverSize": "full",
+      "download": "orig",
+      "lay": {
+        "style": "rows",
+        "gap": 6,
+        "cols": 4,
+        "mcols": 2,
+        "round": 0
+      },
+      "sets": [
+        {
+          "id": "s1",
+          "name": "Photos",
+          "photos": [
+            "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000"
+          ]
+        }
+      ],
+      "type": "client",
+      "emailGate": true,
+      "ogs": "",
+      "showFileNames": true
+    },
+    {
       "name": "Divya",
       "slug": "divya",
       "date": "",
@@ -2206,7 +2242,8 @@
     "/images/1791570376509-8v37.jpg": "38% 30%",
     "/images/1791739469410-2em5.jpg": "38% 18%",
     "https://lh3.googleusercontent.com/d/1JJnAa36Ze5CKOrZv_4ktcPRPE0f_9mHo=w2000": "54% 33%",
-    "https://lh3.googleusercontent.com/d/1cWv3ozVpSJk__adiT7_ApWXEYdb_vMMR=w2000": "47% 35%"
+    "https://lh3.googleusercontent.com/d/1cWv3ozVpSJk__adiT7_ApWXEYdb_vMMR=w2000": "47% 35%",
+    "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000": "49% 55%"
   },
   "favicon": "/images/favicon-1791284648615.png",
   "dims": {
@@ -6601,6 +6638,10 @@
     "https://lh3.googleusercontent.com/d/1kHk_dktS0IpgMsbBayQYxX7DvqqVgy3m=w2000": [
       6240,
       4160
+    ],
+    "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000": [
+      1600,
+      2400
     ]
   },
   "hi": {
@@ -7272,7 +7313,8 @@
     "https://lh3.googleusercontent.com/d/1CSYHs5U6-Xbre2u2NefUfLw_KTQdr-9q=w2000": "https://drive.google.com/uc?export=download&id=1CSYHs5U6-Xbre2u2NefUfLw_KTQdr-9q",
     "https://lh3.googleusercontent.com/d/196kpVuo1mF9tJMQEbcfB29GGfP_AiHSC=w2000": "https://drive.google.com/uc?export=download&id=196kpVuo1mF9tJMQEbcfB29GGfP_AiHSC",
     "https://lh3.googleusercontent.com/d/19XEK16ikt4dwTxS84U3CNoPM-DFvG6Xi=w2000": "https://drive.google.com/uc?export=download&id=19XEK16ikt4dwTxS84U3CNoPM-DFvG6Xi",
-    "https://lh3.googleusercontent.com/d/1kHk_dktS0IpgMsbBayQYxX7DvqqVgy3m=w2000": "https://drive.google.com/uc?export=download&id=1kHk_dktS0IpgMsbBayQYxX7DvqqVgy3m"
+    "https://lh3.googleusercontent.com/d/1kHk_dktS0IpgMsbBayQYxX7DvqqVgy3m=w2000": "https://drive.google.com/uc?export=download&id=1kHk_dktS0IpgMsbBayQYxX7DvqqVgy3m",
+    "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000": "https://drive.google.com/uc?export=download&id=1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x"
   },
   "hdr": {
     "style": "classic"
@@ -8329,7 +8371,8 @@
     "https://lh3.googleusercontent.com/d/1CSYHs5U6-Xbre2u2NefUfLw_KTQdr-9q=w2000": "DSC01019.JPG",
     "https://lh3.googleusercontent.com/d/196kpVuo1mF9tJMQEbcfB29GGfP_AiHSC=w2000": "DSC01020.JPG",
     "https://lh3.googleusercontent.com/d/19XEK16ikt4dwTxS84U3CNoPM-DFvG6Xi=w2000": "DSC01021.JPG",
-    "https://lh3.googleusercontent.com/d/1kHk_dktS0IpgMsbBayQYxX7DvqqVgy3m=w2000": "DSC01022.JPG"
+    "https://lh3.googleusercontent.com/d/1kHk_dktS0IpgMsbBayQYxX7DvqqVgy3m=w2000": "DSC01022.JPG",
+    "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000": "JPM05944.jpg"
   },
   "galleryBrand": {
     "logo": "/images/studio-logo-1795875272517.png",
