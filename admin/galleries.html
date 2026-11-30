@@ -1302,6 +1302,6 @@ $('#deploybackground').onclick=()=>{$('#deploypanel').classList.remove('on');dep
 $('#deploycheck').onclick=checkLiveGalleryPages;
 
 $('#token').value=token;$('#save').onclick=publish;
-window.__galleryDriveBridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,folderKey:()=>view==='client'?'client:'+CUR().slug:'portfolio:'+pKey(),galleryName:()=>view==='client'?(CUR().name||CUR().slug):'Website Portfolio',setName:()=>view==='client'?CUR().sets[Math.min(setIdx,CUR().sets.length-1)]?.name:'',driveSrc:driveSrc,driveDl:driveDl};
+window.__galleryDriveBridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,folderKey:()=>view==='client'?'client:'+CUR().slug:'portfolio:'+pKey(),galleryName:()=>view==='client'?((CUR().name||CUR().slug)+' — '+CUR().slug):'Website Portfolio',setName:()=>view==='client'?CUR().sets[Math.min(setIdx,CUR().sets.length-1)]?.name:'',driveSrc:driveSrc,driveDl:driveDl};
 load();
 </script><script src="gallery-drive-upload.js"></script></body></html>
