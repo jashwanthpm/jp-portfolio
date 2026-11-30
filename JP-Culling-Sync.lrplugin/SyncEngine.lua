@@ -218,7 +218,16 @@ local function applyStates(catalog, changes)
       else
         change.photo:setRawMetadata("rating", rating)
       end
-      change.photo:setRawMetadata("pickStatus", change.rejected and -1 or 0)
+      if change.rejected then
+        change.photo:setRawMetadata("pickStatus", -1)
+      else
+        -- Clear only a reject flag created by this sync. Preserve Lightroom
+        -- Pick flags (pickStatus = 1) and any other non-reject state.
+        local pickStatus = change.photo:getRawMetadata("pickStatus")
+        if tonumber(pickStatus) == -1 then
+          change.photo:setRawMetadata("pickStatus", 0)
+        end
+      end
     end
   end)
 end
