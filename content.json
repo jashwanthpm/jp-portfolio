@@ -1258,7 +1258,7 @@
       "type": "client",
       "emailGate": true,
       "shareMessage": "Hey, hi {gallery}!\n\nThe moments are yours, the memories are forever.\n\nYour pictures are ready! Take a little trip back through them. Hope you love every frame.\n\nHave a look here:\n{url}",
-      "showFileNames": true
+      "showFileNames": false
     },
     {
       "name": "Abhay & Sanjivani",
