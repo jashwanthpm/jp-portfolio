@@ -639,7 +639,7 @@ function settingsForm(c){
   const sec=['general','privacy','download'].concat(isCloud?['favorites','email']:[]).includes(sSec)?sSec:'general';
   if(sec==='general')return H('General Settings','Name, event date and links.')+card(`<div class="two">${F('Gallery name','name',c.name||'')}${F('Event date','date',c.date||'')}</div>${F('Short story','story',c.story||'',true)}${F('WhatsApp message','shareMessage',c.shareMessage||defaultGalleryShare,true)}<small>Personalize the message before sharing. Use {gallery} for the gallery name and {url} for its link. The person receiving it can edit the message in WhatsApp before sending.</small>`)
     +(isCloud?card(SW('Show file names','showFileNames',!!c.showFileNames,'Display each photo’s original file name below it in the shared gallery.')):'')
-    +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><a class="btn2" id="waShareBtn" href="https://wa.me/?text=${encodeURIComponent(galleryShareText(c,url))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="mailto:?subject=${encodeURIComponent(c.name||'Gallery')}&body=${encodeURIComponent(url)}">Email</a><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
+    +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><a class="btn2" id="waShareBtn" data-act="sharewa" href="https://wa.me/?text=${encodeURIComponent(galleryShareText(c,url))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="mailto:?subject=${encodeURIComponent(c.name||'Gallery')}&body=${encodeURIComponent(url)}">Email</a><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
     +(isCloud?card(`<div class="field"><label>Logo link</label><input data-f="homeUrl" value="${esc(c.homeUrl||'')}" placeholder="https://jp.sakkhi.co.in"><small>Visitors who click your JP. logo on the client gallery go to this page. Leave empty to use your website home.</small></div>`):'')
     +card(`<div class="swrow"><span><b>Delete this gallery</b><small>Photo files stay in your repository storage.</small></span><button class="ghost danger" data-act="delclient">Delete</button></div>`);
   if(sec==='privacy')return H('Privacy','Control who can open this gallery.')+card(`<div class="swrow"><span><b>PIN protection</b><small>${c.pinHash?'Visitors must enter a PIN to open this gallery.':'Anyone with the link can open this gallery.'}</small></span><span class="pill ${c.pinHash?'g':''}">${c.pinHash?'Protected':'Open'}</span></div><div class="field"><label>${c.pinHash?'Set a new PIN':'Choose a PIN'}</label><div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="4–10 characters"><button class="primary" data-act="setpin">${c.pinHash?'Change':'Set'} PIN</button></div></div>${c.pinHash?'<button class="ghost danger" data-act="rmpin">Remove PIN protection</button>':''}`)
@@ -854,6 +854,7 @@ async function act(a,el){
   else if(a==='dlsel'){[...picked].forEach((k,i)=>setTimeout(()=>dlOne(cx.list[k]),i*700))}
   else if(a==='dlone')dlOne(cx.list[photoIdx]);
   else if(a==='copyshare'){navigator.clipboard.writeText(shareUrl(c)).then(()=>toast('Client link copied'))}
+  else if(a==='sharewa'){let pin=c.pinHash?(localStorage.getItem(pinKey(c))||''):'';if(c.pinHash&&!pin){pin=prompt('Enter the current client PIN to include it in the WhatsApp message:')||'';if(!pin)return;localStorage.setItem(pinKey(c),pin)}const message=galleryShareText(c,shareUrl(c),pin);window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener');}
   else if(a==='pickcover')pickCover();
   else if(a==='laystyle'){c.lay=c.lay||{};c.lay.style=el.dataset.v;mark();render()}
   else if(a==='copylink')navigator.clipboard.writeText(location.origin+'/g/'+c.slug+'/').then(()=>toast('Gallery link copied'));
@@ -871,12 +872,13 @@ async function act(a,el){
   }
   else if(a==='setpin'){
     const v=$('#pin').value.trim();if(v.length<4||v.length>10){toast('PIN must be 4–10 characters');return}
+    localStorage.setItem(pinKey(c),v);
     const salt=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join('');
     const dg=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+v));
     c.pinSalt=salt;c.pinHash=Array.from(new Uint8Array(dg)).map(x=>x.toString(16).padStart(2,'0')).join('');
     mark();toast('PIN set. Publish to apply.');render();
   }
-  else if(a==='rmpin'){if(confirm('Remove PIN protection from this gallery?')){delete c.pinHash;delete c.pinSalt;mark();render()}}
+  else if(a==='rmpin'){if(confirm('Remove PIN protection from this gallery?')){delete c.pinHash;delete c.pinSalt;localStorage.removeItem(pinKey(c));mark();render()}}
   else if(a==='delclient'){if(confirm('Delete the gallery “'+(c.name||'Untitled')+'”? This takes effect when you publish.')){D.clients.splice(cur,1);mark();go('clients')}}
 }
 const V=$('#view');
@@ -1027,8 +1029,9 @@ function dlOne(p){
  const id=isDrive(p)?(p.match(/\/d\/([\w-]+)/)||[])[1]:null,u=(D.hi||{})[p]||(id?driveDl(id):imgUrl(p)),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
 }
 const shareUrl=c=>location.origin+'/g/'+c.slug+'/';
-const defaultGalleryShare='Hi! Sharing the gallery "{gallery}" with you ✨\n\nHave a look at the pictures here:\n{url}\n\nHope you love them!';
-const galleryShareText=(c,url)=>String(c.shareMessage||defaultGalleryShare).replaceAll('{gallery}',c.name||'your gallery').replaceAll('{url}',url);
+const defaultGalleryShare='Hi! Sharing the gallery "{gallery}" with you ✨\n\nHave a look at the pictures here:\n{url}\n\nClient PIN: {pin}\n\nHope you love them!';
+const pinKey=c=>'jp_gallery_pin_'+(c.slug||c.id||'gallery');
+const galleryShareText=(c,url,pin=localStorage.getItem(pinKey(c))||'')=>{const template=String(c.shareMessage||defaultGalleryShare);let message=template.replaceAll('{gallery}',c.name||'your gallery').replaceAll('{url}',url).replaceAll('{pin}',pin||'{pin}');if(c.pinHash&&!template.includes('{pin}'))message+='\\n\\nClient PIN: '+(pin||'{pin}');if(!c.pinHash)message=message.replace(/^[^\\n]*\\{pin\\}[^\\n]*(?:\\n|$)/gm,'').replaceAll('{pin}','');return message.trim()};
 function setsBar(c){return `<div class="sets">${c.sets.map((x,i)=>`<button data-act="set" data-i="${i}" class="${i===setIdx?'on':''}">${esc(x.name)} <i>${x.photos.length}</i></button>`).join('')}<button class="ghost" data-act="addset">＋ Add set</button><div class="sp"></div><button class="ghost" data-act="renset">Rename</button><button class="ghost danger" data-act="delset">Delete set</button></div>`}
 function cloudPanel(c){
   const L=c.lay=c.lay||{};
