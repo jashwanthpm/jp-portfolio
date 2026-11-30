@@ -44,7 +44,7 @@ Deno.serve(async req=>{
     return J({connected:true,name:s.name,catalog_name:s.catalog_name,last_seen_at:seen});
    }
    if(action==="pull"){
-    const {data,error}=await db.from("jp_culling_shared_photos").select("id,photo_key,file_name,sort_order,rating,rejected,updated_at,source_path,local_identifier,lightroom_edit_time").eq("session_id",s.id).not("photo_key","is",null).order("sort_order").limit(10000);
+    const {data,error}=await db.from("jp_culling_shared_photos").select("id,photo_key,file_name,file_size,sort_order,rating,rejected,updated_at,source_path,local_identifier,lightroom_edit_time").eq("session_id",s.id).not("photo_key","is",null).order("sort_order").limit(10000);
     if(error)return J({error:error.message},500);
     return J({items:data||[],server_time:new Date().toISOString()});
    }
