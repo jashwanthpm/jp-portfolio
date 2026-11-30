@@ -427,7 +427,8 @@
       ],
       "type": "client",
       "emailGate": true,
-      "ogs": ""
+      "ogs": "",
+      "shareMessage": "Heyyy! The {gallery} gallery is here!\nHope you love it!\n\nHave a look at the pictures:\n{url}\n\nClient PIN: {pin}\n"
     },
     {
       "name": "Divya",
