@@ -197,12 +197,10 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 
 .login{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:50}
 .login[hidden]{display:none}
-.loginbox{position:relative;z-index:1;pointer-events:auto;width:min(400px,92vw);background:var(--p);border:1px solid var(--line);border-radius:15px;padding:24px}
+.loginbox{width:min(400px,92vw);background:var(--p);border:1px solid var(--line);border-radius:15px;padding:24px}
 .loginbox h1{font:500 32px var(--serif);margin:0 0 6px}
 .loginbox p{color:var(--muted);font-size:13px}
 .loginbox input{margin:10px 0}
-#login,#login *{pointer-events:auto}
-#connect{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation}
 
 @media(max-width:900px){
   .cwrap{grid-template-columns:1fr}
@@ -396,7 +394,7 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
     <button class="rb" data-go="storage"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Storage</button>
     <div class="sp"></div><button class="rb" data-go="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
   </nav>
-  <div id="view"><div class="empty" style="margin:28px"><h2>Opening Gallery Manager</h2><p>Loading your galleries from Studio…</p></div></div>
+  <div id="view"></div>
 </div>
 
 <section class="deploypanel" id="deploypanel" aria-live="polite"><div class="deployhead"><h2>Site deployment</h2><button id="deployclose" aria-label="Close">✕</button></div><div class="deploystate"><b id="deploytitle">Checking live site…</b><span class="muted" id="deploydesc">Gallery updates publish to GitHub first, then GitHub Pages deploys in the background.</span></div><div class="deploylist" id="deploylist"></div><div class="deployactions"><button id="deploycheck">Check now</button><button id="deploybackground" class="ghost">Continue in background</button></div></section>
@@ -407,7 +405,7 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 <div class="dropov" id="dropov">Drop photos to upload</div>
 <div class="toast" id="toast" role="status"></div>
 
-<div class="login" id="login" hidden><form class="loginbox" id="connectform"><h1>Gallery manager</h1><p>Use the same GitHub token as Studio. It stays in this browser, under the same key as the Studio editor.</p><input id="token" type="password" placeholder="GitHub token" autocomplete="off" aria-label="GitHub token"><button class="primary" id="connect" type="submit" style="width:100%">Connect / Continue</button><p id="err" role="status" aria-live="polite" style="color:var(--red)"></p></form></div>
+<div class="login" id="login"><div class="loginbox"><h1>Gallery manager</h1><p>Use the same GitHub token as Studio. It stays in this browser, under the same key as the Studio editor.</p><input id="token" type="password" placeholder="GitHub token" autocomplete="off"><button class="primary" id="connect" style="width:100%">Connect</button><p id="err" style="color:var(--red)"></p></div></div>
 <input type="file" id="files" accept="image/*" multiple hidden>
 
 <script>
@@ -415,40 +413,22 @@ const REPO='jashwanthpm/jp-portfolio',BR='main',API='https://api.github.com/repo
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hdr=()=>({Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'});
-// Safari privacy settings can make localStorage throw. Keep the manager usable for this session.
-const lsGet=(k,d='')=>{try{return localStorage.getItem(k)??d}catch{return d}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-const lsRemove=k=>{try{localStorage.removeItem(k)}catch{}};
 const imgUrl=p=>p?(/^https?:\/\//.test(p)?p:p.startsWith('/')?p:'/'+p):'';
 const norm=p=>{p=String(p||'').replace(/^\/+/,'');try{return decodeURIComponent(p)}catch(e){return p}};
 const fmt=b=>b>=1024**3?(b/1024**3).toFixed(2)+' GB':b>=1024**2?(b/1024**2).toFixed(1)+' MB':Math.round(b/1024)+' KB';
 function setf(o,k,v){const ks=k.split('.');const last=ks.pop();ks.forEach(x=>o=o[x]=o[x]||{});o[last]=v}
 
-let token=lsGet('jp_tok')||'',D=null,sha='',dirty=false;
-// Share one connection attempt between automatic startup and the Connect button.
-// Previously both could call load() at once: the slower failed startup request
-// could re-show the login overlay after a successful manual connection.
-let connectPromise=null;
-const connectManager=()=>{if(connectPromise)return connectPromise;connectPromise=load().finally(()=>{connectPromise=null});return connectPromise};
-// Bind the login action before dashboard initialization.
-$('#connectform').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const btn=$('#connect'),err=$('#err');
-  token=$('#token').value.trim();
-  if(!token){err.textContent='Enter your GitHub token to continue.';$('#token').focus();return}
-  lsSet('jp_tok',token);btn.disabled=true;btn.textContent='Connecting…';err.textContent='';
-  try{await connectManager()}finally{btn.disabled=false;btn.textContent='Connect / Continue'}
-});
-let view='clients',cur=-1,q='',filter='all',fit=lsGet('gm_fit')==='square'?'square':'full';
+let token=localStorage.getItem('jp_tok')||'',D=null,sha='',dirty=false;
+let view='clients',cur=-1,q='',filter='all',fit=localStorage.getItem('gm_fit')==='square'?'square':'full';
 let picked=new Set(),photoIdx=-1,dragFrom=-1,panelOpen=false;
-let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='cover',sSec='general',aSec='download',dlTab='gallery',favRows=[],favOpen=-1,pendingTab='',feed=null,seenAt=+lsGet('gm_seen')||0,clearedAt=+lsGet('gm_cleared')||0;
-let gTab='photos',actData=null,actFor='',actErr='',favGroups=[],photoPageSize=120;
+let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='cover',sSec='general',aSec='download',dlTab='gallery',favRows=[],favOpen=-1,pendingTab='',feed=null,seenAt=+localStorage.getItem('gm_seen')||0,clearedAt=+localStorage.getItem('gm_cleared')||0;
+let gTab='photos',actData=null,actFor='',actErr='',favGroups=[];
 const TABSEC={design:['cover','layout'],settings:['details','access']};
 let isCloud=false,setIdx=0;const CUR=()=>D.clients[cur];
 let tree=null,sizeMap={},repoKB=null,storLoading=false,storErr='';
-let ratio={};try{ratio=JSON.parse(lsGet('gm_ratio')||'{}')}catch(e){}
+let ratio={};try{ratio=JSON.parse(localStorage.getItem('gm_ratio')||'{}')}catch(e){}
 const ROWH=[100,140,190,250,330],COLW=[150,190,240,300,380];
-let size=Math.min(5,Math.max(1,+lsGet('gm_size')||3));
+let size=Math.min(5,Math.max(1,+localStorage.getItem('gm_size')||3));
 const DRIVE_W=2000;
 const isDrive=p=>/googleusercontent\.com\/d\//.test(p||'');
 const tsrc=(p,w=520)=>{const u=imgUrl(p);return isDrive(u)?u.replace(/=w\d+$/,'=w'+w):u};
@@ -460,7 +440,7 @@ const ratioOf=p=>{const d=D.dims?.[p];return d&&d[0]&&d[1]?d[0]/d[1]:(ratio[p]||
 const toast=s=>{const t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200)};
 function mark(){D.clients.forEach(c=>{if(c.sets)c.photos=c.sets.flatMap(x=>x.photos)});dirty=true;$('#save').disabled=false;$('#status').textContent='Changes not published';$('#dot').classList.add('dirty')}
 const focusOf=p=>(D.focus||{})[p]||'50% 50%';
-const optim=()=>lsGet('gm_opt')!=='0';
+const optim=()=>localStorage.getItem('gm_opt')!=='0';
 function repoText(){$('#repo').textContent=repoKB?'Repo ~'+Math.round(repoKB/1024)+' MB / 1 GB':''}
 
 /* ---------- portfolio data: auto-detects the list of pictures in content.json ---------- */
@@ -469,7 +449,7 @@ const IMGRE=/\.(jpe?g|png|webp|gif|avif)/i;
 const KEYS=['src','image','img','url','photo','path'];
 const srcOf=it=>typeof it==='string'?it:(it&&KEYS.map(k=>it[k]).find(Boolean))||'';
 const arrays=()=>Object.keys(D).filter(k=>k!=='clients'&&Array.isArray(D[k])&&D[k].some(x=>IMGRE.test(srcOf(x))));
-function pKey(){const k=lsGet('gm_pkey'),a=arrays();if(k&&Array.isArray(D[k]))return k;return a.find(x=>CAND.includes(x))||a[0]||'portfolio'}
+function pKey(){const k=localStorage.getItem('gm_pkey'),a=arrays();if(k&&Array.isArray(D[k]))return k;return a.find(x=>CAND.includes(x))||a[0]||'portfolio'}
 function pArr(){const k=pKey();if(!Array.isArray(D[k]))D[k]=[];return D[k]}
 function ctx(){
   if(view==='client'){const c=CUR(),a=c.sets[Math.min(setIdx,c.sets.length-1)].photos;return{kind:'client',c,arr:a,list:a}}
@@ -478,7 +458,6 @@ function ctx(){
 
 /* ---------- routing ---------- */
 function route(){
-  photoPageSize=120;
   const h=location.hash.slice(1)||'clients';
   setIdx=0;isCloud=false;gTab='photos';gq='';closePop();
   if(h.startsWith('client/')){const slug=decodeURIComponent(h.slice(7));cur=D.clients.findIndex(c=>c.slug===slug);view=cur<0?'clients':'client';isCloud=cur>=0&&D.clients[cur].type==='client'}
@@ -524,14 +503,10 @@ function viewClients(cl=false){
 const fitSeg=()=>`<label class="size">Size<input type="range" id="size" min="1" max="5" value="${size}" aria-label="Thumbnail size"></label><div class="seg" role="group" aria-label="Thumbnail view"><button data-act="fit" data-v="square" class="${fit==='square'?'on':''}">Square</button><button data-act="fit" data-v="full" class="${fit==='full'?'on':''}">Full photo</button></div>`;
 function gridHTML(cx){
   if(!cx.list.length)return `<div class="empty"><h2>No photos yet</h2><p>Drag photos anywhere on this page, upload them, or import a Google Drive folder.</p><button class="primary" data-act="upload">Upload photos</button> <button data-act="drive">Add from Google Drive</button></div>`;
-  // Render photos in batches. Some galleries contain hundreds of originals;
-  // creating every thumbnail at once can freeze the browser during startup.
-  const matches=cx.list.map((p,k)=>({p,k})).filter(({p})=>!gq||fname(p).toLowerCase().includes(gq));
-  const visible=matches.slice(0,photoPageSize);
-  return `<div class="grid cell" style="--col:${COLW[size-1]}px">`+visible.map(({p,k})=>`<div class="th ${picked.has(k)?'sel':''}" draggable="true" data-k="${k}">
-    <img loading="lazy" decoding="async" src="${esc(tsrc(p,520))}" ${cx.kind==='client'?`style="object-position:${focusOf(p)}"`:''} draggable="false" alt="Photo ${k+1}">
+  return `<div class="grid cell" style="--col:${COLW[size-1]}px">`+cx.list.map((p,k)=>`<div class="th ${picked.has(k)?'sel':''}" draggable="true" data-k="${k}" ${gq&&!fname(p).toLowerCase().includes(gq)?'hidden':''}>
+    <img loading="lazy" src="${esc(tsrc(p,520))}" ${cx.kind==='client'?`style="object-position:${focusOf(p)}"`:''} draggable="false" alt="Photo ${k+1}">
     <button class="chk" data-act="pick" data-k="${k}" aria-label="Select photo ${k+1}"></button>
-    ${cx.kind==='client'&&p===cx.c.cover?'<span class="badge">Cover</span>':''}<span class="n">${k+1}</span></div>`).join('')+`</div>`+(matches.length>visible.length?`<div class="empty" style="margin:18px 0"><p>Showing ${visible.length} of ${matches.length} photos</p><button class="primary" data-act="morephotos">Load next ${Math.min(photoPageSize,matches.length-visible.length)} photos</button></div>`:'');
+    ${cx.kind==='client'&&p===cx.c.cover?'<span class="badge">Cover</span>':''}<span class="n">${k+1}</span></div>`).join('')+'</div>';
 }
 const hintBar=t=>`<div class="hintbar"><span>${t}</span><div class="sp"></div><label class="opt"><input type="checkbox" id="optim" ${optim()?'checked':''}> Resize big photos on upload</label></div>`;
 
@@ -676,7 +651,7 @@ function bellBadge(){const n=feedItems().filter(i=>new Date(i.t).getTime()>seenA
 async function loadFeed(){try{const r=await fetch(FN+'?feed=1',{headers:{'x-gh-token':token}});if(r.ok){feed=await r.json();bellBadge()}}catch(e){}}
 const ago=t=>{const m=Math.max(1,Math.round((Date.now()-new Date(t))/60000));return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'};
 const NI={dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',fav:'<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1l1.7 1.7L12 21.5l7.1-7.1 1.7-1.7a5 5 0 0 0 0-7.1z"/>',reg:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'};
-document.addEventListener('click',e=>{const b=e.target.closest('#bell');if(!b)return;const it=feedItems(),unseen=seenAt;seenAt=Date.now();lsSet('gm_seen',seenAt);bellBadge();
+document.addEventListener('click',e=>{const b=e.target.closest('#bell');if(!b)return;const it=feedItems(),unseen=seenAt;seenAt=Date.now();localStorage.setItem('gm_seen',seenAt);bellBadge();
   openPop(b,`<div class="feed"><div class="feedh"><b>Notifications</b><span>${it.length?'<button class="lnk" data-act="feedclear">Clear all</button>':''}</span></div><div class="feedl">${it.length?it.map(i=>`<button class="fitem ${new Date(i.t).getTime()>unseen?'new':''}" data-act="feedgo" data-s="${esc(i.s)}"><span class="fic ${i.k}"><svg viewBox="0 0 24 24">${NI[i.k]}</svg></span><span class="ftx"><b>${esc(i.w)}</b> ${esc(i.x)} <em>${esc(i.g)}</em></span><time>${ago(i.t)}</time></button>`).join(''):'<div class="fempty"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b>You are all caught up</b><small>Downloads, favorites and registrations from your client galleries appear here.</small></div>'}</div></div>`,'bell',380)});
 function closePop(){if(popEl){popEl.remove();popEl=null}}
 function openPop(btn,html,key,w=230){
@@ -699,8 +674,8 @@ document.addEventListener('click',e=>{
   if(popEl&&!popEl.contains(e.target)&&!e.target.closest('[data-act="pop"],[data-act="setmenu"],#bell'))closePop();
   const pa=e.target.closest('.pop [data-act]');if(pa){act(pa.dataset.act,pa);if(!pa.dataset.keep)closePop()}
 },true);
-document.addEventListener('input',e=>{if(e.target.id==='size'&&e.target.closest('.pop')){size=+e.target.value;lsSet('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px')}});
-document.addEventListener('change',e=>{if(e.target.id==='optim')lsSet('gm_opt',e.target.checked?'1':'0')});
+document.addEventListener('input',e=>{if(e.target.id==='size'&&e.target.closest('.pop')){size=+e.target.value;localStorage.setItem('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px')}});
+document.addEventListener('change',e=>{if(e.target.id==='optim')localStorage.setItem('gm_opt',e.target.checked?'1':'0')});
 const GI={"photos": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21\"/>", "design": "<circle cx=\"13.5\" cy=\"6.5\" r=\"1.5\"/><circle cx=\"17.5\" cy=\"10.5\" r=\"1.5\"/><circle cx=\"8.5\" cy=\"7.5\" r=\"1.5\"/><circle cx=\"6.5\" cy=\"12.5\" r=\"1.5\"/><path d=\"M12 2a10 10 0 1 0 0 20 2 2 0 0 0 1.4-3.4 2 2 0 0 1 1.4-3.4H17a5 5 0 0 0 5-5C22 6 17.5 2 12 2z\"/>", "settings": "<path d=\"M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"8\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>", "activity": "<path d=\"M3 12h4l3-8 4 16 3-8h4\"/>"};
 const FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/gallery';
 async function loadActivity(){const c=CUR();actFor=c.slug;actData=null;actErr='';render(true);
@@ -797,7 +772,6 @@ function togglePick(k){picked.has(k)?picked.delete(k):picked.add(k);lastPick=k;r
 
 /* ---------- actions ---------- */
 async function act(a,el){
- if(a==='morephotos'){photoPageSize+=120;render();return}
  if(a==='brandLogoRemove'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.logo='';mark();render();toast('Logo removed. Publish to update client galleries.');return}
 
   const cx=['client','portfolio'].includes(view)?ctx():null,c=view==='client'?CUR():null;
@@ -814,8 +788,8 @@ async function act(a,el){
   else if(a==='fixshapes'){toast('Checking photo shapes…');const L=[...new Set(c?c.photos:cx.list)].filter(isDrive);let n=0;D.dims=D.dims||{};
     for(let i=0;i<L.length;i+=6){await Promise.all(L.slice(i,i+6).map(async p=>{const wh=await measure(tsrc(p,320));if(!wh)return;const r=wh[0]/wh[1],o=D.dims[p];if(!o||Math.abs(o[0]/o[1]-r)/r>.03){D.dims[p]=[Math.round(r*1000),1000];n++}}))}
     if(n){mark();render()}toast(n?n+' photo shapes fixed. Publish to apply.':'All photo shapes already look right.')}
-  else if(a==='feedclear'){clearedAt=Date.now();lsSet('gm_cleared',clearedAt);seenAt=clearedAt;lsSet('gm_seen',seenAt);bellBadge();toast('Notifications cleared')}
-  else if(a==='feedread'){seenAt=Date.now();lsSet('gm_seen',seenAt);bellBadge()}
+  else if(a==='feedclear'){clearedAt=Date.now();localStorage.setItem('gm_cleared',clearedAt);seenAt=clearedAt;localStorage.setItem('gm_seen',seenAt);bellBadge();toast('Notifications cleared')}
+  else if(a==='feedread'){seenAt=Date.now();localStorage.setItem('gm_seen',seenAt);bellBadge()}
   else if(a==='dltab'){dlTab=el.dataset.v;render()}
   else if(a==='dlexport'){const ev=(actData?.events||[]).filter(e=>dlTab==='gallery'?e.kind==='zip':e.kind==='download');csv([['Email','Photo set / file','Resolution','Photos','Date downloaded']].concat(ev.map(e=>[e.email,dlTab==='gallery'?(e.set_name||e.file):fname(e.file),e.resolution||'original',e.n,e.created_at])),'download-activity.csv')}
   else if(a==='emexport'){csv([['Name','Email','Phone','Registered']].concat((actData?.emails||[]).map(e=>[e.visitor_name||'',e.email,e.phone||'',e.created_at])),'email-registration.csv')}
@@ -853,7 +827,7 @@ async function act(a,el){
   else if(a==='laystyle'){c.lay=c.lay||{};c.lay.style=el.dataset.v;mark();render()}
   else if(a==='copylink')navigator.clipboard.writeText(location.origin+'/g/'+c.slug+'/').then(()=>toast('Gallery link copied'));
   else if(a==='filter'){filter=el.dataset.v;render()}
-  else if(a==='fit'){fit=el.dataset.v;lsSet('gm_fit',fit);render()}
+  else if(a==='fit'){fit=el.dataset.v;localStorage.setItem('gm_fit',fit);render()}
   else if(a==='pick')togglePick(+el.dataset.k);
   else if(a==='clearpick'){picked.clear();render()}
   else if(a==='selectall'){cx.list.forEach((_,i)=>picked.add(i));render()}
@@ -881,9 +855,9 @@ V.addEventListener('click',e=>{
 });
 V.addEventListener('input',e=>{
   const t=e.target,f=t.dataset.f;
-  if(t.id==='size'){size=+t.value;lsSet('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px');layout();return}
-  if(t.id==='gq'){const pos=t.selectionStart;gq=t.value.toLowerCase();photoPageSize=120;render();const input=$('#gq');if(input){input.focus();input.setSelectionRange(pos,pos)}return}
-  if(t.id==='skey'){lsSet('gm_gkey',t.value.trim());D.cloudSettings=D.cloudSettings||{};D.cloudSettings.driveKey=t.value.trim();mark();return}
+  if(t.id==='size'){size=+t.value;localStorage.setItem('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px');layout();return}
+  if(t.id==='gq'){gq=t.value.toLowerCase();const L=ctx().list;$$('.th').forEach(th=>{th.hidden=!!gq&&!fname(L[+th.dataset.k]).toLowerCase().includes(gq)});return}
+  if(t.id==='skey'){localStorage.setItem('gm_gkey',t.value.trim());D.cloudSettings=D.cloudSettings||{};D.cloudSettings.driveKey=t.value.trim();mark();return}
   if(t.id==='brandName'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.companyName=t.value;mark();return}if(t.id==='brandLink'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.link=t.value.trim();mark();return}
   if(t.id==='q'){q=t.value;$('#cards').innerHTML=cardsHTML();return}
   if(view!=='client'||cur<0)return;const c=CUR();
@@ -910,8 +884,8 @@ V.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='brandLogoFile'){if(t.files&&t.files[0])uploadBrandLogo(t.files[0]);return}
   if(t.id==='dlsw'){const c=CUR();if(t.checked)c.download=c.dlq||(isCloud?'orig':'std');else{c.dlq=c.download;c.download='off'}mark();render();return}
-  if(t.id==='optim')lsSet('gm_opt',t.checked?'1':'0');
-  else if(t.id==='pkey'){lsSet('gm_pkey',t.value);render()}
+  if(t.id==='optim')localStorage.setItem('gm_opt',t.checked?'1':'0');
+  else if(t.id==='pkey'){localStorage.setItem('gm_pkey',t.value);render()}
   else if(t.dataset.c&&view==='client'){const c=CUR();if(['askName','askEmail','askPhone'].includes(t.dataset.c)){c.askName=c.askName??!!c.emailGate;c.askEmail=c.askEmail??!!c.emailGate;c.askPhone=!!c.askPhone}c[t.dataset.c]=t.checked;if(['askName','askEmail','askPhone'].includes(t.dataset.c))c.emailGate=!!(c.askName||c.askEmail||c.askPhone);mark();render()}
 });
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
@@ -945,7 +919,7 @@ let rsave;
 addEventListener('load',e=>{
   const im=e.target;if(!(im instanceof HTMLImageElement))return;const th=im.closest?.('.th');if(!th||!im.naturalWidth||!['client','portfolio'].includes(view))return;
   const p=ctx().list[+th.dataset.k];if(!p||D.dims?.[p])return;const r=+(im.naturalWidth/im.naturalHeight).toFixed(3);
-  if(Math.abs((ratio[p]||0)-r)>.001){ratio[p]=r;clearTimeout(rsave);rsave=setTimeout(()=>{lsSet('gm_ratio',JSON.stringify(ratio));layout()},300)}
+  if(Math.abs((ratio[p]||0)-r)>.001){ratio[p]=r;clearTimeout(rsave);rsave=setTimeout(()=>{localStorage.setItem('gm_ratio',JSON.stringify(ratio));layout()},300)}
 },true);
 
 /* drag to reorder */
@@ -1038,7 +1012,7 @@ function cloudPanel(c){
 function viewSettings(){
   return `<div class="page" style="max-width:720px"><div class="pagehead"><div><h1 class="big">Settings</h1><p class="muted">Connections used by the gallery manager and client galleries.</p></div></div>
   <div class="panel"><h2>Client gallery branding</h2><p class="muted" style="margin:0 0 14px">Set the logo, studio name and the Instagram link clients open when they tap your branding.</p><div class="field"><label>Company name</label><input id="brandName" value="${esc((D.galleryBrand||{}).companyName||'')}" placeholder="Offbeat by JP"></div><div class="field"><label>Instagram or website link</label><input id="brandLink" type="url" value="${esc((D.galleryBrand||{}).link||'')}" placeholder="https://www.instagram.com/yourstudio/"><small>When provided, the logo and company name become clickable.</small></div><div class="field"><label>Company logo</label><input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><img id="brandLogoPreview" src="${esc((D.galleryBrand||{}).logo||'')}" alt="Current company logo" style="display:${(D.galleryBrand||{}).logo?'block':'none'};max-width:100px;max-height:56px;object-fit:contain;margin-top:12px;background:#28231e;border-radius:8px;padding:8px"><button class="ghost danger" data-act="brandLogoRemove" style="display:${(D.galleryBrand||{}).logo?'inline-flex':'none'};margin-top:8px">Remove logo</button><small>Transparent PNG or SVG works best.</small></div></div>
-  <div class="panel"><h2>Google Drive</h2><div class="field"><label>Google API key</label><input id="skey" value="${esc(lsGet('gm_gkey')||'')}" placeholder="Paste your API key"><small>Used to import Drive folders, and so clients can download ZIPs of original photos. Enable the Google Drive API in Google Cloud Console, create an API key and limit it to your site address. Publish after changing it.</small></div></div>
+  <div class="panel"><h2>Google Drive</h2><div class="field"><label>Google API key</label><input id="skey" value="${esc(localStorage.getItem('gm_gkey')||'')}" placeholder="Paste your API key"><small>Used to import Drive folders, and so clients can download ZIPs of original photos. Enable the Google Drive API in Google Cloud Console, create an API key and limit it to your site address. Publish after changing it.</small></div></div>
   <div class="panel"><h2>Client emails</h2><p class="muted" style="margin:0">Emails collected before downloads are saved in your Supabase project “jp-portfolio”, in the table <b>gallery_emails</b>. Open it from the Supabase dashboard under Table Editor.</p></div></div>`;
 }
 function newClient(){
@@ -1085,7 +1059,7 @@ function driveDialog(){
   $('#dgo').onclick=()=>{const lines=$('#dl').value.split(/\s+/).filter(Boolean);if(!lines.length){toast('Paste a Drive folder link');return}close();addFromDrive(lines,view==='client'&&!!$('#dsub')?.checked)};
 }
 async function addFromDrive(lines,subs){
-  const key=lsGet('gm_gkey')||'',c=view==='client'?CUR():null,cx=ctx(),P=$('#prog');
+  const key=localStorage.getItem('gm_gkey')||'',c=view==='client'?CUR():null,cx=ctx(),P=$('#prog');
   if(lines.some(l=>folderId(l))&&!key){toast('Add your Google API key in Settings first');go('settings');return}
   P.classList.add('on');$('#progtitle').textContent='Reading Google Drive…';$('#progsub').textContent='';$('#progbar').style.width='5%';
   try{
@@ -1180,64 +1154,19 @@ addEventListener('drop',e=>{if(hasFiles(e)){e.preventDefault();dc=0;$('#dropov')
 
 /* ---------- load / publish ---------- */
 async function load(){
-  const login=$('#login'),err=$('#err'),status=$('#status');
-  if(token){login.hidden=true;$('#token').value=token;if(status)status.textContent='Opening your galleries…'}
-  else{login.hidden=false;if(status)status.textContent='Not connected'}
-  if(err)err.textContent='';
-  const timedJSON=async(url,options={},ms=10000)=>{
-    const controller=new AbortController();let timer;
-    const request=fetch(url,{...options,signal:controller.signal}).then(async r=>({r,j:await r.json()}));
-    const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Request timed out'))},ms)});
-    try{return await Promise.race([request,timeout])}finally{clearTimeout(timer)}
-  };
   try{
-    let j=null,apiOK=false,apiMessage='';
-    try{
-      const result=await timedJSON(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{
-        headers:hdr(),cache:'no-store'
-      },10000);
-      if(result.r.status===401)throw Error('GitHub rejected the saved token (401). Click Connect and enter a valid token with repository Contents read/write access.');
-      if(result.r.ok){j=result.j;apiOK=true;sha=j.sha}
-      else apiMessage='GitHub API returned '+result.r.status;
-    }catch(e){
-      if((e.message||'').includes('401'))throw e;
-      apiMessage=e.message||'GitHub API connection unavailable';
-    }
-    let rawData=null;
-    if(apiOK){
-      rawData=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\\n/g,'')))));
-    }else{
-      // GitHub's API can stall or rate-limit in some Brave/network setups.
-      // The public raw file lets the manager open instead of remaining blank.
-      const rawURL='https://raw.githubusercontent.com/'+REPO+'/'+BR+'/content.json?galleryload='+Date.now();
-      const result=await timedJSON(rawURL,{cache:'no-store'},10000);
-      if(!result.r.ok)throw Error('Could not load gallery data from GitHub ('+result.r.status+'). '+apiMessage);
-      rawData=result.j;
-      sha='';
-    }
-    D=rawData;
-    D.clients=D.clients||[];
-    D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});
-    D.clients.forEach(c=>{
-      c.sets=c.sets&&c.sets.length?c.sets:[{id:'s1',name:c.type==='client'?'Photos':'All photos',photos:c.photos||[]}];
-      c.photos=c.sets.flatMap(x=>x.photos||[]);
-    });
-    D.cloudSettings=D.cloudSettings||{};
-    deployExpectedClients=JSON.stringify(D.clients);
-    if(login)login.hidden=true;
-    if(status)status.textContent=apiOK?'Connected to GitHub':'Gallery opened · GitHub API is slow';
-    fetch(API,{headers:hdr(),cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){repoKB=j.size;repoText()}}).catch(()=>{});
-    try{route()}catch(e){console.error('Gallery dashboard render failed:',e);if(status)status.textContent='Gallery data loaded, but the dashboard could not render';toast('Gallery dashboard error: '+(e.message||e))}
-    try{loadFeed();if(!window.__feedT)window.__feedT=setInterval(loadFeed,60000)}catch(e){console.warn('Gallery notifications unavailable:',e)}
-  }catch(e){
-    if(login)login.hidden=false;
-    const message=e.name==='AbortError'||e.message==='Request timed out'
-      ?'GitHub is taking too long. Check your connection and click Connect to retry.'
-      :(e.message||'Could not connect to GitHub.');
-    if(err)err.textContent=message;
-    if(status)status.textContent='Gallery connection needs attention';
-    $('#view').innerHTML='<div class="empty" style="margin:28px"><h2>Gallery manager could not open</h2><p>'+esc(message)+'</p><p>Reconnect using your Studio token, or reload when GitHub is responding.</p></div>';
-  }
+    const r=await fetch(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{headers:hdr()});
+    if(!r.ok)throw Error('Could not read content.json ('+r.status+'). Check token permissions.');
+    const j=await r.json();sha=j.sha;
+    D=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
+    D.clients=D.clients||[];D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});D.clients.forEach(c=>{c.sets=c.sets&&c.sets.length?c.sets:[{id:'s1',name:c.type==='client'?'Photos':'All photos',photos:c.photos||[]}];c.photos=c.sets.flatMap(x=>x.photos)});D.cloudSettings=D.cloudSettings||{};deployExpectedClients=JSON.stringify(D.clients);
+    $('#login').hidden=true;$('#status').textContent='All changes saved';
+    fetch(API,{headers:hdr()}).then(r=>r.ok?r.json():null).then(j=>{if(j){repoKB=j.size;repoText()}}).catch(()=>{});
+    route();loadFeed();if(!window.__feedT)window.__feedT=setInterval(loadFeed,60000);
+    // Background self-heal: if a client has a slug but its public page is missing
+    // or stale, regenerate it without requiring a manual publish.
+    setTimeout(()=>syncPublicGalleryPages(D,{repairOnly:true}).then(()=>{if(!dirty)$('#status').textContent='Gallery pages checked'}).catch(e=>{if(!dirty)$('#status').textContent='Gallery link repair pending';console.warn('Gallery auto-repair:',e)}),0);
+  }catch(e){$('#login').hidden=false;$('#err').textContent=e.message}
 }
 async function syncPublicGalleryPages(data,options={}){
   const repairOnly=!!options.repairOnly;
@@ -1334,7 +1263,7 @@ addEventListener('keydown',e=>{
     if(e.key==='ArrowRight'&&photoIdx<n-1){photoIdx++;renderModal()}
   }
 });
-// Connect listener is installed near the token declaration, before dashboard startup.
+$('#connect').onclick=()=>{token=$('#token').value.trim();localStorage.setItem('jp_tok',token);load()};
 
 /* ---------- live deployment status ---------- */
 let deployTimer=null,deployBusy=false,deployShown=false,deployExpectedClients=null;
@@ -1373,6 +1302,5 @@ $('#deploybackground').onclick=()=>{$('#deploypanel').classList.remove('on');dep
 $('#deploycheck').onclick=checkLiveGalleryPages;
 
 $('#token').value=token;$('#save').onclick=publish;
-window.__galleryDriveBridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,folderKey:()=>view==='client'?'client:'+CUR().slug:'portfolio:'+pKey(),galleryName:()=>view==='client'?((CUR().name||CUR().slug)+' — '+CUR().slug):'Website Portfolio',setName:()=>view==='client'?CUR().sets[Math.min(setIdx,CUR().sets.length-1)]?.name:'',driveSrc:driveSrc,driveDl:driveDl};
-if(token)connectManager();else{$('#login').hidden=false;$('#status').textContent='Not connected'}
-</script><script src="gallery-drive-upload.js"></script></body></html>
+load();
+</script></body></html>
