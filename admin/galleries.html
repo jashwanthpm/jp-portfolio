@@ -491,7 +491,7 @@ function route(){
   picked.clear();photoIdx=-1;panelOpen=false;favOpen=-1;if(pendingTab&&view==='client'){gTab=pendingTab;if(gTab==='activity'&&isCloud)loadActivity();pendingTab=''}renderModal();render(true);
 }
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
-addEventListener('hashchange',()=>D&&route());
+addEventListener('hashchange',()=>{if(!D)return;try{route()}catch(e){console.error('Gallery route failed:',e);const v=$('#view');if(v)v.innerHTML='<div class="empty" style="margin:28px"><h2>Could not open this section</h2><p>'+esc(e?.message||'Unexpected rendering error')+'</p><button class="primary" data-go="settings">Retry Settings</button></div>'}});
 
 /* ---------- render ---------- */
 function render(reset){
