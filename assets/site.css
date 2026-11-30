@@ -432,3 +432,7 @@ body.ui-studio #gate input{background:#faf9f6;color:#191a18;border-color:var(--l
 
 /* Shared client gallery: full-width layout with consistent outer gutters */
 body[data-p="gallery"] .pg .wrap{max-width:none;padding-left:clamp(16px,1.2vw,24px);padding-right:clamp(16px,1.2vw,24px)}body[data-p="gallery"] #grid{width:100%;min-width:0}
+
+/* Gallery page framing: wider canvas with consistent side gutters for every gallery look. */
+.pg .wrap{max-width:1600px!important;padding-left:clamp(24px,3.5vw,64px)!important;padding-right:clamp(24px,3.5vw,64px)!important}
+.pg #grid{width:100%;margin-left:auto;margin-right:auto}
