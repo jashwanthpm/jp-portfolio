@@ -882,7 +882,7 @@ V.addEventListener('click',e=>{
 V.addEventListener('input',e=>{
   const t=e.target,f=t.dataset.f;
   if(t.id==='size'){size=+t.value;lsSet('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px');layout();return}
-  if(t.id==='gq'){gq=t.value.toLowerCase();const L=ctx().list;$$('.th').forEach(th=>{th.hidden=!!gq&&!fname(L[+th.dataset.k]).toLowerCase().includes(gq)});return}
+  if(t.id==='gq'){const pos=t.selectionStart;gq=t.value.toLowerCase();photoPageSize=120;render();const input=$('#gq');if(input){input.focus();input.setSelectionRange(pos,pos)}return}
   if(t.id==='skey'){lsSet('gm_gkey',t.value.trim());D.cloudSettings=D.cloudSettings||{};D.cloudSettings.driveKey=t.value.trim();mark();return}
   if(t.id==='brandName'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.companyName=t.value;mark();return}if(t.id==='brandLink'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.link=t.value.trim();mark();return}
   if(t.id==='q'){q=t.value;$('#cards').innerHTML=cardsHTML();return}
