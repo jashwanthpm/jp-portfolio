@@ -1317,9 +1317,12 @@ async function publish(){
     // Ensure Drive originals are link-readable and route gallery downloads to full-resolution files.
     if(window.JPGalleryDrive?.publishOriginals)await window.JPGalleryDrive.publishOriginals();
     else if(Object.keys(D.driveOriginals||{}).length)throw Error('Connect Google Drive to publish full-resolution original downloads.');
-    for(const field of ['dims','focus','hi','names','driveOriginals']){
+    for(const field of ['dims','focus','hi','names']){
       latest[field]=Object.assign({},latest[field]||{},D[field]||{});
     }
+    // Drive-original mappings are owned by Gallery Manager. Replace rather than merge
+    // so deleting a gallery cannot leave orphaned file IDs in content.json.
+    latest.driveOriginals={...(D.driveOriginals||{})};
 
     // Generate each public /g/<slug>/ page from the shared gallery template,
     // and remove old generated pages when a client URL slug has changed.
