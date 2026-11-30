@@ -1181,9 +1181,11 @@ addEventListener('drop',e=>{if(hasFiles(e)){e.preventDefault();dc=0;$('#dropov')
 /* ---------- load / publish ---------- */
 async function load(){
   const login=$('#login'),err=$('#err'),status=$('#status');
-  if(login)login.hidden=false;
+  // Reuse Studio's saved admin token without showing a second sign-in screen.
+  // Only reveal the login panel when no saved token exists or validation fails.
+  if(token){login.hidden=true;$('#token').value=token;if(status)status.textContent='Opening with saved Studio access…'}
+  else{login.hidden=false;if(status)status.textContent='Not connected'}
   if(err)err.textContent='';
-  if(status)status.textContent='Connecting to GitHub…';
   let timer;
   try{
     const controller=new AbortController();
