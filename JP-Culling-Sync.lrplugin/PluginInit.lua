@@ -27,10 +27,10 @@ function LrInitPlugin()
     end
   end)
 
-  -- Sync ratings in the background. Do not overlap sync jobs.
+  -- Keep the automatic sync worker alive and check frequently. Do not overlap sync jobs.
   LrTasks.startAsyncTask(function()
     while true do
-      LrTasks.sleep(30)
+      LrTasks.sleep(5)
       local prefs = LrPrefs.prefsForPlugin()
       if prefs.autoSync and prefs.connectionCode and not prefs.syncBusy then
         LrFunctionContext.postAsyncTaskWithContext("JP Culling auto sync", function()
