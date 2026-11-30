@@ -270,7 +270,7 @@
       "coverSize": "full",
       "download": "orig",
       "lay": {
-        "style": "rows",
+        "style": "masonry",
         "gap": 6,
         "cols": 4,
         "mcols": 2,
