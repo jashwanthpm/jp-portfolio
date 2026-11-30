@@ -29,6 +29,35 @@ async function cleanPackage(file){
 document.getElementById('cleanChoose').onclick=()=>document.getElementById('cleanPackage').click();
 document.getElementById('cleanPackage').accept='.lrcat,application/octet-stream';
 document.getElementById('cleanPackage').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)cleanPackage(f)};
+const cleanDrop=document.getElementById('cleanDrop');
+if(cleanDrop){
+ cleanDrop.addEventListener('dragover',e=>{e.preventDefault();cleanDrop.style.borderColor='var(--a)'});
+ cleanDrop.addEventListener('dragleave',()=>cleanDrop.style.borderColor='');
+ cleanDrop.addEventListener('drop',e=>{e.preventDefault();cleanDrop.style.borderColor='';const f=e.dataTransfer.files?.[0];if(f)cleanPackage(f)});
+}
+const pluginFiles=['Info.lua','PluginInit.lua','Sync.lua','SyncEngine.lua'];
+document.getElementById('downloadLightroomPlugin')?.addEventListener('click',async e=>{
+ e.preventDefault();
+ const btn=e.currentTarget,status=document.getElementById('pluginDownloadStatus');
+ btn.textContent='Preparing plugin ZIP…';btn.style.pointerEvents='none';status.className='clean-progress';status.textContent='Fetching the current plugin source and packaging it…';
+ try{
+  if(typeof JSZip==='undefined')throw Error('ZIP builder did not load. Refresh the page and try again.');
+  const zip=new JSZip(),folder=zip.folder('JP-Culling-Sync.lrplugin');
+  for(const file of pluginFiles){
+   const url='https://raw.githubusercontent.com/jashwanthpm/jp-portfolio/main/JP-Culling-Sync.lrplugin/'+file;
+   const response=await fetch(url,{cache:'no-store'});
+   if(!response.ok)throw Error('Could not fetch plugin source file '+file+' ('+response.status+').');
+   const text=await response.text();
+   if(!text.trim())throw Error('Plugin source file '+file+' is empty.');
+   folder.file(file,text);
+  }
+  folder.file('README.txt','JP Culling Sync for Lightroom Classic\n\n1. Extract this ZIP.\n2. Keep the JP-Culling-Sync.lrplugin folder in a permanent location.\n3. In Lightroom Classic, choose File > Plug-in Manager > Add.\n4. Select the JP-Culling-Sync.lrplugin folder.\n5. Open the matching catalog, then use Library > Plug-in Extras > JP Culling Sync — Connect / Sync Now.\n6. Paste the connection code from your Culling Master session.\n\nThis plugin syncs photo previews, star ratings and reject flags. Keep your original catalog and photo files safe.\n');
+  const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='JP-Culling-Sync.lrplugin.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  btn.textContent='Download JP Culling Sync plugin (.zip)';status.className='clean-progress ok';status.textContent='ZIP created from all 4 plugin source files. Extract it, then add the .lrplugin folder in Lightroom Plug-in Manager.';
+ }catch(err){btn.textContent='Retry plugin download';status.className='clean-progress error';status.textContent=err.message}
+ finally{btn.style.pointerEvents=''}
+});
 async function loadCleanSessions(){
  const el=document.getElementById('cleanSessions');el.innerHTML='<div class="clean-box">Loading catalog sessions…</div>';
  try{
