@@ -419,6 +419,9 @@ const fmt=b=>b>=1024**3?(b/1024**3).toFixed(2)+' GB':b>=1024**2?(b/1024**2).toFi
 function setf(o,k,v){const ks=k.split('.');const last=ks.pop();ks.forEach(x=>o=o[x]=o[x]||{});o[last]=v}
 
 let token=localStorage.getItem('jp_tok')||'',D=null,sha='',dirty=false;
+// Bind the login action before the rest of the manager initializes. If a later dashboard
+// component throws during startup, the Connect button must still remain usable.
+$('#connect').addEventListener('click',()=>{token=$('#token').value.trim();localStorage.setItem('jp_tok',token);load()});
 let view='clients',cur=-1,q='',filter='all',fit=localStorage.getItem('gm_fit')==='square'?'square':'full';
 let picked=new Set(),photoIdx=-1,dragFrom=-1,panelOpen=false;
 let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='cover',sSec='general',aSec='download',dlTab='gallery',favRows=[],favOpen=-1,pendingTab='',feed=null,seenAt=+localStorage.getItem('gm_seen')||0,clearedAt=+localStorage.getItem('gm_cleared')||0;
@@ -1297,7 +1300,7 @@ addEventListener('keydown',e=>{
     if(e.key==='ArrowRight'&&photoIdx<n-1){photoIdx++;renderModal()}
   }
 });
-$('#connect').onclick=()=>{token=$('#token').value.trim();localStorage.setItem('jp_tok',token);load()};
+// Connect listener is installed near the token declaration, before dashboard startup.
 
 /* ---------- live deployment status ---------- */
 let deployTimer=null,deployBusy=false,deployShown=false,deployExpectedClients=null;
