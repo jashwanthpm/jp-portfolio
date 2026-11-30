@@ -115,42 +115,6 @@
   ],
   "clients": [
     {
-      "name": "DEMO",
-      "slug": "demo-3iwcp",
-      "date": "",
-      "story": "",
-      "cover": "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000",
-      "photos": [
-        "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000"
-      ],
-      "private": true,
-      "onHome": false,
-      "ogOn": true,
-      "showCover": true,
-      "coverSize": "full",
-      "download": "orig",
-      "lay": {
-        "style": "rows",
-        "gap": 6,
-        "cols": 4,
-        "mcols": 2,
-        "round": 0
-      },
-      "sets": [
-        {
-          "id": "s1",
-          "name": "Photos",
-          "photos": [
-            "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000"
-          ]
-        }
-      ],
-      "type": "client",
-      "emailGate": true,
-      "ogs": "",
-      "showFileNames": true
-    },
-    {
       "name": "Divya",
       "slug": "divya",
       "date": "",
@@ -1293,7 +1257,8 @@
       ],
       "type": "client",
       "emailGate": true,
-      "shareMessage": "Hey, hi {gallery}!\n\nThe moments are yours, the memories are forever.\n\nYour pictures are ready! Take a little trip back through them. Hope you love every frame.\n\nHave a look here:\n{url}"
+      "shareMessage": "Hey, hi {gallery}!\n\nThe moments are yours, the memories are forever.\n\nYour pictures are ready! Take a little trip back through them. Hope you love every frame.\n\nHave a look here:\n{url}",
+      "showFileNames": true
     },
     {
       "name": "Abhay & Sanjivani",
