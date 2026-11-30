@@ -1185,10 +1185,12 @@ async function load(){
     const r=await fetch(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{
       headers:hdr(),cache:'no-store',signal:controller.signal
     });
-    clearTimeout(timer);timer=null;
+    // Keep the abort timer active until the response body is fully parsed.
+    // GitHub can send headers and then stall while streaming the JSON body.
+    let j;
+    try{j=await r.json()}finally{clearTimeout(timer);timer=null}
     if(!r.ok){
-      let detail='';
-      try{const body=await r.json();detail=body.message||''}catch{}
+      const detail=j&&j.message||'';
       if(r.status===403&&r.headers.get('x-ratelimit-remaining')==='0'){
         throw Error('GitHub API rate limit reached. Wait about an hour, then click Connect to retry. '+detail);
       }
@@ -1196,7 +1198,7 @@ async function load(){
       if(r.status===404)throw Error('GitHub could not find content.json in '+REPO+' on '+BR+'. Check the repository and branch.');
       throw Error('Could not read content.json from GitHub ('+r.status+'). '+detail);
     }
-    const j=await r.json();sha=j.sha;
+    sha=j.sha;
     D=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\\n/g,'')))));
     D.clients=D.clients||[];
     D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});
