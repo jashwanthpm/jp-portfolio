@@ -1120,7 +1120,7 @@ async function addFromDrive(lines,subs){
     const seen=new Set();
     items=items.filter(it=>{
       const u=driveSrc(it.id);
-      let target=c?cx.list:cx.list;
+      let target=cx.list;
       if(c&&it.set){
         const matching=c.sets.find(x=>x.name===it.set);
         target=matching?.photos||[];
