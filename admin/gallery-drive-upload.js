@@ -3,7 +3,7 @@
    optimized preview files receive an anyone-with-the-link reader permission. */
 (()=>{
   'use strict';
-  let accessToken='',tokenClient=null,connecting=false;
+  let accessToken='',tokenClient=null,connecting=false,restoreAttempted=false;
   const SCOPE='https://www.googleapis.com/auth/drive.file';
   const bridge=()=>window.__galleryDriveBridge;
   const $=s=>document.querySelector(s);
@@ -29,11 +29,27 @@
         connecting=false;
         if(r.error){setStatus('Connection failed — reconnect');toast('Google Drive connection failed: '+r.error);return}
         accessToken=r.access_token||'';
+        if(accessToken)localStorage.setItem('gm_drive_authorized','1');
         setStatus(accessToken?'Connected — Drive uploads enabled':'Not connected');
         if(accessToken)toast('Google Drive connected. New uploads will go to Drive.');
       }});
       tokenClient.requestAccessToken({prompt:'consent'});
     }catch(e){connecting=false;setStatus('Connection failed — reconnect');toast(e.message||'Could not connect Google Drive')}
+  }
+  async function restoreConnection(){
+    if(restoreAttempted)return;restoreAttempted=true;
+    if(localStorage.getItem('gm_drive_authorized')!=='1'||!driveConfigured())return;
+    setStatus('Restoring Google Drive connection…');
+    try{
+      await ensureGIS();
+      const id=(localStorage.getItem('gm_drive_client_id')||'').trim();
+      tokenClient=google.accounts.oauth2.initTokenClient({client_id:id,scope:SCOPE,callback:r=>{
+        connecting=false;
+        if(r.error||!r.access_token){accessToken='';setStatus('Reconnect required');updateDestinationBadge();return}
+        accessToken=r.access_token;setStatus('Connected — Drive uploads enabled');
+      }});
+      connecting=true;tokenClient.requestAccessToken({prompt:'none'});
+    }catch(e){connecting=false;accessToken='';setStatus('Reconnect required')}
   }
   function driveConfigured(){return !!(localStorage.getItem('gm_drive_client_id')||'').trim()}
   function updateDestinationBadge(){
@@ -142,16 +158,16 @@
     if($('#sakkhiDriveSetup'))return;
     const page=view.querySelector('.page');if(!page)return;
     const panel=document.createElement('section');panel.className='panel';panel.id='sakkhiDriveSetup';
-    panel.innerHTML='<h2>Upload directly to Google Drive</h2><p class="muted">Connect once in this browser. When connected, drag-and-drop and Upload photos save full-resolution files privately in Drive and add optimized previews to the gallery.</p><details open class="drive-setup-guide"><summary><b>Step-by-step: enable Google Drive API</b></summary><ol><li><a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Open Google Cloud Console</a> and sign in to the Google account where you want the gallery files stored.</li><li>Create a project (or select an existing project) using the project selector at the top.</li><li>Open <b>APIs &amp; Services → Library</b>, search for <b>Google Drive API</b>, open it and click <b>Enable</b>.</li><li>Go to <b>Google Auth platform → Branding</b> (or OAuth consent screen). Set the app name and support email. If asked, configure the audience and add your Google account as a test user while the app is in Testing.</li><li>Open <b>Google Auth platform → Clients</b> (or APIs &amp; Services → Credentials), choose <b>Create client → Web application</b>.</li><li>Under <b>Authorized JavaScript origins</b>, add exactly <code>https://jp.sakkhi.co.in</code>. Do not add a path such as <code>/admin</code>.</li><li>Create the client and copy the <b>Client ID</b> ending in <code>.apps.googleusercontent.com</code>. Do not copy or enter a client secret.</li><li>Paste the Client ID below, save it, then click <b>Connect Google Drive</b> and approve the requested access.</li></ol><p class="muted"><b>Important — API key vs OAuth Client ID:</b> If you already created an API key for Google Drive API, keep it for your earlier use. It is not the sign-in credential for this upload connection. Do not paste the API key here. The Gallery Manager needs a separate OAuth Web application Client ID ending in <code>.apps.googleusercontent.com</code> so you can authorize uploads to your own Drive.</p><p class="muted">Google may show a warning if the OAuth app is not verified. Only continue if you created this app and trust the configuration. For personal testing, keep your account listed as a test user.</p><p><a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Open Google Drive API page ↗</a> &nbsp;·&nbsp; <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Open OAuth clients ↗</a></p></details><div class="field"><label>Google OAuth web client ID</label><input id="sakkhiDriveClientId" placeholder="xxxx.apps.googleusercontent.com"><small>Google Cloud Console: enable Google Drive API, configure OAuth consent, create a Web application OAuth client, and add <b>https://jp.sakkhi.co.in</b> as an authorized JavaScript origin. Client ID only—never enter a client secret.</small></div><div class="deploystate"><b id="sakkhiDriveStatus" data-state="disconnected">Drive status: Not connected</b><span class="muted">Connection status applies to this browser tab. After refreshing or reopening Gallery Manager, connect again because the Google access token is kept only in memory. Folder structure: Sakkhi Galleries / Gallery name / Originals (private) and Gallery Previews (link-viewable). Anyone with a preview URL can view that preview; original files stay private.</span></div><div class="actions"><button class="primary" id="sakkhiDriveConnect">Connect Google Drive</button><button class="ghost" id="sakkhiDriveDisconnect">Disconnect</button></div>';
+    panel.innerHTML='<h2>Upload directly to Google Drive</h2><p class="muted">Connect once in this browser. When connected, drag-and-drop and Upload photos save full-resolution files privately in Drive and add optimized previews to the gallery.</p><details open class="drive-setup-guide"><summary><b>Step-by-step: enable Google Drive API</b></summary><ol><li><a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Open Google Cloud Console</a> and sign in to the Google account where you want the gallery files stored.</li><li>Create a project (or select an existing project) using the project selector at the top.</li><li>Open <b>APIs &amp; Services → Library</b>, search for <b>Google Drive API</b>, open it and click <b>Enable</b>.</li><li>Go to <b>Google Auth platform → Branding</b> (or OAuth consent screen). Set the app name and support email. If asked, configure the audience and add your Google account as a test user while the app is in Testing.</li><li>Open <b>Google Auth platform → Clients</b> (or APIs &amp; Services → Credentials), choose <b>Create client → Web application</b>.</li><li>Under <b>Authorized JavaScript origins</b>, add exactly <code>https://jp.sakkhi.co.in</code>. Do not add a path such as <code>/admin</code>.</li><li>Create the client and copy the <b>Client ID</b> ending in <code>.apps.googleusercontent.com</code>. Do not copy or enter a client secret.</li><li>Paste the Client ID below, save it, then click <b>Connect Google Drive</b> and approve the requested access.</li></ol><p class="muted"><b>Important — API key vs OAuth Client ID:</b> If you already created an API key for Google Drive API, keep it for your earlier use. It is not the sign-in credential for this upload connection. Do not paste the API key here. The Gallery Manager needs a separate OAuth Web application Client ID ending in <code>.apps.googleusercontent.com</code> so you can authorize uploads to your own Drive.</p><p class="muted">Google may show a warning if the OAuth app is not verified. Only continue if you created this app and trust the configuration. For personal testing, keep your account listed as a test user.</p><p><a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Open Google Drive API page ↗</a> &nbsp;·&nbsp; <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Open OAuth clients ↗</a></p></details><div class="field"><label>Google OAuth web client ID</label><input id="sakkhiDriveClientId" placeholder="xxxx.apps.googleusercontent.com"><small>Google Cloud Console: enable Google Drive API, configure OAuth consent, create a Web application OAuth client, and add <b>https://jp.sakkhi.co.in</b> as an authorized JavaScript origin. Client ID only—never enter a client secret.</small></div><div class="deploystate"><b id="sakkhiDriveStatus" data-state="disconnected">Drive status: Not connected</b><span class="muted">Your authorization is remembered in this browser. Gallery Manager attempts to restore Drive automatically after refresh; Google may occasionally require you to reconnect. Access tokens are kept only in memory. Folder structure: Sakkhi Galleries / Gallery name / Originals (private) and Gallery Previews (link-viewable). Anyone with a preview URL can view that preview; original files stay private.</span></div><div class="actions"><button class="primary" id="sakkhiDriveConnect">Connect Google Drive</button><button class="ghost" id="sakkhiDriveDisconnect">Disconnect</button></div>';
     page.appendChild(panel);
     const input=$('#sakkhiDriveClientId');input.value=localStorage.getItem('gm_drive_client_id')||'';
     input.addEventListener('change',()=>{localStorage.setItem('gm_drive_client_id',input.value.trim());updateDestinationBadge()});
     $('#sakkhiDriveConnect').onclick=connect;
-    $('#sakkhiDriveDisconnect').onclick=()=>{accessToken='';tokenClient=null;setStatus('Disconnected');toast('Google Drive disconnected in this browser')};
-    setStatus(accessToken?'Connected — Drive uploads enabled':'Not connected');
+    $('#sakkhiDriveDisconnect').onclick=()=>{accessToken='';tokenClient=null;localStorage.removeItem('gm_drive_authorized');setStatus('Disconnected');toast('Google Drive disconnected in this browser')};
+    setStatus(accessToken?'Connected — Drive uploads enabled':localStorage.getItem('gm_drive_authorized')==='1'?'Restoring connection…':'Not connected');
   }
   const observer=new MutationObserver(()=>{installSettings();updateDestinationBadge()});
-  const start=()=>{const view=$('#view');if(view)observer.observe(view,{childList:true,subtree:true});installSettings();updateDestinationBadge();setInterval(updateDestinationBadge,900)};
+  const start=()=>{const view=$('#view');if(view)observer.observe(view,{childList:true,subtree:true});installSettings();updateDestinationBadge();restoreConnection();setInterval(updateDestinationBadge,900)};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
   // Existing gallery code calls the global upload() for both the file picker and drag/drop.
   const previous=window.upload,driveUpload=upload;
