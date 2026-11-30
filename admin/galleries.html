@@ -1181,33 +1181,41 @@ addEventListener('drop',e=>{if(hasFiles(e)){e.preventDefault();dc=0;$('#dropov')
 /* ---------- load / publish ---------- */
 async function load(){
   const login=$('#login'),err=$('#err'),status=$('#status');
-  // Reuse Studio's saved admin token without showing a second sign-in screen.
-  // Only reveal the login panel when no saved token exists or validation fails.
-  if(token){login.hidden=true;$('#token').value=token;if(status)status.textContent='Opening with saved Studio access…'}
+  if(token){login.hidden=true;$('#token').value=token;if(status)status.textContent='Opening your galleries…'}
   else{login.hidden=false;if(status)status.textContent='Not connected'}
   if(err)err.textContent='';
-  let timer;
+  const timedJSON=async(url,options={},ms=10000)=>{
+    const controller=new AbortController();let timer;
+    const request=fetch(url,{...options,signal:controller.signal}).then(async r=>({r,j:await r.json()}));
+    const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Request timed out'))},ms)});
+    try{return await Promise.race([request,timeout])}finally{clearTimeout(timer)}
+  };
   try{
-    const controller=new AbortController();
-    timer=setTimeout(()=>controller.abort(),18000);
-    const r=await fetch(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{
-      headers:hdr(),cache:'no-store',signal:controller.signal
-    });
-    // Keep the abort timer active until the response body is fully parsed.
-    // GitHub can send headers and then stall while streaming the JSON body.
-    let j;
-    try{j=await r.json()}finally{clearTimeout(timer);timer=null}
-    if(!r.ok){
-      const detail=j&&j.message||'';
-      if(r.status===403&&r.headers.get('x-ratelimit-remaining')==='0'){
-        throw Error('GitHub API rate limit reached. Wait about an hour, then click Connect to retry. '+detail);
-      }
-      if(r.status===401)throw Error('GitHub rejected the saved token (401). Click Connect and enter a valid token with Contents read/write access.');
-      if(r.status===404)throw Error('GitHub could not find content.json in '+REPO+' on '+BR+'. Check the repository and branch.');
-      throw Error('Could not read content.json from GitHub ('+r.status+'). '+detail);
+    let j=null,apiOK=false,apiMessage='';
+    try{
+      const result=await timedJSON(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{
+        headers:hdr(),cache:'no-store'
+      },10000);
+      if(result.r.status===401)throw Error('GitHub rejected the saved token (401). Click Connect and enter a valid token with repository Contents read/write access.');
+      if(result.r.ok){j=result.j;apiOK=true;sha=j.sha}
+      else apiMessage='GitHub API returned '+result.r.status;
+    }catch(e){
+      if((e.message||'').includes('401'))throw e;
+      apiMessage=e.message||'GitHub API connection unavailable';
     }
-    sha=j.sha;
-    D=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\\n/g,'')))));
+    let rawData=null;
+    if(apiOK){
+      rawData=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\\n/g,'')))));
+    }else{
+      // GitHub's API can stall or rate-limit in some Brave/network setups.
+      // The public raw file lets the manager open instead of remaining blank.
+      const rawURL='https://raw.githubusercontent.com/'+REPO+'/'+BR+'/content.json?galleryload='+Date.now();
+      const result=await timedJSON(rawURL,{cache:'no-store'},10000);
+      if(!result.r.ok)throw Error('Could not load gallery data from GitHub ('+result.r.status+'). '+apiMessage);
+      rawData=result.j;
+      sha='';
+    }
+    D=rawData;
     D.clients=D.clients||[];
     D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});
     D.clients.forEach(c=>{
@@ -1217,19 +1225,18 @@ async function load(){
     D.cloudSettings=D.cloudSettings||{};
     deployExpectedClients=JSON.stringify(D.clients);
     if(login)login.hidden=true;
-    if(status)status.textContent='Connected to GitHub';
+    if(status)status.textContent=apiOK?'Connected to GitHub':'Gallery opened · GitHub API is slow';
     fetch(API,{headers:hdr(),cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){repoKB=j.size;repoText()}}).catch(()=>{});
-    // Open the dashboard first; auxiliary services must never hold up startup.
     try{route()}catch(e){console.error('Gallery dashboard render failed:',e);if(status)status.textContent='Gallery data loaded, but the dashboard could not render';toast('Gallery dashboard error: '+(e.message||e))}
     try{loadFeed();if(!window.__feedT)window.__feedT=setInterval(loadFeed,60000)}catch(e){console.warn('Gallery notifications unavailable:',e)}
   }catch(e){
-    if(timer)clearTimeout(timer);
     if(login)login.hidden=false;
-    const message=e.name==='AbortError'
-      ?'GitHub did not respond within 18 seconds. Check your internet connection and click Connect to retry.'
+    const message=e.name==='AbortError'||e.message==='Request timed out'
+      ?'GitHub is taking too long. Check your connection and click Connect to retry.'
       :(e.message||'Could not connect to GitHub.');
     if(err)err.textContent=message;
-    if(status)status.textContent='GitHub connection needs attention';
+    if(status)status.textContent='Gallery connection needs attention';
+    $('#view').innerHTML='<div class="empty" style="margin:28px"><h2>Gallery manager could not open</h2><p>'+esc(message)+'</p><p>Reconnect using your Studio token, or reload when GitHub is responding.</p></div>';
   }
 }
 async function syncPublicGalleryPages(data,options={}){
