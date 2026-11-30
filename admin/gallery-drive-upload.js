@@ -71,12 +71,14 @@
     return{originals,previews};
   }
   async function uploadFile(file,parent,name,mime){
-    const boundary='sakkhi_'+Math.random().toString(36).slice(2);
-    const meta={name,parents:[parent],mimeType:mime||file.type||'application/octet-stream'};
-    const head='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+boundary+'\r\nContent-Type: '+(mime||file.type||'application/octet-stream')+'\r\n\r\n';
-    const body=new Blob([head,file,'\r\n--'+boundary+'--'],{type:'multipart/related; boundary='+boundary});
-    const r=await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,mimeType',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body});
-    return r.json();
+    const mediaType=mime||file.type||'application/octet-stream';
+    const metadata={name:name,parents:[parent],mimeType:mediaType};
+    const init=await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,mimeType',{method:'POST',headers:{'Content-Type':'application/json','X-Upload-Content-Type':mediaType,'X-Upload-Content-Length':String(file.size)},body:JSON.stringify(metadata)});
+    const location=init.headers.get('Location');
+    if(!location)throw Error('Drive did not return a resumable upload URL.');
+    const response=await fetch(location,{method:'PUT',headers:{Authorization:'Bearer '+accessToken,'Content-Type':mediaType},body:file});
+    if(!response.ok){let message='Drive file upload failed ('+response.status+')';try{const j=await response.json();message=j.error?.message||message}catch{}throw Error(message)}
+    return response.json();
   }
   async function preview(file){
     try{
