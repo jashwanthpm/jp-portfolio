@@ -1314,6 +1314,9 @@ async function publish(){
     // collection. Preserve other fields updated through the main Studio editor.
     latest.clients=D.clients;latest.cloudSettings=D.cloudSettings;latest.galleryBrand=D.galleryBrand||latest.galleryBrand||{};
     latest[key]=D[key]||[];
+    // Ensure Drive originals are link-readable and route gallery downloads to full-resolution files.
+    if(window.JPGalleryDrive?.publishOriginals)await window.JPGalleryDrive.publishOriginals();
+    else if(Object.keys(D.driveOriginals||{}).length)throw Error('Connect Google Drive to publish full-resolution original downloads.');
     for(const field of ['dims','focus','hi','names','driveOriginals']){
       latest[field]=Object.assign({},latest[field]||{},D[field]||{});
     }
