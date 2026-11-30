@@ -174,7 +174,7 @@ function applyDesign(c){coverCss();const d=c.dz||{},f=FONTS[d.font];
 async function dlBlob(a){a.classList.add('busy');const wm=wmDl();let name=a.getAttribute('download')||'photo.jpg';
  try{const r=await fetch(dlFetch(a.href));if(!r.ok)throw 0;let b=await r.blob();if(wm){b=await wmBake(b);name=name.replace(/\.\w+$/,'')+'.jpg'}const u=URL.createObjectURL(b),t=document.createElement('a');t.href=u;t.download=name;document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
  catch{if(wm)sModal('<h3>Download unavailable</h3><p>This photo could not be prepared with the watermark. Please try again.</p><div class="sa"><button class="btn f" data-x>OK</button></div>');
-  else{let frame=document.getElementById('jp-gallery-download-frame');if(!frame){frame=document.createElement('iframe');frame.id='jp-gallery-download-frame';frame.title='Photo download';frame.style.cssText='position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none;border:0';document.body.appendChild(frame)}frame.src='about:blank';setTimeout(()=>{frame.src=a.href},40)}}
+  else{const direct=dlFetch(a.href);if(direct&&direct!==location.href)location.href=direct;else location.href=a.href}}
  a.classList.remove('busy')}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.dl,a.dli');if(a&&a.href&&!PV){e.preventDefault();e.stopPropagation();needEmail().then(async k=>{if(k&&await needDlPin()){const f=(a.closest&&a.closest('.t')&&a.closest('.t').dataset.s)||(typeof LB!=='undefined'?LB[LI]:'');gcall('download',{file:f,res:'original',set:window.__set||''});dlBlob(a)}})}},true);
 async function gcover(c){const old=$('#gcov');if(old)old.remove();const pg=$('.pg');if(pg)pg.classList.remove('has-cover');
