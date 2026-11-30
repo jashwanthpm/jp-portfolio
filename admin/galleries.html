@@ -423,9 +423,20 @@ const fmt=b=>b>=1024**3?(b/1024**3).toFixed(2)+' GB':b>=1024**2?(b/1024**2).toFi
 function setf(o,k,v){const ks=k.split('.');const last=ks.pop();ks.forEach(x=>o=o[x]=o[x]||{});o[last]=v}
 
 let token=lsGet('jp_tok')||'',D=null,sha='',dirty=false;
-// Bind the login action before the rest of the manager initializes. If a later dashboard
-// component throws during startup, the Connect button must still remain usable.
-$('#connect').addEventListener('click',async()=>{const btn=$('#connect'),err=$('#err');token=$('#token').value.trim();if(!token){err.textContent='Paste your GitHub token, then click Connect.';$('#token').focus();return}lsSet('jp_tok',token);btn.disabled=true;btn.textContent='Connecting…';err.textContent='';try{await load()}finally{btn.disabled=false;btn.textContent='Connect'}});
+// Share one connection attempt between automatic startup and the Connect button.
+// Previously both could call load() at once: the slower failed startup request
+// could re-show the login overlay after a successful manual connection.
+let connectPromise=null;
+const connectManager=()=>{if(connectPromise)return connectPromise;connectPromise=load().finally(()=>{connectPromise=null});return connectPromise};
+// Bind the login action before dashboard initialization.
+$('#connect').addEventListener('click',async()=>{
+  const btn=$('#connect'),err=$('#err');
+  token=$('#token').value.trim();
+  if(!token){err.textContent='Paste your GitHub token, then click Connect.';$('#token').focus();return}
+  lsSet('jp_tok',token);btn.disabled=true;btn.textContent='Connecting…';err.textContent='';
+  try{await connectManager()}finally{btn.disabled=false;btn.textContent='Connect'}
+});
+$('#token').addEventListener('keydown',e=>{if(e.key==='Enter')$('#connect').click()});
 let view='clients',cur=-1,q='',filter='all',fit=lsGet('gm_fit')==='square'?'square':'full';
 let picked=new Set(),photoIdx=-1,dragFrom=-1,panelOpen=false;
 let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='cover',sSec='general',aSec='download',dlTab='gallery',favRows=[],favOpen=-1,pendingTab='',feed=null,seenAt=+lsGet('gm_seen')||0,clearedAt=+lsGet('gm_cleared')||0;
@@ -1344,5 +1355,5 @@ $('#deploycheck').onclick=checkLiveGalleryPages;
 
 $('#token').value=token;$('#save').onclick=publish;
 window.__galleryDriveBridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,folderKey:()=>view==='client'?'client:'+CUR().slug:'portfolio:'+pKey(),galleryName:()=>view==='client'?((CUR().name||CUR().slug)+' — '+CUR().slug):'Website Portfolio',setName:()=>view==='client'?CUR().sets[Math.min(setIdx,CUR().sets.length-1)]?.name:'',driveSrc:driveSrc,driveDl:driveDl};
-load();
+if(token)connectManager();else{$('#login').hidden=false;$('#status').textContent='Not connected'}
 </script><script src="gallery-drive-upload.js"></script></body></html>
