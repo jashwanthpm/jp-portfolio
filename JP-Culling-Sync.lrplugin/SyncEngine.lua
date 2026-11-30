@@ -333,6 +333,7 @@ function M.sync(showProgress)
     prefs.syncState = prefs.syncState or {}
     local state = prefs.syncState
     local changes, pushes = {}, {}
+    local previewFailures = 0
     scope = showProgress and LrProgressScope({ title = "JP Culling Sync" }) or nil
     if scope then scope:setCancelable(true) end
 
@@ -373,8 +374,13 @@ function M.sync(showProgress)
         }
         if needsPreview then
           local b64, err = requestPreview(p.photo)
-          if b64 then item.preview_b64 = b64 else
-            if not remote then error("Could not make preview for " .. p.name .. ": " .. tostring(err)) end
+          if b64 then
+            item.preview_b64 = b64
+          else
+            -- Do not abort the entire catalog scan because one offline or
+            -- slow photo has no thumbnail yet. Save its metadata row and let
+            -- the next sync retry it (remote.file_size remains zero).
+            previewFailures = previewFailures + 1
             savedEditTime = previous and previous.editTime or 0
             item.lightroom_edit_time = savedEditTime
           end
@@ -403,7 +409,7 @@ function M.sync(showProgress)
     end
     prefs.lastSyncAt = os.date("!%Y-%m-%dT%H:%M:%SZ")
     prefs.lastSyncError = nil
-    return "Synced " .. tostring(#photos) .. " Lightroom photos. " .. tostring(#pushes) .. " updates sent; " .. tostring(#changes) .. " website ratings applied."
+    return "Synced " .. tostring(#photos) .. " Lightroom photos. " .. tostring(#pushes) .. " updates sent; " .. tostring(#changes) .. " website ratings applied." .. (previewFailures > 0 and (" " .. tostring(previewFailures) .. " previews are pending and will retry.") or "")
   end)
   if scope then scope:done() end
   prefs.syncBusy = false
