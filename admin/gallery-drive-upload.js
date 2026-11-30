@@ -154,6 +154,6 @@
   const start=()=>{const view=$('#view');if(view)observer.observe(view,{childList:true,subtree:true});installSettings();updateDestinationBadge();setInterval(updateDestinationBadge,900)};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
   // Existing gallery code calls the global upload() for both the file picker and drag/drop.
-  const previous=window.upload;
-  if(typeof previous==='function')window.upload=function(files){if(accessToken){updateDestinationBadge();return upload(files)}if(driveConfigured()){setStatus('Not connected — reconnect before uploading');toast('Google Drive is selected for image uploads. Connect Google Drive in Settings first. This upload was not sent to GitHub.');return}updateDestinationBadge();return previous(files)};
+  const previous=window.upload,driveUpload=upload;
+  if(typeof previous==='function')window.upload=function(files){if(accessToken){updateDestinationBadge();return driveUpload(files)}if(driveConfigured()){setStatus('Not connected — reconnect before uploading');toast('Google Drive is selected for image uploads. Connect Google Drive in Settings first. This upload was not sent to GitHub.');return}updateDestinationBadge();return previous(files)};
 })();
