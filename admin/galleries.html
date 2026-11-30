@@ -1115,8 +1115,20 @@ async function addFromDrive(lines,subs){
       else if(fi)items.push({id:fi});
       else throw Error('This does not look like a Drive link: '+l.slice(0,60));
     }
-    const have=new Set(c?c.photos:cx.list),seen=new Set();
-    items=items.filter(it=>{const u=driveSrc(it.id);if(have.has(u)||seen.has(u))return false;seen.add(u);return true});
+    // Deduplicate against the actual destination list. Client galleries may store
+    // photos in sets while c.photos is stale/empty or represents a different list.
+    const seen=new Set();
+    items=items.filter(it=>{
+      const u=driveSrc(it.id);
+      let target=c?cx.list:cx.list;
+      if(c&&it.set){
+        const matching=c.sets.find(x=>x.name===it.set);
+        target=matching?.photos||[];
+      }
+      if(target.some(p=>srcOf(p)===u)||seen.has((it.set||'__current__')+'|'+u))return false;
+      seen.add((it.set||'__current__')+'|'+u);
+      return true;
+    });
     if(!items.length)throw Error('Nothing new to add. Those photos are already here.');
     let bad=0;D.dims=D.dims||{};D.hi=D.hi||{};D.names=D.names||{};
     for(let i=0;i<items.length;i+=4){
