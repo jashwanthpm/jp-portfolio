@@ -257,16 +257,20 @@ end
 
 local function catalogPhotos(catalog)
   local photos = catalog:getAllPhotos()
+  -- fileName is formatted metadata, not a raw metadata key. Fetch raw
+  -- path/UUID/rating values, then derive the basename from the real path.
   local raw = catalog:batchGetRawMetadata(photos, {
-    "uuid", "fileName", "path", "rating", "pickStatus", "lastEditTime", "fileSize", "width", "height",
+    "uuid", "path", "rating", "pickStatus", "lastEditTime", "fileSize", "width", "height",
   })
   local out = {}
   for order, photo in ipairs(photos) do
     local m = raw[photo] or {}
-    if m.path and m.fileName then
+    local path = m.path
+    local name = path and path:gsub("\\", "/"):match("([^/]+)$") or nil
+    if path and name then
       out[#out + 1] = {
-        photo = photo, key = photoKey(photo, m), name = m.fileName,
-        path = m.path, rating = ratingValue(m.rating),
+        photo = photo, key = photoKey(photo, m), name = name,
+        path = path, rating = ratingValue(m.rating),
         rejected = rejectedValue(m.pickStatus), editTime = tonumber(m.lastEditTime) or 0,
         order = order, fileSize = tonumber(m.fileSize) or 0,
       }
