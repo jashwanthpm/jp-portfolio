@@ -389,9 +389,10 @@ function M.sync(showProgress)
 
     applyStates(catalog, changes)
     local pushResults = {}
-    for start = 1, #pushes, 5 do
+    -- Keep request bodies comfortably below edge-function payload limits.
+    for start = 1, #pushes, 2 do
       local batch = {}
-      for j = start, math.min(start + 4, #pushes) do batch[#batch + 1] = pushes[j] end
+      for j = start, math.min(start + 1, #pushes) do batch[#batch + 1] = pushes[j] end
       local saved = request("push", prefs.connectionCode, { items = batch })
       for _, item in ipairs(saved.items or {}) do pushResults[item.photo_key] = item.updated_at end
     end
