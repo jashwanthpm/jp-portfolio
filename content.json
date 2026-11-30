@@ -428,7 +428,10 @@
       "type": "client",
       "emailGate": true,
       "ogs": "",
-      "shareMessage": "Heyyy! The {gallery} gallery is here! Hope you love it!\n\nHave a look at the pictures:\n{url}\n\nClient PIN: {pin}\n"
+      "shareMessage": "Heyyy! The {gallery} gallery is here! Hope you love it!\n\nHave a look at the pictures:\n{url}\n\nClient PIN: {pin}\n",
+      "askName": true,
+      "askEmail": false,
+      "askPhone": true
     },
     {
       "name": "Divya",
