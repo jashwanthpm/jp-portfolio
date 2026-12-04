@@ -2605,7 +2605,8 @@
     "/images/1791355238038-e3zu.jpg",
     "/images/1791355333015-yz3b.jpg",
     "/images/1791362921368-7rvr.jpg",
-    "/images/1791559880232-m5xb.jpg"
+    "/images/1791559880232-m5xb.jpg",
+    "/images/1796400943306-vako.jpg"
   ],
   "focus": {
     "/images/1791272321262-xmf3.jpg": "46% 36%",
@@ -2635,7 +2636,8 @@
     "https://lh3.googleusercontent.com/d/1mh60zSFNKwBxc-ERQ1B7Rsqh4N3EYN0x=w2000": "49% 55%",
     "https://lh3.googleusercontent.com/d/15NlsGWT4fjTb_PsGw6oULjK4DFSNR15w=w2000": "64% 68%",
     "https://lh3.googleusercontent.com/d/1TBMax9Vb5QiP5q6p6sQEEDq7HsoKLj-Q=w2000": "63% 62%",
-    "https://lh3.googleusercontent.com/d/1BkkocKpEthERh8IPK--dpjopzM2r-4m-=w2000": "53% 72%"
+    "https://lh3.googleusercontent.com/d/1BkkocKpEthERh8IPK--dpjopzM2r-4m-=w2000": "53% 72%",
+    "/images/1796400943306-vako.jpg": "42% 69%"
   },
   "favicon": "/images/favicon-1791284648615.png",
   "dims": {
@@ -8422,6 +8424,10 @@
     "https://lh3.googleusercontent.com/d/1eefGy5CqQtvKofT8E-BWmDzNjso61dXh=w2000": [
       7008,
       4672
+    ],
+    "/images/1796400943306-vako.jpg": [
+      1333,
+      2000
     ]
   },
   "hi": {
