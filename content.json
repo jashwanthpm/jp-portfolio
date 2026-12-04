@@ -158,6 +158,7 @@
       "onHome": false,
       "ogOn": true,
       "showCover": true,
+      "showGalleryCta": false,
       "coverSize": "full",
       "download": "off",
       "lay": {
