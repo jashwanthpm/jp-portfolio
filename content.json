@@ -163,7 +163,7 @@
       "download": "off",
       "lay": {
         "style": "masonry",
-        "gap": 14,
+        "gap": 5,
         "cols": 3,
         "mcols": 2,
         "round": 0
@@ -1791,7 +1791,7 @@
         "/images/1791541114393-u3qq.jpg"
       ],
       "lay": {
-        "gap": 10,
+        "gap": 5,
         "style": "masonry"
       },
       "coverSize": "tall",
@@ -1951,7 +1951,7 @@
       ],
       "onHome": false,
       "lay": {
-        "gap": 10
+        "gap": 5
       },
       "coverSize": "tall",
       "ogImg": "/images/og/happy-40.jpg",
@@ -2108,7 +2108,7 @@
       ],
       "download": "off",
       "lay": {
-        "gap": 10
+        "gap": 5
       },
       "coverSize": "tall",
       "ogImg": "/images/og/pranav-nishitha.jpg",
@@ -2247,7 +2247,7 @@
         "/images/1791271589116-dh0t.jpg"
       ],
       "lay": {
-        "gap": 10
+        "gap": 5
       },
       "coverSize": "tall",
       "ogImg": "/images/og/prashanth-nance.jpg",
@@ -2372,7 +2372,7 @@
         "/images/1791544925999-0eda.jpg"
       ],
       "lay": {
-        "gap": 10
+        "gap": 5
       },
       "coverSize": "tall",
       "ogImg": "/images/og/virupa-samarth.jpg",
