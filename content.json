@@ -9959,7 +9959,25 @@
       "pinHash": "9b7cd069f5a35b9654a52e99818df11568078522b8631278e733a7141e0032ff"
     }
   ],
-  "cloudSettings": {},
+  "cloudSettings": {
+    "watermark": {
+      "src": "/images/watermark.png",
+      "version": "1796661770539",
+      "name": "off beat by jp white .png",
+      "ar": 1,
+      "opacity": 80,
+      "land": {
+        "x": 96,
+        "y": 93,
+        "size": 10
+      },
+      "port": {
+        "x": 91,
+        "y": 94,
+        "size": 17
+      }
+    }
+  },
   "names": {
     "/images/1795690550959-hksb.jpg": "JPM03639.jpg",
     "/images/1795690554450-fcg1.jpg": "JPM03721.jpg",
