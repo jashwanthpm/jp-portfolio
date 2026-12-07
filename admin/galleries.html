@@ -679,12 +679,12 @@ function feedItems(){
   feed.emails.forEach(e=>{if(e.email)nm[e.gallery_slug+'|'+e.email]=e.visitor_name||'';if(e.visitor_id)nm[e.gallery_slug+'|'+e.visitor_id]=e.visitor_name||''});
   const who=(slug,email,id,name)=>name||nm[slug+'|'+id]||nm[slug+'|'+email]||email||'A visitor',it=[];
   feed.emails.forEach(e=>it.push({t:e.created_at,s:e.gallery_slug,w:who(e.gallery_slug,e.email,e.visitor_id,e.visitor_name),x:'registered for',g:gn(e.gallery_slug),k:'reg'}));
-  const downloads=feed.events.filter(e=>e.kind==='download').sort((x,y)=>new Date(x.created_at)-new Date(y.created_at)),groups=[];
+  const downloads=feed.events.filter(e=>e.kind==='download').sort((x,y)=>new Date(x.created_at)-new Date(y.created_at)),groups=[],groupMap=new Map();
   downloads.forEach(e=>{
-    const identity=e.visitor_id||e.email||e.visitor_name||'guest',last=groups[groups.length-1],time=new Date(e.created_at).getTime();
-    if(last&&last.s===e.gallery_slug&&last.id===identity&&time-last.lastTime<=5*60*1000){
+    const identity=e.visitor_id||e.email||e.visitor_name||'guest',key=e.gallery_slug+'|'+identity,time=new Date(e.created_at).getTime(),last=groupMap.get(key);
+    if(last&&time-last.lastTime<=5*60*1000){
       last.n+=Math.max(1,Number(e.n)||1);last.lastTime=time;if(time>new Date(last.t).getTime())last.t=e.created_at;
-    }else groups.push({t:e.created_at,lastTime:time,s:e.gallery_slug,id:identity,e:e.email,w:who(e.gallery_slug,e.email,e.visitor_id,e.visitor_name),n:Math.max(1,Number(e.n)||1),k:'dl'});
+    }else{const row={t:e.created_at,lastTime:time,s:e.gallery_slug,id:identity,e:e.email,w:who(e.gallery_slug,e.email,e.visitor_id,e.visitor_name),n:Math.max(1,Number(e.n)||1),k:'dl'};groups.push(row);groupMap.set(key,row)}
   });
   groups.forEach(v=>it.push({t:v.t,s:v.s,w:v.w,x:'downloaded '+v.n+' photo'+(v.n===1?'':'s')+' from',g:gn(v.s),k:'dl'}));
   feed.events.filter(e=>e.kind==='zip').forEach(e=>it.push({t:e.created_at,s:e.gallery_slug,w:who(e.gallery_slug,e.email,e.visitor_id,e.visitor_name),x:'downloaded '+(e.n||0)+' photos from',g:gn(e.gallery_slug),k:'dl'}));
