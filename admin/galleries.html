@@ -450,6 +450,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hdr=()=>({Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'});
 const imgUrl=p=>p?(/^https?:\/\//.test(p)?p:p.startsWith('/')?p:'/'+p):'';
+const wmAssetUrl=p=>{if(!p)return '';if(/^https?:\/\//.test(p))return p;const clean=norm(p);return 'https://raw.githubusercontent.com/'+REPO+'/'+BR+'/'+clean.split('/').map(encodeURIComponent).join('/')};
 const norm=p=>{p=String(p||'').replace(/^\/+/,'');try{return decodeURIComponent(p)}catch(e){return p}};
 const fmt=b=>b>=1024**3?(b/1024**3).toFixed(2)+' GB':b>=1024**2?(b/1024**2).toFixed(1)+' MB':Math.round(b/1024)+' KB';
 function setf(o,k,v){const ks=k.split('.');const last=ks.pop();ks.forEach(x=>o=o[x]=o[x]||{});o[last]=v}
@@ -1415,7 +1416,7 @@ const WMDEF={land:{x:92,y:92,size:22},port:{x:92,y:92,size:30}};
 const wmCfg=()=>{D.cloudSettings=D.cloudSettings||{};const w=D.cloudSettings.watermark;if(!w)return null;if(!w.land){const o={x:w.x??92,y:w.y??92,size:w.size??22};w.land={...o};w.port={...o,size:Math.min(70,Math.round(o.size*1.3))};delete w.x;delete w.y;delete w.size}return w};
 const wmSample=o=>[...D.clients.flatMap(c=>c.photos),...pArr().map(srcOf)].find(p=>o==='land'?ratioOf(p)>=1:ratioOf(p)<1);
 function wmPanel(){const w=wmCfg();
- const ed=(o,t)=>{const k=w[o],smp=wmSample(o);return `<div class="wmcol"><b>${t}</b><div class="wmed" data-o="${o}" style="aspect-ratio:${smp?ratioOf(smp):(o==='land'?1.5:.67)}">${smp?`<img class="wmbase" src="${esc(tsrc(smp,800))}" alt="" draggable="false">`:`<div class="wmnone">No ${o==='land'?'landscape':'portrait'} photo yet</div>`}<img class="wmmark" src="${esc(imgUrl(w.src))}" alt="Watermark logo" draggable="false" style="left:${k.x}%;top:${k.y}%;width:${k.size}%;opacity:${(w.opacity??80)/100}"></div>
+ const ed=(o,t)=>{const k=w[o],smp=wmSample(o);return `<div class="wmcol"><b>${t}</b><div class="wmed" data-o="${o}" style="aspect-ratio:${smp?ratioOf(smp):(o==='land'?1.5:.67)}">${smp?`<img class="wmbase" src="${esc(tsrc(smp,800))}" alt="" draggable="false">`:`<div class="wmnone">No ${o==='land'?'landscape':'portrait'} photo yet</div>`}<img class="wmmark" src="${esc(wmAssetUrl(w.src))}" alt="Watermark logo" draggable="false" style="left:${k.x}%;top:${k.y}%;width:${k.size}%;opacity:${(w.opacity??80)/100}"></div>
   <div class="wmpos">${[['tl','↖'],['tc','↑'],['tr','↗'],['ml','←'],['c','●'],['mr','→'],['bl','↙'],['bc','↓'],['br','↘']].map(([p,i])=>`<button data-act="wmpos" data-o="${o}" data-k="${p}" aria-label="Position ${p}">${i}</button>`).join('')}</div>
   <div class="field"><label>Size: <span data-sv="${o}">${k.size}</span>% of width</label><input type="range" min="5" max="70" value="${k.size}" data-wmsize="${o}" style="accent-color:var(--gold)"></div></div>`};
  return `<div class="panel"><h2>Watermark</h2><p class="muted" style="margin:0 0 14px">Upload a transparent PNG, then place it separately for landscape and portrait photos. Drag it on each preview. It is saved once and used by every gallery that has the watermark turned on.</p><div class="field"><label>Watermark image (PNG)</label><input id="wmFile" type="file" accept="image/png"></div>`
@@ -1440,7 +1441,7 @@ const setWm=(o,k,v)=>{const w=wmCfg();if(!w)return;if(k==='opacity'){w.opacity=v
 async function uploadWatermark(file){if(file.type!=='image/png'){toast('Please choose a PNG file');return}if(file.size>3*1024*1024){toast('Watermark must be 3 MB or smaller');return}
  try{const ar=await new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth/i.naturalHeight||1);i.onerror=()=>r(1);setTimeout(()=>r(1),2500);i.src=URL.createObjectURL(file)});
   const path='images/watermark-'+Date.now()+'.png';await put(path,await b64(file),'Upload watermark');D.cloudSettings=D.cloudSettings||{};const o=wmCfg()||{};
-  D.cloudSettings.watermark={src:'/'+path,name:file.name,ar:+ar.toFixed(4),opacity:o.opacity??80,land:o.land||{...WMDEF.land},port:o.port||{...WMDEF.port}};mark();render();toast('Watermark uploaded. Place it on both previews, then publish.')}catch(e){toast(e.message)}}
+  D.cloudSettings.watermark={src:wmAssetUrl('/'+path),name:file.name,ar:+ar.toFixed(4),opacity:o.opacity??80,land:o.land||{...WMDEF.land},port:o.port||{...WMDEF.port}};mark();render();toast('Watermark uploaded. Place it on both previews, then publish.')}catch(e){toast(e.message)}}
 V.addEventListener('input',e=>{const t=e.target;if(t.dataset.wmsize){const o=t.dataset.wmsize;setWm(o,'size',+t.value);const sv=$(`[data-sv="${o}"]`);if(sv)sv.textContent=t.value}else if(t.id==='wmOp'){setWm('','opacity',+t.value);const ov=$('#wmOv');if(ov)ov.textContent=t.value}});
 V.addEventListener('change',e=>{if(e.target.id==='wmFile'&&e.target.files[0])uploadWatermark(e.target.files[0])});
 let wmDrag=null;
