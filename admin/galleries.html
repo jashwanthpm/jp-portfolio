@@ -450,7 +450,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hdr=()=>({Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'});
 const imgUrl=p=>p?(/^https?:\/\//.test(p)?p:p.startsWith('/')?p:'/'+p):'';
-const wmAssetUrl=p=>{if(!p)return '';if(/^https?:\/\//.test(p))return p;const clean=norm(p);return 'https://raw.githubusercontent.com/'+REPO+'/'+BR+'/'+clean.split('/').map(encodeURIComponent).join('/')};
+const wmAssetUrl=p=>{if(!p)return '';let s=String(p).trim();if(/^https?:\/\//i.test(s)){try{const u=new URL(s);if(u.hostname==='raw.githubusercontent.com'){const m=u.pathname.match(/^\/jashwanthpm\/jp-portfolio\/[^/]+\/(.+)$/);if(m)s=m[1];else return s}else if(u.origin===location.origin)return u.href;else return s}catch(e){return s}}const clean=norm(s);return location.origin+'/'+clean.split('/').filter(Boolean).map(encodeURIComponent).join('/')};
 const norm=p=>{p=String(p||'').replace(/^\/+/,'');try{return decodeURIComponent(p)}catch(e){return p}};
 const fmt=b=>b>=1024**3?(b/1024**3).toFixed(2)+' GB':b>=1024**2?(b/1024**2).toFixed(1)+' MB':Math.round(b/1024)+' KB';
 function setf(o,k,v){const ks=k.split('.');const last=ks.pop();ks.forEach(x=>o=o[x]=o[x]||{});o[last]=v}
