@@ -437,9 +437,9 @@ body[data-p="gallery"] .pg .wrap{max-width:1600px!important;padding-left:clamp(3
 body[data-p="gallery"] #grid{width:100%;min-width:0;margin-left:auto;margin-right:auto}
 
 /* Keep the watermark physically in the photo's zooming layer. */
-.mas .t .photo-stage{position:absolute;inset:0;display:block;overflow:hidden;transform:translateZ(0);transform-origin:center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.mas .t .photo-stage{position:absolute;inset:0;display:block;overflow:hidden;opacity:0;transform:translateZ(0);transform-origin:center;transition:opacity .25s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}.mas .t .photo-stage.ready{opacity:1}
 .mas .t:hover .photo-stage{transform:scale(1.07)}
 .mas .t .photo-stage>img{transform:none!important;width:100%;height:100%;object-fit:cover}
 .mas .t:hover .photo-stage>img{transform:none!important}
-.mas .t .photo-stage .wmk{z-index:2}
+.mas .t .photo-stage .wmk{z-index:2;object-fit:contain}
 @media(hover:none){.mas .t .photo-stage{transition:none}}
