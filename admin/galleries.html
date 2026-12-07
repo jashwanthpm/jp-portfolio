@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Studio — Gallery manager</title>
 <link rel="icon" href="../images/favicon-1791284648615.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0e0d0c;--rail:#121110;--p:#171513;--p2:#1f1c19;--p3:#27231f;--line:#302a25;--line2:#26221e;--fg:#efe9df;--muted:#9d9387;--gold:#c9a46a;--red:#ff8f80;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.45 -apple-system,Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.5 'Inter',-apple-system,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 button,input,textarea,select{font:inherit;color:inherit}
 button,select{background:var(--p3);border:1px solid var(--line);border-radius:9px;padding:7px 12px;cursor:pointer;transition:border-color .15s,background .15s}
 button:hover,select:hover{border-color:var(--gold)}
@@ -197,12 +197,10 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 
 .login{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:50}
 .login[hidden]{display:none}
-.loginbox{position:relative;z-index:1;pointer-events:auto;width:min(400px,92vw);background:var(--p);border:1px solid var(--line);border-radius:15px;padding:24px}
+.loginbox{width:min(400px,92vw);background:var(--p);border:1px solid var(--line);border-radius:15px;padding:24px}
 .loginbox h1{font:500 32px var(--serif);margin:0 0 6px}
 .loginbox p{color:var(--muted);font-size:13px}
 .loginbox input{margin:10px 0}
-#login,#login *{pointer-events:auto}
-#connect{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation}
 
 @media(max-width:900px){
   .cwrap{grid-template-columns:1fr}
@@ -364,12 +362,54 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 .bellb{position:relative;width:36px;height:36px;padding:0;border-radius:50%;background:none;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}.bellb:hover{color:var(--gold)}
 .bellb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bellb b{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;border-radius:9px;background:var(--gold);color:#17120b;font-size:10px;display:grid;place-items:center;padding:0 4px}
-.feed{max-height:min(68vh,560px);min-width:340px;display:flex;flex-direction:column}.feedh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line2)}.feedh b{font:500 23px var(--serif)}.feedh small{margin:2px 0 0;font-size:11px}.lnk{background:none!important;border:0!important;color:var(--gold)!important;padding:5px 7px!important;font-size:12px}.lnk:hover{text-decoration:underline}.feedl{overflow:auto;padding:6px 2px}
-.fitem{display:grid!important;grid-template-columns:34px minmax(0,1fr) auto;gap:11px;align-items:center;padding:11px 12px!important;border-radius:11px!important;position:relative;background:transparent!important;border:1px solid transparent!important;text-align:left!important;white-space:normal!important}.fitem:hover{background:var(--p2)!important;border-color:var(--line2)!important}.fitem.new{background:#c9a46a0c!important}.fitem.new:before{content:'';position:absolute;left:3px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--gold);transform:translateY(-50%)}.fic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--p2)}.fic svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.fic.dl{color:#8fc2ff;background:#16263a}.fic.fav{color:#ff8fa3;background:#3a1a22}.fic.reg{color:#8fd19e;background:#18301f}.ftx{display:block;min-width:0;line-height:1.35;font-size:12.5px;color:var(--muted)}.ftx b{display:block;color:var(--fg);font-size:12.5px;font-weight:600;overflow-wrap:anywhere}.fdesc{display:block;margin-top:3px;color:var(--muted);overflow-wrap:anywhere}.ftx em{font-style:normal;color:var(--gold);font-weight:500}.fitem time{font-size:10.5px;color:var(--muted);white-space:nowrap;align-self:start;margin-top:2px}.fempty{display:grid;justify-items:center;gap:7px;padding:34px 20px;text-align:center}.fempty svg{width:30px;height:30px;stroke:var(--muted);fill:none;stroke-width:1.5}.fempty small{max-width:260px}.pop{border-radius:16px;padding:8px;box-shadow:0 18px 48px #0009;border-color:var(--line2);background:var(--p)}@media(max-width:600px){.feed{min-width:0;max-height:65vh}.fitem{grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:10px!important}.fic{width:30px;height:30px}.ftx,.ftx b{font-size:12px}}\n
-.jp-settings{max-width:1080px!important;padding-bottom:40px}.jp-settings-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px}.jp-eyebrow{display:block;color:var(--gold);font-size:10px;letter-spacing:.22em;font-weight:700;margin-bottom:8px}.jp-settings-mark{font:26px var(--serif);color:var(--gold);border:1px solid var(--line);border-radius:12px;padding:9px 14px}.jp-settings-mark span{font:9px system-ui;letter-spacing:.16em;color:var(--muted);margin-left:5px}.jp-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.jp-settings-card{min-width:0;padding:22px!important;border-radius:17px!important;background:linear-gradient(145deg,var(--p),#211c17)!important;border:1px solid var(--line2)!important}.jp-cardtop{display:flex;align-items:center;gap:12px;margin-bottom:18px}.jp-cardicon{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line2);border-radius:11px;color:var(--gold);font-size:19px;flex-shrink:0}.jp-cardtop h2{margin:0;font:24px var(--serif)}.jp-cardtop p{margin:4px 0 0;color:var(--muted);font-size:12px}.jp-logo-preview{display:flex;align-items:center;gap:12px;margin:12px 0;color:var(--muted);font-size:11px}.jp-drive-status{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:11px;background:#00000018;margin:0 0 16px}.jp-statusdot{width:8px;height:8px;border-radius:50%;background:#9b8d7a;box-shadow:0 0 0 4px #9b8d7a20}.jp-drive-status b,.jp-drive-status small{display:block}.jp-drive-status b{font-size:13px}.jp-drive-status small{font-size:11px;color:var(--muted);margin-top:3px}.jp-drive-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.jp-drive-note{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:11px;line-height:1.55;color:var(--muted)}.jp-email-info{font-size:13px;line-height:1.6;margin:0}.jp-settings .field small{line-height:1.5}@media(max-width:760px){.jp-settings-grid{grid-template-columns:1fr}.jp-settings-head{align-items:flex-start}.jp-settings-mark{font-size:20px;padding:8px 10px}.jp-settings-card{padding:18px!important}}
+.feed{max-height:70vh;overflow:auto}.feedh{padding:10px 12px;font:500 20px var(--serif)}
+.fitem{display:flex!important;gap:10px;align-items:flex-start}.fitem.new{background:#c9a46a14!important}.fic{width:26px;height:26px;border-radius:50%;background:var(--p2);display:grid;place-items:center;flex:none;font-size:12px}.fitem small{margin:2px 0 0}
 
-/* Settings refresh: independent cards, clear hierarchy and touch-safe controls */
-.jp-settings{max-width:1120px!important;padding:30px 30px 70px!important}.jp-settings-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0 0 26px}.jp-settings-head .big{font-size:42px}.jp-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.jp-settings-card{position:relative;min-width:0;padding:22px!important;border:1px solid #352d25!important;border-radius:16px!important;background:linear-gradient(150deg,#1b1916,#141210)!important;box-shadow:0 8px 28px #0002}.jp-cardtop{display:flex;align-items:center;gap:12px;margin-bottom:18px}.jp-cardicon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;background:#c9a46a12;border:1px solid #c9a46a38;color:var(--gold);font-size:20px}.jp-cardtop h2{font:500 25px var(--serif);margin:0}.jp-cardtop p{font-size:12px;color:var(--muted);margin:3px 0 0}.jp-settings-pill{margin-left:auto;border:1px solid var(--line);border-radius:20px;padding:4px 9px;color:var(--muted);font-size:10px;white-space:nowrap}.jp-drive-status{border:1px solid var(--line);background:#0d0c0b70;border-radius:11px;padding:12px 14px;margin-bottom:15px;display:flex;gap:11px;align-items:center}.jp-drive-status b{font-size:13px}.jp-drive-status small{margin-top:2px}.jp-statusdot{background:#a58d69;box-shadow:0 0 0 4px #c9a46a16}.jp-drive-actions{display:flex;gap:9px;flex-wrap:wrap}.jp-drive-actions button{min-height:40px}.jp-drive-note{border-top:1px solid var(--line);padding-top:12px;margin-top:16px;color:var(--muted);font-size:11.5px;line-height:1.6}.jp-drive-note b{color:#d8c9b1}.jp-drive-note p{margin:5px 0 0}.jp-logo-preview{min-height:54px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:#0d0c0b70}.jp-email-info{font-size:13px;line-height:1.7}.jp-settings-card .field{margin:14px 0}.jp-settings-card .field label{font-size:12px;color:#d9cfc2}.jp-settings-card input{min-height:40px}.jp-settings-card small{line-height:1.55}.jp-settings-card input[type=file]{padding:8px;font-size:12px}@media(max-width:780px){.jp-settings{padding:20px 14px 80px!important}.jp-settings-head{align-items:flex-start}.jp-settings-head .big{font-size:34px}.jp-settings-grid{grid-template-columns:1fr}.jp-settings-card{padding:18px!important}.jp-settings-mark{font-size:20px;padding:7px 10px}}
+.feed{max-height:72vh;display:flex;flex-direction:column}.feedh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 10px;border-bottom:1px solid var(--line2)}.feedh b{font:500 22px var(--serif)}
+.lnk{background:none!important;border:0!important;color:var(--gold)!important;padding:4px 6px!important;font-size:12.5px}.lnk:hover{text-decoration:underline}
+.feedl{overflow:auto;padding:4px 0}
+.fitem{display:grid!important;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px!important;border-radius:10px!important;position:relative}
+.fitem.new:before{content:'';position:absolute;left:2px;top:50%;width:6px;height:6px;border-radius:50%;background:var(--gold);transform:translateY(-50%)}
+.fic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--p2)}.fic svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fic.dl{color:#8fc2ff;background:#16263a}.fic.fav{color:#ff8fa3;background:#3a1a22}.fic.reg{color:#8fd19e;background:#18301f}
+.ftx{line-height:1.4;font-size:13px;color:var(--muted)}.ftx b{color:var(--fg);font-weight:600}.ftx em{font-style:normal;color:var(--gold)}
+.fitem time{font-size:11.5px;color:var(--muted)}
+.fempty{display:grid;justify-items:center;gap:6px;padding:34px 20px;text-align:center}.fempty svg{width:30px;height:30px;stroke:var(--muted);fill:none;stroke-width:1.5}.fempty small{max-width:260px}
+.pop{border-radius:15px;padding:8px;box-shadow:0 18px 48px #0009;border-color:var(--line2)}.feed{max-height:min(64vh,520px);min-width:0}.feedh{padding:8px 10px 12px}.feedh b{font-size:19px}.feedl{padding:5px 0}.fitem{grid-template-columns:30px minmax(0,1fr) auto;gap:9px;padding:9px 10px!important;border-radius:9px!important}.fic{width:30px;height:30px}.ftx{font-size:12.5px;line-height:1.45}.fitem time{font-size:10.5px}.fitem.new:before{left:1px;width:5px;height:5px}@media(max-width:600px){.pop{max-width:calc(100vw - 16px)!important}.feed{max-height:65vh}}\n
+.fsamp{font-size:28px;line-height:1.1}
+.sws{display:flex;gap:4px;margin:4px 0}.sws i{width:22px;height:22px;border-radius:50%;border:1px solid #ffffff2e;display:block}
+.clr{width:100%;height:40px;padding:3px;cursor:pointer}
+.wmed{position:relative;margin-top:12px;border-radius:12px;overflow:hidden;background:#100e0d;cursor:crosshair;touch-action:none;line-height:0;max-width:640px;border:1px solid var(--line)}
+.wmbase{width:100%;height:auto;display:block;pointer-events:none;max-height:460px;object-fit:contain;margin:0 auto}.wmnone{padding:80px 20px;text-align:center;color:var(--muted);line-height:1.4}
+.wmmark{position:absolute;transform:translate(-50%,-50%);pointer-events:none;height:auto;max-width:none;outline:1px dashed #ffffff55;outline-offset:2px}
+.wmpos{display:grid;grid-template-columns:repeat(3,44px);gap:6px;margin:12px 0}.wmpos button{padding:8px 0;font-size:14px}
+.pvpage{background:var(--pb,#0e0d0c)!important;color:var(--pf,#efe9df)}
+.pvt h3,.pvt2 h3{font-family:var(--pfont,var(--serif))!important;text-transform:var(--pcase,none)}
+.pvs-left .pvt{place-content:end start;text-align:left;padding:6%}
+.pvs-novel{background:var(--pb)}.pvs-novel img{position:absolute;left:46%;top:0;width:54%!important;height:100%}.pvs-novel:after{display:none}.pvs-novel .pvt{right:54%}.pvs-novel h3,.pvs-novel small,.pvs-vintage h3,.pvs-vintage small{color:var(--pf)!important}
+.pvs-vintage{background:var(--pb);padding:5% 5% 0}.pvs-vintage img{height:70%!important;object-fit:cover}.pvs-vintage:after{display:none}.pvs-vintage .pvt{inset:auto 0 2% 0;position:absolute}
+.pvs-frame:before{content:"";position:absolute;inset:7%;border:1px solid #fff;z-index:2;pointer-events:none}
+.pvs-stripe .pvt:before,.pvs-stripe .pvt:after{content:"";display:block;height:1px;width:60%;background:#fff;margin:8px auto}
+.pvs-divider .pvt:before,.pvs-divider .pvt:after{content:"";display:block;width:1px;height:14px;background:#fff;margin:6px auto}
+
+.pdest{display:inline-block;font-size:11px;letter-spacing:.04em;color:var(--gold);background:#c9a46a1c;border:1px solid #5b4a2e;border-radius:20px;padding:2px 10px;margin-bottom:10px}.pdest:empty{display:none}
+.dest{display:grid;gap:10px;margin:6px 0 14px}.dopt{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:14px;border-radius:12px;background:var(--p2)}.dopt b{display:block;font-size:14px}.dopt small{margin:2px 0 0}.dopt .onb{margin:0;flex:none}
+.subtabs{display:flex;gap:4px;background:#100e0d;border:1px solid var(--line);border-radius:10px;padding:3px;margin:10px 0 6px}.subtabs button{flex:1;border:0;background:none;border-radius:8px;padding:7px 4px;color:var(--muted);font-size:12.5px}.subtabs button.on{background:var(--p3);color:var(--gold)}
+.otiles.four2{grid-template-columns:repeat(4,1fr);gap:7px}.four2 .otile{padding:8px 3px;gap:4px}.four2 .otile svg{max-width:60px}.four2 .otile b{font-size:11px}.four2 .fsamp{font-size:22px}.four2 .sws i{width:15px;height:15px}
+.three3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.three3 .clr{height:34px}
+.dz{grid-template-columns:minmax(0,1fr) 400px}.dzc{max-height:calc(100dvh - 190px);overflow:auto}
+.setpage{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}.setnav{display:grid;gap:4px;position:sticky;top:0}.snrow{display:block;text-align:left;background:none;border:0;border-left:2px solid transparent;border-radius:0 10px 10px 0;padding:12px 14px}.snrow:hover{background:var(--p)}.snrow.on{background:var(--p2);border-color:var(--gold)}.snrow b{display:block;font-size:13.5px}.snrow small{margin:1px 0 0}.setbody{max-width:860px}.dv2{margin-top:8px}
+@media(max-width:800px){.setpage{grid-template-columns:1fr}.setnav{grid-template-columns:repeat(2,1fr);position:static}.snrow{border-left:0;border:1px solid var(--line);border-radius:10px}.snrow.on{border-color:var(--gold)}}
+.wmpair{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start;margin-top:12px}.wmcol>b{display:block;margin-bottom:6px}
+.wmed{position:relative;margin-top:0;width:100%;max-width:none}.wmed .wmbase{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}.wmed .wmnone{position:absolute;inset:0;display:grid;place-items:center;padding:10px;font-size:12px}
+.wmmark{position:absolute;transform:translate(-50%,-50%);background-repeat:no-repeat;background-size:contain;background-position:center;outline:1px dashed #ffffff66;outline-offset:2px;pointer-events:none}
+@media(max-width:800px){.wmpair{grid-template-columns:1fr}}
+.nfeed{display:flex;flex-direction:column;max-height:min(66vh,540px)}.nhead{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 10px;border-bottom:1px solid var(--line2)}.nhead b{font:500 20px var(--serif)}
+.nlist{overflow:auto;padding:4px 0}.nday{padding:10px 10px 4px;font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.nitem{display:grid!important;grid-template-columns:34px minmax(0,1fr);gap:11px;align-items:start;width:100%;text-align:left;padding:9px 10px!important;border-radius:10px!important;position:relative}.nitem.new:after{content:'';position:absolute;right:10px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.nav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--p2)}.nav.dl{background:#16263a;color:#8fc2ff}.nav.fav{background:#3a1a22;color:#ff8fa3}.nav.reg{background:#18301f;color:#8fd19e}
+.ntx{color:var(--muted);font-size:12.5px;line-height:1.4;padding-right:14px}.ntx b{color:var(--fg);font-weight:600}.ntx em{font-style:normal;color:var(--gold)}.ntx time{display:block;font-size:11px;margin-top:2px;opacity:.8}
+.nempty{display:grid;gap:4px;padding:30px 16px;text-align:center}.nempty b{font:500 20px var(--serif)}
 </style></head><body>
 
 <header class="top">
@@ -389,18 +429,19 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
     <button class="rb" data-go="storage"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Storage</button>
     <div class="sp"></div><button class="rb" data-go="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
   </nav>
-  <div id="view"><div class="empty" style="margin:28px"><h2>Opening Gallery Manager</h2><p>Loading your galleries from Studio…</p></div></div>
+  <div id="view"></div>
 </div>
 
 <section class="deploypanel" id="deploypanel" aria-live="polite"><div class="deployhead"><h2>Site deployment</h2><button id="deployclose" aria-label="Close">✕</button></div><div class="deploystate"><b id="deploytitle">Checking live site…</b><span class="muted" id="deploydesc">Gallery updates publish to GitHub first, then GitHub Pages deploys in the background.</span></div><div class="deploylist" id="deploylist"></div><div class="deployactions"><button id="deploycheck">Check now</button><button id="deploybackground" class="ghost">Continue in background</button></div></section>
 <div class="selbar" id="selbar"></div>
 <div class="modal" id="modal"></div>
 <div class="dlg" id="dlg"></div>
-<div class="prog" id="prog"><div class="progbox"><h2 id="progtitle">Uploading…</h2><div class="pbar"><b id="progbar"></b></div><small id="progsub"></small></div></div>
+<div class="prog" id="prog"><div class="progbox"><span class="pdest" id="progdest"></span><h2 id="progtitle">Uploading…</h2><div class="pbar"><b id="progbar"></b></div><small id="progsub"></small></div></div>
+<div class="prog" id="pubov"><div class="progbox"><span class="pdest">Publishing to your site</span><h2 id="pubt">Publishing · 0%</h2><div class="pbar"><b id="pubbar"></b></div><small id="pubsub"></small></div></div>
 <div class="dropov" id="dropov">Drop photos to upload</div>
 <div class="toast" id="toast" role="status"></div>
 
-<div class="login" id="login" hidden><form class="loginbox" id="connectform"><h1>Gallery manager</h1><p>Use the same GitHub token as Studio. It stays in this browser, under the same key as the Studio editor.</p><input id="token" type="password" placeholder="GitHub token" autocomplete="off" aria-label="GitHub token"><button class="primary" id="connect" type="submit" style="width:100%">Connect / Continue</button><p id="err" role="status" aria-live="polite" style="color:var(--red)"></p></form></div>
+<div class="login" id="login"><div class="loginbox"><h1>Gallery manager</h1><p>Use the same GitHub token as Studio. It stays in this browser, under the same key as the Studio editor.</p><input id="token" type="password" placeholder="GitHub token" autocomplete="off"><button class="primary" id="connect" style="width:100%">Connect</button><p id="err" style="color:var(--red)"></p></div></div>
 <input type="file" id="files" accept="image/*" multiple hidden>
 
 <script>
@@ -408,40 +449,22 @@ const REPO='jashwanthpm/jp-portfolio',BR='main',API='https://api.github.com/repo
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hdr=()=>({Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'});
-// Safari privacy settings can make localStorage throw. Keep the manager usable for this session.
-const lsGet=(k,d='')=>{try{return localStorage.getItem(k)??d}catch{return d}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-const lsRemove=k=>{try{localStorage.removeItem(k)}catch{}};
 const imgUrl=p=>p?(/^https?:\/\//.test(p)?p:p.startsWith('/')?p:'/'+p):'';
 const norm=p=>{p=String(p||'').replace(/^\/+/,'');try{return decodeURIComponent(p)}catch(e){return p}};
 const fmt=b=>b>=1024**3?(b/1024**3).toFixed(2)+' GB':b>=1024**2?(b/1024**2).toFixed(1)+' MB':Math.round(b/1024)+' KB';
 function setf(o,k,v){const ks=k.split('.');const last=ks.pop();ks.forEach(x=>o=o[x]=o[x]||{});o[last]=v}
 
-let token=lsGet('jp_tok')||'',D=null,sha='',dirty=false;
-// Share one connection attempt between automatic startup and the Connect button.
-// Previously both could call load() at once: the slower failed startup request
-// could re-show the login overlay after a successful manual connection.
-let connectPromise=null;
-const connectManager=()=>{if(connectPromise)return connectPromise;connectPromise=load().finally(()=>{connectPromise=null});return connectPromise};
-// Bind the login action before dashboard initialization.
-$('#connectform').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const btn=$('#connect'),err=$('#err');
-  token=$('#token').value.trim();
-  if(!token){err.textContent='Enter your GitHub token to continue.';$('#token').focus();return}
-  lsSet('jp_tok',token);btn.disabled=true;btn.textContent='Connecting…';err.textContent='';
-  try{await connectManager()}finally{btn.disabled=false;btn.textContent='Connect / Continue'}
-});
-let view='clients',cur=-1,q='',filter='all',fit=lsGet('gm_fit')==='square'?'square':'full';
+let token=localStorage.getItem('jp_tok')||'',D=null,sha='',dirty=false;
+let view='clients',cur=-1,q='',filter='all',fit=localStorage.getItem('gm_fit')==='square'?'square':'full';
 let picked=new Set(),photoIdx=-1,dragFrom=-1,panelOpen=false;
-let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='cover',sSec='general',aSec='download',dlTab='gallery',favRows=[],favOpen=-1,pendingTab='',feed=null,seenAt=+lsGet('gm_seen')||0,clearedAt=+lsGet('gm_cleared')||0;
-let gTab='photos',actData=null,actFor='',actErr='',favGroups=[],photoPageSize=120;
+let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='cover',sSec='general',aSec='download',dlTab='gallery',favRows=[],favOpen=-1,pendingTab='',feed=null,seenAt=+localStorage.getItem('gm_seen')||0,clearedAt=+localStorage.getItem('gm_cleared')||0;
+let gTab='photos',actData=null,actFor='',actErr='',favGroups=[];
 const TABSEC={design:['cover','layout'],settings:['details','access']};
 let isCloud=false,setIdx=0;const CUR=()=>D.clients[cur];
 let tree=null,sizeMap={},repoKB=null,storLoading=false,storErr='';
-let ratio={};try{ratio=JSON.parse(lsGet('gm_ratio')||'{}')}catch(e){}
+let ratio={};try{ratio=JSON.parse(localStorage.getItem('gm_ratio')||'{}')}catch(e){}
 const ROWH=[100,140,190,250,330],COLW=[150,190,240,300,380];
-let size=Math.min(5,Math.max(1,+lsGet('gm_size')||3));
+let size=Math.min(5,Math.max(1,+localStorage.getItem('gm_size')||3));
 const DRIVE_W=2000;
 const isDrive=p=>/googleusercontent\.com\/d\//.test(p||'');
 const tsrc=(p,w=520)=>{const u=imgUrl(p);return isDrive(u)?u.replace(/=w\d+$/,'=w'+w):u};
@@ -453,7 +476,7 @@ const ratioOf=p=>{const d=D.dims?.[p];return d&&d[0]&&d[1]?d[0]/d[1]:(ratio[p]||
 const toast=s=>{const t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200)};
 function mark(){D.clients.forEach(c=>{if(c.sets)c.photos=c.sets.flatMap(x=>x.photos)});dirty=true;$('#save').disabled=false;$('#status').textContent='Changes not published';$('#dot').classList.add('dirty')}
 const focusOf=p=>(D.focus||{})[p]||'50% 50%';
-const optim=()=>lsGet('gm_opt')!=='0';
+const optim=()=>localStorage.getItem('gm_opt')!=='0';
 function repoText(){$('#repo').textContent=repoKB?'Repo ~'+Math.round(repoKB/1024)+' MB / 1 GB':''}
 
 /* ---------- portfolio data: auto-detects the list of pictures in content.json ---------- */
@@ -462,7 +485,7 @@ const IMGRE=/\.(jpe?g|png|webp|gif|avif)/i;
 const KEYS=['src','image','img','url','photo','path'];
 const srcOf=it=>typeof it==='string'?it:(it&&KEYS.map(k=>it[k]).find(Boolean))||'';
 const arrays=()=>Object.keys(D).filter(k=>k!=='clients'&&Array.isArray(D[k])&&D[k].some(x=>IMGRE.test(srcOf(x))));
-function pKey(){const k=lsGet('gm_pkey'),a=arrays();if(k&&Array.isArray(D[k]))return k;return a.find(x=>CAND.includes(x))||a[0]||'portfolio'}
+function pKey(){const k=localStorage.getItem('gm_pkey'),a=arrays();if(k&&Array.isArray(D[k]))return k;return a.find(x=>CAND.includes(x))||a[0]||'portfolio'}
 function pArr(){const k=pKey();if(!Array.isArray(D[k]))D[k]=[];return D[k]}
 function ctx(){
   if(view==='client'){const c=CUR(),a=c.sets[Math.min(setIdx,c.sets.length-1)].photos;return{kind:'client',c,arr:a,list:a}}
@@ -471,7 +494,6 @@ function ctx(){
 
 /* ---------- routing ---------- */
 function route(){
-  photoPageSize=120;
   const h=location.hash.slice(1)||'clients';
   setIdx=0;isCloud=false;gTab='photos';gq='';closePop();
   if(h.startsWith('client/')){const slug=decodeURIComponent(h.slice(7));cur=D.clients.findIndex(c=>c.slug===slug);view=cur<0?'clients':'client';isCloud=cur>=0&&D.clients[cur].type==='client'}
@@ -479,7 +501,7 @@ function route(){
   picked.clear();photoIdx=-1;panelOpen=false;favOpen=-1;if(pendingTab&&view==='client'){gTab=pendingTab;if(gTab==='activity'&&isCloud)loadActivity();pendingTab=''}renderModal();render(true);
 }
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
-addEventListener('hashchange',()=>{if(!D)return;try{route()}catch(e){console.error('Gallery route failed:',e);const v=$('#view');if(v)v.innerHTML='<div class="empty" style="margin:28px"><h2>Could not open this section</h2><p>'+esc(e?.message||'Unexpected rendering error')+'</p><button class="primary" data-go="settings">Retry Settings</button></div>'}});
+addEventListener('hashchange',()=>D&&route());
 
 /* ---------- render ---------- */
 function render(reset){
@@ -517,14 +539,10 @@ function viewClients(cl=false){
 const fitSeg=()=>`<label class="size">Size<input type="range" id="size" min="1" max="5" value="${size}" aria-label="Thumbnail size"></label><div class="seg" role="group" aria-label="Thumbnail view"><button data-act="fit" data-v="square" class="${fit==='square'?'on':''}">Square</button><button data-act="fit" data-v="full" class="${fit==='full'?'on':''}">Full photo</button></div>`;
 function gridHTML(cx){
   if(!cx.list.length)return `<div class="empty"><h2>No photos yet</h2><p>Drag photos anywhere on this page, upload them, or import a Google Drive folder.</p><button class="primary" data-act="upload">Upload photos</button> <button data-act="drive">Add from Google Drive</button></div>`;
-  // Render photos in batches. Some galleries contain hundreds of originals;
-  // creating every thumbnail at once can freeze the browser during startup.
-  const matches=cx.list.map((p,k)=>({p,k})).filter(({p})=>!gq||fname(p).toLowerCase().includes(gq));
-  const visible=matches.slice(0,photoPageSize);
-  return `<div class="grid cell" style="--col:${COLW[size-1]}px">`+visible.map(({p,k})=>`<div class="th ${picked.has(k)?'sel':''}" draggable="true" data-k="${k}">
-    <img loading="lazy" decoding="async" src="${esc(tsrc(p,520))}" ${cx.kind==='client'?`style="object-position:${focusOf(p)}"`:''} draggable="false" alt="Photo ${k+1}">
+  return `<div class="grid cell" style="--col:${COLW[size-1]}px">`+cx.list.map((p,k)=>`<div class="th ${picked.has(k)?'sel':''}" draggable="true" data-k="${k}" ${gq&&!fname(p).toLowerCase().includes(gq)?'hidden':''}>
+    <img loading="lazy" src="${esc(tsrc(p,520))}" ${cx.kind==='client'?`style="object-position:${focusOf(p)}"`:''} draggable="false" alt="Photo ${k+1}">
     <button class="chk" data-act="pick" data-k="${k}" aria-label="Select photo ${k+1}"></button>
-    ${cx.kind==='client'&&p===cx.c.cover?'<span class="badge">Cover</span>':''}<span class="n">${k+1}</span></div>`).join('')+`</div>`+(matches.length>visible.length?`<div class="empty" style="margin:18px 0"><p>Showing ${visible.length} of ${matches.length} photos</p><button class="primary" data-act="morephotos">Load next ${Math.min(photoPageSize,matches.length-visible.length)} photos</button></div>`:'');
+    ${cx.kind==='client'&&p===cx.c.cover?'<span class="badge">Cover</span>':''}<span class="n">${k+1}</span></div>`).join('')+'</div>';
 }
 const hintBar=t=>`<div class="hintbar"><span>${t}</span><div class="sp"></div><label class="opt"><input type="checkbox" id="optim" ${optim()?'checked':''}> Resize big photos on upload</label></div>`;
 
@@ -580,14 +598,14 @@ function sideHTML(c){
   const tabs=[['photos','Photos'],['design','Design'],['settings','Settings'],['activity','Activity']].map(([t,l])=>`<button data-act="gtab" data-t="${t}" class="${gTab===t?'on':''}" aria-label="${l}" title="${l}"><svg viewBox="0 0 24 24">${GI[t]}</svg></button>`).join('');
   let body;
   if(gTab==='photos')body=`<div class="slabel"><span>FOLDERS</span><button class="tb gold" data-act="addset">＋ Add Folder</button></div>`+c.sets.map((x,i)=>`<div class="srow2 ${i===setIdx?'on':''}" data-act="set" data-i="${i}" draggable="true"><span class="grip">≡</span><span class="sn">${esc(x.name)} (${x.photos.length})</span><button class="dots" data-act="setdrive" data-i="${i}" aria-label="Add from Google Drive" title="Add from Google Drive">☁</button><button class="dots" data-act="setmenu" data-i="${i}" aria-label="Folder options">⋯</button></div>`).join('');
-  else if(gTab==='design')body=[['cover','Cover','Photo, height and visibility'],['crop','Crop','Focus for thumbnail and banner'],['look','Look','Layout, spacing and corners'],['link','Link preview','How the link looks when shared']].map(r=>NROW('dsec',r[0],dSec,r[1],r[2])).join('');
+  else if(gTab==='design')body=[['cover','Cover','Style, photo and height'],['type','Typography','Fonts and case'],['color','Color','Themes and custom colors'],['look','Grid','Layout, spacing and corners'],['crop','Crop','Focus for thumbnail and banner'],['link','Link preview','How the link looks when shared']].map(r=>NROW('dsec',r[0],dSec,r[1],r[2])).join('');
   else if(gTab==='settings'){const bd=on=>`<em class="onb ${on?'on':''}">${on?'ON':'OFF'}</em>`;
-    body=[['general','General','Name, date and links'],['privacy','Privacy','PIN and visibility'],['download','Download','Quality and access',bd((c.download||'off')!=='off')]].concat(isCloud?[['favorites','Favorites','Client picks and limits',bd(c.favorites!==false)],['email','Client registration','Name, email and phone fields',bd(!!(c.emailGate||c.askName||c.askEmail||c.askPhone))]]:[]).map(r=>NROW('ssec',r[0],sSec,r[1],r[2],r[3])).join('')}
+    body=[['general','General','Name, date and links'],['privacy','Privacy','PIN and visibility'],['download','Download','Quality, PIN and access',bd((c.download||'off')!=='off')],['watermark','Watermark','Photos and downloads',bd(!!(c.wmOn||c.wmDl))]].concat(isCloud?[['favorites','Favorites','Client picks and limits',bd(c.favorites!==false)],['email','Client registration','Name, email and phone fields',bd(!!(c.emailGate||c.askName||c.askEmail||c.askPhone))]]:[]).map(r=>NROW('ssec',r[0],sSec,r[1],r[2],r[3])).join('')}
   else body=isCloud?(actStatsHTML||'<small style="padding:0 18px">Loading…</small>')+[['download','Download Activity','Who downloaded what'],['favorites','Favorite Activity','Lists from your clients'],['email','Client Registration','Names and contact details']].map(r=>NROW('asec',r[0],aSec,r[1],r[2])).join(''):'<small style="padding:0 18px">Activity is tracked for client sharing galleries.</small>';
   return cover+`<div class="stabs">${tabs}</div><div class="sbody">${body}</div>`;
 }
 const refreshPv=()=>{const pv=$('#dzpv');if(pv&&CUR())pv.innerHTML=previewHTML(CUR())};
-function previewHTML(c){
+function previewHTMLOld(c){
   const cv=c.cover||c.photos[0],L=c.lay||{},ph=c.photos.slice(0,14),g=Math.round((L.gap??14)/3),rd=Math.round((L.round||0)/3),cols=+L.cols||3,st=L.style||'masonry';
   const ar={full:'16/9.5',tall:'16/6.5',half:'16/4'}[c.coverSize||'full'];
   const ttl=`<small>${esc(c.date||'')}</small><h3>${esc(c.name||'Gallery name')}</h3>`;
@@ -609,7 +627,7 @@ const MSVG=(r,rx=1.5)=>`<svg viewBox="0 0 60 44" aria-hidden="true">${r.map(([x,
 const TL=(k,v,cur,svg,t,d)=>`<button class="otile ${String(cur)===String(v)?'on':''}" data-act="setval" data-k="${k}" data-v="${v}">${svg||''}<b>${t}</b>${d?`<small>${d}</small>`:''}</button>`;
 const CHIPS=(k,cur,vals)=>`<div class="chips">${vals.map(v=>`<button class="chip ${String(cur)===String(v)?'on':''}" data-act="setval" data-k="${k}" data-v="${v}">${v}</button>`).join('')}</div>`;
 const SW=(l,k,on,h)=>`<label class="swrow"><span><b>${l}</b>${h?`<small>${h}</small>`:''}</span><span class="sw"><input type="checkbox" data-c="${k}" ${on?'checked':''}><i></i></span></label>`;
-function designControls(c){
+function designControlsOld(c){
   c.lay=c.lay||{};const L=c.lay,cv=c.cover||c.photos[0];
   if(dSec==='cover')return `<h2 class="sh">Cover</h2><p class="hp">The first thing visitors see.</p>${cv?`<img class="dzimg" src="${esc(tsrc(cv,700))}" alt="Cover">`:'<div class="covph2" style="aspect-ratio:3/2;border-radius:8px">No cover yet</div>'}<div class="actions"><button class="primary" data-act="pickcover">${cv?'Change cover':'Choose cover'}</button></div>`
     +SW('Show large cover','showCover',c.showCover!==false,'Turn off to start straight with the photos.')
@@ -624,16 +642,17 @@ function designControls(c){
 }
 function settingsForm(c){
   const url=shareUrl(c),H=(t,d)=>`<h2 class="sh">${t}</h2><p class="hp">${d}</p>`,card=x=>`<div class="scard">${x}</div>`;
-  const sec=['general','privacy','download'].concat(isCloud?['favorites','email']:[]).includes(sSec)?sSec:'general';
-  if(sec==='general')return H('General Settings','Name, event date and links.')+card(`<div class="two">${F('Gallery name','name',c.name||'')}${F('Event date','date',c.date||'')}</div>${F('Short story','story',c.story||'',true)}${F('WhatsApp message','shareMessage',c.shareMessage||defaultGalleryShare,true)}<small>Personalize the message before sharing. Use {gallery}, {url}, and {pin}. PIN-protected galleries include the client PIN in WhatsApp; a PIN set in this browser is remembered locally, and older PINs will be requested the first time you share.</small>`)
+  const sec=['general','privacy','download','watermark'].concat(isCloud?['favorites','email']:[]).includes(sSec)?sSec:'general';
+  if(sec==='general')return H('General Settings','Name, event date and links.')+card(`<div class="two">${F('Gallery name','name',c.name||'')}${F('Event date','date',c.date||'')}</div>${F('Short story','story',c.story||'',true)}${F('WhatsApp message','shareMessage',c.shareMessage||defaultGalleryShare,true)}<small>Personalize the message before sharing. Use {gallery} for the gallery name and {url} for its link. The person receiving it can edit the message in WhatsApp before sending.</small>`)
     +(isCloud?card(SW('Show file names','showFileNames',!!c.showFileNames,'Display each photo’s original file name below it in the shared gallery.')):'')
-    +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><a class="btn2" id="waShareBtn" data-act="sharewa" href="https://wa.me/?text=${encodeURIComponent(galleryShareText(c,url))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="mailto:?subject=${encodeURIComponent(c.name||'Gallery')}&body=${encodeURIComponent(url)}">Email</a><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
+    +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><a class="btn2" id="waShareBtn" href="https://wa.me/?text=${encodeURIComponent(galleryShareText(c,url))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="mailto:?subject=${encodeURIComponent(c.name||'Gallery')}&body=${encodeURIComponent(url)}">Email</a><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
     +(isCloud?card(`<div class="field"><label>Logo link</label><input data-f="homeUrl" value="${esc(c.homeUrl||'')}" placeholder="https://jp.sakkhi.co.in"><small>Visitors who click your JP. logo on the client gallery go to this page. Leave empty to use your website home.</small></div>`):'')
     +card(`<div class="swrow"><span><b>Delete this gallery</b><small>Photo files stay in your repository storage.</small></span><button class="ghost danger" data-act="delclient">Delete</button></div>`);
   if(sec==='privacy')return H('Privacy','Control who can open this gallery.')+card(`<div class="swrow"><span><b>PIN protection</b><small>${c.pinHash?'Visitors must enter a PIN to open this gallery.':'Anyone with the link can open this gallery.'}</small></span><span class="pill ${c.pinHash?'g':''}">${c.pinHash?'Protected':'Open'}</span></div><div class="field"><label>${c.pinHash?'Set a new PIN':'Choose a PIN'}</label><div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="4–10 characters"><button class="primary" data-act="setpin">${c.pinHash?'Change':'Set'} PIN</button></div></div>${c.pinHash?'<button class="ghost danger" data-act="rmpin">Remove PIN protection</button>':''}`)
     +(isCloud?'':card(SW('Hide from the public galleries page','private',c.private,'The direct link keeps working.')+SW('Show on the home page','onHome',c.onHome)));
   if(sec==='download'){const cur=c.download||'off',on=cur!=='off',o=isCloud?[['std','Standard','Web size'],['orig','Original','Full quality']]:[['std','Standard','Web size'],['high','High','High resolution'],['orig','Original','Original files']];
-    return H('Download','Let visitors download photos.')+card(`<label class="swrow"><span><b>Download</b><small>${on?'Visitors can download photos.':'Downloads are turned off.'}</small></span><span class="sw"><input type="checkbox" id="dlsw" ${on?'checked':''}><i></i></span></label>`)+(on?card(`<div class="lbl" style="margin-top:0">Download size</div><div class="otiles three">${o.map(([v,t,d])=>TL('download',v,cur,'',t,d)).join('')}</div>`):'')}
+    return H('Download','Let visitors download photos.')+card(`<label class="swrow"><span><b>Download</b><small>${on?'Visitors can download photos.':'Downloads are turned off.'}</small></span><span class="sw"><input type="checkbox" id="dlsw" ${on?'checked':''}><i></i></span></label>`)+(on?card(`<div class="lbl" style="margin-top:0">Download size</div><div class="otiles three">${o.map(([v,t,d])=>TL('download',v,cur,'',t,d)).join('')}</div>`):'')+(on?card(dlPinCard(c)):'')}
+  if(sec==='watermark'){const w=wmCfg();return H('Watermark','Protect your photos with your own watermark.')+(w&&w.src?card(SW('Show watermark on photos','wmOn',c.wmOn,'Overlays your watermark on photos in the gallery and in the big photo view.')+SW('Add watermark to downloads','wmDl',c.wmDl,'Downloads are saved as JPG with the watermark baked in. Turn off to let visitors download clean originals.')):card('<b>No watermark yet</b><small>Upload a PNG and set its position once in Settings, then turn it on for each gallery here.</small><div class="actions"><button class="primary" data-go="settings">Open watermark settings</button></div>'))}
   if(sec==='favorites')return H('Favorites','Let clients pick their favorite photos.')+card(SW('Favorites','favorites',c.favorites!==false,'Clients save their picks into named lists. The selected registration fields are requested first.')+`<div class="field"><label>Maximum favorites per client</label><input type="number" min="0" data-f="favLimit" value="${c.favLimit||0}" style="width:120px"><small>0 means no limit. Useful when clients choose photos for an album.</small></div>`);
   const askName=c.askName??!!c.emailGate,askEmail=c.askEmail??!!c.emailGate,askPhone=!!c.askPhone;
   return H('Client registration','Choose which details clients should provide before downloading or saving favorites.')+card(SW('Ask for name','askName',askName,'Collect the client’s name.')+SW('Ask for email address','askEmail',askEmail,'Use email to identify a client across devices.')+SW('Ask for phone number','askPhone',askPhone,'Collect a phone number without requiring email.'));
@@ -658,20 +677,22 @@ function feedItems(){
   if(!feed)return[];
   const gn=x=>(D.clients.find(c=>c.slug===x)||{}).name||x,nm={};
   feed.emails.forEach(e=>{if(e.email)nm[e.gallery_slug+'|'+e.email]=e.visitor_name||'';if(e.visitor_id)nm[e.gallery_slug+'|'+e.visitor_id]=e.visitor_name||''});
-  const who=(slug,email,id,name)=>name||nm[slug+'|'+id]||nm[slug+'|'+email]||email||'A visitor',it=[],downloads={};
+  const who=(slug,email,id,name)=>name||nm[slug+'|'+id]||nm[slug+'|'+email]||email||'A visitor',it=[];
   feed.emails.forEach(e=>it.push({t:e.created_at,s:e.gallery_slug,w:who(e.gallery_slug,e.email,e.visitor_id,e.visitor_name),x:'registered for',g:gn(e.gallery_slug),k:'reg'}));
-  feed.events.forEach(e=>{const identity=e.visitor_id||e.email||e.visitor_name||e.created_at||'unknown',day=String(e.created_at||'').slice(0,10),key=e.gallery_slug+'|'+identity+'|'+day;let r=downloads[key];if(!r)r=downloads[key]={t:e.created_at,s:e.gallery_slug,e:e.email,id:e.visitor_id,n:0,w:who(e.gallery_slug,e.email,e.visitor_id,e.visitor_name)};r.n+=Math.max(1,Number(e.n)||1);if(e.created_at>r.t)r.t=e.created_at});
-  Object.values(downloads).forEach(v=>it.push({t:v.t,s:v.s,w:v.w,x:'downloaded '+v.n+' photo'+(v.n===1?'':'s')+' from',g:gn(v.s),k:'dl',n:v.n}));
+  feed.events.forEach(e=>it.push({t:e.created_at,s:e.gallery_slug,w:who(e.gallery_slug,e.email,e.visitor_id,e.visitor_name),x:'downloaded '+(e.kind==='zip'?e.n+' photos':'a photo')+' from',g:gn(e.gallery_slug),k:'dl'}));
   const g={};feed.favorites.forEach(f=>{const identity=f.visitor_id||f.email||'guest',k=f.gallery_slug+'|'+identity,r=g[k]=g[k]||{t:f.created_at,s:f.gallery_slug,e:f.email,id:f.visitor_id,n:0};r.n++;if(f.created_at>r.t)r.t=f.created_at});
-  Object.values(g).forEach(v=>it.push({t:v.t,s:v.s,w:who(v.s,v.e,v.id,''),x:'saved '+v.n+' favorite'+(v.n===1?'':'s')+' in',g:gn(v.s),k:'fav'}));
+  Object.values(g).forEach(v=>it.push({t:v.t,s:v.s,w:who(v.s,v.e,v.id,''),x:'has '+v.n+' favorite'+(v.n===1?'':'s')+' in',g:gn(v.s),k:'fav'}));
   return it.filter(i=>new Date(i.t).getTime()>clearedAt).sort((a,b)=>b.t.localeCompare(a.t)).slice(0,40);
 }
 function bellBadge(){const n=feedItems().filter(i=>new Date(i.t).getTime()>seenAt).length,b=$('#bellc');if(b){b.hidden=!n;b.textContent=n>9?'9+':n}}
 async function loadFeed(){try{const r=await fetch(FN+'?feed=1',{headers:{'x-gh-token':token}});if(r.ok){feed=await r.json();bellBadge()}}catch(e){}}
 const ago=t=>{const m=Math.max(1,Math.round((Date.now()-new Date(t))/60000));return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'};
 const NI={dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',fav:'<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1l1.7 1.7L12 21.5l7.1-7.1 1.7-1.7a5 5 0 0 0 0-7.1z"/>',reg:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'};
-document.addEventListener('click',e=>{const b=e.target.closest('#bell');if(!b)return;const it=feedItems(),unseen=seenAt;seenAt=Date.now();lsSet('gm_seen',seenAt);bellBadge();
-  openPop(b,`<div class="feed"><div class="feedh"><div><b>Recent activity</b><small>Updates from your client galleries</small></div><span>${it.length?'<button class="lnk" data-act="feedclear">Clear all</button>':''}</span></div><div class="feedl">${it.length?it.map(i=>`<button class="fitem ${new Date(i.t).getTime()>unseen?'new':''}" data-act="feedgo" data-s="${esc(i.s)}"><span class="fic ${i.k}"><svg viewBox="0 0 24 24">${NI[i.k]}</svg></span><span class="ftx"><b>${esc(i.w)}</b><span class="fdesc">${esc(i.x)} <em>${esc(i.g)}</em></span></span><time>${ago(i.t)}</time></button>`).join(''):'<div class="fempty"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b>You are all caught up</b><small>Downloads, favorites and registrations from your client galleries appear here.</small></div>'}</div></div>`,'bell',380)});
+const dayLabel=t=>{const d=new Date(t),sm=(a,b)=>a.toDateString()===b.toDateString();return sm(d,new Date())?'Today':sm(d,new Date(Date.now()-864e5))?'Yesterday':d.toLocaleDateString(undefined,{day:'numeric',month:'short'})};
+const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+document.addEventListener('click',e=>{const b=e.target.closest('#bell');if(!b)return;const it=feedItems(),unseen=seenAt;seenAt=Date.now();localStorage.setItem('gm_seen',seenAt);bellBadge();
+  let last='',body='';it.forEach(i=>{const dl=dayLabel(i.t);if(dl!==last){body+=`<div class="nday">${dl}</div>`;last=dl}body+=`<button class="nitem ${new Date(i.t).getTime()>unseen?'new':''}" data-act="feedgo" data-s="${esc(i.s)}"><span class="nav ${i.k}">${esc(initials(i.w))}</span><span class="ntx"><b>${esc(i.w)}</b> ${esc(i.x)} <em>${esc(i.g)}</em><time>${ago(i.t)} ago</time></span></button>`});
+  openPop(b,`<div class="nfeed"><div class="nhead"><b>Notifications</b>${it.length?'<button class="lnk" data-act="feedclear">Clear all</button>':''}</div><div class="nlist">${body||'<div class="nempty"><b>You are all caught up</b><small>Downloads, favorites and registrations from your client galleries appear here.</small></div>'}</div></div>`,'bell',360)});
 function closePop(){if(popEl){popEl.remove();popEl=null}}
 function openPop(btn,html,key,w=230){
   if(popEl&&popEl.dataset.k===key){closePop();return}
@@ -685,7 +706,7 @@ function popFor(el){
     sort:'<button data-act="sortaz">Name A to Z</button><button data-act="sortza">Name Z to A</button><button data-act="sortrev">Reverse order</button>',
     grid:`<label class="size" style="padding:10px 12px">Size<input type="range" id="size" min="1" max="5" value="${size}" aria-label="Thumbnail size"></label>`,
     more:`<button data-act="selectall">Select all photos</button><button data-act="copyall">Copy all file names</button><button data-act="fixshapes">Fix photo shapes</button><label class="opt"><input type="checkbox" id="optim" ${optim()?'checked':''}> Resize big photos on upload</label><button data-act="delclient" style="color:var(--red)">Delete gallery</button>`,
-    share:c?`<div class="field" style="padding:10px 12px"><label>${isCloud?'Client link':'Gallery link'}</label><div class="row"><input readonly value="${esc(shareUrl(c))}"><button data-act="copyshare" data-keep="1">Copy</button></div><small>${isCloud?'Not listed on your website. Anyone with the link can open it.':'This gallery is public on your website.'}</small></div>`:''
+    share:c&&dirty?`<div class="field" style="padding:12px"><label>Publish before sharing</label><small style="margin:0 0 10px">You have unpublished changes. Publish them so your client sees the latest photos and settings.</small><button class="primary" data-act="pubshare" style="width:100%">Publish now</button></div>`:c?`<div class="field" style="padding:10px 12px"><label>${isCloud?'Client link':'Gallery link'}</label><div class="row"><input readonly value="${esc(shareUrl(c))}"><button data-act="copyshare" data-keep="1">Copy</button></div><small>${isCloud?'Not listed on your website. Anyone with the link can open it.':'This gallery is public on your website.'}</small></div>`:''
   }[p];
   if(H)openPop(el,H,p,p==='share'?330:p==='grid'?200:240);
 }
@@ -693,8 +714,8 @@ document.addEventListener('click',e=>{
   if(popEl&&!popEl.contains(e.target)&&!e.target.closest('[data-act="pop"],[data-act="setmenu"],#bell'))closePop();
   const pa=e.target.closest('.pop [data-act]');if(pa){act(pa.dataset.act,pa);if(!pa.dataset.keep)closePop()}
 },true);
-document.addEventListener('input',e=>{if(e.target.id==='size'&&e.target.closest('.pop')){size=+e.target.value;lsSet('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px')}});
-document.addEventListener('change',e=>{if(e.target.id==='optim')lsSet('gm_opt',e.target.checked?'1':'0')});
+document.addEventListener('input',e=>{if(e.target.id==='size'&&e.target.closest('.pop')){size=+e.target.value;localStorage.setItem('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px')}});
+document.addEventListener('change',e=>{if(e.target.id==='optim')localStorage.setItem('gm_opt',e.target.checked?'1':'0')});
 const GI={"photos": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21\"/>", "design": "<circle cx=\"13.5\" cy=\"6.5\" r=\"1.5\"/><circle cx=\"17.5\" cy=\"10.5\" r=\"1.5\"/><circle cx=\"8.5\" cy=\"7.5\" r=\"1.5\"/><circle cx=\"6.5\" cy=\"12.5\" r=\"1.5\"/><path d=\"M12 2a10 10 0 1 0 0 20 2 2 0 0 0 1.4-3.4 2 2 0 0 1 1.4-3.4H17a5 5 0 0 0 5-5C22 6 17.5 2 12 2z\"/>", "settings": "<path d=\"M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"8\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>", "activity": "<path d=\"M3 12h4l3-8 4 16 3-8h4\"/>"};
 const FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/gallery';
 async function loadActivity(){const c=CUR();actFor=c.slug;actData=null;actErr='';render(true);
@@ -791,7 +812,7 @@ function togglePick(k){picked.has(k)?picked.delete(k):picked.add(k);lastPick=k;r
 
 /* ---------- actions ---------- */
 async function act(a,el){
- if(a==='morephotos'){photoPageSize+=120;render();return}
+ {const pr=proAct(a,el);if(pr===true)return;if(pr&&pr.then&&await pr)return}
  if(a==='brandLogoRemove'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.logo='';mark();render();toast('Logo removed. Publish to update client galleries.');return}
 
   const cx=['client','portfolio'].includes(view)?ctx():null,c=view==='client'?CUR():null;
@@ -808,8 +829,8 @@ async function act(a,el){
   else if(a==='fixshapes'){toast('Checking photo shapes…');const L=[...new Set(c?c.photos:cx.list)].filter(isDrive);let n=0;D.dims=D.dims||{};
     for(let i=0;i<L.length;i+=6){await Promise.all(L.slice(i,i+6).map(async p=>{const wh=await measure(tsrc(p,320));if(!wh)return;const r=wh[0]/wh[1],o=D.dims[p];if(!o||Math.abs(o[0]/o[1]-r)/r>.03){D.dims[p]=[Math.round(r*1000),1000];n++}}))}
     if(n){mark();render()}toast(n?n+' photo shapes fixed. Publish to apply.':'All photo shapes already look right.')}
-  else if(a==='feedclear'){clearedAt=Date.now();lsSet('gm_cleared',clearedAt);seenAt=clearedAt;lsSet('gm_seen',seenAt);bellBadge();toast('Notifications cleared')}
-  else if(a==='feedread'){seenAt=Date.now();lsSet('gm_seen',seenAt);bellBadge()}
+  else if(a==='feedclear'){clearedAt=Date.now();localStorage.setItem('gm_cleared',clearedAt);seenAt=clearedAt;localStorage.setItem('gm_seen',seenAt);bellBadge();toast('Notifications cleared')}
+  else if(a==='feedread'){seenAt=Date.now();localStorage.setItem('gm_seen',seenAt);bellBadge()}
   else if(a==='dltab'){dlTab=el.dataset.v;render()}
   else if(a==='dlexport'){const ev=(actData?.events||[]).filter(e=>dlTab==='gallery'?e.kind==='zip':e.kind==='download');csv([['Email','Photo set / file','Resolution','Photos','Date downloaded']].concat(ev.map(e=>[e.email,dlTab==='gallery'?(e.set_name||e.file):fname(e.file),e.resolution||'original',e.n,e.created_at])),'download-activity.csv')}
   else if(a==='emexport'){csv([['Name','Email','Phone','Registered']].concat((actData?.emails||[]).map(e=>[e.visitor_name||'',e.email,e.phone||'',e.created_at])),'email-registration.csv')}
@@ -843,12 +864,11 @@ async function act(a,el){
   else if(a==='dlsel'){[...picked].forEach((k,i)=>setTimeout(()=>dlOne(cx.list[k]),i*700))}
   else if(a==='dlone')dlOne(cx.list[photoIdx]);
   else if(a==='copyshare'){navigator.clipboard.writeText(shareUrl(c)).then(()=>toast('Client link copied'))}
-  else if(a==='sharewa'){let pin=c.pinHash?(localStorage.getItem(pinKey(c))||''):'';if(c.pinHash&&!pin){pin=prompt('Enter the current client PIN to include it in the WhatsApp message:')||'';if(!pin)return;localStorage.setItem(pinKey(c),pin)}const message=galleryShareText(c,shareUrl(c),pin);window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener');}
   else if(a==='pickcover')pickCover();
   else if(a==='laystyle'){c.lay=c.lay||{};c.lay.style=el.dataset.v;mark();render()}
   else if(a==='copylink')navigator.clipboard.writeText(location.origin+'/g/'+c.slug+'/').then(()=>toast('Gallery link copied'));
   else if(a==='filter'){filter=el.dataset.v;render()}
-  else if(a==='fit'){fit=el.dataset.v;lsSet('gm_fit',fit);render()}
+  else if(a==='fit'){fit=el.dataset.v;localStorage.setItem('gm_fit',fit);render()}
   else if(a==='pick')togglePick(+el.dataset.k);
   else if(a==='clearpick'){picked.clear();render()}
   else if(a==='selectall'){cx.list.forEach((_,i)=>picked.add(i));render()}
@@ -861,13 +881,12 @@ async function act(a,el){
   }
   else if(a==='setpin'){
     const v=$('#pin').value.trim();if(v.length<4||v.length>10){toast('PIN must be 4–10 characters');return}
-    localStorage.setItem(pinKey(c),v);
     const salt=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join('');
     const dg=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+v));
     c.pinSalt=salt;c.pinHash=Array.from(new Uint8Array(dg)).map(x=>x.toString(16).padStart(2,'0')).join('');
     mark();toast('PIN set. Publish to apply.');render();
   }
-  else if(a==='rmpin'){if(confirm('Remove PIN protection from this gallery?')){delete c.pinHash;delete c.pinSalt;localStorage.removeItem(pinKey(c));mark();render()}}
+  else if(a==='rmpin'){if(confirm('Remove PIN protection from this gallery?')){delete c.pinHash;delete c.pinSalt;mark();render()}}
   else if(a==='delclient'){if(confirm('Delete the gallery “'+(c.name||'Untitled')+'”? This takes effect when you publish.')){D.clients.splice(cur,1);mark();go('clients')}}
 }
 const V=$('#view');
@@ -877,9 +896,9 @@ V.addEventListener('click',e=>{
 });
 V.addEventListener('input',e=>{
   const t=e.target,f=t.dataset.f;
-  if(t.id==='size'){size=+t.value;lsSet('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px');layout();return}
-  if(t.id==='gq'){const pos=t.selectionStart;gq=t.value.toLowerCase();photoPageSize=120;render();const input=$('#gq');if(input){input.focus();input.setSelectionRange(pos,pos)}return}
-  if(t.id==='skey'){lsSet('gm_gkey',t.value.trim());D.cloudSettings=D.cloudSettings||{};D.cloudSettings.driveKey=t.value.trim();mark();return}
+  if(t.id==='size'){size=+t.value;localStorage.setItem('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',COLW[size-1]+'px');layout();return}
+  if(t.id==='gq'){gq=t.value.toLowerCase();const L=ctx().list;$$('.th').forEach(th=>{th.hidden=!!gq&&!fname(L[+th.dataset.k]).toLowerCase().includes(gq)});return}
+  if(t.id==='skey'){localStorage.setItem('gm_gkey',t.value.trim());D.cloudSettings=D.cloudSettings||{};D.cloudSettings.driveKey=t.value.trim();mark();return}
   if(t.id==='brandName'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.companyName=t.value;mark();return}if(t.id==='brandLink'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.link=t.value.trim();mark();return}
   if(t.id==='q'){q=t.value;$('#cards').innerHTML=cardsHTML();return}
   if(view!=='client'||cur<0)return;const c=CUR();
@@ -906,11 +925,11 @@ V.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='brandLogoFile'){if(t.files&&t.files[0])uploadBrandLogo(t.files[0]);return}
   if(t.id==='dlsw'){const c=CUR();if(t.checked)c.download=c.dlq||(isCloud?'orig':'std');else{c.dlq=c.download;c.download='off'}mark();render();return}
-  if(t.id==='optim')lsSet('gm_opt',t.checked?'1':'0');
-  else if(t.id==='pkey'){lsSet('gm_pkey',t.value);render()}
+  if(t.id==='optim')localStorage.setItem('gm_opt',t.checked?'1':'0');
+  else if(t.id==='pkey'){localStorage.setItem('gm_pkey',t.value);render()}
   else if(t.dataset.c&&view==='client'){const c=CUR();if(['askName','askEmail','askPhone'].includes(t.dataset.c)){c.askName=c.askName??!!c.emailGate;c.askEmail=c.askEmail??!!c.emailGate;c.askPhone=!!c.askPhone}c[t.dataset.c]=t.checked;if(['askName','askEmail','askPhone'].includes(t.dataset.c))c.emailGate=!!(c.askName||c.askEmail||c.askPhone);mark();render()}
 });
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();go(g.dataset.go)},true);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 
 /* cover crop focus: drag the dot on the cover photo */
 let fmove=false;
@@ -941,7 +960,7 @@ let rsave;
 addEventListener('load',e=>{
   const im=e.target;if(!(im instanceof HTMLImageElement))return;const th=im.closest?.('.th');if(!th||!im.naturalWidth||!['client','portfolio'].includes(view))return;
   const p=ctx().list[+th.dataset.k];if(!p||D.dims?.[p])return;const r=+(im.naturalWidth/im.naturalHeight).toFixed(3);
-  if(Math.abs((ratio[p]||0)-r)>.001){ratio[p]=r;clearTimeout(rsave);rsave=setTimeout(()=>{lsSet('gm_ratio',JSON.stringify(ratio));layout()},300)}
+  if(Math.abs((ratio[p]||0)-r)>.001){ratio[p]=r;clearTimeout(rsave);rsave=setTimeout(()=>{localStorage.setItem('gm_ratio',JSON.stringify(ratio));layout()},300)}
 },true);
 
 /* drag to reorder */
@@ -979,431 +998,3 @@ function renderModal(){
   m.innerHTML=`<div class="mstage"><button class="mnav l" data-m="prev" aria-label="Previous photo" ${photoIdx===0?'disabled':''}>‹</button><img src="${esc(imgUrl(p))}" alt="Photo ${photoIdx+1}"><button class="mnav r" data-m="next" aria-label="Next photo" ${photoIdx===n-1?'disabled':''}>›</button></div>
   <aside class="mside"><div class="dh"><h2>Photo ${photoIdx+1} of ${n}</h2><button class="x" data-m="close" aria-label="Close">✕</button></div>
   ${isC?`<button class="primary" data-m="cover" style="width:100%" ${cov?'disabled':''}>${cov?'This is the cover':'Set as cover'}</button><small>Adjust the crop from Cover and thumbnail in the gallery settings.</small>`:''}
-  <button data-act="dlone" style="width:100%;margin-top:12px">Download original</button><div class="actions"><button data-m="earlier" ${photoIdx===0?'disabled':''}>Move earlier</button><button data-m="later" ${photoIdx===n-1?'disabled':''}>Move later</button></div><hr>
-  <button class="danger" data-m="remove" style="width:100%">Remove from ${isC?'gallery':'portfolio'}</button>
-  <small>The image file stays in your repository storage.</small></aside>`;
-}
-$('#modal').addEventListener('click',e=>{
-  const b=e.target.closest('[data-m]');if(!b)return;const a=b.dataset.m,cx=ctx();
-  if(a==='close'){photoIdx=-1;renderModal();return}
-  if(a==='prev'&&photoIdx>0)photoIdx--;
-  else if(a==='next'&&photoIdx<cx.list.length-1)photoIdx++;
-  else if(a==='cover'){cx.c.cover=cx.list[photoIdx];cx.c.ogs='';mark();render()}
-  else if(a==='earlier'&&photoIdx>0){const x=cx.arr.splice(photoIdx,1)[0];photoIdx--;cx.arr.splice(photoIdx,0,x);mark();render()}
-  else if(a==='later'&&photoIdx<cx.arr.length-1){const x=cx.arr.splice(photoIdx,1)[0];photoIdx++;cx.arr.splice(photoIdx,0,x);mark();render()}
-  else if(a==='remove'){
-    if(!confirm('Remove this photo? The image file stays in your repository storage.'))return;
-    const gone=cx.list[photoIdx];cx.arr.splice(photoIdx,1);
-    if(cx.kind==='client'&&cx.c.cover===gone)cx.c.cover=cx.c.photos[0]||'';
-    photoIdx=Math.min(photoIdx,cx.arr.length-1);mark();tree=null;render();
-  }
-  renderModal();
-});
-
-/* ---------- dialogs ---------- */
-function pickCover(){
-  const c=CUR();if(!c.photos.length){toast('Upload photos first');return}
-  const d=$('#dlg');
-  d.innerHTML=`<div class="dbox wide"><div class="dh"><h2>Choose a cover</h2><button class="x" id="pcx" aria-label="Close">✕</button></div><div class="pkgrid">${c.photos.map((p,k)=>`<button class="pk ${p===(c.cover||c.photos[0])?'on':''}" data-k="${k}" aria-label="Photo ${k+1}"><img loading="lazy" src="${esc(tsrc(p,300))}" alt=""></button>`).join('')}</div></div>`;
-  d.classList.add('on');
-  d.onclick=e=>{
-    const b=e.target.closest('.pk');
-    if(b){c.cover=c.photos[+b.dataset.k];c.ogs='';mark();d.classList.remove('on');render();toast('Cover changed. Adjust the crop if you like.');return}
-    if(e.target===d||e.target.id==='pcx')d.classList.remove('on');
-  };
-}
-function dlOne(p){
- if(!p)return;const name=(D.names||{})[p]||(p.split('/').pop()||'photo').replace(/=w\d+$/,'')+(isDrive(p)?'.jpg':'');
- if(isDrive(p)&&window.JPGalleryDrive?.downloadOriginal){window.JPGalleryDrive.downloadOriginal(p,name).then(handled=>{if(handled)return;const id=(p.match(/\/d\/([\w-]+)/)||[])[1],u=(D.hi||{})[p]||(id?driveDl(id):imgUrl(p)),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});return}
- const id=isDrive(p)?(p.match(/\/d\/([\w-]+)/)||[])[1]:null,u=(D.hi||{})[p]||(id?driveDl(id):imgUrl(p)),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
-}
-const shareUrl=c=>location.origin+'/g/'+c.slug+'/';
-const defaultGalleryShare='Heyyy! The {gallery} gallery is here!\n\nHave a look at the pictures here:\n{url}\n\nClient PIN: {pin}\n\nHope you love it!';
-const previousDefaultGalleryShare='Hi! Sharing the gallery "{gallery}" with you ✨\n\nHave a look at the pictures here:\n{url}\n\nClient PIN: {pin}\n\nHope you love them!';
-const legacyDefaultGalleryShare='Hi! Here is your gallery ✨\n{url}\nPIN: {pin}';
-const pinKey=c=>'jp_gallery_pin_'+(c.slug||c.id||'gallery');
-const galleryShareText=(c,url,pin=localStorage.getItem(pinKey(c))||'')=>{let template=String(c.shareMessage||defaultGalleryShare);if(template===previousDefaultGalleryShare||template===legacyDefaultGalleryShare)template=defaultGalleryShare;let message=template.replaceAll('{gallery}',c.name||'your gallery').replaceAll('{url}',url).replaceAll('{pin}',pin||'{pin}');if(c.pinHash&&!template.includes('{pin}'))message+='\n\nClient PIN: '+(pin||'{pin}');if(!c.pinHash)message=message.replace(/^[^\n]*\{pin\}[^\n]*(?:\n|$)/gm,'').replaceAll('{pin}','');return message.trim()};
-function setsBar(c){return `<div class="sets">${c.sets.map((x,i)=>`<button data-act="set" data-i="${i}" class="${i===setIdx?'on':''}">${esc(x.name)} <i>${x.photos.length}</i></button>`).join('')}<button class="ghost" data-act="addset">＋ Add set</button><div class="sp"></div><button class="ghost" data-act="renset">Rename</button><button class="ghost danger" data-act="delset">Delete set</button></div>`}
-function cloudPanel(c){
-  const L=c.lay=c.lay||{};
-  return SEC('cover','Cover and thumbnail','What your client sees first',coverBody(c))
-  +SEC('details','Details','Name, date and welcome note',F('Gallery name','name',c.name||'')+F('Date','date',c.date||'')+F('Welcome note','story',c.story||'',true))
-  +SEC('access','Access and downloads','PIN, email and downloads',`<div class="field"><label>Client link</label><div class="row"><input readonly value="${esc(shareUrl(c))}"><button data-act="copyshare">Copy</button></div><small>Not listed on your website and hidden from search engines. Anyone with the link can open it.</small></div>`
-    +CK('Ask for email before download','emailGate',c.emailGate,'Asked once per visitor, then saved to your Supabase emails table.')
-    +CK('Let clients mark favorites','favorites',c.favorites!==false,'Clients enter their email, and their lists appear under Activity.')
-    +SEL('Client downloads','download',c.download||'orig',[['off','Off'],['std','Standard size'],['orig','Original quality']])
-    +`<div class="field"><label>${c.pinHash?'PIN protection is on. Set a new PIN':'PIN protection'}</label><div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="4–10 characters"><button class="primary" data-act="setpin">${c.pinHash?'Change':'Set'} PIN</button></div></div>`+(c.pinHash?'<button class="ghost danger" data-act="rmpin">Remove PIN</button>':''))
-  +(gTab==='settings'?`<button class="ghost danger" data-act="delclient" style="width:100%;margin-top:6px">Delete this gallery</button>`:'');
-}
-function viewSettings(){
- const B=D.galleryBrand||{},configured=!!lsGet('jp_gallery_drive_client_id');
- return `<div class="page jp-settings">
- <div class="jp-settings-head"><div><span class="jp-eyebrow">STUDIO PREFERENCES</span><h1 class="big">Settings</h1><p class="muted">Manage your studio identity, photo storage and client delivery.</p></div><div class="jp-settings-mark">JP <span>STUDIO</span></div></div>
- <div class="jp-settings-grid">
- <section class="panel jp-settings-card jp-brand-card"><div class="jp-cardtop"><span class="jp-cardicon">✦</span><div><h2>Studio identity</h2><p>Brand details shown in client galleries.</p></div></div>
- <div class="field"><label for="brandName">Studio name</label><input id="brandName" value="${esc(B.companyName||'')}" placeholder="Offbeat by JP"></div>
- <div class="field"><label for="brandLink">Website or Instagram</label><input id="brandLink" type="url" value="${esc(B.link||'')}" placeholder="https://www.instagram.com/yourstudio/"><small>Your studio name or logo can link here.</small></div>
- <div class="field"><label for="brandLogoFile">Studio logo</label><input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><div class="jp-logo-preview"><img id="brandLogoPreview" src="${esc(B.logo||'')}" alt="Studio logo" style="display:${B.logo?'block':'none'};max-width:110px;max-height:60px;object-fit:contain"><span>${B.logo?'Current logo':'PNG, JPG, WebP or SVG · up to 5 MB'}</span></div><button class="ghost danger" data-act="brandLogoRemove" style="display:${B.logo?'inline-flex':'none'}">Remove logo</button></div></section>
- <section class="panel jp-settings-card jp-drive-card"><div class="jp-cardtop"><span class="jp-cardicon">↗</span><div><h2>Google Drive</h2><p>Originals and gallery-ready previews.</p></div><span class="jp-settings-pill">${configured?'Setup saved':'Setup needed'}</span></div>
- <div class="jp-drive-status"><span class="jp-statusdot"></span><div><b id="jpDriveStatus">${configured?'Drive setup saved':'Not connected'}</b><small id="jpDriveStatusSub">My Drive / JP Gallery Uploads</small></div></div>
- <div class="field"><label for="jpDriveClientId">OAuth Web Client ID</label><input id="jpDriveClientId" autocomplete="off" spellcheck="false" value="${esc(lsGet('jp_gallery_drive_client_id'))}" placeholder="xxxx.apps.googleusercontent.com"><small>Use a Web application OAuth client. Add this website as an authorized JavaScript origin. Never paste a client secret.</small></div>
- <div class="jp-drive-actions"><button class="primary" id="jpDriveConnect">${configured?'Connect / reconnect':'Connect Google Drive'}</button><button class="ghost" id="jpDriveDisconnect">Disconnect</button></div>
- <div class="jp-drive-note"><b>Upload behavior</b><p>Full-resolution originals stay in the Originals folder with their original filenames. Optimized previews go into Gallery Previews for web display. Upload progress appears in the lower-right corner with the current filename and destination. Original downloads keep the original filename.</p></div></section>
- <section class="panel jp-settings-card"><div class="jp-cardtop"><span class="jp-cardicon">⌁</span><div><h2>Google Drive folder importer</h2><p>For the existing “Add from Google Drive” action.</p></div></div><div class="field"><label for="skey">Google API key</label><input id="skey" value="${esc(lsGet('gm_gkey'))}" placeholder="Paste your Google API key"><small>Used by the folder importer and client ZIP downloads. Restrict this key to your website and the Drive API.</small></div><div class="jp-drive-note">This API key is separate from the OAuth Client ID above. The importer uses it to read shared Drive folders.</div></section>
- <section class="panel jp-settings-card"><div class="jp-cardtop"><span class="jp-cardicon">✉</span><div><h2>Client emails</h2><p>Where download email addresses are stored.</p></div></div><p class="muted jp-email-info">Collected client emails are saved in Supabase, project <b>jp-portfolio</b>, table <b>gallery_emails</b>. Open Supabase → Table Editor to view them.</p></section>
- </div></div>`;
-}
-function newClient(){
-  const d=$('#dlg');let type='web';
-  d.innerHTML=`<div class="dbox" style="width:min(520px,94vw)"><h2>New gallery</h2>
-  <div class="typ"><button data-t="web" class="on"><b>Website gallery</b><small>Shown on your website. Visitors can browse it from your Galleries page.</small></button><button data-t="client"><b>Client sharing</b><small>Private link only, never on your website. Folders, email before download and original-quality downloads.</small></button></div>
-  <div class="field"><label>Client or gallery name</label><input id="ncn" placeholder="For example, Priya and Arjun"></div><div class="field"><label>Date</label><input id="ncd" placeholder="For example, March 2026"></div><div class="actions"><button class="ghost" id="ncx">Cancel</button><button class="primary" id="ncc">Create gallery</button></div></div>`;
-  d.classList.add('on');$('#ncn').focus();
-  const close=()=>d.classList.remove('on');
-  d.querySelector('.typ').onclick=e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;$$('.typ button',d).forEach(x=>x.classList.toggle('on',x===b))};
-  const make=()=>{
-    const name=$('#ncn').value.trim();if(!name){toast('Enter a name for the gallery');return}
-    const base=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'gallery';let slug=type==='client'?base+'-'+Math.random().toString(36).slice(2,7):base,i=2;
-    while(D.clients.some(c=>c.slug===slug))slug=base+'-'+i++;
-    const g={name,slug,date:$('#ncd').value.trim(),story:'',cover:'',photos:[],private:false,onHome:false,ogOn:true,showCover:true,coverSize:'full',download:'off',lay:{style:'masonry',gap:14,cols:3,mcols:2,round:0},sets:[{id:'s1',name:'All photos',photos:[]}]};
-    if(type==='client')Object.assign(g,{type:'client',private:true,emailGate:true,download:'orig',sets:[{id:'s1',name:'Photos',photos:[]}],lay:{style:'rows',gap:6,cols:4,mcols:2,round:0}});
-    D.clients.unshift(g);mark();close();go('client/'+encodeURIComponent(slug));
-  };
-  $('#ncx').onclick=close;$('#ncc').onclick=make;d.onclick=e=>{if(e.target===d)close()};
-  d.querySelectorAll('input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')make()});
-}
-/* ---------- add from Google Drive ---------- */
-const folderId=t=>(t.match(/folders\/([\w-]{20,})/)||[])[1];
-const fileId=t=>(t.match(/\/d\/([\w-]{20,})/)||t.match(/[?&]id=([\w-]{20,})/)||[])[1];
-async function listDrive(fid,key,folders){
-  let out=[],tok='';
-  do{
-    const q=folders?"mimeType='application/vnd.google-apps.folder'":"mimeType contains 'image/'";
-    const r=await fetch('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent("'"+fid+"' in parents and "+q+" and trashed=false")+'&fields='+encodeURIComponent('nextPageToken,files(id,name,imageMediaMetadata(width,height,rotation))')+'&pageSize=1000&orderBy=name&key='+encodeURIComponent(key)+(tok?'&pageToken='+tok:''));
-    if(!r.ok){let m='';try{m=(await r.json()).error.message}catch(e){}throw Error('Google Drive said: '+(m||r.status))}
-    const j=await r.json();out=out.concat(j.files||[]);tok=j.nextPageToken||'';
-  }while(tok);
-  return out;
-}
-function driveDialog(){
-  const d=$('#dlg');
-  d.innerHTML=`<div class="dbox" style="width:min(520px,94vw)"><h2>Add from Google Drive</h2>
-  <small style="margin-bottom:10px">Paste a Drive folder link. Photos are added to the folder you have open. Sharing must be “Anyone with the link can view”. Photos stay on Drive and visitors download the originals.</small>
-  <div class="field"><textarea id="dl" rows="4" placeholder="https://drive.google.com/drive/folders/…"></textarea></div>
-  ${view==='client'?'<label class="check"><input type="checkbox" id="dsub" checked><span>Turn sub-folders into folders in this gallery</span></label>':''}<div class="actions"><button class="ghost" id="dx">Cancel</button><button class="primary" id="dgo">Add photos</button></div></div>`;
-  d.classList.add('on');$('#dl').focus();
-  const close=()=>d.classList.remove('on');
-  $('#dx').onclick=close;d.onclick=e=>{if(e.target===d)close()};
-  $('#dgo').onclick=()=>{const lines=$('#dl').value.split(/\s+/).filter(Boolean);if(!lines.length){toast('Paste a Drive folder link');return}close();addFromDrive(lines,view==='client'&&!!$('#dsub')?.checked)};
-}
-async function addFromDrive(lines,subs){
-  const key=lsGet('gm_gkey')||'',c=view==='client'?CUR():null,cx=ctx(),P=$('#prog');
-  if(lines.some(l=>folderId(l))&&!key){toast('Add your Google API key in Settings first');go('settings');return}
-  P.classList.add('on');$('#progtitle').textContent='Reading Google Drive…';$('#progsub').textContent='';$('#progbar').style.width='5%';
-  try{
-    let items=[];
-    const add=(fs,set)=>fs.forEach(f=>{const m=f.imageMediaMetadata||{},sw=m.rotation%2===1;items.push({id:f.id,name:f.name,set,w:sw?m.height:m.width,h:sw?m.width:m.height})});
-    for(const l of lines){
-      const fo=folderId(l),fi=fileId(l);
-      if(fo){add(await listDrive(fo,key));if(subs)for(const sf of await listDrive(fo,key,true))add(await listDrive(sf.id,key),sf.name)}
-      else if(fi)items.push({id:fi});
-      else throw Error('This does not look like a Drive link: '+l.slice(0,60));
-    }
-    // Deduplicate against the actual destination list. Client galleries may store
-    // photos in sets while c.photos is stale/empty or represents a different list.
-    const seen=new Set();
-    items=items.filter(it=>{
-      const u=driveSrc(it.id);
-      let target=cx.list;
-      if(c&&it.set){
-        const matching=c.sets.find(x=>x.name===it.set);
-        target=matching?.photos||[];
-      }
-      if(target.some(p=>srcOf(p)===u)||seen.has((it.set||'__current__')+'|'+u))return false;
-      seen.add((it.set||'__current__')+'|'+u);
-      return true;
-    });
-    if(!items.length)throw Error('Nothing new to add. Those photos are already here.');
-    let bad=0;D.dims=D.dims||{};D.hi=D.hi||{};D.names=D.names||{};
-    for(let i=0;i<items.length;i+=4){
-      $('#progtitle').textContent='Adding '+Math.min(i+4,items.length)+' of '+items.length;$('#progbar').style.width=(i/items.length*100)+'%';
-      await Promise.all(items.slice(i,i+4).map(async it=>{const u=driveSrc(it.id),wh=it.w&&it.h?[it.w,it.h]:await measure(u);if(!wh){bad++;return}it.u=u;it.wh=wh}));
-    }
-    let ok=0;
-    items.filter(it=>it.u).forEach(it=>{
-      D.dims[it.u]=it.wh;D.hi[it.u]=driveDl(it.id);if(it.name)D.names[it.u]=it.name;
-      if(it.set&&c){let st=c.sets.find(x=>x.name===it.set);if(!st){st={id:'s'+Math.random().toString(36).slice(2,7),name:it.set,photos:[]};c.sets.push(st)}st.photos.push(it.u)}
-      else if(view==='portfolio'){const first=cx.arr[0];if(first&&typeof first==='object'){const k=KEYS.find(x=>first[x])||'src';cx.arr.push({[k]:it.u})}else cx.arr.push(it.u)}
-      else cx.arr.push(it.u);
-      ok++;
-    });
-    P.classList.remove('on');
-    if(ok){mark();if(c&&!c.cover)c.cover=(c.photos&&c.photos[0])||cx.arr[0]||'';render()}
-    toast(ok?ok+' added from Drive. Publish to make '+(ok===1?'it':'them')+' live.'+(bad?' '+bad+' could not be read. Check their sharing.':''):'None could be read. Check that sharing is set to Anyone with the link.');
-  }catch(e){P.classList.remove('on');toast(e.message)}
-}
-
-/* ---------- upload (straight to the GitHub repo) ---------- */
-const b64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(b)});
-async function shrink(f){
-  const ext=(f.name.split('.').pop()||'jpg').toLowerCase();let bmp=null;
-  try{bmp=await createImageBitmap(f)}catch(e){}
-  const w0=bmp?.width||0,h0=bmp?.height||0;
-  if(!bmp||!optim()||!/^image\/(jpeg|png|webp)$/.test(f.type))return{blob:f,ext,w:w0,h:h0};
-  const k=Math.min(1,2400/Math.max(w0,h0)),cv=document.createElement('canvas');cv.width=Math.round(w0*k);cv.height=Math.round(h0*k);
-  cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
-  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.88));
-  if(blob&&(k<1||blob.size<f.size))return{blob,ext:'jpg',w:cv.width,h:cv.height};
-  return{blob:f,ext,w:w0,h:h0};
-}
-async function uploadBrandLogo(file){if(!file||!file.type.startsWith('image/')){toast('Choose an image logo');return}if(file.size>5*1024*1024){toast('Logo must be 5 MB or smaller');return}const ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/svg+xml':'svg'}[file.type];if(!ext){toast('Use PNG, JPG, WebP or SVG');return}try{const path='images/studio-logo-'+Date.now()+'.'+ext;await put(path,await b64(file),'Upload studio gallery logo');D.galleryBrand=D.galleryBrand||{};D.galleryBrand.logo='/'+path;mark();render();toast('Logo uploaded. Publish to make it live.')}catch(e){toast(e.message)}}
-async function put(path,content,msg){
-  for(let t=0;t<3;t++){
-    const r=await fetch(API+'/contents/'+path.split('/').map(encodeURIComponent).join('/'),{method:'PUT',headers:hdr(),body:JSON.stringify({message:msg,content,branch:BR})});
-    if(r.ok)return;
-    if(r.status===409||r.status===422||r.status>=500){await new Promise(s=>setTimeout(s,900*(t+1)));continue}
-    throw Error('GitHub upload failed ('+r.status+'). Check the token can write to the repository.');
-  }
-  throw Error('GitHub is busy. Try again in a moment.');
-}
-function folderFor(list,fallback){
-  const f=list[0];if(f&&!/^https?:/.test(f)){const d=norm(f).split('/').slice(0,-1).join('/');if(d)return d}
-  return fallback;
-}
-async function upload(files){
-  if(window.JPGalleryDrive?.isConnected())return window.JPGalleryDrive.upload(files);
-  files=[...files].filter(f=>f.type.startsWith('image/'));
-  if(!files.length){toast('Choose image files to upload');return}
-  const cx=ctx(),isC=cx.kind==='client';
-  const folder=folderFor(cx.list,'images');
-  const P=$('#prog');P.classList.add('on');let ok=0;const failed=[];
-  for(let i=0;i<files.length;i++){
-    $('#progtitle').textContent='Uploading '+(i+1)+' of '+files.length;$('#progsub').textContent=files[i].name;$('#progbar').style.width=(i/files.length*100)+'%';
-    try{
-      const {blob,ext,w,h}=await shrink(files[i]);
-      const name=Date.now()+'-'+Math.random().toString(36).slice(2,6)+'.'+ext;
-      await put(folder+'/'+name,await b64(blob),'Upload '+name);
-      const path='/'+folder+'/'+name;
-      if(w&&h){D.dims=D.dims||{};D.dims[path]=[w,h]}
-      D.names=D.names||{};D.names[path]=files[i].name;
-      if(isC)cx.arr.push(path);
-      else{const first=cx.arr[0];if(first&&typeof first==='object'){const key=KEYS.find(k=>first[k])||'src';cx.arr.push({[key]:path})}else cx.arr.push(path)}
-      ok++;
-    }catch(e){failed.push(files[i].name+': '+e.message)}
-  }
-  P.classList.remove('on');$('#files').value='';
-  if(ok){mark();tree=null;if(isC&&!cx.c.cover)cx.c.cover=cx.arr[0];render()}
-  toast(ok?ok+' uploaded. Publish to make '+(ok===1?'it':'them')+' live.'+(failed.length?' '+failed.length+' failed.':''):failed[0]||'Upload failed');
-}
-$('#files').onchange=e=>upload(e.target.files);
-const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files'),canUp=()=>['client','portfolio'].includes(view);
-let dc=0;
-addEventListener('dragenter',e=>{if(hasFiles(e)&&canUp()){dc++;$('#dropov').classList.add('on')}});
-addEventListener('dragleave',e=>{if(hasFiles(e)){dc=Math.max(0,dc-1);if(!dc)$('#dropov').classList.remove('on')}});
-addEventListener('dragover',e=>{if(hasFiles(e))e.preventDefault()});
-addEventListener('drop',e=>{if(hasFiles(e)){e.preventDefault();dc=0;$('#dropov').classList.remove('on');if(canUp())upload(e.dataTransfer.files)}});
-
-/* ---------- load / publish ---------- */
-async function load(){
-  const login=$('#login'),err=$('#err'),status=$('#status');
-  if(token){login.hidden=true;$('#token').value=token;if(status)status.textContent='Opening your galleries…'}
-  else{login.hidden=false;if(status)status.textContent='Not connected'}
-  if(err)err.textContent='';
-  const timedJSON=async(url,options={},ms=10000)=>{
-    const controller=new AbortController();let timer;
-    const request=fetch(url,{...options,signal:controller.signal}).then(async r=>({r,j:await r.json()}));
-    const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Request timed out'))},ms)});
-    try{return await Promise.race([request,timeout])}finally{clearTimeout(timer)}
-  };
-  try{
-    let j=null,apiOK=false,apiMessage='';
-    try{
-      const result=await timedJSON(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{
-        headers:hdr(),cache:'no-store'
-      },10000);
-      if(result.r.status===401)throw Error('GitHub rejected the saved token (401). Click Connect and enter a valid token with repository Contents read/write access.');
-      if(result.r.ok){j=result.j;apiOK=true;sha=j.sha}
-      else apiMessage='GitHub API returned '+result.r.status;
-    }catch(e){
-      if((e.message||'').includes('401'))throw e;
-      apiMessage=e.message||'GitHub API connection unavailable';
-    }
-    let rawData=null;
-    if(apiOK){
-      rawData=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\\n/g,'')))));
-    }else{
-      // GitHub's API can stall or rate-limit in some Brave/network setups.
-      // The public raw file lets the manager open instead of remaining blank.
-      const rawURL='https://raw.githubusercontent.com/'+REPO+'/'+BR+'/content.json?galleryload='+Date.now();
-      const result=await timedJSON(rawURL,{cache:'no-store'},10000);
-      if(!result.r.ok)throw Error('Could not load gallery data from GitHub ('+result.r.status+'). '+apiMessage);
-      rawData=result.j;
-      sha='';
-    }
-    D=rawData;
-    D.clients=D.clients||[];
-    D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});
-    D.clients.forEach(c=>{
-      c.sets=c.sets&&c.sets.length?c.sets:[{id:'s1',name:c.type==='client'?'Photos':'All photos',photos:c.photos||[]}];
-      c.photos=c.sets.flatMap(x=>x.photos||[]);
-    });
-    D.cloudSettings=D.cloudSettings||{};
-    deployExpectedClients=JSON.stringify(D.clients);
-    if(login)login.hidden=true;
-    if(status)status.textContent=apiOK?'Connected to GitHub':'Gallery opened · GitHub API is slow';
-    fetch(API,{headers:hdr(),cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){repoKB=j.size;repoText()}}).catch(()=>{});
-    try{route()}catch(e){console.error('Gallery dashboard render failed:',e);if(status)status.textContent='Gallery data loaded, but the dashboard could not render';toast('Gallery dashboard error: '+(e.message||e))}
-    try{loadFeed();if(!window.__feedT)window.__feedT=setInterval(loadFeed,60000)}catch(e){console.warn('Gallery notifications unavailable:',e)}
-  }catch(e){
-    if(login)login.hidden=false;
-    const message=e.name==='AbortError'||e.message==='Request timed out'
-      ?'GitHub is taking too long. Check your connection and click Connect to retry.'
-      :(e.message||'Could not connect to GitHub.');
-    if(err)err.textContent=message;
-    if(status)status.textContent='Gallery connection needs attention';
-    $('#view').innerHTML='<div class="empty" style="margin:28px"><h2>Gallery manager could not open</h2><p>'+esc(message)+'</p><p>Reconnect using your Studio token, or reload when GitHub is responding.</p></div>';
-  }
-}
-async function syncPublicGalleryPages(data,options={}){
-  const repairOnly=!!options.repairOnly;
-  const apiPath=p=>API+'/contents/'+p.split('/').map(encodeURIComponent).join('/')+'?ref='+BR+'&t='+Date.now();
-  const get=async p=>{const r=await fetch(apiPath(p),{headers:hdr(),cache:'no-store'});if(r.status===404)return null;if(!r.ok)throw Error('Could not read '+p+' ('+r.status+')');return r.json()};
-  const put=async(p,content,sha0)=>{const body={message:'Publish client gallery page: '+p,content:btoa(unescape(encodeURIComponent(content))),branch:BR};if(sha0)body.sha=sha0;const r=await fetch(API+'/contents/'+p.split('/').map(encodeURIComponent).join('/'),{method:'PUT',headers:hdr(),body:JSON.stringify(body)});if(!r.ok){let m='';try{m=(await r.json()).message||''}catch{}throw Error('Could not publish '+p+' ('+r.status+')'+(m?': '+m:''))}};
-  const del=async(p,sha0)=>{const r=await fetch(API+'/contents/'+p.split('/').map(encodeURIComponent).join('/'),{method:'DELETE',headers:hdr(),body:JSON.stringify({message:'Remove old client gallery URL: '+p,sha:sha0,branch:BR})});if(!r.ok&&r.status!==404)throw Error('Could not remove old gallery page '+p+' ('+r.status+')')};
-  const templateRes=await get('gallery.html');if(!templateRes)throw Error('Could not read gallery.html template');
-  const template=decodeURIComponent(escape(atob((templateRes.content||'').replace(/\n/g,''))));
-  if(!template.includes('<!--og-->'))throw Error('Gallery page template is missing its SEO markers');
-  const dir=await get('g');const existing=Array.isArray(dir)?dir:[],keep=new Set(data.clients.map(c=>String(c.slug||'').trim()));
-  if(!repairOnly)for(const item of existing){
-    if(item.type!=='dir'||keep.has(item.name))continue;
-    const children=await get('g/'+item.name);if(!Array.isArray(children))continue;
-    const page=children.find(x=>x.type==='file'&&x.name==='index.html');if(page)await del('g/'+item.name+'/index.html',page.sha);
-  }
-  const name=data.name||'Jashwanth JP',share=data.share||{};
-  for(const c of data.clients){
-    const slug=String(c.slug||'').trim();if(!slug)continue;
-    const locked=!!(c.private||c.pinHash),title=(c.name||'Gallery')+' — '+name;
-    const desc=(!locked&&c.story)?c.story.replace(/\s+/g,' ').trim().slice(0,160):'View the pictures from this session.';
-    // Use the gallery's selected cover as the social preview image.
-    // Covers may be hosted externally (e.g. Google Photos/Drive), so keep their
-    // complete URL unchanged. Fall back to the legacy per-gallery/share image.
-    const image=c.ogOn===false?'':(c.cover||((c.ogImg)?location.origin+c.ogImg+'?v='+(c.ogv||1):(share.image?location.origin+share.image+'?v='+(share.v||1):'')));
-    const canonical=location.origin+'/g/'+slug+'/';
-    const block=['<!--og-->',`<title>${esc(title)}</title>`, `<meta name="description" content="${esc(desc)}">`,locked?'<meta name="robots" content="noindex,nofollow">':'','<meta property="og:type" content="website">',`<meta property="og:site_name" content="${esc(name)}">`,`<meta property="og:title" content="${esc(title)}">`,`<meta property="og:description" content="${esc(desc)}">`,`<meta property="og:url" content="${canonical}">`,image?`<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(c.name)}">`:'',`<meta name="twitter:card" content="${image?'summary_large_image':'summary'}">`,'<!--/og-->'].filter(Boolean).join('\n');
-    const html=template.replace(/<!--og-->[\s\S]*?<!--\/og-->/,()=>block).replace(/(href|src)="assets\//g,'$1="/assets/').replace(/<script\s+src="\/assets\/site\.js(?:\?[^"]*)?"><\/script>/,m=>`<script>window.GSLUG=${JSON.stringify(slug)}<\/script>`+m);
-    const path='g/'+slug+'/index.html',old=await get(path);
-    if(repairOnly&&old){
-      const current=decodeURIComponent(escape(atob((old.content||'').replace(/\n/g,''))));
-      const expected=location.origin+'/g/'+slug+'/';
-      const expectedImage=c.ogOn===false?'':(c.cover||((c.ogImg)?location.origin+c.ogImg+'?v='+(c.ogv||1):(share.image?location.origin+share.image+'?v='+(share.v||1):'')));
-      if(current.includes('window.GSLUG='+JSON.stringify(slug))&&current.includes('content="'+expected+'"')&&(!expectedImage||current.includes('property="og:image" content="'+esc(expectedImage)+'"')))continue;
-    }
-    await put(path,html,old?.sha);
-  }
-}
-async function publish(){
-  if(!dirty)return;
-  const slugs=D.clients.map(c=>String(c.slug||'').trim());
-  if(slugs.some(x=>!x)){toast('Every gallery needs a URL slug.');return}
-  if(new Set(slugs).size!==slugs.length){toast('Two galleries have the same URL. Please make each one unique.');return}
-  $('#save').disabled=true;$('#status').textContent='Publishing…';
-  try{
-    // Fetch the current file version immediately before publishing. Studio or
-    // direct image uploads may have advanced content.json since this page loaded.
-    const latestRes=await fetch(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{headers:hdr(),cache:'no-store'});
-    if(!latestRes.ok)throw Error('Could not refresh content.json ('+latestRes.status+'). Check the token has repository Contents access.');
-    const latestJson=await latestRes.json();
-    const latest=JSON.parse(decodeURIComponent(escape(atob((latestJson.content||'').replace(/\\n/g,'')))));
-    const key=pKey();
-
-    // Gallery Manager owns client galleries and the selected portfolio image
-    // collection. Preserve other fields updated through the main Studio editor.
-    latest.clients=D.clients;latest.cloudSettings=D.cloudSettings;latest.galleryBrand=D.galleryBrand||latest.galleryBrand||{};
-    latest[key]=D[key]||[];
-    // Ensure Drive originals are link-readable and route gallery downloads to full-resolution files.
-    if(window.JPGalleryDrive?.publishOriginals)await window.JPGalleryDrive.publishOriginals();
-    else if(Object.keys(D.driveOriginals||{}).length)throw Error('Connect Google Drive to publish full-resolution original downloads.');
-    for(const field of ['dims','focus','hi','names']){
-      latest[field]=Object.assign({},latest[field]||{},D[field]||{});
-    }
-    // Drive-original mappings are owned by Gallery Manager. Replace rather than merge
-    // so deleting a gallery cannot leave orphaned file IDs in content.json.
-    latest.driveOriginals={...(D.driveOriginals||{})};
-
-    // Generate each public /g/<slug>/ page from the shared gallery template,
-    // and remove old generated pages when a client URL slug has changed.
-    await syncPublicGalleryPages(latest);
-
-    const body={message:'Update galleries and portfolio',content:btoa(unescape(encodeURIComponent(JSON.stringify(latest,null,2)))),sha:latestJson.sha,branch:BR};
-    const r=await fetch(API+'/contents/content.json',{method:'PUT',headers:hdr(),body:JSON.stringify(body)});
-    if(!r.ok){
-      let detail='';try{const j=await r.json();detail=j.message||''}catch{}
-      throw Error('GitHub publish failed ('+r.status+')'+(detail?': '+detail:'')+'.');
-    }
-    const saved=await r.json();
-    sha=saved.content.sha;D=latest;dirty=false;deployExpectedClients=JSON.stringify(D.clients||[]);
-    if(view==='client'&&cur>=0)history.replaceState(null,'',location.pathname+location.search+'#client/'+encodeURIComponent(CUR().slug));
-    $('#dot').classList.remove('dirty');$('#status').textContent='Published to GitHub. Site deployment is running in the background.';
-    toast('Published to GitHub');render();
-    startDeploymentCheck();
-  }catch(e){
-    $('#status').textContent='Publish failed';$('#save').disabled=false;toast(e.message);
-  }
-}
-addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-addEventListener('keydown',e=>{
-  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='a'&&['client','portfolio'].includes(view)&&photoIdx<0&&!$('#dlg.on')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&gTab==='photos'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='a'&&view==='portfolio'&&photoIdx<0&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){e.preventDefault();$$('.th').forEach(th=>{if(!th.hidden)picked.add(+th.dataset.k)});render();toast(picked.size+' selected')}
-  if(e.key==='Escape'){
-    closePop();
-    if($('#dlg').classList.contains('on'))$('#dlg').classList.remove('on');
-    else if(photoIdx>=0){photoIdx=-1;renderModal()}
-    else if(picked.size){picked.clear();render()}
-  }
-  if(photoIdx>=0&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
-    const n=ctx().list.length;
-    if(e.key==='ArrowLeft'&&photoIdx>0){photoIdx--;renderModal()}
-    if(e.key==='ArrowRight'&&photoIdx<n-1){photoIdx++;renderModal()}
-  }
-});
-// Connect listener is installed near the token declaration, before dashboard startup.
-
-/* ---------- live deployment status ---------- */
-let deployTimer=null,deployBusy=false,deployShown=false,deployExpectedClients=null;
-const deploySet=(title,desc,rows='')=>{$('#deploytitle').textContent=title;$('#deploydesc').textContent=desc;$('#deploylist').innerHTML=rows};
-async function checkLiveGalleryPages(){
-  if(deployBusy||!D)return;deployBusy=true;$('#deploybtn').textContent='Checking…';
-  if(dirty){deploySet('Changes not published','Publish your edits first. After publishing, this panel will track the live deployment.');deployBusy=false;$('#deploybtn').textContent='Deployment status';return}
-  const clients=(D.clients||[]).filter(c=>c.slug),rows=[];
-  try{
-    let contentReady=false;
-    try{const cr=await fetch(location.origin+'/content.json?deploycheck='+Date.now(),{cache:'no-store'});if(cr.ok){const live=await cr.json();contentReady=JSON.stringify(live.clients||[])===deployExpectedClients}}catch{}
-    if(!contentReady)rows.push('<div>… Gallery data — waiting for the latest content.json</div>');
-    for(const c of clients){
-      const slug=String(c.slug),url=location.origin+'/g/'+slug+'/?deploycheck='+Date.now();
-      try{
-        const r=await fetch(url,{cache:'no-store'});
-        const html=await r.text(),expected=location.origin+'/g/'+slug+'/';
-        const ok=r.ok&&html.includes('content="'+expected+'"');
-        rows.push('<div>'+(ok?'✓ ':'… ')+esc(c.name||slug)+' — '+(ok?'live':'waiting for Pages')+'</div>');
-      }catch{rows.push('<div>… '+esc(c.name||slug)+' — checking again</div>')}
-    }
-    const done=contentReady&&rows.length===clients.length&&rows.every(x=>x.startsWith('<div>✓'));
-    deploySet(done?'Fully deployed':'Deployment in progress',done?'All client gallery URLs are responding with the published page.':'Published to GitHub. GitHub Pages is still updating; this check will continue in the background.',rows.join(''));
-    if(done){if(deployTimer){clearInterval(deployTimer);deployTimer=null}$('#deploybtn').textContent='● Live';$('#status').textContent='All gallery pages live'}
-    else $('#deploybtn').textContent='Deployment status';
-  }finally{deployBusy=false}
-}
-function startDeploymentCheck(){
-  checkLiveGalleryPages();
-  if(deployTimer)clearInterval(deployTimer);
-  deployTimer=setInterval(checkLiveGalleryPages,15000);
-}
-$('#deploybtn').onclick=()=>{$('#deploypanel').classList.add('on');deployShown=true;checkLiveGalleryPages()};
-$('#deployclose').onclick=()=>{$('#deploypanel').classList.remove('on');deployShown=false};
-$('#deploybackground').onclick=()=>{$('#deploypanel').classList.remove('on');deployShown=false};
-$('#deploycheck').onclick=checkLiveGalleryPages;
-
-$('#token').value=token;$('#save').onclick=publish;
-window.jpGalleryBridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,driveSrc:driveSrc,driveDl:driveDl};
-if(token)connectManager();else{$('#login').hidden=false;$('#status').textContent='Not connected'}
-</script><script src="gallery-drive-new.js"></script></body></html>
