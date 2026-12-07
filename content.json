@@ -530,7 +530,10 @@
       "askEmail": false,
       "askPhone": true,
       "showFileNames": true,
-      "stubSig": "[\"Gagan vihari\",\"\",true,false,true,\"https://lh3.googleusercontent.com/d/1TBMax9Vb5QiP5q6p6sQEEDq7HsoKLj-Q=w2000\",\"63% 62%\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]"
+      "stubSig": "[\"Gagan vihari\",\"\",true,false,true,\"https://lh3.googleusercontent.com/d/1TBMax9Vb5QiP5q6p6sQEEDq7HsoKLj-Q=w2000\",\"63% 62%\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]",
+      "dz": {
+        "font": ""
+      }
     },
     {
       "name": "Divya",
@@ -1682,7 +1685,14 @@
       "ogImg": "/images/og/divya.jpg",
       "ogv": 1796387793875,
       "ogs": "/images/1795690550959-hksb.jpg|",
-      "stubSig": "[\"Divya\",\"\",true,false,true,\"/images/1795690550959-hksb.jpg\",\"\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]"
+      "stubSig": "[\"Divya\",\"\",true,false,true,\"/images/1795690550959-hksb.jpg\",\"\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]",
+      "dz": {
+        "cover": "center",
+        "tsize": "m",
+        "scheme": "dark",
+        "bg": "#ffffff",
+        "acc": "#d0bb9a"
+      }
     },
     {
       "name": "Abhay & Sanjivani",
