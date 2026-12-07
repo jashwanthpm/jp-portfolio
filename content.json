@@ -1692,7 +1692,8 @@
         "scheme": "dark",
         "bg": "#ffffff",
         "acc": "#d0bb9a"
-      }
+      },
+      "wmOn": true
     },
     {
       "name": "Abhay & Sanjivani",
