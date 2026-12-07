@@ -324,7 +324,7 @@ about(){
  $('#story').innerHTML=(C.story||DFL.story).split(/\n\s*\n/).filter(Boolean).map(p=>`<p>${p}</p>`).join('');txt('quote',C.intro);
  txt('svcE',C.svcEyebrow||'What I shoot');$('#svcH').innerHTML=em(C.svcHeading||'What I *shoot*');
  $('#svc').innerHTML=shown((C.services||[]).length?C.services:DFL.services).map(([s,i],n)=>`<div${at('services',i,s)}>${s.img?`<i class="si"><img src="${s.img}" alt=""></i>`:''}<b>0${n+1}</b><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
- const ap=C.aboutPics||[];$('#apsec').style.display=ap.length?'':'none';const apics=$('#apics');apics.innerHTML=ap.length?`<div class="ap-track">${ap.map(s=>`<img src="${s}" alt="" loading="lazy">`).join('')}</div>`:'';if(ap.length>1){const track=apics.firstElementChild;track.insertAdjacentHTML('beforeend',`<div class="ap-copy" aria-hidden="true">${ap.map(s=>`<img src="${s}" alt="" loading="lazy">`).join('')}</div>`);}
+ const ap=C.aboutPics||[];$('#apsec').style.display=ap.length?'':'none';const apics=$('#apics'),apset=ap.map(s=>`<img src="${s}" alt="" loading="lazy">`).join('');apics.innerHTML=ap.length?`<div class="ap-track"><div class="ap-group">${apset}</div>${ap.length>1?`<div class="ap-group" aria-hidden="true">${apset}</div>`:''}</div>`:'';
 },
 contact(){
  txt('cnote',C.contactNote||DFL.note);$('#tc').onclick=e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();$$('#tc button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#ty').value=b.textContent};
