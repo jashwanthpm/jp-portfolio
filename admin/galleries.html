@@ -679,7 +679,15 @@ function feedItems(){
   feed.emails.forEach(e=>{if(e.email)nm[e.gallery_slug+'|'+e.email]=e.visitor_name||'';if(e.visitor_id)nm[e.gallery_slug+'|'+e.visitor_id]=e.visitor_name||''});
   const who=(slug,email,id,name)=>name||nm[slug+'|'+id]||nm[slug+'|'+email]||email||'A visitor',it=[];
   feed.emails.forEach(e=>it.push({t:e.created_at,s:e.gallery_slug,w:who(e.gallery_slug,e.email,e.visitor_id,e.visitor_name),x:'registered for',g:gn(e.gallery_slug),k:'reg'}));
-  feed.events.forEach(e=>it.push({t:e.created_at,s:e.gallery_slug,w:who(e.gallery_slug,e.email,e.visitor_id,e.visitor_name),x:'downloaded '+(e.kind==='zip'?e.n+' photos':'a photo')+' from',g:gn(e.gallery_slug),k:'dl'}));
+  const downloads=feed.events.filter(e=>e.kind==='download').sort((x,y)=>new Date(x.created_at)-new Date(y.created_at)),groups=[];
+  downloads.forEach(e=>{
+    const identity=e.visitor_id||e.email||e.visitor_name||'guest',last=groups[groups.length-1],time=new Date(e.created_at).getTime();
+    if(last&&last.s===e.gallery_slug&&last.id===identity&&time-last.lastTime<=5*60*1000){
+      last.n+=Math.max(1,Number(e.n)||1);last.lastTime=time;if(time>new Date(last.t).getTime())last.t=e.created_at;
+    }else groups.push({t:e.created_at,lastTime:time,s:e.gallery_slug,id:identity,e:e.email,w:who(e.gallery_slug,e.email,e.visitor_id,e.visitor_name),n:Math.max(1,Number(e.n)||1),k:'dl'});
+  });
+  groups.forEach(v=>it.push({t:v.t,s:v.s,w:v.w,x:'downloaded '+v.n+' photo'+(v.n===1?'':'s')+' from',g:gn(v.s),k:'dl'}));
+  feed.events.filter(e=>e.kind==='zip').forEach(e=>it.push({t:e.created_at,s:e.gallery_slug,w:who(e.gallery_slug,e.email,e.visitor_id,e.visitor_name),x:'downloaded '+(e.n||0)+' photos from',g:gn(e.gallery_slug),k:'dl'}));
   const g={};feed.favorites.forEach(f=>{const identity=f.visitor_id||f.email||'guest',k=f.gallery_slug+'|'+identity,r=g[k]=g[k]||{t:f.created_at,s:f.gallery_slug,e:f.email,id:f.visitor_id,n:0};r.n++;if(f.created_at>r.t)r.t=f.created_at});
   Object.values(g).forEach(v=>it.push({t:v.t,s:v.s,w:who(v.s,v.e,v.id,''),x:'has '+v.n+' favorite'+(v.n===1?'':'s')+' in',g:gn(v.s),k:'fav'}));
   return it.filter(i=>new Date(i.t).getTime()>clearedAt).sort((a,b)=>b.t.localeCompare(a.t)).slice(0,40);
@@ -1032,7 +1040,7 @@ function pickCover(){  const c=CUR();if(!c.photos.length){toast('Upload photos f
 }
 function dlOne(p){
   if(!p)return;const id=isDrive(p)?(p.match(/\/d\/([\w-]+)/)||[])[1]:null,u=(D.hi||{})[p]||(id?driveDl(id):imgUrl(p));
-  const a=document.createElement('a');a.href=u;a.download=(p.split('/').pop()||'photo').replace(/=w\d+$/,'')+(isDrive(p)?'.jpg':'');a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=u;a.download=(D.names||{})[p]||(()=>{let n=(p.split('/').pop()||'photo').replace(/=w\\d+$/,'');try{return decodeURIComponent(n)}catch{return n}})();a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
 }
 const shareUrl=c=>location.origin+'/g/'+c.slug+'/';
 const defaultGalleryShare='Hi! Sharing the gallery "{gallery}" with you ✨\n\nHave a look at the pictures here:\n{url}\n\nHope you love them!';
@@ -1067,7 +1075,7 @@ function newClient(){
   d.querySelector('.typ').onclick=e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;$$('.typ button',d).forEach(x=>x.classList.toggle('on',x===b))};
   const make=()=>{
     const name=$('#ncn').value.trim();if(!name){toast('Enter a name for the gallery');return}
-    const base=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'gallery';let slug=type==='client'?base+'-'+Math.random().toString(36).slice(2,7):base,i=2;
+    const base=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'gallery';let slug=base,i=2;
     while(D.clients.some(c=>c.slug===slug))slug=base+'-'+i++;
     const g={name,slug,date:$('#ncd').value.trim(),story:'',cover:'',photos:[],private:false,onHome:false,ogOn:true,showCover:true,coverSize:'full',download:'off',lay:{style:'masonry',gap:14,cols:3,mcols:2,round:0},sets:[{id:'s1',name:'All photos',photos:[]}]};
     if(type==='client')Object.assign(g,{type:'client',private:true,emailGate:true,download:'orig',sets:[{id:'s1',name:'Photos',photos:[]}],lay:{style:'rows',gap:6,cols:4,mcols:2,round:0}});
