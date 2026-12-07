@@ -998,3 +998,450 @@ function renderModal(){
   m.innerHTML=`<div class="mstage"><button class="mnav l" data-m="prev" aria-label="Previous photo" ${photoIdx===0?'disabled':''}>‹</button><img src="${esc(imgUrl(p))}" alt="Photo ${photoIdx+1}"><button class="mnav r" data-m="next" aria-label="Next photo" ${photoIdx===n-1?'disabled':''}>›</button></div>
   <aside class="mside"><div class="dh"><h2>Photo ${photoIdx+1} of ${n}</h2><button class="x" data-m="close" aria-label="Close">✕</button></div>
   ${isC?`<button class="primary" data-m="cover" style="width:100%" ${cov?'disabled':''}>${cov?'This is the cover':'Set as cover'}</button><small>Adjust the crop from Cover and thumbnail in the gallery settings.</small>`:''}
+  <button data-act="dlone" style="width:100%;margin-top:12px">Download original</button><div class="actions"><button data-m="earlier" ${photoIdx===0?'disabled':''}>Move earlier</button><button data-m="later" ${photoIdx===n-1?'disabled':''}>Move later</button></div><hr>
+  <button class="danger" data-m="remove" style="width:100%">Remove from ${isC?'gallery':'portfolio'}</button>
+  <small>The image file stays in your repository storage.</small></aside>`;
+}
+$('#modal').addEventListener('click',e=>{
+  const b=e.target.closest('[data-m]');if(!b)return;const a=b.dataset.m,cx=ctx();
+  if(a==='close'){photoIdx=-1;renderModal();return}
+  if(a==='prev'&&photoIdx>0)photoIdx--;
+  else if(a==='next'&&photoIdx<cx.list.length-1)photoIdx++;
+  else if(a==='cover'){cx.c.cover=cx.list[photoIdx];cx.c.ogs='';mark();render()}
+  else if(a==='earlier'&&photoIdx>0){const x=cx.arr.splice(photoIdx,1)[0];photoIdx--;cx.arr.splice(photoIdx,0,x);mark();render()}
+  else if(a==='later'&&photoIdx<cx.arr.length-1){const x=cx.arr.splice(photoIdx,1)[0];photoIdx++;cx.arr.splice(photoIdx,0,x);mark();render()}
+  else if(a==='remove'){
+    if(!confirm('Remove this photo? The image file stays in your repository storage.'))return;
+    const gone=cx.list[photoIdx];cx.arr.splice(photoIdx,1);
+    if(cx.kind==='client'&&cx.c.cover===gone)cx.c.cover=cx.c.photos[0]||'';
+    photoIdx=Math.min(photoIdx,cx.arr.length-1);mark();tree=null;render();
+  }
+  renderModal();
+});
+
+/* ---------- dialogs ---------- */
+function pickCover(){  const c=CUR();if(!c.photos.length){toast('Upload photos first');return}
+  const d=$('#dlg');
+  d.innerHTML=`<div class="dbox wide"><div class="dh"><h2>Choose a cover</h2><button class="x" id="pcx" aria-label="Close">✕</button></div><div class="pkgrid">${c.photos.map((p,k)=>`<button class="pk ${p===(c.cover||c.photos[0])?'on':''}" data-k="${k}" aria-label="Photo ${k+1}"><img loading="lazy" src="${esc(tsrc(p,300))}" alt=""></button>`).join('')}</div></div>`;
+  d.classList.add('on');
+  d.onclick=e=>{
+    const b=e.target.closest('.pk');
+    if(b){c.cover=c.photos[+b.dataset.k];c.ogs='';mark();d.classList.remove('on');render();toast('Cover changed. Adjust the crop if you like.');return}
+    if(e.target===d||e.target.id==='pcx')d.classList.remove('on');
+  };
+}
+function dlOne(p){
+  if(!p)return;const id=isDrive(p)?(p.match(/\/d\/([\w-]+)/)||[])[1]:null,u=(D.hi||{})[p]||(id?driveDl(id):imgUrl(p));
+  const a=document.createElement('a');a.href=u;a.download=(p.split('/').pop()||'photo').replace(/=w\d+$/,'')+(isDrive(p)?'.jpg':'');a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+}
+const shareUrl=c=>location.origin+'/g/'+c.slug+'/';
+const defaultGalleryShare='Hi! Sharing the gallery "{gallery}" with you ✨\n\nHave a look at the pictures here:\n{url}\n\nHope you love them!';
+const galleryShareText=(c,url)=>String(c.shareMessage||defaultGalleryShare).replaceAll('{gallery}',c.name||'your gallery').replaceAll('{url}',url);
+function setsBar(c){return `<div class="sets">${c.sets.map((x,i)=>`<button data-act="set" data-i="${i}" class="${i===setIdx?'on':''}">${esc(x.name)} <i>${x.photos.length}</i></button>`).join('')}<button class="ghost" data-act="addset">＋ Add set</button><div class="sp"></div><button class="ghost" data-act="renset">Rename</button><button class="ghost danger" data-act="delset">Delete set</button></div>`}
+function cloudPanel(c){
+  const L=c.lay=c.lay||{};
+  return SEC('cover','Cover and thumbnail','What your client sees first',coverBody(c))
+  +SEC('details','Details','Name, date and welcome note',F('Gallery name','name',c.name||'')+F('Date','date',c.date||'')+F('Welcome note','story',c.story||'',true))
+  +SEC('access','Access and downloads','PIN, email and downloads',`<div class="field"><label>Client link</label><div class="row"><input readonly value="${esc(shareUrl(c))}"><button data-act="copyshare">Copy</button></div><small>Not listed on your website and hidden from search engines. Anyone with the link can open it.</small></div>`
+    +CK('Ask for email before download','emailGate',c.emailGate,'Asked once per visitor, then saved to your Supabase emails table.')
+    +CK('Let clients mark favorites','favorites',c.favorites!==false,'Clients enter their email, and their lists appear under Activity.')
+    +SEL('Client downloads','download',c.download||'orig',[['off','Off'],['std','Standard size'],['orig','Original quality']])
+    +`<div class="field"><label>${c.pinHash?'PIN protection is on. Set a new PIN':'PIN protection'}</label><div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="4–10 characters"><button class="primary" data-act="setpin">${c.pinHash?'Change':'Set'} PIN</button></div></div>`+(c.pinHash?'<button class="ghost danger" data-act="rmpin">Remove PIN</button>':''))
+  +(gTab==='settings'?`<button class="ghost danger" data-act="delclient" style="width:100%;margin-top:6px">Delete this gallery</button>`:'');
+}
+let stSec=localStorage.getItem('gm_stsec')||'brand';
+const brandPanel=()=>`<div class="panel"><h2>Client gallery branding</h2><p class="muted" style="margin:0 0 14px">Your logo, studio name and the link clients open when they tap your branding.</p><div class="field"><label>Company name</label><input id="brandName" value="${esc((D.galleryBrand||{}).companyName||'')}" placeholder="Offbeat by JP"></div><div class="field"><label>Instagram or website link</label><input id="brandLink" type="url" value="${esc((D.galleryBrand||{}).link||'')}" placeholder="https://www.instagram.com/yourstudio/"><small>When provided, the logo and company name become clickable.</small></div><div class="field"><label>Company logo</label><input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><img id="brandLogoPreview" src="${esc((D.galleryBrand||{}).logo||'')}" alt="Current company logo" style="display:${(D.galleryBrand||{}).logo?'block':'none'};max-width:100px;max-height:56px;object-fit:contain;margin-top:12px;background:#28231e;border-radius:8px;padding:8px"><button class="ghost danger" data-act="brandLogoRemove" style="display:${(D.galleryBrand||{}).logo?'inline-flex':'none'};margin-top:8px">Remove logo</button><small>Transparent PNG or SVG works best.</small></div></div>`;
+const drivePanel=()=>`<div class="panel"><h2>Google Drive</h2><p class="muted" style="margin:0 0 12px">Connect once to upload full-quality photos straight to your Drive. It stays connected on this browser.</p><div id="jpDriveSlot"></div></div><div class="panel"><h2>Folder import key</h2><div class="field"><label>Google API key</label><input id="skey" value="${esc(localStorage.getItem('gm_gkey')||'')}" placeholder="Paste your API key"><small>Used to import Drive folders and for clients to download ZIPs of originals. Limit it to your site address, then publish.</small></div></div>`;
+const emailsPanel=()=>`<div class="panel"><h2>Client emails</h2><p class="muted" style="margin:0">Registrations are saved in your Supabase project “jp-portfolio”, in the table <b>gallery_emails</b>. Open it from the Supabase dashboard under Table Editor.</p></div>`;
+function viewSettings(){
+  const rows=[['brand','Branding','Logo, name and link'],['watermark','Watermark','Landscape and portrait placement'],['drive','Google Drive','Connect and import key'],['emails','Client emails','Where registrations are saved']];
+  return `<div class="page"><div class="pagehead"><div><h1 class="big">Settings</h1><p class="muted">Everything that applies to all your galleries.</p></div></div><div class="setpage"><nav class="setnav">${rows.map(([k,t,d])=>`<button class="snrow ${stSec===k?'on':''}" data-act="stsec" data-s="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}</nav><section class="setbody">${stSec==='brand'?brandPanel():stSec==='watermark'?wmPanel():stSec==='drive'?drivePanel():emailsPanel()}</section></div></div>`;
+}
+function newClient(){
+  const d=$('#dlg');let type='web';
+  d.innerHTML=`<div class="dbox" style="width:min(520px,94vw)"><h2>New gallery</h2>
+  <div class="typ"><button data-t="web" class="on"><b>Website gallery</b><small>Shown on your website. Visitors can browse it from your Galleries page.</small></button><button data-t="client"><b>Client sharing</b><small>Private link only, never on your website. Folders, email before download and original-quality downloads.</small></button></div>
+  <div class="field"><label>Client or gallery name</label><input id="ncn" placeholder="For example, Priya and Arjun"></div><div class="field"><label>Date</label><input id="ncd" placeholder="For example, March 2026"></div><div class="actions"><button class="ghost" id="ncx">Cancel</button><button class="primary" id="ncc">Create gallery</button></div></div>`;
+  d.classList.add('on');$('#ncn').focus();
+  const close=()=>d.classList.remove('on');
+  d.querySelector('.typ').onclick=e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;$$('.typ button',d).forEach(x=>x.classList.toggle('on',x===b))};
+  const make=()=>{
+    const name=$('#ncn').value.trim();if(!name){toast('Enter a name for the gallery');return}
+    const base=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'gallery';let slug=type==='client'?base+'-'+Math.random().toString(36).slice(2,7):base,i=2;
+    while(D.clients.some(c=>c.slug===slug))slug=base+'-'+i++;
+    const g={name,slug,date:$('#ncd').value.trim(),story:'',cover:'',photos:[],private:false,onHome:false,ogOn:true,showCover:true,coverSize:'full',download:'off',lay:{style:'masonry',gap:14,cols:3,mcols:2,round:0},sets:[{id:'s1',name:'All photos',photos:[]}]};
+    if(type==='client')Object.assign(g,{type:'client',private:true,emailGate:true,download:'orig',sets:[{id:'s1',name:'Photos',photos:[]}],lay:{style:'rows',gap:6,cols:4,mcols:2,round:0}});
+    D.clients.unshift(g);mark();close();go('client/'+encodeURIComponent(slug));
+  };
+  $('#ncx').onclick=close;$('#ncc').onclick=make;d.onclick=e=>{if(e.target===d)close()};
+  d.querySelectorAll('input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')make()});
+}
+/* ---------- add from Google Drive ---------- */
+const folderId=t=>(t.match(/folders\/([\w-]{20,})/)||[])[1];
+const fileId=t=>(t.match(/\/d\/([\w-]{20,})/)||t.match(/[?&]id=([\w-]{20,})/)||[])[1];
+async function listDrive(fid,key,folders){
+  let out=[],tok='';
+  do{
+    const q=folders?"mimeType='application/vnd.google-apps.folder'":"mimeType contains 'image/'";
+    const r=await fetch('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent("'"+fid+"' in parents and "+q+" and trashed=false")+'&fields='+encodeURIComponent('nextPageToken,files(id,name,imageMediaMetadata(width,height,rotation))')+'&pageSize=1000&orderBy=name&key='+encodeURIComponent(key)+(tok?'&pageToken='+tok:''));
+    if(!r.ok){let m='';try{m=(await r.json()).error.message}catch(e){}throw Error('Google Drive said: '+(m||r.status))}
+    const j=await r.json();out=out.concat(j.files||[]);tok=j.nextPageToken||'';
+  }while(tok);
+  return out;
+}
+function driveDialog(){
+  const d=$('#dlg');
+  d.innerHTML=`<div class="dbox" style="width:min(520px,94vw)"><h2>Add from Google Drive</h2>
+  <small style="margin-bottom:10px">Paste a Drive folder link. Photos are added to the folder you have open. Sharing must be “Anyone with the link can view”. Photos stay on Drive and visitors download the originals.</small>
+  <div class="field"><textarea id="dl" rows="4" placeholder="https://drive.google.com/drive/folders/…"></textarea></div>
+  ${view==='client'?'<label class="check"><input type="checkbox" id="dsub" checked><span>Turn sub-folders into folders in this gallery</span></label>':''}<div class="actions"><button class="ghost" id="dx">Cancel</button><button class="primary" id="dgo">Add photos</button></div></div>`;
+  d.classList.add('on');$('#dl').focus();
+  const close=()=>d.classList.remove('on');
+  $('#dx').onclick=close;d.onclick=e=>{if(e.target===d)close()};
+  $('#dgo').onclick=()=>{const lines=$('#dl').value.split(/\s+/).filter(Boolean);if(!lines.length){toast('Paste a Drive folder link');return}close();addFromDrive(lines,view==='client'&&!!$('#dsub')?.checked)};
+}
+async function addFromDrive(lines,subs){
+  const key=localStorage.getItem('gm_gkey')||'',c=view==='client'?CUR():null,cx=ctx(),P=$('#prog');
+  if(lines.some(l=>folderId(l))&&!key){toast('Add your Google API key in Settings first');go('settings');return}
+  P.classList.add('on');$('#progtitle').textContent='Reading Google Drive…';$('#progsub').textContent='';$('#progbar').style.width='5%';
+  try{
+    let items=[];
+    const add=(fs,set)=>fs.forEach(f=>{const m=f.imageMediaMetadata||{},sw=m.rotation%2===1;items.push({id:f.id,name:f.name,set,w:sw?m.height:m.width,h:sw?m.width:m.height})});
+    for(const l of lines){
+      const fo=folderId(l),fi=fileId(l);
+      if(fo){add(await listDrive(fo,key));if(subs)for(const sf of await listDrive(fo,key,true))add(await listDrive(sf.id,key),sf.name)}
+      else if(fi)items.push({id:fi});
+      else throw Error('This does not look like a Drive link: '+l.slice(0,60));
+    }
+    const have=new Set(c?c.photos:cx.list),seen=new Set();
+    items=items.filter(it=>{const u=driveSrc(it.id);if(have.has(u)||seen.has(u))return false;seen.add(u);return true});
+    if(!items.length)throw Error('Nothing new to add. Those photos are already here.');
+    let bad=0;D.dims=D.dims||{};D.hi=D.hi||{};D.names=D.names||{};
+    for(let i=0;i<items.length;i+=4){
+      $('#progtitle').textContent='Adding '+Math.min(i+4,items.length)+' of '+items.length;$('#progbar').style.width=(i/items.length*100)+'%';
+      await Promise.all(items.slice(i,i+4).map(async it=>{const u=driveSrc(it.id),wh=it.w&&it.h?[it.w,it.h]:await measure(u);if(!wh){bad++;return}it.u=u;it.wh=wh}));
+    }
+    let ok=0;
+    items.filter(it=>it.u).forEach(it=>{
+      D.dims[it.u]=it.wh;D.hi[it.u]=driveDl(it.id);if(it.name)D.names[it.u]=it.name;
+      if(it.set&&c){let st=c.sets.find(x=>x.name===it.set);if(!st){st={id:'s'+Math.random().toString(36).slice(2,7),name:it.set,photos:[]};c.sets.push(st)}st.photos.push(it.u)}
+      else if(view==='portfolio'){const first=cx.arr[0];if(first&&typeof first==='object'){const k=KEYS.find(x=>first[x])||'src';cx.arr.push({[k]:it.u})}else cx.arr.push(it.u)}
+      else cx.arr.push(it.u);
+      ok++;
+    });
+    P.classList.remove('on');
+    if(ok){mark();if(c&&!c.cover)c.cover=(c.photos&&c.photos[0])||cx.arr[0]||'';render()}
+    toast(ok?ok+' added from Drive. Publish to make '+(ok===1?'it':'them')+' live.'+(bad?' '+bad+' could not be read. Check their sharing.':''):'None could be read. Check that sharing is set to Anyone with the link.');
+  }catch(e){P.classList.remove('on');toast(e.message)}
+}
+
+/* ---------- upload (straight to the GitHub repo) ---------- */
+const b64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(b)});
+async function shrink(f){
+  const ext=(f.name.split('.').pop()||'jpg').toLowerCase();let bmp=null;
+  try{bmp=await createImageBitmap(f)}catch(e){}
+  const w0=bmp?.width||0,h0=bmp?.height||0;
+  if(!bmp||!optim()||!/^image\/(jpeg|png|webp)$/.test(f.type))return{blob:f,ext,w:w0,h:h0};
+  const k=Math.min(1,2400/Math.max(w0,h0)),cv=document.createElement('canvas');cv.width=Math.round(w0*k);cv.height=Math.round(h0*k);
+  cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.88));
+  if(blob&&(k<1||blob.size<f.size))return{blob,ext:'jpg',w:cv.width,h:cv.height};
+  return{blob:f,ext,w:w0,h:h0};
+}
+async function uploadBrandLogo(file){if(!file||!file.type.startsWith('image/')){toast('Choose an image logo');return}if(file.size>5*1024*1024){toast('Logo must be 5 MB or smaller');return}const ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/svg+xml':'svg'}[file.type];if(!ext){toast('Use PNG, JPG, WebP or SVG');return}try{const path='images/studio-logo-'+Date.now()+'.'+ext;await put(path,await b64(file),'Upload studio gallery logo');D.galleryBrand=D.galleryBrand||{};D.galleryBrand.logo='/'+path;mark();render();toast('Logo uploaded. Publish to make it live.')}catch(e){toast(e.message)}}
+async function put(path,content,msg){
+  for(let t=0;t<3;t++){
+    const r=await fetch(API+'/contents/'+path.split('/').map(encodeURIComponent).join('/'),{method:'PUT',headers:hdr(),body:JSON.stringify({message:msg,content,branch:BR})});
+    if(r.ok)return;
+    if(r.status===409||r.status===422||r.status>=500){await new Promise(s=>setTimeout(s,900*(t+1)));continue}
+    throw Error('GitHub upload failed ('+r.status+'). Check the token can write to the repository.');
+  }
+  throw Error('GitHub is busy. Try again in a moment.');
+}
+function folderFor(list,fallback){
+  const f=list[0];if(f&&!/^https?:/.test(f)){const d=norm(f).split('/').slice(0,-1).join('/');if(d)return d}
+  return fallback;
+}
+async function uploadGit(files){
+  setDest('GitHub');
+  files=[...files].filter(f=>f.type.startsWith('image/'));
+  if(!files.length){toast('Choose image files to upload');return}
+  const cx=ctx(),isC=cx.kind==='client';
+  const folder=folderFor(cx.list,'images');
+  const P=$('#prog');P.classList.add('on');let ok=0;const failed=[];
+  for(let i=0;i<files.length;i++){
+    $('#progtitle').textContent='Uploading '+(i+1)+' of '+files.length;$('#progsub').textContent=files[i].name;$('#progbar').style.width=(i/files.length*100)+'%';
+    try{
+      const {blob,ext,w,h}=await shrink(files[i]);
+      const name=Date.now()+'-'+Math.random().toString(36).slice(2,6)+'.'+ext;
+      await put(folder+'/'+name,await b64(blob),'Upload '+name);
+      const path='/'+folder+'/'+name;
+      if(w&&h){D.dims=D.dims||{};D.dims[path]=[w,h]}
+      D.names=D.names||{};D.names[path]=files[i].name;
+      if(isC)cx.arr.push(path);
+      else{const first=cx.arr[0];if(first&&typeof first==='object'){const key=KEYS.find(k=>first[k])||'src';cx.arr.push({[key]:path})}else cx.arr.push(path)}
+      ok++;
+    }catch(e){failed.push(files[i].name+': '+e.message)}
+  }
+  P.classList.remove('on');$('#files').value='';
+  if(ok){mark();tree=null;if(isC&&!cx.c.cover)cx.c.cover=cx.arr[0];render()}
+  toast(ok?ok+' uploaded. Publish to make '+(ok===1?'it':'them')+' live.'+(failed.length?' '+failed.length+' failed.':''):failed[0]||'Upload failed');
+}
+function setDest(n){const e=$('#progdest');if(e)e.textContent=n?'Uploading to '+n:''}
+async function upload(files){
+  files=[...files].filter(f=>f.type.startsWith('image/'));if(!files.length){toast('Choose image files to upload');return}
+  const G=window.__jpDriveV2;
+  if(G&&(G.isConnected()||await G.ensure())){setDest('Google Drive');return G.upload(files)}
+  const ready=!!(G&&G.configured&&G.configured()),d=$('#dlg');
+  d.innerHTML=`<div class="dbox" style="width:min(480px,94vw)"><h2>Where should these photos go?</h2><p class="muted" style="margin:0 0 14px">${files.length} photo${files.length>1?'s':''} ready to upload.</p><div class="dest"><button class="dopt" data-d="drive"><span><b>Google Drive</b><small>${ready?'Full quality originals. One tap to connect, and it stays connected.':'Add your Google Client ID in Settings first.'}</small></span><em class="onb">${ready?'NOT CONNECTED':'SETUP'}</em></button><button class="dopt" data-d="git"><span><b>GitHub, resized</b><small>Resized to 2400px and saved with your site.</small></span><em class="onb on">READY</em></button></div><div class="actions"><button class="ghost" id="dx2">Cancel</button></div></div>`;
+  d.classList.add('on');
+  d.onclick=async e=>{if(e.target===d||e.target.id==='dx2'){d.classList.remove('on');return}const b=e.target.closest('[data-d]');if(!b)return;d.classList.remove('on');
+    if(b.dataset.d==='git')return uploadGit(files);
+    if(!ready){toast('Add your Google OAuth Client ID in Settings first');go('settings');return}
+    if(await G.connect()){setDest('Google Drive');G.upload(files)}else toast('Google Drive was not connected')}
+}
+$('#files').onchange=e=>upload(e.target.files);
+const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files'),canUp=()=>['client','portfolio'].includes(view);
+let dc=0;
+addEventListener('dragenter',e=>{if(hasFiles(e)&&canUp()){dc++;$('#dropov').classList.add('on')}});
+addEventListener('dragleave',e=>{if(hasFiles(e)){dc=Math.max(0,dc-1);if(!dc)$('#dropov').classList.remove('on')}});
+addEventListener('dragover',e=>{if(hasFiles(e))e.preventDefault()});
+addEventListener('drop',e=>{if(hasFiles(e)){e.preventDefault();dc=0;$('#dropov').classList.remove('on');if(canUp())upload(e.dataTransfer.files)}});
+
+/* ---------- load / publish ---------- */
+async function load(){
+  try{
+    const r=await fetch(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{headers:hdr()});
+    if(!r.ok)throw Error('Could not read content.json ('+r.status+'). Check token permissions.');
+    const j=await r.json();sha=j.sha;
+    D=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
+    D.clients=D.clients||[];D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});D.clients.forEach(c=>{c.sets=c.sets&&c.sets.length?c.sets:[{id:'s1',name:c.type==='client'?'Photos':'All photos',photos:c.photos||[]}];c.photos=c.sets.flatMap(x=>x.photos)});D.cloudSettings=D.cloudSettings||{};deployExpectedClients=JSON.stringify(D.clients);
+    $('#login').hidden=true;$('#status').textContent='All changes saved';
+    fetch(API,{headers:hdr()}).then(r=>r.ok?r.json():null).then(j=>{if(j){repoKB=j.size;repoText()}}).catch(()=>{});
+    route();loadFeed();if(!window.__feedT)window.__feedT=setInterval(loadFeed,60000);
+    // Background self-heal: if a client has a slug but its public page is missing
+    // or stale, regenerate it without requiring a manual publish.
+    setTimeout(()=>syncPublicGalleryPages(D,{repairOnly:true}).then(()=>{if(!dirty)$('#status').textContent='Gallery pages checked'}).catch(e=>{if(!dirty)$('#status').textContent='Gallery link repair pending';console.warn('Gallery auto-repair:',e)}),0);
+  }catch(e){$('#login').hidden=false;$('#err').textContent=e.message}
+}
+async function syncPublicGalleryPages(data,options={}){
+  const repairOnly=!!options.repairOnly;
+  const apiPath=p=>API+'/contents/'+p.split('/').map(encodeURIComponent).join('/')+'?ref='+BR+'&t='+Date.now();
+  const get=async p=>{const r=await fetch(apiPath(p),{headers:hdr(),cache:'no-store'});if(r.status===404)return null;if(!r.ok)throw Error('Could not read '+p+' ('+r.status+')');return r.json()};
+  const put=async(p,content,sha0)=>{const body={message:'Publish client gallery page: '+p,content:btoa(unescape(encodeURIComponent(content))),branch:BR};if(sha0)body.sha=sha0;const r=await fetch(API+'/contents/'+p.split('/').map(encodeURIComponent).join('/'),{method:'PUT',headers:hdr(),body:JSON.stringify(body)});if(!r.ok){let m='';try{m=(await r.json()).message||''}catch{}throw Error('Could not publish '+p+' ('+r.status+')'+(m?': '+m:''))}};
+  const del=async(p,sha0)=>{const r=await fetch(API+'/contents/'+p.split('/').map(encodeURIComponent).join('/'),{method:'DELETE',headers:hdr(),body:JSON.stringify({message:'Remove old client gallery URL: '+p,sha:sha0,branch:BR})});if(!r.ok&&r.status!==404)throw Error('Could not remove old gallery page '+p+' ('+r.status+')')};
+  const templateRes=await get('gallery.html');if(!templateRes)throw Error('Could not read gallery.html template');
+  const template=decodeURIComponent(escape(atob((templateRes.content||'').replace(/\n/g,''))));
+  if(!template.includes('<!--og-->'))throw Error('Gallery page template is missing its SEO markers');
+  const dir=await get('g');const existing=Array.isArray(dir)?dir:[],keep=new Set(data.clients.map(c=>String(c.slug||'').trim()));
+  if(!repairOnly)for(const item of existing){
+    if(item.type!=='dir'||keep.has(item.name))continue;
+    const children=await get('g/'+item.name);if(!Array.isArray(children))continue;
+    const page=children.find(x=>x.type==='file'&&x.name==='index.html');if(page)await del('g/'+item.name+'/index.html',page.sha);
+  }
+  const name=data.name||'Jashwanth JP',share=data.share||{};let pi=0;const pn=data.clients.length||1;
+  for(const c of data.clients){options.progress&&options.progress(pi,pn);pi++;
+    const slug=String(c.slug||'').trim();if(!slug)continue;
+    const locked=!!(c.private||c.pinHash),title=(c.name||'Gallery')+' — '+name;
+    const desc=(!locked&&c.story)?c.story.replace(/\s+/g,' ').trim().slice(0,160):'View the pictures from this session.';
+    // Use the gallery's selected cover as the social preview image.
+    // Covers may be hosted externally (e.g. Google Photos/Drive), so keep their
+    // complete URL unchanged. Fall back to the legacy per-gallery/share image.
+    const image=c.ogOn===false?'':(c.cover||((c.ogImg)?location.origin+c.ogImg+'?v='+(c.ogv||1):(share.image?location.origin+share.image+'?v='+(share.v||1):'')));
+    const canonical=location.origin+'/g/'+slug+'/';
+    const block=['<!--og-->',`<title>${esc(title)}</title>`, `<meta name="description" content="${esc(desc)}">`,locked?'<meta name="robots" content="noindex,nofollow">':'','<meta property="og:type" content="website">',`<meta property="og:site_name" content="${esc(name)}">`,`<meta property="og:title" content="${esc(title)}">`,`<meta property="og:description" content="${esc(desc)}">`,`<meta property="og:url" content="${canonical}">`,image?`<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(c.name)}">`:'',`<meta name="twitter:card" content="${image?'summary_large_image':'summary'}">`,'<!--/og-->'].filter(Boolean).join('\n');
+    const html=template.replace(/<!--og-->[\s\S]*?<!--\/og-->/,()=>block).replace(/(href|src)="assets\//g,'$1="/assets/').replace(/<script\s+src="\/assets\/site\.js(?:\?[^"]*)?"><\/script>/,m=>`<script>window.GSLUG=${JSON.stringify(slug)}<\/script>`+m);
+    const path='g/'+slug+'/index.html',old=await get(path);
+    if(repairOnly&&old){
+      const current=decodeURIComponent(escape(atob((old.content||'').replace(/\n/g,''))));
+      const expected=location.origin+'/g/'+slug+'/';
+      const expectedImage=c.ogOn===false?'':(c.cover||((c.ogImg)?location.origin+c.ogImg+'?v='+(c.ogv||1):(share.image?location.origin+share.image+'?v='+(share.v||1):'')));
+      if(current.includes('window.GSLUG='+JSON.stringify(slug))&&current.includes('content="'+expected+'"')&&(!expectedImage||current.includes('property="og:image" content="'+esc(expectedImage)+'"')))continue;
+    }
+    if(old&&decodeURIComponent(escape(atob((old.content||'').replace(/\n/g,''))))===html)continue;
+    await put(path,html,old?.sha);
+  }
+  options.progress&&options.progress(pn,pn);
+}
+const pubStep=(p,t)=>{$('#pubov').classList.add('on');$('#pubbar').style.width=p+'%';$('#pubt').textContent='Publishing · '+Math.round(p)+'%';$('#pubsub').textContent=t||''};
+async function publish(){
+  if(!dirty)return;
+  const slugs=D.clients.map(c=>String(c.slug||'').trim());
+  if(slugs.some(x=>!x)){toast('Every gallery needs a URL slug.');return}
+  if(new Set(slugs).size!==slugs.length){toast('Two galleries have the same URL. Please make each one unique.');return}
+  $('#save').disabled=true;$('#status').textContent='Publishing…';
+  try{pubStep(3,'Checking the latest version…');
+    // Fetch the current file version immediately before publishing. Studio or
+    // direct image uploads may have advanced content.json since this page loaded.
+    const latestRes=await fetch(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{headers:hdr(),cache:'no-store'});
+    if(!latestRes.ok)throw Error('Could not refresh content.json ('+latestRes.status+'). Check the token has repository Contents access.');
+    const latestJson=await latestRes.json();
+    const latest=JSON.parse(decodeURIComponent(escape(atob((latestJson.content||'').replace(/\\n/g,'')))));
+    pubStep(12,'Preparing your changes…');const key=pKey();
+
+    // Gallery Manager owns client galleries and the selected portfolio image
+    // collection. Preserve other fields updated through the main Studio editor.
+    latest.clients=D.clients;latest.cloudSettings=D.cloudSettings;latest.galleryBrand=D.galleryBrand||latest.galleryBrand||{};
+    latest[key]=D[key]||[];
+    for(const field of ['dims','focus','hi','names']){
+      latest[field]=Object.assign({},latest[field]||{},D[field]||{});
+    }
+
+    // Generate each public /g/<slug>/ page from the shared gallery template,
+    // and remove old generated pages when a client URL slug has changed.
+    await syncPublicGalleryPages(latest,{progress:(i,n)=>pubStep(15+Math.round(i/n*68),'Updating gallery pages, '+i+' of '+n)});pubStep(90,'Saving your gallery data…');
+
+    const body={message:'Update galleries and portfolio',content:btoa(unescape(encodeURIComponent(JSON.stringify(latest,null,2)))),sha:latestJson.sha,branch:BR};
+    const r=await fetch(API+'/contents/content.json',{method:'PUT',headers:hdr(),body:JSON.stringify(body)});
+    if(!r.ok){
+      let detail='';try{const j=await r.json();detail=j.message||''}catch{}
+      throw Error('GitHub publish failed ('+r.status+')'+(detail?': '+detail:'')+'.');
+    }
+    const saved=await r.json();
+    sha=saved.content.sha;D=latest;dirty=false;deployExpectedClients=JSON.stringify(D.clients||[]);
+    if(view==='client'&&cur>=0)history.replaceState(null,'',location.pathname+location.search+'#client/'+encodeURIComponent(CUR().slug));
+    $('#dot').classList.remove('dirty');$('#status').textContent='Published to GitHub. Site deployment is running in the background.';
+    pubStep(100,'Published');setTimeout(()=>$('#pubov').classList.remove('on'),800);toast('Published to GitHub');render();
+    startDeploymentCheck();
+  }catch(e){
+    $('#pubov').classList.remove('on');$('#status').textContent='Publish failed';$('#save').disabled=false;toast(e.message);
+  }
+}
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='a'&&['client','portfolio'].includes(view)&&photoIdx<0&&!$('#dlg.on')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&gTab==='photos'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='a'&&view==='portfolio'&&photoIdx<0&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){e.preventDefault();$$('.th').forEach(th=>{if(!th.hidden)picked.add(+th.dataset.k)});render();toast(picked.size+' selected')}
+  if(e.key==='Escape'){
+    closePop();
+    if($('#dlg').classList.contains('on'))$('#dlg').classList.remove('on');
+    else if(photoIdx>=0){photoIdx=-1;renderModal()}
+    else if(picked.size){picked.clear();render()}
+  }
+  if(photoIdx>=0&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+    const n=ctx().list.length;
+    if(e.key==='ArrowLeft'&&photoIdx>0){photoIdx--;renderModal()}
+    if(e.key==='ArrowRight'&&photoIdx<n-1){photoIdx++;renderModal()}
+  }
+});
+$('#connect').onclick=()=>{token=$('#token').value.trim();localStorage.setItem('jp_tok',token);load()};
+
+/* ---------- live deployment status ---------- */
+let deployTimer=null,deployBusy=false,deployShown=false,deployExpectedClients=null;
+const deploySet=(title,desc,rows='')=>{$('#deploytitle').textContent=title;$('#deploydesc').textContent=desc;$('#deploylist').innerHTML=rows};
+async function checkLiveGalleryPages(){
+  if(deployBusy||!D)return;deployBusy=true;$('#deploybtn').textContent='Checking…';
+  if(dirty){deploySet('Changes not published','Publish your edits first. After publishing, this panel will track the live deployment.');deployBusy=false;$('#deploybtn').textContent='Deployment status';return}
+  const clients=(D.clients||[]).filter(c=>c.slug),rows=[];
+  try{
+    let contentReady=false;
+    try{const cr=await fetch(location.origin+'/content.json?deploycheck='+Date.now(),{cache:'no-store'});if(cr.ok){const live=await cr.json();contentReady=JSON.stringify(live.clients||[])===deployExpectedClients}}catch{}
+    if(!contentReady)rows.push('<div>… Gallery data — waiting for the latest content.json</div>');
+    for(const c of clients){
+      const slug=String(c.slug),url=location.origin+'/g/'+slug+'/?deploycheck='+Date.now();
+      try{
+        const r=await fetch(url,{cache:'no-store'});
+        const html=await r.text(),expected=location.origin+'/g/'+slug+'/';
+        const ok=r.ok&&html.includes('content="'+expected+'"');
+        rows.push('<div>'+(ok?'✓ ':'… ')+esc(c.name||slug)+' — '+(ok?'live':'waiting for Pages')+'</div>');
+      }catch{rows.push('<div>… '+esc(c.name||slug)+' — checking again</div>')}
+    }
+    const done=contentReady&&rows.length===clients.length&&rows.every(x=>x.startsWith('<div>✓'));
+    const okc=rows.filter(x=>x.startsWith('<div>✓')).length+(contentReady?1:0),pc=Math.round(okc/(clients.length+1)*100);deploySet(done?'Fully deployed':'Deployment in progress · '+pc+'%',done?'All client gallery URLs are responding with the published page.':'Published to GitHub. GitHub Pages is still updating; this check will continue in the background.',rows.join(''));
+    if(done){if(deployTimer){clearInterval(deployTimer);deployTimer=null}$('#deploybtn').textContent='● Live';$('#status').textContent='All gallery pages live'}
+    else $('#deploybtn').textContent='Deploying '+pc+'%';
+  }finally{deployBusy=false}
+}
+function startDeploymentCheck(){
+  checkLiveGalleryPages();
+  if(deployTimer)clearInterval(deployTimer);
+  deployTimer=setInterval(checkLiveGalleryPages,15000);
+}
+$('#deploybtn').onclick=()=>{$('#deploypanel').classList.add('on');deployShown=true;checkLiveGalleryPages()};
+$('#deployclose').onclick=()=>{$('#deploypanel').classList.remove('on');deployShown=false};
+$('#deploybackground').onclick=()=>{$('#deploypanel').classList.remove('on');deployShown=false};
+$('#deploycheck').onclick=checkLiveGalleryPages;
+
+
+/* ===== gallery pro (admin): watermark, download PIN, cover styles, typography, colour ===== */
+const FONTS={elegant:['Cormorant Garamond','Elegant'],classic:['Playfair Display','Classic'],modern:['Montserrat','Modern'],minimal:['Jost','Minimal'],editorial:['DM Serif Display','Editorial'],script:['Pinyon Script','Script']};
+const SCHEMES={dark:{n:'Dark',bg:'#0d0c0b',fg:'#efe9df',acc:'#c9a46a'},light:{n:'Light',bg:'#faf8f5',fg:'#1b1a18',acc:'#a8793f'},sand:{n:'Sand',bg:'#efe6d9',fg:'#33281e',acc:'#9b5a34'},midnight:{n:'Midnight',bg:'#0b1220',fg:'#e8eef9',acc:'#8fb3ff'},forest:{n:'Forest',bg:'#0f1a14',fg:'#e6efe4',acc:'#9cc59a'},rose:{n:'Rose',bg:'#1a1113',fg:'#f6e9ec',acc:'#e59ab0'}};
+function ensureFonts(){if(document.getElementById('dzfonts'))return;document.head.insertAdjacentHTML('beforeend','<link id="dzfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@400;500&family=Jost:wght@400;500&family=DM+Serif+Display&family=Pinyon+Script&display=swap">')}
+const COVERS=[['center','Center'],['left','Left'],['novel','Novel'],['vintage','Vintage'],['frame','Frame'],['stripe','Stripe'],['divider','Divider']];
+function cvSvg(k){const P='<rect x="2" y="2" width="56" height="40" rx="2" fill="#6b6055"/>',W='fill="#f3ecdf"';
+ return `<svg viewBox="0 0 60 44" aria-hidden="true">${({
+ center:P+`<rect ${W} x="20" y="19" width="20" height="3" rx="1.5"/>`,
+ left:P+`<rect ${W} x="6" y="31" width="20" height="3" rx="1.5"/><rect x="43" y="31" width="12" height="4" fill="none" stroke="#f3ecdf" stroke-width=".8"/>`,
+ novel:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#2a251f"/><rect x="31" y="2" width="27" height="40" rx="2" fill="#6b6055"/><rect ${W} x="7" y="19" width="17" height="3" rx="1.5"/>`,
+ vintage:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#2a251f"/><rect x="8" y="6" width="44" height="25" fill="#6b6055"/><rect ${W} x="21" y="36" width="18" height="3" rx="1.5"/>`,
+ frame:P+`<rect x="7" y="7" width="46" height="30" fill="none" stroke="#f3ecdf" stroke-width=".9"/><rect ${W} x="21" y="20" width="18" height="3" rx="1.5"/>`,
+ stripe:P+`<rect ${W} x="14" y="14" width="32" height=".9"/><rect ${W} x="20" y="21" width="20" height="3" rx="1.5"/><rect ${W} x="14" y="30" width="32" height=".9"/>`,
+ divider:P+`<rect ${W} x="29.5" y="8" width=".9" height="9"/><rect ${W} x="20" y="20" width="20" height="3" rx="1.5"/><rect ${W} x="29.5" y="26" width=".9" height="9"/>`})[k]}</svg>`}
+const schOf=(c,d)=>d.scheme&&d.scheme!=='dark'&&c.type==='client'?(d.scheme==='custom'?{bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'}:SCHEMES[d.scheme]):SCHEMES.dark;
+const swHtml=s=>`<span class="sws"><i style="background:${s.bg}"></i><i style="background:${s.fg}"></i><i style="background:${s.acc}"></i></span>`;
+const dsub={cover:'style',type:'font',look:'layout'};
+const SUBT=(sec,list)=>`<div class="subtabs">${list.map(([k,t])=>`<button data-act="dsub" data-sec="${sec}" data-k="${k}" class="${dsub[sec]===k?'on':''}">${t}</button>`).join('')}</div>`;
+function designControls(c){
+  const d=c.dz=c.dz||{},cv=c.cover||c.photos[0],L=c.lay=c.lay||{};ensureFonts();
+  if(dSec==='cover'){const sb=dsub.cover;let b;
+    if(sb==='style')b=`<p class="hp">How the gallery opens.</p><div class="otiles four2">${COVERS.map(([v,t])=>TL('dz.cover',v,d.cover||'center',cvSvg(v),t)).join('')}</div>`;
+    else if(sb==='photo')b=`${cv?`<img class="dzimg" src="${esc(tsrc(cv,700))}" alt="Cover">`:'<div class="covph2" style="aspect-ratio:3/2;border-radius:8px">No cover yet</div>'}<div class="actions"><button class="primary" data-act="pickcover">${cv?'Change cover':'Choose cover'}</button></div>`+SW('Show large cover','showCover',c.showCover!==false,'Turn off to start straight with the photos.');
+    else b=`<p class="hp">How tall the cover is.</p><div class="otiles three">${[['full','Full screen',34],['tall','Tall',24],['half','Half',15]].map(([v,t,h])=>TL('coverSize',v,c.coverSize||'full',MSVG([[2,2,56,h],[2,h+5,17,8],[21,h+5,17,8],[40,h+5,17,8]].filter(r=>r[1]<42),2),t)).join('')}</div>`;
+    return `<h2 class="sh">Cover</h2>`+SUBT('cover',[['style','Style'],['photo','Photo'],['size','Size']])+b}
+  if(dSec==='type'){let b;
+    if(dsub.type==='font')b=`<p class="hp">The font for the gallery title and name.</p><div class="otiles four2">${TL('dz.font','',d.font||'','<span class="fsamp">Aa</span>','Default')}${Object.entries(FONTS).map(([k,[f,n]])=>TL('dz.font',k,d.font||'',`<span class="fsamp" style="font-family:'${f}',serif">Aa</span>`,n)).join('')}</div>`;
+    else b=`<div class="lbl">Title case</div><div class="otiles">${TL('dz.tcase','normal',d.tcase||'normal','','Normal')}${TL('dz.tcase','upper',d.tcase||'normal','','UPPERCASE')}</div><div class="lbl">Title size</div><div class="otiles three">${[['s','Small'],['m','Medium'],['l','Large']].map(([v,t])=>TL('dz.tsize',v,d.tsize||'m','',t)).join('')}</div>`;
+    return `<h2 class="sh">Typography</h2>`+SUBT('type',[['font','Font'],['style','Case and size']])+b}
+  if(dSec==='color'){const cur=d.scheme||'dark';
+    return `<h2 class="sh">Color</h2><p class="hp">${isCloud?'Colors for the client gallery page.':'Colors apply to client sharing galleries.'}</p><div class="otiles four2">${Object.entries(SCHEMES).map(([k,s])=>TL('dz.scheme',k,cur,swHtml(s),s.n)).join('')}${TL('dz.scheme','custom',cur,swHtml({bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'}),'Custom')}</div>`
+    +(cur==='custom'?`<div class="three3"><div class="field"><label>Background</label><input type="color" class="clr" data-f="dz.bg" value="${d.bg||'#0d0c0b'}"></div><div class="field"><label>Text</label><input type="color" class="clr" data-f="dz.fg" value="${d.fg||'#efe9df'}"></div><div class="field"><label>Accent</label><input type="color" class="clr" data-f="dz.acc" value="${d.acc||'#c9a46a'}"></div></div>`:'')}
+  if(dSec==='look'){const sb=dsub.look;let b;
+    if(sb==='layout')b=`<div class="otiles four2">${[['masonry','Masonry'],['rows','Rows'],['grid','Square'],['pair','Pair'],['story','Story'],['portrait','Portrait'],['stack','Stack'],['strip','Strip']].map(([v,t])=>TL('lay.style',v,L.style||'masonry',MSVG(MINI[v]),t)).join('')}</div>`;
+    else if(sb==='cols')b=`<div class="lbl">Columns on desktop</div>${CHIPS('lay.cols',L.cols??3,[2,3,4,5])}<div class="lbl">Columns on phone</div>${CHIPS('lay.mcols',L.mcols??2,[1,2])}`;
+    else b=`<div class="lbl">Photo corners</div><div class="otiles three">${[[0,'Square',0],[8,'Soft',4],[18,'Round',9]].map(([v,t,rx])=>TL('lay.round',v,L.round??0,MSVG([[10,6,40,32]],rx),t)).join('')}</div><div class="field"><label>Space between photos: <span id="gapval">${L.gap??14}</span> px</label><input type="range" min="0" max="48" data-f="lay.gap" value="${L.gap??14}" style="accent-color:var(--gold)"></div>`;
+    return `<h2 class="sh">Grid</h2>`+SUBT('look',[['layout','Layout'],['cols','Columns'],['space','Spacing']])+b}
+  return designControlsOld(c);
+}
+function previewHTML(c){const d=c.dz||{},sc=schOf(c,d),f=FONTS[d.font];
+  return previewHTMLOld(c).replace('<div class="pvframe">',`<div class="pvframe" style="--pb:${sc.bg};--pf:${sc.fg};--pa:${sc.acc};${f?`--pfont:'${f[0]}',serif;`:''}${d.tcase==='upper'?'--pcase:uppercase;':''}">`).replace('<div class="pvh" ',`<div class="pvh pvs-${d.cover||'center'}" `)}
+const dlPinCard=c=>`<div class="swrow"><span><b>Download PIN</b><small>${c.dlPinHash?'Visitors must enter this PIN before downloading.':'Anyone who can open the gallery can download.'}</small></span><span class="pill ${c.dlPinHash?'g':''}">${c.dlPinHash?'On':'Off'}</span></div><div class="field"><label>${c.dlPinHash?'Set a new download PIN':'Choose a download PIN'}</label><div class="row"><input id="dlpin" type="password" inputmode="numeric" placeholder="4–10 characters"><button class="primary" data-act="setdlpin">${c.dlPinHash?'Change':'Set'} PIN</button></div></div>${c.dlPinHash?'<button class="ghost danger" data-act="rmdlpin">Remove download PIN</button>':''}`;
+const WMDEF={land:{x:92,y:92,size:22},port:{x:92,y:92,size:30}};
+const wmCfg=()=>{D.cloudSettings=D.cloudSettings||{};const w=D.cloudSettings.watermark;if(!w)return null;if(!w.land){const o={x:w.x??92,y:w.y??92,size:w.size??22};w.land={...o};w.port={...o,size:Math.min(70,Math.round(o.size*1.3))};delete w.x;delete w.y;delete w.size}return w};
+const wmSample=o=>[...D.clients.flatMap(c=>c.photos),...pArr().map(srcOf)].find(p=>o==='land'?ratioOf(p)>=1:ratioOf(p)<1);
+function wmPanel(){const w=wmCfg();
+ const ed=(o,t)=>{const k=w[o],smp=wmSample(o);return `<div class="wmcol"><b>${t}</b><div class="wmed" data-o="${o}" style="aspect-ratio:${smp?ratioOf(smp):(o==='land'?1.5:.67)}">${smp?`<img class="wmbase" src="${esc(tsrc(smp,800))}" alt="" draggable="false">`:`<div class="wmnone">No ${o==='land'?'landscape':'portrait'} photo yet</div>`}<span class="wmmark" style="left:${k.x}%;top:${k.y}%;width:${k.size}%;aspect-ratio:${w.ar||1};background-image:url('${esc(imgUrl(w.src))}');opacity:${(w.opacity??80)/100}"></span></div>
+  <div class="wmpos">${[['tl','↖'],['tc','↑'],['tr','↗'],['ml','←'],['c','●'],['mr','→'],['bl','↙'],['bc','↓'],['br','↘']].map(([p,i])=>`<button data-act="wmpos" data-o="${o}" data-k="${p}" aria-label="Position ${p}">${i}</button>`).join('')}</div>
+  <div class="field"><label>Size: <span data-sv="${o}">${k.size}</span>% of width</label><input type="range" min="5" max="70" value="${k.size}" data-wmsize="${o}" style="accent-color:var(--gold)"></div></div>`};
+ return `<div class="panel"><h2>Watermark</h2><p class="muted" style="margin:0 0 14px">Upload a transparent PNG, then place it separately for landscape and portrait photos. Drag it on each preview. It is saved once and used by every gallery that has the watermark turned on.</p><div class="field"><label>Watermark image (PNG)</label><input id="wmFile" type="file" accept="image/png"></div>`
+ +(w&&w.src?`<div class="wmpair">${ed('land','Landscape photos')}${ed('port','Portrait photos')}</div><div class="field" style="max-width:320px"><label>Opacity: <span id="wmOv">${w.opacity??80}</span>%</label><input id="wmOp" type="range" min="10" max="100" value="${w.opacity??80}" style="accent-color:var(--gold)"></div><div class="actions"><button data-act="wmreset">Reset placement</button><button class="ghost danger" data-act="wmremove">Remove watermark</button></div><small>Publish to save. Turn it on for each gallery under Settings, then Watermark.</small>`:'<small>No watermark yet. Choose a PNG to begin.</small>')+'</div>'}
+async function ensurePublished(){if(!dirty)return true;
+  const ok=await new Promise(res=>{const d=$('#dlg');d.innerHTML=`<div class="dbox" style="width:min(440px,94vw)"><h2>Publish before sharing</h2><p class="muted" style="margin:0 0 14px">You have unpublished changes. Publish them first so your client sees the latest photos and settings.</p><div class="actions"><button class="ghost" id="pbx">Not now</button><button class="primary" id="pbgo">Publish now</button></div></div>`;d.classList.add('on');$('#pbx').onclick=()=>{d.classList.remove('on');res(false)};$('#pbgo').onclick=()=>{d.classList.remove('on');res(true)};d.onclick=e=>{if(e.target===d){d.classList.remove('on');res(false)}}});
+  if(!ok)return false;await publish();return !dirty}
+function proAct(a,el){
+ if((a==='copyshare'||a==='cardcopy'||a==='cardshare')&&dirty)return (async()=>!(await ensurePublished()))();
+ if(a==='pubshare')return (async()=>{closePop();await publish();if(!dirty){toast('Published. You can share now.');const b=$('[data-act="pop"][data-p="share"]');if(b)popFor(b)}return true})();
+ if(a==='dsub'){dsub[el.dataset.sec]=el.dataset.k;render();return true}
+ if(a==='stsec'){stSec=el.dataset.s;localStorage.setItem('gm_stsec',stSec);render(true);return true}
+ if(a==='wmpos'){const w=wmCfg();if(!w)return true;const o=el.dataset.o,k=el.dataset.k,ky=k==='c'?'m':k[0],kx=k==='c'?'c':k[1],h=w[o].size/2+3,X={l:h,c:50,r:100-h},Y={t:7,m:50,b:93};w[o].x=Math.round(X[kx]);w[o].y=Y[ky];mark();render();return true}
+ if(a==='wmreset'){const w=wmCfg();if(w){w.land={...WMDEF.land};w.port={...WMDEF.port};w.opacity=80;mark();render()}return true}
+ if(a==='wmremove'){if(confirm('Remove the watermark? Galleries will stop showing it.')){delete D.cloudSettings.watermark;mark();render()}return true}
+ if(a==='setdlpin')return (async()=>{const c=CUR(),v=$('#dlpin').value.trim();if(v.length<4||v.length>10){toast('PIN must be 4–10 characters');return true}
+  const salt=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join(''),dg=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+v));
+  c.dlPinSalt=salt;c.dlPinHash=Array.from(new Uint8Array(dg)).map(x=>x.toString(16).padStart(2,'0')).join('');mark();toast('Download PIN set. Publish to apply.');render();return true})();
+ if(a==='rmdlpin'){const c=CUR();if(confirm('Remove the download PIN?')){delete c.dlPinHash;delete c.dlPinSalt;mark();render()}return true}
+ return false}
+const setWm=(o,k,v)=>{const w=wmCfg();if(!w)return;if(k==='opacity'){w.opacity=v;$$('.wmmark').forEach(m=>m.style.opacity=v/100)}else{w[o][k]=v;const m=$(`.wmed[data-o="${o}"] .wmmark`);if(m){m.style.left=w[o].x+'%';m.style.top=w[o].y+'%';m.style.width=w[o].size+'%'}}mark()};
+async function uploadWatermark(file){if(file.type!=='image/png'){toast('Please choose a PNG file');return}if(file.size>3*1024*1024){toast('Watermark must be 3 MB or smaller');return}
+ try{const ar=await new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth/i.naturalHeight||1);i.onerror=()=>r(1);setTimeout(()=>r(1),2500);i.src=URL.createObjectURL(file)});
+  const path='images/watermark-'+Date.now()+'.png';await put(path,await b64(file),'Upload watermark');D.cloudSettings=D.cloudSettings||{};const o=wmCfg()||{};
+  D.cloudSettings.watermark={src:'/'+path,ar:+ar.toFixed(4),opacity:o.opacity??80,land:o.land||{...WMDEF.land},port:o.port||{...WMDEF.port}};mark();render();toast('Watermark uploaded. Place it on both previews, then publish.')}catch(e){toast(e.message)}}
+V.addEventListener('input',e=>{const t=e.target;if(t.dataset.wmsize){const o=t.dataset.wmsize;setWm(o,'size',+t.value);const sv=$(`[data-sv="${o}"]`);if(sv)sv.textContent=t.value}else if(t.id==='wmOp'){setWm('','opacity',+t.value);const ov=$('#wmOv');if(ov)ov.textContent=t.value}});
+V.addEventListener('change',e=>{if(e.target.id==='wmFile'&&e.target.files[0])uploadWatermark(e.target.files[0])});
+let wmDrag=null;
+const wmMove=e=>{if(!wmDrag)return;const r=wmDrag.getBoundingClientRect(),o=wmDrag.dataset.o;setWm(o,'x',Math.round(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))));setWm(o,'y',Math.round(Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))))};
+V.addEventListener('pointerdown',e=>{const b=e.target.closest('.wmed');if(!b)return;wmDrag=b;b.setPointerCapture(e.pointerId);wmMove(e)});
+V.addEventListener('pointermove',wmMove);V.addEventListener('pointerup',()=>{wmDrag=null});V.addEventListener('pointercancel',()=>{wmDrag=null});
+
+window.__jpDriveV2Bridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,driveSrc:driveSrc,driveDl:driveDl};
+$('#token').value=token;$('#save').onclick=publish;
+load();
+document.addEventListener('click',async e=>{const a=e.target.closest('#waShareBtn,a[href^="mailto:?subject"]');if(!a||!dirty)return;e.preventDefault();if(await ensurePublished())window.open(a.href,'_blank','noopener')},true);
+</script><script src="gallery-drive-v2.js"></script></body></html>
