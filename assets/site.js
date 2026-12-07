@@ -14,7 +14,8 @@ const ME=[['.hero h1','b:name'],['.logo','lg:logoText'],['#portrait','b:portrait
 const pos=s=>(C.focus||{})[s]||'50% 50%';
 const imgp=(s,h=0)=>s?`<img src="${s}" alt="" style="object-position:${pos(s)}">`:`<span class="ph" style="--h:${h}"></span>`;
 const th=s=>/^\/images\/[^/]/.test(s||'')?s.replace('/images/','/images/t/'):s;
-const thimg=(s,x='')=>{const t=th(s);return `<img src="${hx(t)}" data-full="${hx(s)}" alt="" decoding="async" onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src=this.dataset.full}else{this.onerror=null;this.classList.add('img-error')}"${x}>`};
+window.__jpStageReady=function(im){const stage=im.closest('.photo-stage');if(!stage)return;const photo=stage.querySelector('img.photo-main'),logo=stage.querySelector('img.wmk');if(photo&&logo&&photo.complete&&photo.naturalWidth>0&&logo.complete&&logo.naturalWidth>0)stage.classList.add('ready');else if(photo&&!logo&&photo.complete&&photo.naturalWidth>0)stage.classList.add('ready')};
+const thimg=(s,x='')=>{const t=th(s);return `<img class="photo-main" src="${hx(t)}" data-full="${hx(s)}" alt="" decoding="async" onload="window.__jpStageReady(this)" onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src=this.dataset.full}else{this.onerror=null;this.classList.add('img-error')}"${x}>`};
 const imgt=(s,h=0)=>s?`<img src="${th(s)}"${th(s)!=s?` onerror="this.onerror=null;this.src='${s}'"`:''} alt="" decoding="async" style="object-position:${pos(s)}">`:`<span class="ph" style="--h:${h}"></span>`;
 const RC={};
 const getR=s=>{const d=(C.dims||{})[s],lh=/googleusercontent\.com\/d\//.test(s);if(d&&!lh)return Promise.resolve(d[0]/d[1]);return RC[s]||(RC[s]=new Promise(res=>{const a=new Image();a.onload=()=>res(a.naturalWidth/a.naturalHeight||.8);a.onerror=()=>{const b=new Image();b.onload=()=>res(b.naturalWidth/b.naturalHeight||.8);b.onerror=()=>res(.8);b.src=s};a.src=lh?s.replace(/=w\d+$/,'=w240'):th(s)}))};
@@ -142,7 +143,7 @@ const wmFor=(w,r)=>(!r||r>=1)?w.land:w.port;
 const wmShow=()=>{const c=window.__dlc;return !!(c&&c.wmOn&&WMC())};
 const wmDl=()=>{const c=window.__dlc;return !!(c&&c.wmDl&&WMC())};
 function wmTag(r){if(!wmShow())return '';const w=WMC(),k=wmFor(w,r),o=(w.opacity??80)/100;
- return w.ar?`<span class="wmk" style="left:${k.x}%;top:${k.y}%;width:${k.size}%;aspect-ratio:${w.ar};background:url('${hx(w.src)}') center/contain no-repeat;opacity:${o}"></span>`:`<img class="wmk" src="${hx(w.src)}" alt="" draggable="false" style="left:${k.x}%;top:${k.y}%;width:${k.size}%;opacity:${o}">`}
+ return `<img class="wmk" src="${hx(w.src)}" alt="" draggable="false" decoding="async" onload="window.__jpStageReady(this)" style="left:${k.x}%;top:${k.y}%;width:${k.size}%;opacity:${o}">`}
 function wmLb(){const l=document.getElementById('lb'),w=WMC();let o=document.getElementById('lbwm');if(!l||!wmShow()){if(o)o.remove();return}
  if(!o){l.insertAdjacentHTML('beforeend','<div id="lbwm"><span></span></div>');o=document.getElementById('lbwm')}
  const im=l.querySelector('img'),place=()=>{const r=im.getBoundingClientRect(),k=wmFor(w,(im.naturalWidth/im.naturalHeight)||1);Object.assign(o.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});const m=o.firstChild;m.style.cssText=`position:absolute;left:${k.x}%;top:${k.y}%;width:${k.size}%;aspect-ratio:${w.ar||1};transform:translate(-50%,-50%);opacity:${(w.opacity??80)/100};background:url('${w.src}') center/contain no-repeat`};
