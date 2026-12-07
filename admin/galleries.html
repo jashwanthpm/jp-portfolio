@@ -1040,7 +1040,7 @@ function pickCover(){  const c=CUR();if(!c.photos.length){toast('Upload photos f
 }
 function dlOne(p){
   if(!p)return;const id=isDrive(p)?(p.match(/\/d\/([\w-]+)/)||[])[1]:null,u=(D.hi||{})[p]||(id?driveDl(id):imgUrl(p));
-  const a=document.createElement('a');a.href=u;a.download=(D.names||{})[p]||(()=>{let n=(p.split('/').pop()||'photo').replace(/=w\\d+$/,'');try{return decodeURIComponent(n)}catch{return n}})();a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=u;a.download=(D.names||{})[p]||(()=>{let n=(p.split('/').pop()||'photo').replace(/=w\d+$/,'');try{return decodeURIComponent(n)}catch{return n}})();a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
 }
 const shareUrl=c=>location.origin+'/g/'+c.slug+'/';
 const defaultGalleryShare='Hi! Sharing the gallery "{gallery}" with you ✨\n\nHave a look at the pictures here:\n{url}\n\nHope you love them!';
