@@ -85,7 +85,7 @@ footer .r{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}foo
 .x-kicker #kick,.x-role #role,.x-hbtn .hero .btn,.x-scroll .sc,.x-ftbig footer .big,.x-faq #faqsec{display:none}
 .pv [data-edit]{cursor:pointer}.pv [data-edit]:hover{outline:1px dashed var(--acc);outline-offset:6px}
 .qt{font:italic clamp(1.9rem,3.6vw,3rem)/1.2 var(--d)}.story p{color:var(--mute);margin-bottom:20px;max-width:640px}
-.ap{display:flex;gap:14px;overflow-x:auto;margin-top:36px;scrollbar-width:thin}.ap img{height:clamp(260px,34vw,460px);width:auto;flex:none}
+.ap{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;margin-top:36px;scrollbar-width:none;-ms-overflow-style:none}.ap::-webkit-scrollbar{display:none}.ap img{height:clamp(260px,34vw,460px);width:auto;flex:none}
 .cc{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;border-bottom:1px solid var(--line);transition:.35s}.cc:hover{padding-left:14px;border-color:var(--acc)}.cc[hidden]{display:none}
 .cc small{display:block;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--acc)}.cc span{font:italic clamp(1.4rem,2.6vw,2rem) var(--d)}.cc i{font-style:normal;color:var(--acc);font-size:1.4rem}
 .nx{margin-top:48px}.nx>div{display:flex;gap:18px;margin-top:22px}.nx b{font:italic 2.4rem var(--d);color:var(--acc);line-height:1}.nx p{color:var(--mute);font-size:.92rem}
