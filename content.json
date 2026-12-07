@@ -9966,7 +9966,7 @@
       "version": "1796661770539",
       "name": "off beat by jp white .png",
       "ar": 1,
-      "opacity": 80,
+      "opacity": 65,
       "land": {
         "x": 96,
         "y": 93,
@@ -9974,7 +9974,7 @@
       },
       "port": {
         "x": 93,
-        "y": 95,
+        "y": 94,
         "size": 13
       }
     }
