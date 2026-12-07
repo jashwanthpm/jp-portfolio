@@ -136,7 +136,8 @@ function gate(c,ok){document.body.insertAdjacentHTML('beforeend',`<div id="gate"
   else{$('#pe').textContent='That PIN is not correct.';f.classList.add('shake');setTimeout(()=>f.classList.remove('shake'),500);$('#pin').value=''}}}
 
 /* ===== gallery pro: watermark, download PIN, cover styles, typography, colours ===== */
-const WMC=()=>{const w=(C.cloudSettings||{}).watermark;if(!w||!w.src)return null;if(w.land)return w;const o={x:w.x??92,y:w.y??92,size:w.size??22};return {...w,land:o,port:{...o,size:Math.min(70,Math.round(o.size*1.3))}}};
+const wmAssetUrl=p=>{if(!p)return '';if(/^https?:\/\//.test(p))return p;const clean=String(p).replace(/^\/+/, '');return 'https://raw.githubusercontent.com/jashwanthpm/jp-portfolio/main/'+clean.split('/').map(encodeURIComponent).join('/')};
+const WMC=()=>{const w=(C.cloudSettings||{}).watermark;if(!w||!w.src)return null;const src=wmAssetUrl(w.src);if(w.land)return src===w.src?w:{...w,src};const o={x:w.x??92,y:w.y??92,size:w.size??22};return {...w,src,land:o,port:{...o,size:Math.min(70,Math.round(o.size*1.3))}}};
 const wmFor=(w,r)=>(!r||r>=1)?w.land:w.port;
 const wmShow=()=>{const c=window.__dlc;return !!(c&&c.wmOn&&WMC())};
 const wmDl=()=>{const c=window.__dlc;return !!(c&&c.wmDl&&WMC())};
