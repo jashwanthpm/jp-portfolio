@@ -469,6 +469,7 @@ let size=Math.min(5,Math.max(1,+localStorage.getItem('gm_size')||3));
 const DRIVE_W=2000;
 const isDrive=p=>/googleusercontent\.com\/d\//.test(p||'');
 const tsrc=(p,w=520)=>{const u=imgUrl(p);return isDrive(u)?u.replace(/=w\d+$/,'=w'+w):u};
+const rawThumb=p=>{const u=imgUrl(p);return u.startsWith('/')?'https://raw.githubusercontent.com/'+REPO+'/'+BR+u:''};
 const driveSrc=id=>'https://lh3.googleusercontent.com/d/'+id+'=w'+DRIVE_W;
 const driveDl=id=>'https://drive.google.com/uc?export=download&id='+id;
 const measure=u=>new Promise(res=>{const i=new Image();i.onload=()=>res([i.naturalWidth,i.naturalHeight]);i.onerror=()=>res(null);i.src=u});
@@ -541,7 +542,7 @@ const fitSeg=()=>`<label class="size">Size<input type="range" id="size" min="1" 
 function gridHTML(cx){
   if(!cx.list.length)return `<div class="empty"><h2>No photos yet</h2><p>Drag photos anywhere on this page, upload them, or import a Google Drive folder.</p><button class="primary" data-act="upload">Upload photos</button> <button data-act="drive">Add from Google Drive</button></div>`;
   return `<div class="grid cell" style="--col:${COLW[size-1]}px">`+cx.list.map((p,k)=>`<div class="th ${picked.has(k)?'sel':''}" draggable="true" data-k="${k}" ${gq&&!fname(p).toLowerCase().includes(gq)?'hidden':''}>
-    <img loading="lazy" src="${esc(tsrc(p,520))}" ${cx.kind==='client'?`style="object-position:${focusOf(p)}"`:''} draggable="false" alt="Photo ${k+1}">
+    <img loading="lazy" src="${esc(tsrc(p,520))}" data-fallback="${esc(rawThumb(p))}" onerror="if(this.dataset.fallback){const u=this.dataset.fallback;this.dataset.fallback='';this.src=u}" ${cx.kind==='client'?`style="object-position:${focusOf(p)}"`:''} draggable="false" alt="Photo ${k+1}">
     <button class="chk" data-act="pick" data-k="${k}" aria-label="Select photo ${k+1}"></button>
     ${cx.kind==='client'&&p===cx.c.cover?'<span class="badge">Cover</span>':''}<span class="n">${k+1}</span></div>`).join('')+'</div>';
 }
