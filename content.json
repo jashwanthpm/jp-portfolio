@@ -2562,7 +2562,8 @@
     "/images/1791286898304-ex0c.jpg",
     "/images/1791286898441-ef3t.jpg",
     "/images/1791286898842-6vrx.jpg",
-    "/images/1791286874722-22y4.jpg"
+    "/images/1791286874722-22y4.jpg",
+    "/images/1796748802207-7u7x.jpg"
   ],
   "aboutPics": [
     "/images/1791354750587-rn0x.jpg",
@@ -8425,6 +8426,10 @@
     "/images/1796400943306-vako.jpg": [
       1333,
       2000
+    ],
+    "/images/1796748802207-7u7x.jpg": [
+      2400,
+      1600
     ]
   },
   "hi": {
@@ -10848,7 +10853,8 @@
     "https://lh3.googleusercontent.com/d/1Z1mefIwCOTXs9RnY80-Ni-xlktjjHULX=w2000": "JPM02707.jpg",
     "https://lh3.googleusercontent.com/d/1OtWBIpAT5UbM0Dq1lmfrHGvHmATe4FZd=w2000": "JPM02735.jpg",
     "https://lh3.googleusercontent.com/d/1BKltHFD4t_dRCdgyRwy7Awalnfv5uBoZ=w2000": "JPM02849.jpg",
-    "https://lh3.googleusercontent.com/d/1eefGy5CqQtvKofT8E-BWmDzNjso61dXh=w2000": "JPM02913.jpg"
+    "https://lh3.googleusercontent.com/d/1eefGy5CqQtvKofT8E-BWmDzNjso61dXh=w2000": "JPM02913.jpg",
+    "/images/1796748802207-7u7x.jpg": "JPM05585.jpg"
   },
   "galleryBrand": {
     "logo": "/images/studio-logo-1795875272517.png",
