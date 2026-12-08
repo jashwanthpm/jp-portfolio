@@ -41,7 +41,7 @@ async function mason(el,all,lay){const gen=el._g=(el._g||0)+1;el._items=all;el._
  if(!window.__mr){window.__mr=1;let tt;addEventListener('resize',()=>{clearTimeout(tt);tt=setTimeout(()=>{const m=$('.mas');if(m&&m._items){const l=LAY(m._lay),k=innerWidth<700?l.m:l.c;if(l.s=='rows'||l.s=='pair'||l.s=='story'||k!=m._n)mason(m,m._items,m._lay)}},150)})}}
 const DLI='<svg class="dlsv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
 const LOCK='<svg class="lk" viewBox="0 0 24 24" role="img" aria-label="PIN protected"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-const dlSrc=p=>{const u=(C.hi||{})[p]||p;return /lh3\\.googleusercontent\\.com\\/d\\//.test(u)?u.replace(/=w\\d+$/,'=s0'):u};
+const dlSrc=p=>{const u=(C.hi||{})[p]||p;return /lh3\.googleusercontent\.com\/d\//.test(u)?u.replace(/=w\d+$/,'=s0'):u};
 const SBURL='https://kcihpkcpmklzytbsekhy.supabase.co',SBKEY='sb_publishable_nM8A5AzPXGZn_7phEIEy5Q_WommbEkU';
 const gid=u=>(String(u).match(/[?&]id=([\w-]+)/)||String(u).match(/\/d\/([\w-]+)/)||[])[1];
 const dlFetch=u=>/drive\.google\.com\/uc/.test(u)&&(C.cloudSettings||{}).driveKey?`https://www.googleapis.com/drive/v3/files/${gid(u)}?alt=media&key=${C.cloudSettings.driveKey}`:u;
@@ -198,7 +198,7 @@ async function zipAll(c,btn,list,zn,res){if(!(await needEmail()))return;if(!(awa
     const p=batch[i],url=dlFetch(res==='web'?p:dlSrc(p));let response=null;
     for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}
     if(!response||!response.ok)throw new Error('Could not fetch '+dlName(p));
-    let blob=await response.blob(),name=dlName(p);if(wmDl()){blob=await wmBake(blob);name=name.replace(/\\.\\w+$/,'')+'.jpg'}
+    let blob=await response.blob(),name=dlName(p);if(wmDl()){blob=await wmBake(blob);name=name.replace(/\.\w+$/,'')+'.jpg'}
     z.file(name,blob);sp.textContent=`Preparing part ${part+1}/${total} · ${i+1}/${batch.length} photos`;
    }
    const blob=await z.generateAsync({type:'blob',compression:'STORE'},m=>sp.textContent=`Creating part ${part+1}/${total} · ${Math.round(m.percent)}%`);
