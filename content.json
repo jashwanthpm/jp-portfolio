@@ -92,9 +92,6 @@
       "name": "TARA Weddings"
     },
     {
-      "name": "SAKKHI"
-    },
-    {
       "name": "coffeeandcinnamon.in"
     },
     {
@@ -213,7 +210,7 @@
     },
     {
       "name": "Gagan vihari",
-      "slug": "gagan-vihari",
+      "slug": "gagan-vihari-639y3",
       "date": "Naming Ceremoney",
       "story": "",
       "cover": "https://lh3.googleusercontent.com/d/1TBMax9Vb5QiP5q6p6sQEEDq7HsoKLj-Q=w2000",
@@ -530,10 +527,7 @@
       "askEmail": false,
       "askPhone": true,
       "showFileNames": true,
-      "stubSig": "[\"Gagan vihari\",\"\",true,false,true,\"https://lh3.googleusercontent.com/d/1TBMax9Vb5QiP5q6p6sQEEDq7HsoKLj-Q=w2000\",\"63% 62%\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]",
-      "dz": {
-        "font": ""
-      }
+      "stubSig": "[\"Gagan vihari\",\"\",true,false,true,\"https://lh3.googleusercontent.com/d/1TBMax9Vb5QiP5q6p6sQEEDq7HsoKLj-Q=w2000\",\"63% 62%\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]"
     },
     {
       "name": "Divya",
@@ -1685,19 +1679,7 @@
       "ogImg": "/images/og/divya.jpg",
       "ogv": 1796387793875,
       "ogs": "/images/1795690550959-hksb.jpg|",
-      "stubSig": "[\"Divya\",\"\",true,false,true,\"/images/1795690550959-hksb.jpg\",\"\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]",
-      "dz": {
-        "cover": "center",
-        "tsize": "m",
-        "scheme": "dark",
-        "bg": "#ffffff",
-        "acc": "#d0bb9a"
-      },
-      "wmOn": true,
-      "pinSalt": "511b55e339b8eabd",
-      "pinHash": "42b4ca945a4335167ea27186a78df2ad32a675d7fe3a6d3b1ccb857202747753",
-      "dlPinSalt": "17d41ced75e72c7b",
-      "dlPinHash": "8dec2c13aaaafe0ed10a903abe7d0f72a402ed3325bd42cd759ea66d2980d342"
+      "stubSig": "[\"Divya\",\"\",true,false,true,\"/images/1795690550959-hksb.jpg\",\"\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]"
     },
     {
       "name": "Abhay & Sanjivani",
@@ -9964,25 +9946,7 @@
       "pinHash": "9b7cd069f5a35b9654a52e99818df11568078522b8631278e733a7141e0032ff"
     }
   ],
-  "cloudSettings": {
-    "watermark": {
-      "src": "/images/watermark.png",
-      "version": "1796661770539",
-      "name": "off beat by jp white .png",
-      "ar": 1,
-      "opacity": 65,
-      "land": {
-        "x": 96,
-        "y": 93,
-        "size": 10
-      },
-      "port": {
-        "x": 94,
-        "y": 95,
-        "size": 13
-      }
-    }
-  },
+  "cloudSettings": {},
   "names": {
     "/images/1795690550959-hksb.jpg": "JPM03639.jpg",
     "/images/1795690554450-fcg1.jpg": "JPM03721.jpg",
