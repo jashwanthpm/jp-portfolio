@@ -1693,7 +1693,9 @@
         "bg": "#ffffff",
         "acc": "#d0bb9a"
       },
-      "wmOn": true
+      "wmOn": true,
+      "pinSalt": "511b55e339b8eabd",
+      "pinHash": "42b4ca945a4335167ea27186a78df2ad32a675d7fe3a6d3b1ccb857202747753"
     },
     {
       "name": "Abhay & Sanjivani",
