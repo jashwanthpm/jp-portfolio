@@ -1261,7 +1261,7 @@ async function syncPublicGalleryPages(data,options={}){
   const name=data.name||'Jashwanth JP',share=data.share||{};let pi=0;const pn=data.clients.length||1;
   for(const c of data.clients){options.progress&&options.progress(pi,pn);pi++;
     const slug=String(c.slug||'').trim();if(!slug)continue;
-    const locked=!!(c.private||c.pinHash),title=(c.name||'Gallery')+' — '+name;
+    const locked=!!(c.private||c.pinHash),title=(c.name||'Gallery');
     const desc=(!locked&&c.story)?c.story.replace(/\s+/g,' ').trim().slice(0,160):'View the pictures from this session.';
     // Use the gallery's selected cover as the social preview image.
     // Covers may be hosted externally (e.g. Google Photos/Drive), so keep their
