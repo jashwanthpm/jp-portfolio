@@ -1046,19 +1046,19 @@ function dlOne(p){
   const a=document.createElement('a');a.href=u;a.download=(D.names||{})[p]||(()=>{let n=(p.split('/').pop()||'photo').replace(/=w\d+$/,'');try{return decodeURIComponent(n)}catch{return n}})();a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
 }
 const shareUrl=c=>location.origin+'/g/'+c.slug+'/';
-const defaultGalleryShare='Heyyy! The {gallery} gallery is here! Hope you love it!\\n\\nHave a look at the pictures:\\n{url}\\n\\nClient PIN: {pin}';
+const defaultGalleryShare='Heyyy! The {gallery} gallery is here! Hope you love it!\n\nHave a look at the pictures:\n{url}\n\nClient PIN: {pin}';
 const pinKey=c=>'jp_gallery_pin_'+(c.slug||c.id||'gallery');
 const downloadPinKey=c=>'jp_gallery_download_pin_'+(c.slug||c.id||'gallery');
 const galleryShareText=(c,url,pin=localStorage.getItem(pinKey(c))||'',downloadPin=localStorage.getItem(downloadPinKey(c))||'')=>{
- const lines=String(c.shareMessage||defaultGalleryShare).replaceAll('{gallery}',c.name||'your gallery').replaceAll('{url}',url).split('\\n');
+ const lines=String(c.shareMessage||defaultGalleryShare).replaceAll('{gallery}',c.name||'your gallery').replaceAll('{url}',url).split('\n');
  let hasClientPinLine=false,hasDownloadPinLine=false;
  const output=[];
  for(let line of lines){
-  if(/^\\s*Client PIN\\s*:/i.test(line)){
+  if(/^\s*Client PIN\s*:/i.test(line)){
    if(!c.pinHash)continue;
    hasClientPinLine=true;output.push('Client PIN: '+(pin||'{pin}'));continue;
   }
-  if(/^\\s*Download PIN\\s*:/i.test(line)){
+  if(/^\s*Download PIN\s*:/i.test(line)){
    if(!c.dlPinHash)continue;
    hasDownloadPinLine=true;output.push('Download PIN: '+(downloadPin||'{downloadPin}'));continue;
   }
@@ -1067,7 +1067,7 @@ const galleryShareText=(c,url,pin=localStorage.getItem(pinKey(c))||'',downloadPi
  }
  if(c.pinHash&&!hasClientPinLine)output.push('Client PIN: '+(pin||'{pin}'));
  if(c.dlPinHash&&!hasDownloadPinLine)output.push('Download PIN: '+(downloadPin||'{downloadPin}'));
- return output.filter(line=>line.trim()).join('\\n').trim();
+ return output.filter(line=>line.trim()).join('\n').trim();
 };
 function setsBar(c){return `<div class="sets">${c.sets.map((x,i)=>`<button data-act="set" data-i="${i}" class="${i===setIdx?'on':''}">${esc(x.name)} <i>${x.photos.length}</i></button>`).join('')}<button class="ghost" data-act="addset">＋ Add set</button><div class="sp"></div><button class="ghost" data-act="renset">Rename</button><button class="ghost danger" data-act="delset">Delete set</button></div>`}
 function cloudPanel(c){
