@@ -1051,9 +1051,12 @@ const pinKey=c=>'jp_gallery_pin_'+(c.slug||c.id||'gallery');
 const downloadPinKey=c=>'jp_gallery_download_pin_'+(c.slug||c.id||'gallery');
 const galleryShareText=(c,url,pin=localStorage.getItem(pinKey(c))||'',downloadPin=localStorage.getItem(downloadPinKey(c))||'')=>{
  let template=String(c.shareMessage||defaultGalleryShare).replaceAll('{gallery}',c.name||'your gallery').replaceAll('{url}',url);
- template=template.replace(/^[^\\n]*Client PIN:\\s*\\{pin\\}[^\\n]*(?:\\n|$)/gm, c.pinHash?'Client PIN: '+(pin||'{pin}')+'\\n':'');
- template=template.replace(/^[^\\n]*Download PIN:\\s*\\{(?:downloadPin|dlPin)\\}[^\\n]*(?:\\n|$)/gm, c.dlPinHash?'Download PIN: '+(downloadPin||'{downloadPin}')+'\\n':'');
+ const hasClientPinToken=template.includes('{pin}'),hasDownloadPinToken=template.includes('{downloadPin}')||template.includes('{dlPin}');
+ template=template.replace(/^[^\\n]*Client PIN:\\s*\\{pin\\}[^\\n]*(?:\\n|$)/gm,c.pinHash?'Client PIN: '+(pin||'{pin}')+'\\n':'');
+ template=template.replace(/^[^\\n]*Download PIN:\\s*\\{(?:downloadPin|dlPin)\\}[^\\n]*(?:\\n|$)/gm,c.dlPinHash?'Download PIN: '+(downloadPin||'{downloadPin}')+'\\n':'');
  template=template.replaceAll('{pin}',c.pinHash?(pin||'{pin}'):'').replaceAll('{downloadPin}',c.dlPinHash?(downloadPin||'{downloadPin}'):'').replaceAll('{dlPin}',c.dlPinHash?(downloadPin||'{downloadPin}'):'');
+ if(c.pinHash&&!hasClientPinToken)template+='\\n\\nClient PIN: '+(pin||'{pin}');
+ if(c.dlPinHash&&!hasDownloadPinToken)template+='\\n\\nDownload PIN: '+(downloadPin||'{downloadPin}');
  return template.split('\\n').filter((line,i,arr)=>line.trim()|| (i>0&&i<arr.length-1&&arr[i-1].trim()&&arr[i+1].trim())).join('\\n').trim();
 };
 function setsBar(c){return `<div class="sets">${c.sets.map((x,i)=>`<button data-act="set" data-i="${i}" class="${i===setIdx?'on':''}">${esc(x.name)} <i>${x.photos.length}</i></button>`).join('')}<button class="ghost" data-act="addset">＋ Add set</button><div class="sp"></div><button class="ghost" data-act="renset">Rename</button><button class="ghost danger" data-act="delset">Delete set</button></div>`}
