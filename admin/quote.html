@@ -92,12 +92,19 @@ a.btn{color:var(--fg);text-decoration:none}a.btn.pri{color:#18120a}
 .rvx{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
 .rvx .btn{min-height:40px}
 .pill.rv{background:color-mix(in srgb,var(--a) 18%,transparent);color:var(--a)}
+
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--p2);border:1px solid var(--l);border-radius:11px;padding:3px}.seg2 button{height:36px;border:0;border-radius:8px;background:none;color:var(--m);cursor:pointer;font-weight:500;font-size:13px}.seg2 button.on{background:var(--a);color:#18120a}
+.cbc{border-color:rgba(181,139,224,.4);background:linear-gradient(180deg,rgba(181,139,224,.07),var(--p) 55%)}
+.pkl{display:grid;gap:8px}.pkr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--l);border-radius:12px;background:var(--p2)}.pkr input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--a);flex:none}.pkr .mid{flex:1;min-width:0}.pkr .mid b{display:block;font-weight:600}.pkr .mid small{color:var(--m);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pkr .am{font-variant-numeric:tabular-nums;font-weight:500;color:var(--a);white-space:nowrap}.pkr .star{width:30px;height:30px;border:0;background:none;color:var(--m);cursor:pointer;font-size:17px;border-radius:8px}.pkr .star.on{color:var(--a)}
+.ogc{width:100%;aspect-ratio:1200/630;height:auto;border-radius:12px;border:1px solid var(--l);display:block;background:#0c0b0a}
+.pke{border:1px solid var(--l);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--p2)}.pke .pr1{display:grid;grid-template-columns:1fr 120px;gap:8px}.pke .pr2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pke .pa{display:flex;gap:6px;margin-top:10px}.pke label{margin-top:8px}
 </style></head><body>
 <header class="top">
  <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Quotation Studio</b><small>Create &amp; send quotes</small></div></div>
  <div class="doc"><span id="dn">JP-0000-01</span><span class="pill" id="ds2">Draft</span><span class="sv"><i></i><span id="svt">Saved</span></span></div>
  <div class="sp"></div>
  <a class="btn hm" href="enquiries.html" title="Enquiry dashboard"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="t">Enquiries</span></a>
+ <button class="btn" id="pkb"><svg class="i" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg><span class="t">Packages</span></button>
  <button class="btn" id="lib"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span class="t">Library</span><span class="bd2" id="lc">0</span></button>
  <button class="btn hm" id="nw"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="t">New</span></button>
  <button class="btn hm" id="cp"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span class="t">Copy link</span></button>
@@ -107,26 +114,37 @@ a.btn{color:var(--fg);text-decoration:none}a.btn.pri{color:#18120a}
 <div class="work" id="work">
  <section class="ed"><div class="scroll" id="scroll">
   <div id="enqc"></div>
-  <div class="card"><div class="ch"><span class="num">1</span><h3>Client</h3></div>
-   <div class="g2"><div><label for="f_c">Client name</label><input id="f_c" data-k="c" placeholder="Priya &amp; Rahul" autocomplete="off"></div><div><label for="f_ph">WhatsApp number</label><input id="f_ph" data-k="ph" placeholder="98xxxxxxxx" inputmode="tel"></div></div></div>
-  <div class="card"><div class="ch"><span class="num">2</span><h3>Shoot</h3></div>
+  <div class="card"><div class="ch"><span class="num">1</span><h3 id="ch1">Client</h3></div>
+   <div class="g2"><div><label for="f_c" id="lc1">Client name</label><input id="f_c" data-k="c" placeholder="Priya &amp; Rahul" autocomplete="off"></div><div><label for="f_ph">WhatsApp number</label><input id="f_ph" data-k="ph" placeholder="98xxxxxxxx" inputmode="tel"></div></div></div>
+  <div class="card"><div class="ch"><span class="num">2</span><h3 id="sh3">Shoot</h3></div>
+   <div class="fl"><label>Type</label><div class="seg2" id="kd"><button type="button" data-kd="quote" class="on">Quotation</button><button type="button" data-kd="collab">Collaboration</button></div><input type="hidden" id="f_kd" data-k="kd"></div>
    <div class="fl"><label for="f_t">Shoot</label><input id="f_t" data-k="t" list="tl" placeholder="Pre-wedding shoot" autocomplete="off"><datalist id="tl"><option>Wedding photography</option><option>Pre-wedding shoot</option><option>Engagement shoot</option><option>Haldi / Mehendi / Sangeet</option><option>Collab / brand shoot</option><option>Portrait session</option></datalist></div>
    <div class="g2 fl"><div><label for="f_e">Date</label><input id="f_e" data-k="e" placeholder="14 Feb 2027"></div><div><label for="f_l">Venue / city</label><input id="f_l" data-k="l" placeholder="Bengaluru"></div></div>
    <div class="fl"><label for="f_th">Look of this quote</label><select id="f_th" data-k="th"><option value="">Site default</option><option value="noir">Noir (dark &amp; gold)</option><option value="ivory">Ivory (warm paper)</option><option value="blush">Blush (soft rose)</option><option value="editorial">Editorial (clean white)</option></select></div>
    <div class="g3"><div><label for="f_n">Quote no.</label><input id="f_n" data-k="n"></div><div><label for="f_d">Issued</label><input id="f_d" data-k="d" type="date"></div><div><label for="f_vd">Valid (days)</label><input id="f_vd" data-k="vd" type="number" min="1"></div></div></div>
-  <div class="card"><div class="ch"><span class="num">3</span><h3>Items</h3><small>Rates are remembered</small></div>
+  <div class="card cbc" id="cbcard" hidden><div class="ch"><span class="num">C</span><h3>Collaboration</h3><small>Only on collaboration quotes</small></div>
+   <div class="g2 fl"><div><label for="f_cbt">Collaboration type</label><select id="f_cbt" data-k="cbt"><option value="Barter">Barter (no payment)</option><option value="Paid">Paid</option><option value="Hybrid">Hybrid (part paid)</option></select></div><div><label for="f_cbr">They are a</label><input id="f_cbr" data-k="cbr" list="cbrl" placeholder="Model, creator, brand…" autocomplete="off"><datalist id="cbrl"><option>Model</option><option>Influencer / content creator</option><option>Brand or business</option></datalist></div></div>
+   <div class="g2 fl"><div><label for="f_cbh">Instagram</label><input id="f_cbh" data-k="cbh" placeholder="@handle" autocapitalize="none" autocomplete="off"></div><div><label for="f_cbd">How long I may use the content</label><select id="f_cbd" data-k="cbd"><option>Forever</option><option>3 years</option><option>1 year</option><option>6 months</option></select></div></div>
+   <div class="fl"><label for="f_cbg">What they get <span style="font-weight:400">(one per line)</span></label><textarea id="f_cbg" data-k="cbg" rows="4" placeholder="Professionally edited photos&#10;Instagram-ready reels"></textarea><div class="chips" id="cbgQ"></div></div>
+   <div class="fl"><label for="f_cbu">How I will use the content</label><textarea id="f_cbu" data-k="cbu" rows="4"></textarea><div class="chips" id="cbuQ"></div></div>
+   <div class="fl"><label for="f_cba">What I would love from you</label><textarea id="f_cba" data-k="cba" rows="3"></textarea><div class="chips" id="cbaQ"></div></div>
+   <div class="fl"><label for="f_cbc">Conditions</label><textarea id="f_cbc" data-k="cbc" rows="4"></textarea></div>
+   <div class="g2"><div><label for="f_cbtl">Timeline</label><input id="f_cbtl" data-k="cbtl" placeholder="Photos delivered within 7 days"></div><div><label for="f_cbv">Value note <span style="font-weight:400">(optional)</span></label><input id="f_cbv" data-k="cbv" placeholder="Barter worth ₹30,000"></div></div></div>
+  <div class="card"><div class="ch"><span class="num">3</span><h3 id="ih3">Items</h3><small>Rates are remembered</small></div>
    <div class="ih"><span>Description</span><span>Qty</span><span>Rate</span><span>Amount</span><span></span></div><div id="items"></div>
    <div class="chips" id="quick"></div><button class="btn sm" id="add"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add item</button></div>
-  <div class="card"><div class="ch"><span class="num">4</span><h3>Pricing</h3></div>
+  <div class="card" id="pricecard"><div class="ch"><span class="num">4</span><h3>Pricing</h3></div>
    <div class="g3"><div><label for="f_ds">Discount (₹)</label><input id="f_ds" data-k="ds" type="number" min="0"></div><div><label for="f_g">GST</label><select id="f_g" data-k="g"><option value="0">None</option><option value="18">18%</option><option value="12">12%</option><option value="5">5%</option></select></div><div><label for="f_a">Advance %</label><input id="f_a" data-k="a" type="number" min="0" max="100"></div></div></div>
+  <div class="card" id="pkcard"><div class="ch"><span class="num">P</span><h3>Packages</h3><small id="pkc">None shown</small></div><p class="hint" style="margin:-4px 0 12px">Tick the packages to show on this link. Your packages stay private and only appear in the quote you share.</p><div class="pkl" id="pkl"></div><button class="btn sm" id="pkm" type="button" style="margin-top:12px">Manage packages</button></div>
   <div class="card rvc" id="rvcard"><div class="ch"><span class="num">R</span><h3>Revisions</h3><small id="rvh">Client negotiating?</small></div>
    <div class="rvt" id="rvt"></div>
    <div class="rvx"><div><label for="f_ag">Agreed total (₹)</label><input id="f_ag" type="number" min="0" inputmode="numeric" placeholder="e.g. 80000"></div><button class="btn" id="ag" type="button">Set discount</button></div>
    <p class="hint" id="agh">Type the price you both agreed and I'll work out the discount for you.</p>
    <button class="btn pri" id="rv" type="button" style="width:100%;margin-top:14px">Create revised version</button>
    <p class="hint">Your current version stays in the history. Your client's page then shows the earlier price, the revised price and what they save.</p></div>
+  <div class="card"><div class="ch"><span class="num">&#9654;</span><h3>Link preview</h3><small>Shown on WhatsApp</small></div><canvas id="ogc" class="ogc" width="1200" height="630" aria-label="Link preview image"></canvas><p class="hint">This image is created for you: Offbeat by JP × the name you enter. It follows the look chosen above.</p></div>
   <div class="card"><div class="ch"><span class="num">5</span><h3>Details</h3></div>
-   <div class="fl"><label for="f_nt">What's included <span style="font-weight:400">(one point per line)</span></label><textarea id="f_nt" data-k="nt" rows="4"></textarea><div class="hint" style="margin-top:10px">Quick add</div><div class="chips" id="includedQuick" style="margin-top:8px"></div></div>
+   <div class="fl" id="incbox"><label for="f_nt">What's included <span style="font-weight:400">(one point per line)</span></label><textarea id="f_nt" data-k="nt" rows="4"></textarea><div class="hint" style="margin-top:10px">Quick add</div><div class="chips" id="includedQuick" style="margin-top:8px"></div></div>
    <div class="fl"><label for="f_upi">UPI ID</label><input id="f_upi" data-k="upi" placeholder="yourname@bank" autocomplete="off" inputmode="email"><p class="hint">Used by the Pay via UPI button. Prefilled from your Studio Editor settings.</p></div><div class="fl"><label for="f_pb">Payment details</label><textarea id="f_pb" data-k="pb" rows="3" placeholder="Account name, bank transfer details or other instructions"></textarea></div>
    <div class="fl"><label for="f_tm">Terms</label><textarea id="f_tm" data-k="tm" rows="5"></textarea><p class="hint">Payment details and terms are remembered for your next quote. Check the starting terms match your policy.</p></div></div>
  </div>
@@ -136,6 +154,7 @@ a.btn{color:var(--fg);text-decoration:none}a.btn.pri{color:#18120a}
   <div class="stage"><div class="dev" id="dev"><iframe id="fr" title="Preview"></iframe></div></div></section>
 </div>
 <div class="ov" id="ov"></div>
+<aside class="dr" id="pkdr" aria-label="Packages"><div class="dh"><b>Packages</b><div class="sp"></div><button class="btn sm pri" id="pkadd" type="button">New package</button><button class="btn sm ghost" id="pkx" type="button" style="margin-left:6px">Close</button></div><div class="db"><p class="hint" style="margin:0 0 12px">Packages are saved privately in this browser. Clients only see the ones you tick inside a quotation.</p><div id="pkbody"></div><div class="sec2"><h4>Backup</h4><div style="display:flex;gap:8px"><button class="btn sm" id="pkex" type="button">Export packages</button><button class="btn sm" id="pkim" type="button">Import</button><input type="file" id="pkfile" accept="application/json" hidden></div></div></div></aside>
 <aside class="dr" id="dr"><div class="dh"><b>Library</b><div class="sp"></div><button class="btn sm ghost" id="dx">Close</button></div><div class="db">
  <input id="sq" placeholder="Search quotes" style="margin-bottom:12px"><div id="ll"></div>
 </div></aside>
@@ -153,27 +172,34 @@ const QUICK=['Wedding day coverage','Pre-wedding shoot','Engagement shoot','Cand
 const INCLUDED_QUICK=['Raw videos','Raw images','150–200 professionally edited pictures','Instagram reels','Instagram-ready pictures','Wedding film','Cloud gallery','Album','Teaser','Trailer'];
 const OCC={'Wedding':'Wedding day coverage','Pre-wedding':'Pre-wedding shoot','Engagement':'Engagement shoot','Haldi / Mehendi / Sangeet':'Haldi / Mehendi / Sangeet coverage','Collab / brand shoot':'Collab / brand shoot','Portraits':'Portrait session'};
 const DT="Booking is confirmed once the advance is received.\nBalance is due on or before the shoot date.\nThis quotation is valid until the date shown above.\nTravel and stay outside the city are charged extra unless mentioned.";
-const FK=['c','ph','t','e','l','n','d','vd','ds','g','a','nt','upi','pb','tm','th'];
+const FK=['c','ph','t','e','l','n','d','vd','ds','g','a','nt','upi','pb','tm','th','kd','cbt','cbr','cbh','cbd','cbg','cbu','cba','cbc','cbtl','cbv'];
+const CB_DEF={g:'',u:'Portfolio and website\nInstagram posts and stories',a:'Tag @offbeatbyjp on every post you share\nCredit “Photography: Offbeat by JP”',c:'Content created in this collaboration may be shared by both sides.\nPhotos must not be sold or used for paid advertising without written approval.\nEither side may reschedule once with 48 hours notice.'};
+const CBG_Q=['Professionally edited photos','Instagram-ready reels','Raw files on request','Behind-the-scenes content','Location or studio arranged','Styling guidance'],CBU_Q=['Portfolio and website','Instagram posts and stories','Reels and short videos','Paid ads and promotions','Print and exhibitions','Behind-the-scenes content'],CBA_Q=['Tag @offbeatbyjp on every post','Credit “Photography: Offbeat by JP”','Share your own behind-the-scenes','Post within 7 days of delivery','Approve selects within 3 days','Do not edit or filter the photos'];
+const PK_SEED=[{id:'p1',name:'Essential',price:25000,tag:'',kind:'both',desc:'A focused session with edited photos.',inc:['Up to 3 hours of coverage','60 edited photos','Private online gallery']},{id:'p2',name:'Signature',price:45000,tag:'Popular',kind:'both',desc:'The most-loved package.',inc:['Up to 6 hours of coverage','150 edited photos','Teaser reel','Private online gallery']},{id:'p3',name:'Premium',price:75000,tag:'Best value',kind:'both',desc:'Full-day storytelling.',inc:['Full-day coverage','300+ edited photos','Highlight film','Premium album']}];
+let PKS=J('q_pkgs',null)||JSON.parse(JSON.stringify(PK_SEED));const savePks=()=>LS.set('q_pkgs',JSON.stringify(PKS)),lns=x=>String(x||'').split(/\n+/).map(y=>y.trim()).filter(Boolean);
 let rates=J('q_rates',{}),st,tmr,cur='',shareUrl='';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const newNo=()=>{const d=new Date(),p=(String((QC.quote||{}).prefix||'JP').trim()||'JP')+'-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+'-',mx=J('q_lib',[]).reduce((m,x)=>{const s=String(x.n||'');return s.startsWith(p)?Math.max(m,+s.slice(p.length)||0):m},0);return p+String(mx+1).padStart(2,'0')};
-const blank=()=>({id:uid(),sent:false,rev:0,hist:[],link:'',enq:null,enqId:null,items:[['','',1,0]],f:(()=>{const Q=QC.quote||{},pick=(a,b,c)=>String(a||'').trim()?a:(b||c);return{c:'',ph:'',t:'',e:'',l:'',n:newNo(),d:today(),vd:num(Q.validDays)||7,ds:0,g:String(Q.gst||'0'),a:Q.advance!==undefined&&String(Q.advance).trim()!==''?num(Q.advance):50,nt:String(Q.included||''),upi:pick(Q.upi,LS.get('q_upi',''),''),pb:pick(Q.payment,LS.get('q_pb'),''),tm:pick(Q.terms,LS.get('q_tm'),DT),th:''}})()});
+const blank=()=>({id:uid(),sent:false,rev:0,hist:[],link:'',enq:null,enqId:null,pk:[],pkr:'',items:[['','',1,0]],f:(()=>{const Q=QC.quote||{},pick=(a,b,c)=>String(a||'').trim()?a:(b||c);return{c:'',ph:'',t:'',e:'',l:'',n:newNo(),d:today(),vd:num(Q.validDays)||7,ds:0,g:String(Q.gst||'0'),a:Q.advance!==undefined&&String(Q.advance).trim()!==''?num(Q.advance):50,nt:String(Q.included||''),upi:pick(Q.upi,LS.get('q_upi',''),''),pb:pick(Q.payment,LS.get('q_pb'),''),tm:pick(Q.terms,LS.get('q_tm'),DT),th:'',kd:'quote',cbt:'Barter',cbr:'',cbh:'',cbd:'Forever',cbg:LS.get('q_cbg')||CB_DEF.g,cbu:LS.get('q_cbu')||CB_DEF.u,cba:LS.get('q_cba')||CB_DEF.a,cbc:LS.get('q_cbc')||CB_DEF.c,cbtl:'',cbv:''}})()});
 const phone=v=>{v=String(v||'').replace(/\D/g,'');return v.length==10?'91'+v:v};
 const fdate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):(s||'');
 const dn=()=>String(st.f.n||'')+((st.rev||0)>0?' \u00b7 R'+st.rev:'');
-function load(){st.hist=Array.isArray(st.hist)?st.hist:[];st.hist.forEach((h,i)=>{h.kind=i===0?'original':'revision';h.r=i;});st.rev=st.hist.length;shareUrl=st.link||'';FK.forEach(k=>$('#f_'+k).value=st.f[k]??'');$('#f_ag').value='';drawItems();drawEnq();$('#dn').textContent=dn();pill();drawRev()}
+function load(){st.hist=Array.isArray(st.hist)?st.hist:[];st.hist.forEach((h,i)=>{h.kind=i===0?'original':'revision';h.r=i;});st.rev=st.hist.length;shareUrl=st.link||'';FK.forEach(k=>{const e=$('#f_'+k);if(e)e.value=st.f[k]??''});$('#f_ag').value='';st.pk=Array.isArray(st.pk)?st.pk:[];applyKind();drawPkSel();drawItems();drawEnq();$('#dn').textContent=dn();pill();drawRev()}
 function pill(){const p=$('#ds2'),r=st.rev||0;p.textContent=(r>0?'R'+r+' \u00b7 ':'')+(st.sent?'Sent':'Draft');p.className='pill'+(st.sent?' sent':'')}
+function pkPayload(){const a=(st.pk||[]).map(id=>PKS.find(p=>p.id===id)).filter(Boolean).map(p=>({n:p.name,p:+p.price||0,d:p.desc||'',i:p.inc||[],t:st.pkr===p.id?'Recommended':(p.tag||'')}));return a.length?a:undefined}
+function applyKind(){const c=st.f.kd==='collab',barter=c&&st.f.cbt==='Barter';$('#cbcard').hidden=!c;$('#incbox').hidden=c;$('#ch1').textContent=c?'Collaborator':'Client';$('#lc1').textContent=c?'Name or brand':'Client name';$('#sh3').textContent=c?'Project':'Shoot';$('#ih3').textContent=c?'Paid items (optional)':'Items';$('#f_kd').value=st.f.kd||'quote';$$('#kd button').forEach(b=>b.classList.toggle('on',b.dataset.kd===(st.f.kd||'quote')));$('#pricecard').hidden=barter;$('#rvcard').hidden=barter;$('#cp').title=c?'Copy collaboration link':'Copy link'}
+function drawPkSel(){const k=st.f.kd==='collab'?'collab':'quote',list=PKS.filter(p=>p.kind==='both'||p.kind===k);$('#pkl').innerHTML=list.length?list.map(p=>`<div class="pkr"><input type="checkbox" data-pks="${esc(p.id)}" ${st.pk.includes(p.id)?'checked':''} aria-label="Show ${esc(p.name)}"><div class="mid"><b>${esc(p.name)}${p.tag?' <span class="pill">'+esc(p.tag)+'</span>':''}</b><small>${esc(p.desc||'')}</small></div><div class="am">${p.price>0?inr(p.price):'Barter'}</div><button type="button" class="star${st.pkr===p.id?' on':''}" data-pkr="${esc(p.id)}" title="Highlight as recommended" aria-label="Recommend ${esc(p.name)}">★</button></div>`).join(''):'<div class="empty">No packages yet. Create some with Manage packages.</div>';const n=st.pk.filter(id=>list.some(p=>p.id===id)).length;$('#pkc').textContent=n?n+' shown':'None shown'}
 function drawItems(){$('#items').innerHTML=st.items.map((x,i)=>`<div class="ir"><div><input data-i="${i}" data-k="0" value="${esc(x[0])}" placeholder="Item" aria-label="Item"><input class="dn" data-i="${i}" data-k="1" value="${esc(x[1])}" placeholder="Add a note (optional)" aria-label="Note"></div><input class="q" data-i="${i}" data-k="2" type="number" min="1" value="${esc(x[2])}" placeholder="Qty" aria-label="Quantity"><input class="r" data-i="${i}" data-k="3" type="number" min="0" value="${x[3]||''}" placeholder="0" aria-label="Rate"><div class="am">${inr(num(x[2])*num(x[3]))}</div><button class="x" data-del="${i}" aria-label="Remove item"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}
 function drawEnq(){const e=st.enq,box=$('#enqc');if(!e){box.innerHTML='';$('#bud').innerHTML='';return}
  const rows=[['Occasion',e.o],['Looking for',(e.w||[]).join(', ')],['Date',fdate(e.d)],['Days',e.y],['Venue',e.v],['Brand',e.br],['Budget',e.b?`<span class="bud">${esc(e.b)}</span>`:''],['Found via',e.f],['Instagram',e.i],['Email',e.e],['Message',e.m]].filter(r=>r[1]).map(([a,b])=>`<dt>${a}</dt><dd>${a=='Budget'?b:esc(b)}</dd>`).join(''),p=phone(e.p);
  box.innerHTML=`<div class="card enq"><div class="ch"><svg class="i" viewBox="0 0 24 24" style="color:var(--a)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><h3>Enquiry</h3><small>${esc(e.n||'')}</small></div><dl>${rows}</dl><div class="acts">${p?`<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${esc(p)}">WhatsApp</a><a class="btn sm" href="tel:+${esc(p)}">Call</a>`:''}${e.e?`<a class="btn sm" href="mailto:${esc(e.e)}">Email</a>`:''}</div></div>`;
  $('#bud').innerHTML=e.b?`Client budget: <b>${esc(e.b)}</b>`:''}
 function calc(){const it=st.items,sub=it.reduce((s,x)=>s+num(x[2])*num(x[3]),0),dis=Math.min(num(st.f.ds),sub),tx=sub-dis,gp=num(st.f.g),tot=tx+tx*gp/100,ap=Math.min(100,num(st.f.a));return{tot,ap,adv:Math.round(tot*ap/100)}}
-function payload(){const f=st.f,v=f.d||today();return{v:1,n:String(f.n||'').trim(),d:v,x:addD(v,Math.max(1,num(f.vd)||7)),c:String(f.c).trim(),t:String(f.t).trim(),e:String(f.e).trim(),l:String(f.l).trim(),i:st.items.filter(x=>String(x[0]).trim()).map(x=>[String(x[0]).trim(),String(x[1]||'').trim(),num(x[2])||1,num(x[3])]),ds:num(f.ds),g:num(f.g),a:num(f.a),nt:String(f.nt).trim(),upi:String(f.upi||'').trim(),r:(st.rev||0)>0?st.rev:undefined,rh:(st.hist||[]).length?(st.hist||[]).map(h=>[h.r,h.total,h.at,h.kind]):undefined,pb:String(f.pb).trim(),tm:String(f.tm).trim(),th:['noir','ivory','blush','editorial'].includes(f.th)?f.th:undefined}}
-let previewUpdate=0;async function upd(){const version=++previewUpdate,c=calc();$('#tot').textContent=inr(c.tot);$('#advl').textContent=`Advance (${c.ap}%)`;$('#adv').textContent=inr(c.adv);$('#dn').textContent=dn();drawRev();
+function payload(){const f=st.f,v=f.d||today();return{v:1,n:String(f.n||'').trim(),d:v,x:addD(v,Math.max(1,num(f.vd)||7)),c:String(f.c).trim(),t:String(f.t).trim(),e:String(f.e).trim(),l:String(f.l).trim(),i:st.items.filter(x=>String(x[0]).trim()).map(x=>[String(x[0]).trim(),String(x[1]||'').trim(),num(x[2])||1,num(x[3])]),ds:num(f.ds),g:num(f.g),a:num(f.a),nt:String(f.nt).trim(),upi:String(f.upi||'').trim(),r:(st.rev||0)>0?st.rev:undefined,rh:(st.hist||[]).length?(st.hist||[]).map(h=>[h.r,h.total,h.at,h.kind]):undefined,pb:String(f.pb).trim(),tm:String(f.tm).trim(),th:['noir','ivory','blush','editorial'].includes(f.th)?f.th:undefined,k:f.kd==='collab'?'collab':undefined,cb:f.kd==='collab'?{t:f.cbt,h:String(f.cbh||'').trim(),r:String(f.cbr||'').trim(),g:lns(f.cbg),u:lns(f.cbu),du:f.cbd,a:lns(f.cba),c:lns(f.cbc),tl:String(f.cbtl||'').trim(),v:String(f.cbv||'').trim()}:undefined,pk:pkPayload()}}
+let previewUpdate=0;async function upd(){const version=++previewUpdate,c=calc();$('#tot').textContent=(st.f.kd==='collab'&&st.f.cbt==='Barter'&&!(c.tot>0))?'Barter':inr(c.tot);$('#advl').textContent=`Advance (${c.ap}%)`;$('#adv').textContent=inr(c.adv);$('#dn').textContent=dn();drawRev();
  const encoded=await QCODEC.enc(payload());if(version!==previewUpdate)return;cur=encoded;$('#lnk').value=shareUrl||'Click Copy link or Send on WhatsApp to create a short link';
  const fr=$('#fr');try{if(fr.dataset.on){if(fr.contentWindow.location.hash!==('#'+cur))fr.contentWindow.location.hash=cur}else{fr.dataset.on=1;fr.src='/q.html#'+cur}}catch{fr.src='/q.html#'+cur}
- LS.set('q_cur',JSON.stringify(st));LS.set('q_upi',st.f.upi||'');LS.set('q_pb',st.f.pb);LS.set('q_tm',st.f.tm);upsert();scheduleEnquirySync();$('#svt').textContent='Saved'}
+ LS.set('q_cur',JSON.stringify(st));LS.set('q_upi',st.f.upi||'');LS.set('q_pb',st.f.pb);LS.set('q_tm',st.f.tm);LS.set('q_cbg',st.f.cbg||'');LS.set('q_cbu',st.f.cbu||'');LS.set('q_cba',st.f.cba||'');LS.set('q_cbc',st.f.cbc||'');clearTimeout(upd._og);upd._og=setTimeout(()=>drawOg($('#ogc')),350);upsert();scheduleEnquirySync();$('#svt').textContent='Saved'}
 const sched=()=>{shareUrl='';st.link='';$('#svt').textContent='Saving…';clearTimeout(tmr);tmr=setTimeout(upd,300)};
 function upsert(){if(!String(st.f.c).trim()&&!st.items.some(x=>String(x[0]).trim()))return;const eid=String(st.enqId||''),lib=J('q_lib',[]).filter(x=>x.id!=st.id&&x.n!=st.f.n&&!(eid&&x.st&&String(x.st.enqId||'')===eid));lib.unshift({id:st.id,n:st.f.n,c:st.f.c,t:st.f.t,total:calc().tot,rev:st.rev||0,was:(st.hist&&st.hist.length)?st.hist[st.hist.length-1].total:0,at:today(),sent:st.sent,st:JSON.parse(JSON.stringify(st))});LS.set('q_lib',JSON.stringify(lib.slice(0,60)));$('#lc').textContent=Math.min(lib.length+1,60)}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('on'),1600)}
@@ -209,6 +235,8 @@ async function syncEnquiry(required=false){
 }
 /* inputs */
 $('#scroll').addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.pks){const id=t.dataset.pks;st.pk=t.checked?[...new Set([...st.pk,id])]:st.pk.filter(x=>x!==id);drawPkSel();sched();return}
+ if(t.dataset.k==='cbt')setTimeout(applyKind);
  if(t.dataset.i!=null){const x=st.items[+t.dataset.i],k=+t.dataset.k;x[k]=t.value;
   if(k==0&&rateFor(t.value)&&!num(x[3])){x[3]=rateFor(t.value);drawItems();const n=$(`[data-i="${t.dataset.i}"][data-k="0"]`);n.focus();n.setSelectionRange(99,99)}
   if(k==3&&String(x[0]).trim()&&num(t.value)){rates[String(x[0]).trim()]=num(t.value);LS.set('q_rates',JSON.stringify(rates))}
@@ -218,14 +246,19 @@ $('#scroll').addEventListener('input',e=>{const t=e.target;
 $('#scroll').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset.i!=null&&+e.target.dataset.k==3&&+e.target.dataset.i==st.items.length-1){e.preventDefault();addRow()}});
 function addRow(v,r){st.items.push([v||'','',1,r||0]);drawItems();const n=$(`[data-i="${st.items.length-1}"][data-k="${v?3:0}"]`);n&&n.focus();sched()}
 $('#scroll').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.kd){st.f.kd=b.dataset.kd;applyKind();drawPkSel();sched();return}
+ if(b.dataset.pkr){st.pkr=st.pkr===b.dataset.pkr?'':b.dataset.pkr;drawPkSel();sched();return}
+ if(b.id==='pkm'){openPk(true);return}
+ if(b.dataset.cbq){const [k,v]=b.dataset.cbq.split('|'),ta=$('#f_'+k),L=lns(ta.value);if(!L.some(x=>x.toLowerCase()===v.toLowerCase())){ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+v;st.f[k]=ta.value;sched()}return}
  if(b.dataset.inc){const ta=$('#f_nt'),value=b.dataset.inc,lines=ta.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.some(x=>x.toLowerCase()===value.toLowerCase())){ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+value;st.f.nt=ta.value;sched()}}
  else if(b.dataset.del!=null){st.items.splice(+b.dataset.del,1);if(!st.items.length)st.items=[['','',1,0]];drawItems();sched()}
  else if(b.dataset.q){const last=st.items[st.items.length-1],r=rateFor(b.dataset.q);if(last&&!String(last[0]).trim()){last[0]=b.dataset.q;last[3]=r;drawItems();sched()}else addRow(b.dataset.q,r)}});
 const drawQuick=()=>{$('#quick').innerHTML=quickList().map(q=>`<button type="button" data-q="${esc(q)}">+ ${esc(q)}</button>`).join('')};drawQuick();
+const drawCbQuick=()=>{[['cbg',CBG_Q],['cbu',CBU_Q],['cba',CBA_Q]].forEach(([k,a])=>{$('#'+k+'Q').innerHTML=a.map(q=>`<button type="button" data-cbq="${k}|${esc(q)}">+ ${esc(q)}</button>`).join('')})};drawCbQuick();
 const drawIncludedQuick=()=>{$('#includedQuick').innerHTML=INCLUDED_QUICK.map(q=>`<button type="button" data-inc="${esc(q)}">+ ${esc(q)}</button>`).join('')};drawIncludedQuick();
 $('#add').onclick=()=>addRow();
 /* actions */
-const msg=url=>{const r=st.rev||0,nm=String(st.f.c).trim()||'there',t=String(st.f.t).trim()||'your shoot';return r>0?`Hi ${nm}, here is your revised quotation (R${r}) for ${t}:\n${url}`:`Hi ${nm}, here is your quotation for ${t}:\n${url}`};
+const msg=url=>{const r=st.rev||0,nm=String(st.f.c).trim()||'there',t=String(st.f.t).trim()||'your shoot';if(st.f.kd==='collab')return `Hi ${nm}, here is the collaboration proposal for ${t}:\n${url}`;return r>0?`Hi ${nm}, here is your revised quotation (R${r}) for ${t}:\n${url}`:`Hi ${nm}, here is your quotation for ${t}:\n${url}`};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();return true}};
 let linkMode='short';
 async function makeShortLink(){
@@ -235,7 +268,7 @@ async function makeShortLink(){
  try{
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);
   let r,d={};
-  try{r=await fetch('https://q.sakkhi.co.in/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload()),signal:controller.signal});try{d=await r.json()}catch{}}
+  try{await drawOg($('#ogc'));let og=null;try{og=$('#ogc').toDataURL('image/jpeg',.84)}catch(e){}r=await fetch('https://q.sakkhi.co.in/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},payload(),og&&og.startsWith('data:image/jpeg')?{og}:{})),signal:controller.signal});try{d=await r.json()}catch{}}
   finally{clearTimeout(timer)}
   if(!r.ok||!d.url)throw new Error(d.error||'Short-link service unavailable');
   shareUrl=d.url;linkMode='short';
@@ -268,6 +301,38 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key=='s'){e
 $$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.classList.toggle('on',x==b));$('#dev').classList.toggle('m',b.dataset.d=='m')});
 $('#te').onclick=()=>{$('#work').classList.remove('showpv');$('#te').classList.add('on');$('#tp').classList.remove('on')};
 $('#tp').onclick=()=>{$('#work').classList.add('showpv');$('#tp').classList.add('on');$('#te').classList.remove('on')};
+
+/* ---------- link preview image: "Offbeat by JP × Name" ---------- */
+const OGC={noir:['#0c0b0a','#c9a46a','#f0eae0','#9a8f82'],ivory:['#ece4d6','#a67c3d','#27221b','#7b6f60'],blush:['#f4e6e2','#b05b5b','#3b2b2b','#8d6f6c'],editorial:['#f3f3f1','#111111','#111111','#6c6c6c']};
+const hexA=(h,a)=>{h=h.replace('#','');const n=parseInt(h,16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+let logoP=null;const getLogo=()=>logoP||(logoP=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='/images/favicon-1791284648615.png'}));
+async function drawOg(cv){if(!cv)return null;const ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return null;
+ const th=OGC[st.f.th]?st.f.th:'noir',[bg,ac,fg,mu]=OGC[th],W=1200,H=630,collab=st.f.kd==='collab',name=String(st.f.c||'').trim()||'Your name';
+ try{await Promise.all([document.fonts.load('500 80px "Cormorant Garamond"'),document.fonts.load('italic 500 80px "Cormorant Garamond"'),document.fonts.load('600 20px Inter')])}catch(e){}
+ ctx.clearRect(0,0,W,H);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ const g=ctx.createRadialGradient(W*.9,0,0,W*.9,0,W*.75);g.addColorStop(0,hexA(ac,.24));g.addColorStop(1,hexA(ac,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle=hexA(ac,.5);ctx.lineWidth=2;ctx.strokeRect(30,30,W-60,H-60);
+ const logo=await getLogo();if(logo){ctx.save();ctx.beginPath();ctx.arc(W/2,112,36,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,W/2-36,76,72,72);ctx.restore();ctx.strokeStyle=hexA(ac,.65);ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,112,37,0,Math.PI*2);ctx.stroke()}
+ ctx.textAlign='center';ctx.textBaseline='alphabetic';
+ ctx.fillStyle=ac;ctx.font='600 20px Inter,sans-serif';try{ctx.letterSpacing='7px'}catch(e){}ctx.fillText(collab?'COLLABORATION PROPOSAL':'PHOTOGRAPHY QUOTATION',W/2+4,208);try{ctx.letterSpacing='0px'}catch(e){}
+ ctx.fillStyle=fg;ctx.font='500 96px "Cormorant Garamond",Georgia,serif';ctx.fillText('Offbeat by JP',W/2,312);
+ ctx.fillStyle=ac;ctx.font='italic 500 64px "Cormorant Garamond",Georgia,serif';ctx.fillText('×',W/2,376);
+ let fs=104;ctx.fillStyle=fg;do{ctx.font=`500 ${fs}px "Cormorant Garamond",Georgia,serif`;fs-=4}while(ctx.measureText(name).width>980&&fs>40);ctx.fillText(name,W/2,486);
+ ctx.fillStyle=mu;ctx.font='500 18px Inter,sans-serif';try{ctx.letterSpacing='4px'}catch(e){}ctx.fillText('JP.SAKKHI.CO.IN',W/2+2,560);try{ctx.letterSpacing='0px'}catch(e){}
+ return cv.toDataURL('image/jpeg',.84)}
+/* ---------- packages manager (private, saved in this browser) ---------- */
+const pdr=$('#pkdr');
+function openPk(v){pdr.classList.toggle('on',v);$('#ov').classList.toggle('on',v);if(v)drawPk()}
+function drawPk(){$('#pkbody').innerHTML=PKS.length?PKS.map(p=>`<div class="pke" data-id="${esc(p.id)}"><div class="pr1"><div><label>Name</label><input data-pf="name" value="${esc(p.name)}"></div><div><label>Price (₹)</label><input data-pf="price" type="number" min="0" inputmode="numeric" value="${p.price||''}" placeholder="0 = barter"></div></div><div class="pr2"><div><label>Badge</label><select data-pf="tag">${['','Popular','Best value','Recommended','Limited'].map(t=>`<option value="${t}"${p.tag===t?' selected':''}>${t||'None'}</option>`).join('')}</select></div><div><label>Use for</label><select data-pf="kind"><option value="both"${p.kind==='both'?' selected':''}>Quotes and collabs</option><option value="quote"${p.kind==='quote'?' selected':''}>Quotes only</option><option value="collab"${p.kind==='collab'?' selected':''}>Collabs only</option></select></div></div><label>Short description</label><input data-pf="desc" value="${esc(p.desc||'')}"><label>What is included (one per line)</label><textarea data-pf="inc" rows="4">${esc((p.inc||[]).join('\n'))}</textarea><div class="pa"><button class="btn sm" type="button" data-pdup="${esc(p.id)}">Duplicate</button><button class="btn sm danger" type="button" data-pdel="${esc(p.id)}" style="color:#e59080">Delete</button></div></div>`).join(''):'<div class="empty">No packages yet. Select New package to create one.</div>'}
+$('#pkadd').onclick=()=>{PKS.push({id:uid(),name:'New package',price:0,tag:'',kind:'both',desc:'',inc:[]});savePks();drawPk();drawPkSel();setTimeout(()=>{const d=pdr.querySelector('.db');d.scrollTop=d.scrollHeight},30)};
+$('#pkx').onclick=()=>openPk(false);$('#pkb').onclick=()=>openPk(true);$('#ov').addEventListener('click',()=>openPk(false));
+$('#pkbody').addEventListener('input',e=>{const t=e.target,k=t.dataset.pf,box=t.closest('.pke');if(!k||!box)return;const p=PKS.find(x=>x.id===box.dataset.id);if(!p)return;p[k]=k==='price'?num(t.value):k==='inc'?lns(t.value):t.value;savePks();drawPkSel();sched()});
+$('#pkbody').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pdup){const p=PKS.find(x=>x.id===b.dataset.pdup);if(p){PKS.splice(PKS.indexOf(p)+1,0,{...JSON.parse(JSON.stringify(p)),id:uid(),name:p.name+' copy'});savePks();drawPk();drawPkSel()}}
+ else if(b.dataset.pdel){const p=PKS.find(x=>x.id===b.dataset.pdel);if(p&&await JPDialog.confirm('Delete the package “'+p.name+'”? Quotes you already shared keep their copy.',{title:'Delete package?',confirmText:'Delete',danger:true})){PKS=PKS.filter(x=>x.id!==p.id);st.pk=st.pk.filter(x=>x!==p.id);savePks();drawPk();drawPkSel();sched()}}});
+$('#pkex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(PKS,null,2)],{type:'application/json'}));a.download='jp-packages.json';document.body.append(a);a.click();a.remove();toast('Packages exported')};
+$('#pkim').onclick=()=>$('#pkfile').click();
+$('#pkfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const a=JSON.parse(await f.text());if(!Array.isArray(a))throw 0;a.forEach(p=>{if(p&&p.name&&!PKS.some(x=>x.id===p.id))PKS.push({id:String(p.id||uid()),name:String(p.name),price:num(p.price),tag:String(p.tag||''),kind:['quote','collab','both'].includes(p.kind)?p.kind:'both',desc:String(p.desc||''),inc:Array.isArray(p.inc)?p.inc.map(String):[]})});savePks();drawPk();drawPkSel();toast('Packages imported')}catch(x){toast('That file is not a packages export')}e.target.value=''};
 /* library */
 const dr=$('#dr'),ov=$('#ov');const open=v=>{dr.classList.toggle('on',v);ov.classList.toggle('on',v);if(v)drawLib()};
 $('#lib').onclick=()=>open(true);$('#dx').onclick=()=>open(false);ov.onclick=()=>open(false);$('#sq').oninput=drawLib;
@@ -334,6 +399,8 @@ $('#rv').onclick=async()=>{const r=st.rev||0,c=calc();
      const titles=requested.length?requested:[(OCC[e.o]||e.o||'Photography services')];
      const brief=String(e.m||'').trim();
      incoming.items=titles.map((name,i)=>[name,i===0&&brief?'Client brief: '+brief:'',1,rateFor(name)]);
+     {const cl=e.k==='collab'||/collab/i.test(String(e.o||''))||(e.w||[]).some(x=>/collab/i.test(String(x)))||/Collab as:/i.test(String(e.m||''));
+      if(cl){const rm=String(e.m||'').match(/Collab as:\s*([^|\n]+)/i),tm=String(e.m||'').match(/Collaboration:\s*([^\n|]+)/i),ty=tm?tm[1].trim():'';incoming.f.kd='collab';incoming.f.cbr=rm?rm[1].trim():'';incoming.f.cbh=String(e.i||'');incoming.f.cbt=/paid/i.test(ty)?'Paid':/either|open/i.test(ty)?'Hybrid':'Barter';incoming.f.t='Collaboration';incoming.items=[['','',1,0]]}}
     }
    }
   }catch(e){incoming=null} }else if(location.hash.length>2){
