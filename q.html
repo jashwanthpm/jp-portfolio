@@ -100,6 +100,25 @@ h1{font:400 clamp(2.5rem,8.5vw,5.2rem)/1 var(--d);letter-spacing:-.01em;margin-b
 .tl li.cur{color:var(--fg)}.tl li.cur::before{background:var(--acc)}
 .tl b{min-width:26px;color:var(--acc);font-weight:600}.tl em{font-style:normal;margin-left:auto;font-variant-numeric:tabular-nums}
 @media(max-width:640px){.cmp{grid-template-columns:1fr}.cmp .ar{transform:rotate(90deg);justify-self:start;margin:-4px 0}}
+
+h1 .xx{color:var(--acc);font-style:italic;font-weight:400;margin:0 .06em}
+.xgrid{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
+.xcol{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--paper2)}
+.xcol small{display:block;font:500 10px var(--b);letter-spacing:.28em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.xcol.you{background:color-mix(in srgb,var(--acc) 9%,var(--paper2));border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.xcol .inc{grid-template-columns:1fr;gap:10px;font-size:14.5px}
+.xmid{align-self:center;font:italic 400 2.8rem/1 var(--d);color:var(--acc)}
+.xval{margin-top:16px;padding:12px 16px;border-radius:99px;text-align:center;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-weight:600;font-size:13.5px}
+.usechips{display:flex;flex-wrap:wrap;gap:10px}.uchip{padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper2);font-size:14px}.uchip::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:9px;vertical-align:middle}
+.usep{margin-top:16px}.tlp{font:400 clamp(1.2rem,3vw,1.5rem)/1.4 var(--d)}
+.pkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:6px}
+.pkc{position:relative;display:flex;flex-direction:column;gap:6px;padding:28px 22px 22px;border:1px solid var(--line);border-radius:20px;background:var(--paper2)}
+.pkc.hot{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--paper2));box-shadow:0 18px 44px color-mix(in srgb,var(--acc) 18%,transparent)}
+.pkt{position:absolute;top:-11px;left:20px;padding:3px 12px;border-radius:99px;background:var(--acc);color:var(--ink);font:600 10px var(--b);letter-spacing:.16em;text-transform:uppercase}
+.pkc h3{font:500 1.7rem/1.1 var(--d)}.pkp{font:500 2.3rem/1.1 var(--d);color:var(--acc);margin:4px 0}.pkc p{color:var(--mute);font-size:13.5px}
+.pkc .inc{grid-template-columns:1fr;gap:9px;margin:12px 0 18px;font-size:14px}.pkc .btn{margin-top:auto;width:100%;padding:0 14px;letter-spacing:.14em}
+@media(max-width:640px){.xgrid{grid-template-columns:1fr}.xmid{justify-self:center;font-size:2.2rem}}
+@media print{.pkc .btn{display:none!important}.xcol,.pkc{break-inside:avoid}}
 </style><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2"></head><body data-theme="noir"><div class="wrap" id="qp"></div>
 <script src="assets/quote.js?v=20261108-revision-state"></script>
 <script>
@@ -134,14 +153,24 @@ function draw(){
   ask=`Hi ${name}, I have a question about ${rev?'revised ':''}quotation ${q.n||''}${rev?' (R'+rev+')':''} (${title}).`,fresh=`Hi ${name}, quotation ${q.n||''} has expired. Could you please send me an updated one?`,
   logo=C.logoImg?`<img class="lgi" src="${esc(imgSrc(C.logoImg))}" alt="${esc(name)}">`:`<span class="lg">${esc(C.logoMark||name.slice(0,2))}<i>.</i>${C.logoText?`<span>${esc(C.logoText)}</span>`:''}</span>`,
   cover=imgSrc(Q.cover),upi=String(q.upi||((String(q.pb||'').match(/([\w.\-]{2,})@([a-zA-Z][a-zA-Z0-9]{1,})(?![\w.])/)||[])[0])||'').trim(),upiOk=/^[A-Za-z0-9._-]{2,256}@[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/.test(upi),
-  intro=(Q.intro||'Thank you for thinking of me for your story. Here is everything I have put together for you, with clear pricing and no surprises.').replace(/\{client\}/g,client.split(' ')[0]||'there'),
+  intro=((q.k==='collab'?'I would love to create something beautiful with you. Here is exactly how this collaboration works: what you will get, how the content will be used, and what I would love from you.':Q.intro)||'Thank you for thinking of me for your story. Here is everything I have put together for you, with clear pricing and no surprises.').replace(/\{client\}/g,client.split(' ')[0]||'there'),
   inc=lines(q.nt),trm=lines(q.tm);
  document.title=`${rev?'Revised quotation':'Quotation'} ${q.n||''}${rev?' (R'+rev+')':''} \u2014 ${name}`.trim();
+ const kind=q.k==='collab',cb=kind&&q.cb?q.cb:null,pk=Array.isArray(q.pk)?q.pk.slice(0,8):[],li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join(''),
+  accept2=`Hi ${name}, I would love to go ahead with the collaboration (${q.n||''}${client?' with '+client:''}). Please share the next steps.`,
+  pkMsg=p=>`Hi ${name}, I would like to go ahead with the ${p.n} ${kind?'collaboration option':'package'}${p.p>0?' ('+inr(p.p)+')':''} from ${kind?'proposal':'quotation'} ${q.n||''}.`,
+  hot=p=>/recommended|popular|best/i.test(p.t||'');
+ if(kind)document.title='Offbeat by JP \u00d7 '+(client||'You')+' \u2014 Collaboration';
+ const collabHtml=cb?`<section class="sec xch"><h2>The exchange</h2><div class="xgrid"><div class="xcol you"><small>You get</small>${cb.g&&cb.g.length?`<ul class="inc">${li(cb.g)}</ul>`:'<p class="mute">The details are shared on a call.</p>'}</div><div class="xmid" aria-hidden="true">\u00d7</div><div class="xcol me"><small>I would love</small>${cb.a&&cb.a.length?`<ul class="inc">${li(cb.a)}</ul>`:'<p class="mute">Nothing more than your time and energy.</p>'}</div></div>${cb.v?`<div class="xval">${esc(cb.v)}</div>`:''}</section>
+ <section class="sec"><h2>How the content will be used</h2><div class="usechips">${(cb.u||[]).map(x=>`<span class="uchip">${esc(x)}</span>`).join('')||'<span class="mute">Shared with you before use.</span>'}</div>${cb.du?`<p class="mute usep">Usage period: <b style="color:var(--fg)">${esc(cb.du)}</b></p>`:''}</section>
+ ${cb.tl?`<section class="sec"><h2>Timeline</h2><p class="tlp">${esc(cb.tl)}</p></section>`:''}
+ ${cb.c&&cb.c.length?`<section class="sec"><h2>Conditions</h2><ol class="terms">${li(cb.c)}</ol></section>`:''}`:'';
+ const pkHtml=pk.length?`<section class="sec pks"><h2>${kind?'Collaboration options':'Choose your package'}</h2><div class="pkg">${pk.map(p=>`<article class="pkc${hot(p)?' hot':''}">${p.t?`<span class="pkt">${esc(p.t)}</span>`:''}<h3>${esc(p.n)}</h3><div class="pkp">${p.p>0?inr(p.p):'Barter'}</div>${p.d?`<p>${esc(p.d)}</p>`:''}<ul class="inc">${li(p.i)}</ul><a class="btn ${hot(p)?'f':'g'}" href="${esc(link(pkMsg(p)))}" target="_blank" rel="noopener">Choose ${esc(p.n)}</a></article>`).join('')}</div></section>`:'';
  const chip=(a,b)=>b?`<div class="chip"><small>${a}</small><b>${esc(b)}</b></div>`:'';
- $('#qp').innerHTML=`<header class="top">${logo}<div class="no">${rev?'Revised quotation':'Quotation'}${q.n?`<b>${esc(q.n)}${rev?' \u00b7 R'+rev:''}</b>`:''}</div></header>
+ $('#qp').innerHTML=`<header class="top">${logo}<div class="no">${kind?'Collaboration proposal':rev?'Revised quotation':'Quotation'}${q.n?`<b>${esc(q.n)}${rev?' \u00b7 R'+rev:''}</b>`:''}</div></header>
  <section class="cover${cover?' photo':''}"${cover?` style="background-image:url('${esc(cover)}')"`:''}>
-  <div class="eb">${esc(Q.eyebrow||'Photography quotation')}</div><h1>${esc(title)}</h1>
-  ${client?`<div class="for mute">Prepared for <em>${esc(client)}</em></div>`:''}
+  <div class="eb">${esc(kind?'Collaboration proposal':(Q.eyebrow||'Photography quotation'))}</div><h1>${kind?`${esc(name)} <span class="xx">\u00d7</span> <em>${esc(client||'You')}</em>`:esc(title)}</h1>
+  ${kind&&cb?`<div class="for mute">${esc(cb.t==='Barter'?'A barter collaboration':cb.t==='Paid'?'A paid collaboration':'A hybrid collaboration')}${cb.r?' with a '+esc(String(cb.r).toLowerCase()):''}</div>`:client?`<div class="for mute">Prepared for <em>${esc(client)}</em></div>`:''}
   <div class="chips">${chip('Date',q.e)}${chip('Venue',q.l)}${chip('Issued',fd(q.d))}${fd(q.x)?`<div class="chip"><small>Valid until</small><b>${fd(q.x)}${exp?'<span class="pill x">Expired</span>':''}</b></div>`:''}</div>
  </section>
  ${rev?`<section class="sec rev"><div class="revh"><span class="revb">R${rev}</span><div><h2>${esc(Q.revTitle||'Revised quotation')}</h2><p>${esc(Q.revNote||'This replaces my earlier quotation.')}</p></div></div>
@@ -149,15 +178,16 @@ function draw(){
  ${hist.length?`<ol class="tl">${hist.map(h=>`<li><b>${h.kind==='original'?'Original':'R'+h.r}</b><span>${esc(fd(h.d)||'')}</span><em>${inr(h.t)}</em></li>`).join('')}<li class="cur"><b>R${rev}</b><span>Current</span><em>${inr(tot)}</em></li></ol>`:''}</section>`:''}
  ${exp?`<div class="warn">This quotation expired on ${fd(q.x)}. Message me and I'll send you an updated one.</div>`:''}
  ${Q.showSign===false?'':`<section class="sec intro"><p>${esc(intro)}</p><div class="sign"><i></i><div><b>${esc(Q.signName||name)}</b>${esc(Q.signRole||'Photographer')}</div></div></section>`}
+ ${collabHtml}
  ${inc.length&&Q.showIncluded!==false?`<section class="sec"><h2>What's included</h2><ul class="inc">${inc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}
- <section class="sec"><h2>Your investment</h2><div class="tb"><div class="row hd"><span>Description</span><span class="r q">Qty</span><span class="r rt">Rate</span><span class="r">Amount</span></div>
+ ${pkHtml}${items.length?`<section class="sec"><h2>Your investment</h2><div class="tb"><div class="row hd"><span>Description</span><span class="r q">Qty</span><span class="r rt">Rate</span><span class="r">Amount</span></div>
   ${items.map(x=>`<div class="row"><div class="d"><b>${esc(x.d)}</b>${x.n?`<small>${esc(x.n)}</small>`:''}<div class="calc">${x.q} \u00d7 ${inr(x.r)}</div></div><div class="r q">${x.q}</div><div class="r rt">${inr(x.r)}</div><div class="r">${inr(x.q*x.r)}</div></div>`).join('')}</div>
   <div class="tot"><div><span>Subtotal</span><span>${inr(sub)}</span></div>${dis?`<div><span>Discount</span><span>\u2212 ${inr(dis)}</span></div>`:''}${gp?`<div><span>GST (${gp}%)</span><span>${inr(gs)}</span></div>`:''}<div class="g"><span>${rev?'Revised total':'Total'}</span><span>${inr(tot)}</span></div></div>
   ${ap?`<div class="adv"><div><small>${ap<100?'To confirm your date':'Payable to confirm'}</small><b>${inr(ap<100?adv:tot)}</b><p>${ap<100?`Advance (${ap}%) \u00b7 Balance ${inr(bal)}`:'Full payment'}</p></div>${upiOk&&Q.showUpi!==false&&!exp?`<a class="btn f" href="upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(name)}&am=${ap<100?adv:Math.round(tot)}&cu=INR&tn=${encodeURIComponent('Quotation '+(q.n||''))}">Pay via UPI</a><button class="btn g" id="qupicopy" type="button">Copy UPI ID</button>`:''}</div>`:''}
- </section>
+ </section>`:''}
  ${q.pb?`<section class="sec pay"><h2>Payment details</h2>${lines(q.pb).map(x=>`<p>${esc(x)}</p>`).join('')}</section>`:''}
  ${trm.length?`<section class="sec"><h2>Terms</h2><ol class="terms">${trm.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`:''}
- <section class="sec cta"><h3>${exp?'Need an <em>updated</em> quote?':'Ready to <em>book?</em>'}</h3><p>${exp?'Message me and I will refresh the dates for you.':'Confirm in one tap, or ask me anything before you decide.'}</p><div class="btns"><a class="btn f" href="${esc(link(exp?fresh:accept))}" target="_blank" rel="noopener">${esc(exp?'Request a fresh quote':(Q.acceptLabel||'Accept & confirm'))}</a>${exp?'':`<a class="btn g" href="${esc(link(ask))}" target="_blank" rel="noopener">Ask a question</a>`}${Q.showPdf===false?'':'<button class="btn g" id="qpdf" type="button">Save as PDF</button>'}</div></section>
+ <section class="sec cta"><h3>${exp?'Need an <em>updated</em> quote?':kind?'Let\u2019s <em>collaborate</em>':'Ready to <em>book?</em>'}</h3><p>${exp?'Message me and I will refresh the dates for you.':kind?'Say yes in one tap, or ask me anything before you decide.':'Confirm in one tap, or ask me anything before you decide.'}</p><div class="btns"><a class="btn f" href="${esc(link(exp?fresh:(kind?accept2:accept)))}" target="_blank" rel="noopener">${esc(exp?'Request a fresh quote':(kind?'Let\u2019s collaborate':(Q.acceptLabel||'Accept & confirm')))}</a>${exp?'':`<a class="btn g" href="${esc(link(ask))}" target="_blank" rel="noopener">Ask a question</a>`}${Q.showPdf===false?'':'<button class="btn g" id="qpdf" type="button">Save as PDF</button>'}</div></section>
  <footer class="foot">${Q.closing===''?'':`<div class="close">${esc(Q.closing||'Thank you for considering me. I would love to be part of your story.')}</div>`}<div>${esc(name)}</div><div class="c">${wa?`<a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}${C.email?`<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`:''}${C.instagram?`<a href="${esc(C.instagram)}" target="_blank" rel="noopener">Instagram</a>`:''}</div></footer>${PV&&DEMO?'<span class="demo">Sample</span>':''}`;
  const p=$('#qpdf');if(p)p.onclick=()=>window.print();const uc=$('#qupicopy');if(uc)uc.onclick=async()=>{try{await navigator.clipboard.writeText(upi)}catch{const t=document.createElement('textarea');t.value=upi;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}uc.textContent='UPI ID copied';uc.disabled=true};
 }
