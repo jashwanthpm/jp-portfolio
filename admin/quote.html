@@ -98,13 +98,49 @@ a.btn{color:var(--fg);text-decoration:none}a.btn.pri{color:#18120a}
 .pkl{display:grid;gap:8px}.pkr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--l);border-radius:12px;background:var(--p2)}.pkr input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--a);flex:none}.pkr .mid{flex:1;min-width:0}.pkr .mid b{display:block;font-weight:600}.pkr .mid small{color:var(--m);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pkr .am{font-variant-numeric:tabular-nums;font-weight:500;color:var(--a);white-space:nowrap}.pkr .star{width:30px;height:30px;border:0;background:none;color:var(--m);cursor:pointer;font-size:17px;border-radius:8px}.pkr .star.on{color:var(--a)}
 .ogc{width:100%;aspect-ratio:1200/630;height:auto;border-radius:12px;border:1px solid var(--l);display:block;background:#0c0b0a}
 .pke{border:1px solid var(--l);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--p2)}.pke .pr1{display:grid;grid-template-columns:1fr 120px;gap:8px}.pke .pr2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pke .pa{display:flex;gap:6px;margin-top:10px}.pke label{margin-top:8px}
+
+
+.modes{display:flex;background:var(--p2);border:1px solid var(--l);border-radius:11px;padding:3px;margin-left:6px;flex:none}.modes button{border:0;background:none;color:var(--m);height:30px;padding:0 13px;border-radius:8px;cursor:pointer;font-weight:500;font-size:12.5px;white-space:nowrap}.modes button.on{background:var(--a);color:#18120a}
+.pkw{display:none;flex:1;min-height:0;overflow:auto;background:radial-gradient(ellipse 70% 40% at 85% -5%,#1b1610,var(--bg) 70%);-webkit-overflow-scrolling:touch}body.pkmode .pkw{display:block}
+body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmode #nw,body.pkmode #cp,body.pkmode #wa{display:none!important}
+.pkw-in{max-width:1240px;margin:0 auto;padding:28px 22px calc(120px + env(safe-area-inset-bottom))}
+.pkw-head{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}.pkw-head h1{font:500 clamp(32px,5vw,46px)/1.05 'Cormorant Garamond',serif}.pkw-head p{color:var(--m);max-width:600px;margin-top:8px;font-size:13.5px}.pkw-act{display:flex;gap:10px;flex-wrap:wrap}
+.pkw-tabs{display:none;gap:4px;background:var(--p2);border:1px solid var(--l);border-radius:12px;padding:3px;margin-bottom:16px}.pkw-tabs button{flex:1;height:38px;border:0;border-radius:9px;background:none;color:var(--m);font-weight:500;cursor:pointer}.pkw-tabs button.on{background:var(--p3);color:var(--fg)}
+.pkw-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
+.pkcol{background:var(--p);border:1px solid var(--l);border-radius:18px;padding:18px}.pkcol-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}.pkcol-h h2{font:500 26px 'Cormorant Garamond',serif}.pkcol-t{display:flex;gap:2px;flex-wrap:wrap}
+.pkcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pkcard{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--l);border-radius:16px;background:var(--p2);cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;outline:0;-webkit-tap-highlight-color:transparent}.pkcard:hover{border-color:var(--l2)}.pkcard:focus-visible{border-color:var(--a)}
+.pkcard.sel{border-color:var(--a);background:color-mix(in srgb,var(--a) 8%,var(--p2));box-shadow:0 0 0 1px var(--a)}
+.pkcard-top{display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:start}.pkchk{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--l2);margin-top:3px;display:grid;place-items:center;transition:.15s;flex:none}.pkcard.sel .pkchk{background:var(--a);border-color:var(--a)}.pkcard.sel .pkchk::after{content:"";width:5px;height:10px;border:solid #18120a;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.pkcard-n h3{font:500 25px/1.1 'Cormorant Garamond',serif}.pkcard-n .pill{display:inline-block;margin:6px 0 0}.pkcard-p{font:500 23px/1.1 'Cormorant Garamond',serif;color:var(--a);white-space:nowrap}.pkcard-d{color:var(--m);font-size:13px}
+.pkcard-l{list-style:none;padding:0;display:grid;gap:6px;font-size:12.5px}.pkcard-l li{position:relative;padding-left:18px}.pkcard-l li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:9px;border:solid var(--a);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}.pkcard-l li.more{padding-left:0;color:var(--m)}.pkcard-l li.more::before{display:none}
+.pkcard-a{display:flex;gap:4px;margin-top:auto;padding-top:10px;border-top:1px solid var(--l)}
+.pkempty{grid-column:1/-1;text-align:center;color:var(--m);padding:34px 14px;border:1px dashed var(--l2);border-radius:14px}.pkempty b{display:block;font:500 24px 'Cormorant Garamond',serif;color:var(--fg);margin-bottom:4px}
+.plk{border:1px solid var(--l);border-radius:14px;padding:14px;background:var(--p2);margin-bottom:10px}.plk.off{opacity:.78}.plk-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.plk-t b{font-weight:600;font-size:14.5px;min-width:0;overflow-wrap:anywhere}.plk small{display:block;color:var(--m);font-size:12px;margin-top:3px}
+.plk-u{display:block;margin:10px 0;padding:8px 11px;border-radius:9px;background:var(--bg);border:1px solid var(--l);color:var(--a);font-size:12.5px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plk-a{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.plk-a .btn{padding:0 6px;min-width:0}
+.pill.off{background:rgba(216,107,91,.15);color:#e59080}
+.pkst{color:var(--m);text-align:center;padding:28px 12px;font-size:13px}.pkst b{display:block;color:var(--fg);font:500 22px 'Cormorant Garamond',serif;margin-bottom:4px}.pkst .btn{margin-top:12px}
+.pksel{position:fixed;left:0;right:0;bottom:0;z-index:15;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,calc((100vw - 1240px)/2 + 22px)) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--p) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--l2);box-shadow:0 -16px 40px rgba(0,0,0,.4)}body.pkmode .pksel.on{display:flex}
+.pksel-i b{font:500 22px 'Cormorant Garamond',serif;display:block;line-height:1.1}.pksel-i small{color:var(--m);font-size:12px;display:block;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pksel-a{display:flex;gap:8px}
+.pkm{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}.pkm.on{display:flex}
+.pkmb{width:min(580px,100%);max-height:92dvh;overflow:auto;background:var(--p);border:1px solid var(--l2);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.pkmh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px 6px}.pkmh h2{font:500 28px/1.1 'Cormorant Garamond',serif}.pkmh .x{width:34px;height:34px;border:0;border-radius:9px;background:none;color:var(--m);font-size:22px;cursor:pointer}.pkmh .x:hover{background:var(--p2);color:var(--fg)}
+.pkmbody{padding:8px 20px 6px}.pkmbody .fl{margin-bottom:12px}.pkmbody .hint{margin:4px 0 12px}
+.pkmf{display:flex;align-items:center;gap:8px;padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--l);position:sticky;bottom:0;background:var(--p)}.pkmf .sp{flex:1}
+.pksum{display:grid;gap:6px;margin:6px 0 16px}.pksum div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid var(--l);border-radius:10px;background:var(--p2);font-size:13px}.pksum b{font-weight:500}.pksum span{color:var(--a);font-variant-numeric:tabular-nums}
+.pkok{text-align:center;padding:10px 20px 4px}.pkok .tick{width:54px;height:54px;border-radius:50%;margin:8px auto 12px;display:grid;place-items:center;background:rgba(127,194,155,.14);color:var(--ok);font-size:26px}.pkok h2{font:500 30px 'Cormorant Garamond',serif}.pkok p{color:var(--m);font-size:13px;margin:4px auto 14px;max-width:380px}
+.pkurl{display:flex;gap:8px;margin:0 20px 14px}.pkurl input{font-size:13px;color:var(--a)}
+.pkbtns{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:0 20px 8px}.pkbtns .btn{height:42px}
+@media(max-width:900px){.pkw-in{padding:18px 14px calc(120px + env(safe-area-inset-bottom))}.pkw-tabs{display:flex}.pkw-grid{grid-template-columns:1fr}.pkw-grid[data-pt="lib"] #pkLinks,.pkw-grid[data-pt="links"] #pkLib{display:none}.pkcol{padding:14px;border-radius:16px}.pkcards{grid-template-columns:1fr}.pkw-act{width:100%}.pkw-act .btn{flex:1}.brand>div{display:none}.modes button{padding:0 10px}.pksel-i small{max-width:38vw}
+ .pkm{align-items:flex-end;padding:0}.pkmb{width:100%;border-radius:22px 22px 0 0;max-height:94dvh}.pkbtns{grid-template-columns:1fr 1fr}.pkbtns .btn:last-child{grid-column:1/-1}.plk-a{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header class="top">
  <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Quotation Studio</b><small>Create &amp; send quotes</small></div></div>
+ <div class="modes" id="modes" role="tablist" aria-label="Studio section"><button type="button" data-m="q" class="on" role="tab">Quotes</button><button type="button" data-m="p" role="tab">Package links</button></div>
  <div class="doc"><span id="dn">JP-0000-01</span><span class="pill" id="ds2">Draft</span><span class="sv"><i></i><span id="svt">Saved</span></span></div>
  <div class="sp"></div>
  <a class="btn hm" href="enquiries.html" title="Enquiry dashboard"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="t">Enquiries</span></a>
- <button class="btn" id="pkb"><svg class="i" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg><span class="t">Packages</span></button>
  <button class="btn" id="lib"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span class="t">Library</span><span class="bd2" id="lc">0</span></button>
  <button class="btn hm" id="nw"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="t">New</span></button>
  <button class="btn hm" id="cp"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span class="t">Copy link</span></button>
@@ -135,7 +171,7 @@ a.btn{color:var(--fg);text-decoration:none}a.btn.pri{color:#18120a}
    <div class="chips" id="quick"></div><button class="btn sm" id="add"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add item</button></div>
   <div class="card" id="pricecard"><div class="ch"><span class="num">4</span><h3>Pricing</h3></div>
    <div class="g3"><div><label for="f_ds">Discount (₹)</label><input id="f_ds" data-k="ds" type="number" min="0"></div><div><label for="f_g">GST</label><select id="f_g" data-k="g"><option value="0">None</option><option value="18">18%</option><option value="12">12%</option><option value="5">5%</option></select></div><div><label for="f_a">Advance %</label><input id="f_a" data-k="a" type="number" min="0" max="100"></div></div></div>
-  <div class="card" id="pkcard"><div class="ch"><span class="num">P</span><h3>Packages</h3><small id="pkc">None shown</small></div><p class="hint" style="margin:-4px 0 12px">Tick the packages to show on this link. Your packages stay private and only appear in the quote you share.</p><div class="pkl" id="pkl"></div><button class="btn sm" id="pkm" type="button" style="margin-top:12px">Manage packages</button></div>
+  
   <div class="card rvc" id="rvcard"><div class="ch"><span class="num">R</span><h3>Revisions</h3><small id="rvh">Client negotiating?</small></div>
    <div class="rvt" id="rvt"></div>
    <div class="rvx"><div><label for="f_ag">Agreed total (₹)</label><input id="f_ag" type="number" min="0" inputmode="numeric" placeholder="e.g. 80000"></div><button class="btn" id="ag" type="button">Set discount</button></div>
@@ -153,8 +189,21 @@ a.btn{color:var(--fg);text-decoration:none}a.btn.pri{color:#18120a}
  <section class="pv"><div class="pt"><div class="seg"><button class="on" data-d="d"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Desktop</button><button data-d="m"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile</button></div><span class="lab">Live preview, what your client sees</span><div class="sp"></div><button class="btn sm" id="op">Open<svg class="i" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></button></div>
   <div class="stage"><div class="dev" id="dev"><iframe id="fr" title="Preview"></iframe></div></div></section>
 </div>
+<main class="pkw" id="pkw" aria-label="Package links">
+ <div class="pkw-in">
+  <div class="pkw-head"><div><h1>Package links</h1><p>Create your packages, pick one or several, and share them as a clean link. Every link keeps its own copy of the details, so editing a package later never changes what a client already received.</p></div>
+   <div class="pkw-act"><button class="btn" id="pkadd" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New package</button><button class="btn pri" id="pkmake" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>Create package link</button></div></div>
+  <div class="pkw-tabs" id="pkwt" role="tablist"><button type="button" data-pt="lib" class="on" role="tab">Packages <span class="bd2" id="pkcnt">0</span></button><button type="button" data-pt="links" role="tab">Shared links <span class="bd2" id="pklc">0</span></button></div>
+  <div class="pkw-grid" id="pkgrid" data-pt="lib">
+   <section class="pkcol" id="pkLib"><div class="pkcol-h"><h2>Your packages</h2><div class="pkcol-t"><button class="btn sm ghost" id="pksa" type="button">Select all</button><button class="btn sm ghost" id="pkso" type="button">Clear</button><button class="btn sm ghost" id="pkex" type="button">Export</button><button class="btn sm ghost" id="pkim" type="button">Import</button></div></div><div class="pkcards" id="pkcards"></div><input type="file" id="pkfile" accept="application/json" hidden></section>
+   <section class="pkcol" id="pkLinks"><div class="pkcol-h"><h2>Shared package links</h2><button class="btn sm ghost" id="pkrf" type="button">Refresh</button></div><div id="pklist"></div></section>
+  </div>
+ </div>
+ <div class="pksel" id="pksel"><div class="pksel-i"><b id="pkseln">0 selected</b><small id="pkselt"></small></div><div class="pksel-a"><button class="btn ghost" id="pkselc" type="button">Clear</button><button class="btn pri" id="pkselm" type="button">Create package link</button></div></div>
+</main>
+<div class="pkm" id="pkm"><div class="pkmb" id="pkmb" role="dialog" aria-modal="true"></div></div>
 <div class="ov" id="ov"></div>
-<aside class="dr" id="pkdr" aria-label="Packages"><div class="dh"><b>Packages</b><div class="sp"></div><button class="btn sm pri" id="pkadd" type="button">New package</button><button class="btn sm ghost" id="pkx" type="button" style="margin-left:6px">Close</button></div><div class="db"><p class="hint" style="margin:0 0 12px">Packages are saved privately in this browser. Clients only see the ones you tick inside a quotation.</p><div id="pkbody"></div><div class="sec2"><h4>Backup</h4><div style="display:flex;gap:8px"><button class="btn sm" id="pkex" type="button">Export packages</button><button class="btn sm" id="pkim" type="button">Import</button><input type="file" id="pkfile" accept="application/json" hidden></div></div></div></aside>
+
 <aside class="dr" id="dr"><div class="dh"><b>Library</b><div class="sp"></div><button class="btn sm ghost" id="dx">Close</button></div><div class="db">
  <input id="sq" placeholder="Search quotes" style="margin-bottom:12px"><div id="ll"></div>
 </div></aside>
@@ -176,7 +225,7 @@ const FK=['c','ph','t','e','l','n','d','vd','ds','g','a','nt','upi','pb','tm','t
 const CB_DEF={g:'',u:'Portfolio and website\nInstagram posts and stories',a:'Tag @offbeatbyjp on every post you share\nCredit “Photography: Offbeat by JP”',c:'Content created in this collaboration may be shared by both sides.\nPhotos must not be sold or used for paid advertising without written approval.\nEither side may reschedule once with 48 hours notice.'};
 const CBG_Q=['Professionally edited photos','Instagram-ready reels','Raw files on request','Behind-the-scenes content','Location or studio arranged','Styling guidance'],CBU_Q=['Portfolio and website','Instagram posts and stories','Reels and short videos','Paid ads and promotions','Print and exhibitions','Behind-the-scenes content'],CBA_Q=['Tag @offbeatbyjp on every post','Credit “Photography: Offbeat by JP”','Share your own behind-the-scenes','Post within 7 days of delivery','Approve selects within 3 days','Do not edit or filter the photos'];
 const PK_SEED=[{id:'p1',name:'Essential',price:25000,tag:'',kind:'both',desc:'A focused session with edited photos.',inc:['Up to 3 hours of coverage','60 edited photos','Private online gallery']},{id:'p2',name:'Signature',price:45000,tag:'Popular',kind:'both',desc:'The most-loved package.',inc:['Up to 6 hours of coverage','150 edited photos','Teaser reel','Private online gallery']},{id:'p3',name:'Premium',price:75000,tag:'Best value',kind:'both',desc:'Full-day storytelling.',inc:['Full-day coverage','300+ edited photos','Highlight film','Premium album']}];
-let PKS=J('q_pkgs',null)||JSON.parse(JSON.stringify(PK_SEED));const savePks=()=>LS.set('q_pkgs',JSON.stringify(PKS)),lns=x=>String(x||'').split(/\n+/).map(y=>y.trim()).filter(Boolean);
+let PKS=J('q_pkgs',null)||JSON.parse(JSON.stringify(PK_SEED));const savePks=()=>{LS.set('q_pkgs',JSON.stringify(PKS));LS.set('q_pkgs_ts',String(Date.now()));if(typeof libPush==='function')libPush()},lns=x=>String(x||'').split(/\n+/).map(y=>y.trim()).filter(Boolean);
 let rates=J('q_rates',{}),st,tmr,cur='',shareUrl='';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const newNo=()=>{const d=new Date(),p=(String((QC.quote||{}).prefix||'JP').trim()||'JP')+'-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+'-',mx=J('q_lib',[]).reduce((m,x)=>{const s=String(x.n||'');return s.startsWith(p)?Math.max(m,+s.slice(p.length)||0):m},0);return p+String(mx+1).padStart(2,'0')};
@@ -184,18 +233,16 @@ const blank=()=>({id:uid(),sent:false,rev:0,hist:[],link:'',enq:null,enqId:null,
 const phone=v=>{v=String(v||'').replace(/\D/g,'');return v.length==10?'91'+v:v};
 const fdate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):(s||'');
 const dn=()=>String(st.f.n||'')+((st.rev||0)>0?' \u00b7 R'+st.rev:'');
-function load(){st.hist=Array.isArray(st.hist)?st.hist:[];st.hist.forEach((h,i)=>{h.kind=i===0?'original':'revision';h.r=i;});st.rev=st.hist.length;shareUrl=st.link||'';FK.forEach(k=>{const e=$('#f_'+k);if(e)e.value=st.f[k]??''});$('#f_ag').value='';st.pk=Array.isArray(st.pk)?st.pk:[];applyKind();drawPkSel();drawItems();drawEnq();$('#dn').textContent=dn();pill();drawRev()}
+function load(){st.hist=Array.isArray(st.hist)?st.hist:[];st.hist.forEach((h,i)=>{h.kind=i===0?'original':'revision';h.r=i;});st.rev=st.hist.length;shareUrl=st.link||'';FK.forEach(k=>{const e=$('#f_'+k);if(e)e.value=st.f[k]??''});$('#f_ag').value='';st.pk=Array.isArray(st.pk)?st.pk:[];applyKind();drawItems();drawEnq();$('#dn').textContent=dn();pill();drawRev()}
 function pill(){const p=$('#ds2'),r=st.rev||0;p.textContent=(r>0?'R'+r+' \u00b7 ':'')+(st.sent?'Sent':'Draft');p.className='pill'+(st.sent?' sent':'')}
-function pkPayload(){const a=(st.pk||[]).map(id=>PKS.find(p=>p.id===id)).filter(Boolean).map(p=>({n:p.name,p:+p.price||0,d:p.desc||'',i:p.inc||[],t:st.pkr===p.id?'Recommended':(p.tag||'')}));return a.length?a:undefined}
 function applyKind(){const c=st.f.kd==='collab',barter=c&&st.f.cbt==='Barter';$('#cbcard').hidden=!c;$('#incbox').hidden=c;$('#ch1').textContent=c?'Collaborator':'Client';$('#lc1').textContent=c?'Name or brand':'Client name';$('#sh3').textContent=c?'Project':'Shoot';$('#ih3').textContent=c?'Paid items (optional)':'Items';$('#f_kd').value=st.f.kd||'quote';$$('#kd button').forEach(b=>b.classList.toggle('on',b.dataset.kd===(st.f.kd||'quote')));$('#pricecard').hidden=barter;$('#rvcard').hidden=barter;$('#cp').title=c?'Copy collaboration link':'Copy link'}
-function drawPkSel(){const k=st.f.kd==='collab'?'collab':'quote',list=PKS.filter(p=>p.kind==='both'||p.kind===k);$('#pkl').innerHTML=list.length?list.map(p=>`<div class="pkr"><input type="checkbox" data-pks="${esc(p.id)}" ${st.pk.includes(p.id)?'checked':''} aria-label="Show ${esc(p.name)}"><div class="mid"><b>${esc(p.name)}${p.tag?' <span class="pill">'+esc(p.tag)+'</span>':''}</b><small>${esc(p.desc||'')}</small></div><div class="am">${p.price>0?inr(p.price):'Barter'}</div><button type="button" class="star${st.pkr===p.id?' on':''}" data-pkr="${esc(p.id)}" title="Highlight as recommended" aria-label="Recommend ${esc(p.name)}">★</button></div>`).join(''):'<div class="empty">No packages yet. Create some with Manage packages.</div>';const n=st.pk.filter(id=>list.some(p=>p.id===id)).length;$('#pkc').textContent=n?n+' shown':'None shown'}
 function drawItems(){$('#items').innerHTML=st.items.map((x,i)=>`<div class="ir"><div><input data-i="${i}" data-k="0" value="${esc(x[0])}" placeholder="Item" aria-label="Item"><input class="dn" data-i="${i}" data-k="1" value="${esc(x[1])}" placeholder="Add a note (optional)" aria-label="Note"></div><input class="q" data-i="${i}" data-k="2" type="number" min="1" value="${esc(x[2])}" placeholder="Qty" aria-label="Quantity"><input class="r" data-i="${i}" data-k="3" type="number" min="0" value="${x[3]||''}" placeholder="0" aria-label="Rate"><div class="am">${inr(num(x[2])*num(x[3]))}</div><button class="x" data-del="${i}" aria-label="Remove item"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}
 function drawEnq(){const e=st.enq,box=$('#enqc');if(!e){box.innerHTML='';$('#bud').innerHTML='';return}
  const rows=[['Occasion',e.o],['Looking for',(e.w||[]).join(', ')],['Date',fdate(e.d)],['Days',e.y],['Venue',e.v],['Brand',e.br],['Budget',e.b?`<span class="bud">${esc(e.b)}</span>`:''],['Found via',e.f],['Instagram',e.i],['Email',e.e],['Message',e.m]].filter(r=>r[1]).map(([a,b])=>`<dt>${a}</dt><dd>${a=='Budget'?b:esc(b)}</dd>`).join(''),p=phone(e.p);
  box.innerHTML=`<div class="card enq"><div class="ch"><svg class="i" viewBox="0 0 24 24" style="color:var(--a)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><h3>Enquiry</h3><small>${esc(e.n||'')}</small></div><dl>${rows}</dl><div class="acts">${p?`<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${esc(p)}">WhatsApp</a><a class="btn sm" href="tel:+${esc(p)}">Call</a>`:''}${e.e?`<a class="btn sm" href="mailto:${esc(e.e)}">Email</a>`:''}</div></div>`;
  $('#bud').innerHTML=e.b?`Client budget: <b>${esc(e.b)}</b>`:''}
 function calc(){const it=st.items,sub=it.reduce((s,x)=>s+num(x[2])*num(x[3]),0),dis=Math.min(num(st.f.ds),sub),tx=sub-dis,gp=num(st.f.g),tot=tx+tx*gp/100,ap=Math.min(100,num(st.f.a));return{tot,ap,adv:Math.round(tot*ap/100)}}
-function payload(){const f=st.f,v=f.d||today();return{v:1,n:String(f.n||'').trim(),d:v,x:addD(v,Math.max(1,num(f.vd)||7)),c:String(f.c).trim(),t:String(f.t).trim(),e:String(f.e).trim(),l:String(f.l).trim(),i:st.items.filter(x=>String(x[0]).trim()).map(x=>[String(x[0]).trim(),String(x[1]||'').trim(),num(x[2])||1,num(x[3])]),ds:num(f.ds),g:num(f.g),a:num(f.a),nt:String(f.nt).trim(),upi:String(f.upi||'').trim(),r:(st.rev||0)>0?st.rev:undefined,rh:(st.hist||[]).length?(st.hist||[]).map(h=>[h.r,h.total,h.at,h.kind]):undefined,pb:String(f.pb).trim(),tm:String(f.tm).trim(),th:['noir','ivory','blush','editorial'].includes(f.th)?f.th:undefined,k:f.kd==='collab'?'collab':undefined,cb:f.kd==='collab'?{t:f.cbt,h:String(f.cbh||'').trim(),r:String(f.cbr||'').trim(),g:lns(f.cbg),u:lns(f.cbu),du:f.cbd,a:lns(f.cba),c:lns(f.cbc),tl:String(f.cbtl||'').trim(),v:String(f.cbv||'').trim()}:undefined,pk:pkPayload()}}
+function payload(){const f=st.f,v=f.d||today();return{v:1,n:String(f.n||'').trim(),d:v,x:addD(v,Math.max(1,num(f.vd)||7)),c:String(f.c).trim(),t:String(f.t).trim(),e:String(f.e).trim(),l:String(f.l).trim(),i:st.items.filter(x=>String(x[0]).trim()).map(x=>[String(x[0]).trim(),String(x[1]||'').trim(),num(x[2])||1,num(x[3])]),ds:num(f.ds),g:num(f.g),a:num(f.a),nt:String(f.nt).trim(),upi:String(f.upi||'').trim(),r:(st.rev||0)>0?st.rev:undefined,rh:(st.hist||[]).length?(st.hist||[]).map(h=>[h.r,h.total,h.at,h.kind]):undefined,pb:String(f.pb).trim(),tm:String(f.tm).trim(),th:['noir','ivory','blush','editorial'].includes(f.th)?f.th:undefined,k:f.kd==='collab'?'collab':undefined,cb:f.kd==='collab'?{t:f.cbt,h:String(f.cbh||'').trim(),r:String(f.cbr||'').trim(),g:lns(f.cbg),u:lns(f.cbu),du:f.cbd,a:lns(f.cba),c:lns(f.cbc),tl:String(f.cbtl||'').trim(),v:String(f.cbv||'').trim()}:undefined}}
 let previewUpdate=0;async function upd(){const version=++previewUpdate,c=calc();$('#tot').textContent=(st.f.kd==='collab'&&st.f.cbt==='Barter'&&!(c.tot>0))?'Barter':inr(c.tot);$('#advl').textContent=`Advance (${c.ap}%)`;$('#adv').textContent=inr(c.adv);$('#dn').textContent=dn();drawRev();
  const encoded=await QCODEC.enc(payload());if(version!==previewUpdate)return;cur=encoded;$('#lnk').value=shareUrl||'Click Copy link or Send on WhatsApp to create a short link';
  const fr=$('#fr');try{if(fr.dataset.on){if(fr.contentWindow.location.hash!==('#'+cur))fr.contentWindow.location.hash=cur}else{fr.dataset.on=1;fr.src='/q.html#'+cur}}catch{fr.src='/q.html#'+cur}
@@ -235,7 +282,6 @@ async function syncEnquiry(required=false){
 }
 /* inputs */
 $('#scroll').addEventListener('input',e=>{const t=e.target;
- if(t.dataset.pks){const id=t.dataset.pks;st.pk=t.checked?[...new Set([...st.pk,id])]:st.pk.filter(x=>x!==id);drawPkSel();sched();return}
  if(t.dataset.k==='cbt')setTimeout(applyKind);
  if(t.dataset.i!=null){const x=st.items[+t.dataset.i],k=+t.dataset.k;x[k]=t.value;
   if(k==0&&rateFor(t.value)&&!num(x[3])){x[3]=rateFor(t.value);drawItems();const n=$(`[data-i="${t.dataset.i}"][data-k="0"]`);n.focus();n.setSelectionRange(99,99)}
@@ -246,9 +292,7 @@ $('#scroll').addEventListener('input',e=>{const t=e.target;
 $('#scroll').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset.i!=null&&+e.target.dataset.k==3&&+e.target.dataset.i==st.items.length-1){e.preventDefault();addRow()}});
 function addRow(v,r){st.items.push([v||'','',1,r||0]);drawItems();const n=$(`[data-i="${st.items.length-1}"][data-k="${v?3:0}"]`);n&&n.focus();sched()}
 $('#scroll').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.kd){st.f.kd=b.dataset.kd;applyKind();drawPkSel();sched();return}
- if(b.dataset.pkr){st.pkr=st.pkr===b.dataset.pkr?'':b.dataset.pkr;drawPkSel();sched();return}
- if(b.id==='pkm'){openPk(true);return}
+ if(b.dataset.kd){st.f.kd=b.dataset.kd;applyKind();sched();return}
  if(b.dataset.cbq){const [k,v]=b.dataset.cbq.split('|'),ta=$('#f_'+k),L=lns(ta.value);if(!L.some(x=>x.toLowerCase()===v.toLowerCase())){ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+v;st.f[k]=ta.value;sched()}return}
  if(b.dataset.inc){const ta=$('#f_nt'),value=b.dataset.inc,lines=ta.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.some(x=>x.toLowerCase()===value.toLowerCase())){ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+value;st.f.nt=ta.value;sched()}}
  else if(b.dataset.del!=null){st.items.splice(+b.dataset.del,1);if(!st.items.length)st.items=[['','',1,0]];drawItems();sched()}
@@ -306,33 +350,120 @@ $('#tp').onclick=()=>{$('#work').classList.add('showpv');$('#tp').classList.add(
 const OGC={noir:['#0c0b0a','#c9a46a','#f0eae0','#9a8f82'],ivory:['#ece4d6','#a67c3d','#27221b','#7b6f60'],blush:['#f4e6e2','#b05b5b','#3b2b2b','#8d6f6c'],editorial:['#f3f3f1','#111111','#111111','#6c6c6c']};
 const hexA=(h,a)=>{h=h.replace('#','');const n=parseInt(h,16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 let logoP=null;const getLogo=()=>logoP||(logoP=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='/images/favicon-1791284648615.png'}));
-async function drawOg(cv){if(!cv)return null;const ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return null;
- const th=OGC[st.f.th]?st.f.th:'noir',[bg,ac,fg,mu]=OGC[th],W=1200,H=630,collab=st.f.kd==='collab',name=String(st.f.c||'').trim()||'Your name';
+async function drawOg(cv,o){o=o||{};if(!cv)return null;const ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return null;
+ const th0=o.th!==undefined?o.th:st.f.th,th=OGC[th0]?th0:'noir',[bg,ac,fg,mu]=OGC[th],W=1200,H=630,collab=!o.label&&st.f.kd==='collab',name=String(o.name!==undefined?o.name:(st.f.c||'')).trim()||'Your name';
  try{await Promise.all([document.fonts.load('500 80px "Cormorant Garamond"'),document.fonts.load('italic 500 80px "Cormorant Garamond"'),document.fonts.load('600 20px Inter')])}catch(e){}
  ctx.clearRect(0,0,W,H);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  const g=ctx.createRadialGradient(W*.9,0,0,W*.9,0,W*.75);g.addColorStop(0,hexA(ac,.24));g.addColorStop(1,hexA(ac,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  ctx.strokeStyle=hexA(ac,.5);ctx.lineWidth=2;ctx.strokeRect(30,30,W-60,H-60);
  const logo=await getLogo();if(logo){ctx.save();ctx.beginPath();ctx.arc(W/2,112,36,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,W/2-36,76,72,72);ctx.restore();ctx.strokeStyle=hexA(ac,.65);ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,112,37,0,Math.PI*2);ctx.stroke()}
  ctx.textAlign='center';ctx.textBaseline='alphabetic';
- ctx.fillStyle=ac;ctx.font='600 20px Inter,sans-serif';try{ctx.letterSpacing='7px'}catch(e){}ctx.fillText(collab?'COLLABORATION PROPOSAL':'PHOTOGRAPHY QUOTATION',W/2+4,208);try{ctx.letterSpacing='0px'}catch(e){}
+ ctx.fillStyle=ac;ctx.font='600 20px Inter,sans-serif';try{ctx.letterSpacing='7px'}catch(e){}ctx.fillText(o.label||(collab?'COLLABORATION PROPOSAL':'PHOTOGRAPHY QUOTATION'),W/2+4,208);try{ctx.letterSpacing='0px'}catch(e){}
  ctx.fillStyle=fg;ctx.font='500 96px "Cormorant Garamond",Georgia,serif';ctx.fillText('Offbeat by JP',W/2,312);
  ctx.fillStyle=ac;ctx.font='italic 500 64px "Cormorant Garamond",Georgia,serif';ctx.fillText('×',W/2,376);
  let fs=104;ctx.fillStyle=fg;do{ctx.font=`500 ${fs}px "Cormorant Garamond",Georgia,serif`;fs-=4}while(ctx.measureText(name).width>980&&fs>40);ctx.fillText(name,W/2,486);
  ctx.fillStyle=mu;ctx.font='500 18px Inter,sans-serif';try{ctx.letterSpacing='4px'}catch(e){}ctx.fillText('JP.SAKKHI.CO.IN',W/2+2,560);try{ctx.letterSpacing='0px'}catch(e){}
  return cv.toDataURL('image/jpeg',.84)}
-/* ---------- packages manager (private, saved in this browser) ---------- */
-const pdr=$('#pkdr');
-function openPk(v){pdr.classList.toggle('on',v);$('#ov').classList.toggle('on',v);if(v)drawPk()}
-function drawPk(){$('#pkbody').innerHTML=PKS.length?PKS.map(p=>`<div class="pke" data-id="${esc(p.id)}"><div class="pr1"><div><label>Name</label><input data-pf="name" value="${esc(p.name)}"></div><div><label>Price (₹)</label><input data-pf="price" type="number" min="0" inputmode="numeric" value="${p.price||''}" placeholder="0 = barter"></div></div><div class="pr2"><div><label>Badge</label><select data-pf="tag">${['','Popular','Best value','Recommended','Limited'].map(t=>`<option value="${t}"${p.tag===t?' selected':''}>${t||'None'}</option>`).join('')}</select></div><div><label>Use for</label><select data-pf="kind"><option value="both"${p.kind==='both'?' selected':''}>Quotes and collabs</option><option value="quote"${p.kind==='quote'?' selected':''}>Quotes only</option><option value="collab"${p.kind==='collab'?' selected':''}>Collabs only</option></select></div></div><label>Short description</label><input data-pf="desc" value="${esc(p.desc||'')}"><label>What is included (one per line)</label><textarea data-pf="inc" rows="4">${esc((p.inc||[]).join('\n'))}</textarea><div class="pa"><button class="btn sm" type="button" data-pdup="${esc(p.id)}">Duplicate</button><button class="btn sm danger" type="button" data-pdel="${esc(p.id)}" style="color:#e59080">Delete</button></div></div>`).join(''):'<div class="empty">No packages yet. Select New package to create one.</div>'}
-$('#pkadd').onclick=()=>{PKS.push({id:uid(),name:'New package',price:0,tag:'',kind:'both',desc:'',inc:[]});savePks();drawPk();drawPkSel();setTimeout(()=>{const d=pdr.querySelector('.db');d.scrollTop=d.scrollHeight},30)};
-$('#pkx').onclick=()=>openPk(false);$('#pkb').onclick=()=>openPk(true);$('#ov').addEventListener('click',()=>openPk(false));
-$('#pkbody').addEventListener('input',e=>{const t=e.target,k=t.dataset.pf,box=t.closest('.pke');if(!k||!box)return;const p=PKS.find(x=>x.id===box.dataset.id);if(!p)return;p[k]=k==='price'?num(t.value):k==='inc'?lns(t.value):t.value;savePks();drawPkSel();sched()});
-$('#pkbody').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.pdup){const p=PKS.find(x=>x.id===b.dataset.pdup);if(p){PKS.splice(PKS.indexOf(p)+1,0,{...JSON.parse(JSON.stringify(p)),id:uid(),name:p.name+' copy'});savePks();drawPk();drawPkSel()}}
- else if(b.dataset.pdel){const p=PKS.find(x=>x.id===b.dataset.pdel);if(p&&await JPDialog.confirm('Delete the package “'+p.name+'”? Quotes you already shared keep their copy.',{title:'Delete package?',confirmText:'Delete',danger:true})){PKS=PKS.filter(x=>x.id!==p.id);st.pk=st.pk.filter(x=>x!==p.id);savePks();drawPk();drawPkSel();sched()}}});
+/* ================= Package links (separate from quotations) ================= */
+const PSEL=new Set(),SHORT_API='https://q.sakkhi.co.in';
+const normPk=p=>({id:String(p.id||uid()),name:String(p.name||'').slice(0,80),price:Math.max(0,Math.round(+p.price||0)),tag:String(p.tag||''),desc:String(p.desc||''),inc:Array.isArray(p.inc)?p.inc.map(String).filter(Boolean):[]});
+PKS=PKS.map(normPk);
+const selIds=()=>PKS.filter(p=>PSEL.has(p.id)).map(p=>p.id);
+async function pkApi(path,o){o=o||{};const t=String(LS.get('jp_tok')||'').trim();if(!t){const e=new Error('Sign in through Studio Admin to manage package links.');e.auth=true;throw e}
+ const r=await fetch(SHORT_API+path,{method:o.method||'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:o.body?JSON.stringify(o.body):undefined});let d=null;try{d=await r.json()}catch(e){}
+ if(!r.ok){const e=new Error(d&&d.error||'Request failed ('+r.status+')');if(r.status===401)e.auth=true;throw e}return d}
+/* library sync: the same packages on every device you sign in on */
+let libT=null;function libPush(){clearTimeout(libT);libT=setTimeout(async()=>{try{const r=await pkApi('/pkg/library',{method:'POST',body:{packages:PKS}});LS.set('q_pkgs_ts',String(r.updated))}catch(e){}},900)}
+async function libPull(){try{const d=await pkApi('/pkg/library'),local=+LS.get('q_pkgs_ts')||0;if(Array.isArray(d.packages)&&d.packages.length&&d.updated>local){PKS=d.packages.map(normPk);LS.set('q_pkgs',JSON.stringify(PKS));LS.set('q_pkgs_ts',String(d.updated));drawCards()}else if(!d.packages&&local){libPush()}}catch(e){}}
+/* modal */
+const PM=$('#pkm'),PMB=$('#pkmb');
+function modal(h){PMB.innerHTML=h;PM.classList.add('on');setTimeout(()=>{const f=PMB.querySelector('[data-focus]');f&&f.focus()},60)}
+function closeModal(){PM.classList.remove('on');PMB.innerHTML=''}
+PM.addEventListener('click',e=>{if(e.target===PM||e.target.closest('[data-mc]'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PM.classList.contains('on'))closeModal()});
+/* package cards */
+function updSel(){const n=PSEL.size,ids=selIds(),names=ids.map(id=>PKS.find(p=>p.id===id).name);$('#pksel').classList.toggle('on',n>0);$('#pkseln').textContent=n+' selected';$('#pkselt').textContent=names.join(' · ')}
+function drawCards(){[...PSEL].forEach(id=>{if(!PKS.some(p=>p.id===id))PSEL.delete(id)});
+ $('#pkcards').innerHTML=PKS.length?PKS.map(p=>{const on=PSEL.has(p.id),inc=p.inc||[];return `<article class="pkcard${on?' sel':''}" data-id="${esc(p.id)}" tabindex="0" role="checkbox" aria-checked="${on}" aria-label="${esc(p.name)}"><div class="pkcard-top"><span class="pkchk" aria-hidden="true"></span><div class="pkcard-n"><h3>${esc(p.name||'Untitled')}</h3>${p.tag?`<span class="pill">${esc(p.tag)}</span>`:''}</div><div class="pkcard-p">${p.price>0?inr(p.price):'On request'}</div></div>${p.desc?`<p class="pkcard-d">${esc(p.desc)}</p>`:''}${inc.length?`<ul class="pkcard-l">${inc.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}${inc.length>4?`<li class="more">+ ${inc.length-4} more</li>`:''}</ul>`:''}<div class="pkcard-a"><button type="button" class="btn sm" data-pedit="${esc(p.id)}">Edit</button><button type="button" class="btn sm ghost" data-pdup="${esc(p.id)}">Duplicate</button><button type="button" class="btn sm ghost" data-pdel="${esc(p.id)}" style="color:#e59080">Delete</button></div></article>`}).join(''):'<div class="pkempty"><b>No packages yet</b>Select New package to create your first one.</div>';
+ $('#pkcnt').textContent=PKS.length;updSel()}
+function togglePk(id){PSEL.has(id)?PSEL.delete(id):PSEL.add(id);const c=$('#pkcards [data-id="'+id+'"]');if(c){c.classList.toggle('sel',PSEL.has(id));c.setAttribute('aria-checked',PSEL.has(id))}updSel()}
+$('#pkcards').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.pedit)openEdit(b.dataset.pedit);else if(b.dataset.pdup){const p=PKS.find(x=>x.id===b.dataset.pdup);if(p){PKS.splice(PKS.indexOf(p)+1,0,{...JSON.parse(JSON.stringify(p)),id:uid(),name:p.name+' copy'});savePks();drawCards();toast('Package duplicated')}}else if(b.dataset.pdel)delPk(b.dataset.pdel);return}
+ const c=e.target.closest('.pkcard');if(c)togglePk(c.dataset.id)});
+$('#pkcards').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pkcard')){e.preventDefault();togglePk(e.target.dataset.id)}});
+async function delPk(id){const p=PKS.find(x=>x.id===id);if(!p)return;if(await JPDialog.confirm('Delete the package “'+p.name+'”? Links you already shared keep their own copy and are not affected.',{title:'Delete package?',confirmText:'Delete',danger:true})){PKS=PKS.filter(x=>x.id!==id);PSEL.delete(id);savePks();closeModal();drawCards();toast('Package deleted')}}
+$('#pksa').onclick=()=>{PKS.forEach(p=>PSEL.add(p.id));drawCards()};$('#pkso').onclick=()=>{PSEL.clear();drawCards()};$('#pkselc').onclick=()=>{PSEL.clear();drawCards()};
 $('#pkex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(PKS,null,2)],{type:'application/json'}));a.download='jp-packages.json';document.body.append(a);a.click();a.remove();toast('Packages exported')};
 $('#pkim').onclick=()=>$('#pkfile').click();
-$('#pkfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const a=JSON.parse(await f.text());if(!Array.isArray(a))throw 0;a.forEach(p=>{if(p&&p.name&&!PKS.some(x=>x.id===p.id))PKS.push({id:String(p.id||uid()),name:String(p.name),price:num(p.price),tag:String(p.tag||''),kind:['quote','collab','both'].includes(p.kind)?p.kind:'both',desc:String(p.desc||''),inc:Array.isArray(p.inc)?p.inc.map(String):[]})});savePks();drawPk();drawPkSel();toast('Packages imported')}catch(x){toast('That file is not a packages export')}e.target.value=''};
+$('#pkfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const a=JSON.parse(await f.text());if(!Array.isArray(a))throw 0;let n=0;a.forEach(p=>{if(p&&p.name&&!PKS.some(x=>x.id===String(p.id))){PKS.push(normPk(p));n++}});savePks();drawCards();toast(n+(n===1?' package imported':' packages imported'))}catch(x){toast('That file is not a packages export')}e.target.value=''};
+/* create / edit a package */
+const BADGES=['','Popular','Best value','Recommended','Limited'];
+function openEdit(id){const p=id?PKS.find(x=>x.id===id):{id:'',name:'',price:'',tag:'',desc:'',inc:[]};if(!p)return;
+ modal(`<div class="pkmh"><h2>${id?'Edit package':'New package'}</h2><button class="x" type="button" data-mc aria-label="Close">×</button></div><div class="pkmbody">
+ <div class="g2 fl"><div><label for="pe_n">Package name</label><input id="pe_n" data-focus value="${esc(p.name)}" placeholder="Signature" autocomplete="off"></div><div><label for="pe_p">Price (₹)</label><input id="pe_p" type="number" min="0" inputmode="numeric" value="${p.price||''}" placeholder="45000"></div></div>
+ <div class="g2 fl"><div><label for="pe_t">Badge</label><select id="pe_t">${BADGES.map(t=>`<option value="${t}"${p.tag===t?' selected':''}>${t||'None'}</option>`).join('')}</select></div><div></div></div>
+ <div class="fl"><label for="pe_d">Short description</label><input id="pe_d" value="${esc(p.desc||'')}" placeholder="Our most-loved package" autocomplete="off"></div>
+ <div class="fl"><label for="pe_i">What is included <span style="font-weight:400">(one per line)</span></label><textarea id="pe_i" rows="6" placeholder="6 hours of coverage&#10;150 edited photos">${esc((p.inc||[]).join('\n'))}</textarea></div>
+ <p class="hint">Changes here only affect your library and links you create from now on. Links already shared keep what they were created with.</p><div class="err" id="pe_e" style="color:#e59080;min-height:1.2em"></div></div>
+ <div class="pkmf">${id?'<button class="btn ghost" type="button" data-pdelm style="color:#e59080">Delete</button>':''}<span class="sp"></span><button class="btn" type="button" data-mc>Cancel</button><button class="btn pri" type="button" id="pe_s">Save package</button></div>`);
+ const del=PMB.querySelector('[data-pdelm]');if(del)del.onclick=()=>delPk(id);
+ $('#pe_s').onclick=()=>{const name=$('#pe_n').value.trim();if(!name){$('#pe_e').textContent='Please give the package a name.';$('#pe_n').focus();return}
+  const v={id:id||uid(),name,price:num($('#pe_p').value),tag:$('#pe_t').value,desc:$('#pe_d').value.trim(),inc:lns($('#pe_i').value)};
+  if(id)PKS[PKS.findIndex(x=>x.id===id)]=v;else PKS.push(v);savePks();closeModal();drawCards();toast(id?'Package saved':'Package added')}}
+$('#pkadd').onclick=()=>openEdit('');
+/* create a package link */
+const fdt=ms=>new Date(ms).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),PKS_SH=J('q_pksh',{});
+const snapshot=ids=>ids.map(id=>PKS.find(p=>p.id===id)).filter(Boolean).map(p=>({n:p.name,p:+p.price||0,d:p.desc||'',i:(p.inc||[]).slice(),t:p.tag||''}));
+const waMsg=(url,names,client)=>(client?'Hi '+client+', ':'Hi, ')+(names.length===1?'here is my '+names[0]+' package':'here are my photography packages')+':\n'+url;
+const waOpen=(url,names,client)=>window.open('https://wa.me/?text='+encodeURIComponent(waMsg(url,names,client)),'_blank','noopener');
+function openCreate(){const ids=selIds();if(!ids.length){toast('Select one or more packages first');setPt('lib');return}
+ const snap=snapshot(ids);
+ modal(`<div class="pkmh"><h2>Create package link</h2><button class="x" type="button" data-mc aria-label="Close">×</button></div><div class="pkmbody">
+ <p class="hint" style="margin-top:0">Your client will see only these ${snap.length===1?'package':snap.length+' packages'}:</p>
+ <div class="pksum">${snap.map(p=>`<div><b>${esc(p.n)}</b><span>${p.p>0?inr(p.p):'On request'}</span></div>`).join('')}</div>
+ <div class="fl"><label for="pm_t">Page title <span style="font-weight:400">(optional)</span></label><input id="pm_t" data-focus value="${esc(PKS_SH.title||'')}" placeholder="${snap.length===1?esc(snap[0].n):'Photography packages'}" autocomplete="off"></div>
+ <div class="g2 fl"><div><label for="pm_c">Prepared for <span style="font-weight:400">(optional)</span></label><input id="pm_c" placeholder="Client name" autocomplete="off"></div><div><label for="pm_th">Look</label><select id="pm_th"><option value="">Site default</option>${['noir','ivory','blush','editorial'].map(t=>`<option value="${t}"${PKS_SH.th===t?' selected':''}>${t[0].toUpperCase()+t.slice(1)}</option>`).join('')}</select></div></div>
+ <div class="fl"><label for="pm_n">Note to your client <span style="font-weight:400">(optional)</span></label><textarea id="pm_n" rows="2" placeholder="A line or two shown at the top of the page"></textarea></div>
+ <p class="hint">Prices and details are saved with the link as they are right now. Editing a package later will not change a link you have already shared.</p><div class="err" id="pm_e" style="color:#e59080;min-height:1.2em"></div></div>
+ <div class="pkmf"><button class="btn" type="button" id="pm_pv">Preview</button><span class="sp"></span><button class="btn" type="button" data-mc>Cancel</button><button class="btn pri" type="button" id="pm_go">Create link</button></div>`);
+ const form=()=>{const f={title:$('#pm_t').value.trim(),client:$('#pm_c').value.trim(),note:$('#pm_n').value.trim(),th:$('#pm_th').value};LS.set('q_pksh',JSON.stringify({title:f.title,th:f.th}));return f};
+ const payload=f=>({v:1,k:'pkgs',n:'',d:today(),i:[],c:f.client,t:f.title||(snap.length===1?snap[0].n:'Photography packages'),nt:f.note,th:f.th||undefined,pk:snap});
+ $('#pm_pv').onclick=async()=>{window.open(new URL('/q.html',location.origin).href+'#'+await QCODEC.enc(payload(form())),'_blank')};
+ $('#pm_go').onclick=async e=>{const b=e.currentTarget,f=form();b.disabled=true;b.textContent='Creating…';$('#pm_e').textContent='';
+  try{const single=snap.length===1;let og=null;try{const cv=document.createElement('canvas');cv.width=1200;cv.height=630;og=await drawOg(cv,{name:f.client||(single?snap[0].n:'Photography packages'),label:single&&!f.client?'PHOTOGRAPHY PACKAGE':'PHOTOGRAPHY PACKAGES',th:f.th})}catch(x){}
+   const r=await pkApi('/pkg',{method:'POST',body:{title:f.title,client:f.client,note:f.note,th:f.th,pk:snap,og:og&&og.startsWith('data:image/jpeg')?og:undefined}});
+   LK.list.unshift({id:r.id,url:r.url,title:r.title,client:f.client,names:snap.map(p=>p.n),count:snap.length,created:Date.now(),active:true});LK.status='ok';drawLinks();PSEL.clear();drawCards();created(r.url,snap.map(p=>p.n),f.client)}
+  catch(x){b.disabled=false;b.textContent='Create link';$('#pm_e').textContent=x.auth?'Please sign in through Studio Admin first, then try again.':(x.message||'Could not create the link.')}}}
+function created(url,names,client){modal(`<div class="pkmh"><span></span><button class="x" type="button" data-mc aria-label="Close">×</button></div><div class="pkok"><div class="tick">✓</div><h2>Your link is ready</h2><p>${names.length===1?esc(names[0]):names.length+' packages'} saved as a snapshot. Send it to your client, or find it later under Shared package links.</p></div>
+ <div class="pkurl"><input readonly value="${esc(url)}" aria-label="Package link" onfocus="this.select()"></div>
+ <div class="pkbtns"><button class="btn" type="button" id="ok_pv">Preview</button><button class="btn" type="button" id="ok_cp">Copy link</button><button class="btn pri" type="button" id="ok_wa">Share on WhatsApp</button></div>
+ <div class="pkmf"><span class="sp"></span><button class="btn" type="button" data-mc>Done</button></div>`);
+ $('#ok_cp').onclick=async()=>{await copy(url);toast('Link copied')};$('#ok_pv').onclick=()=>window.open(url,'_blank','noopener');$('#ok_wa').onclick=()=>waOpen(url,names,client);setPt('links')}
+$('#pkmake').onclick=openCreate;$('#pkselm').onclick=openCreate;
+/* shared links */
+const LK={list:[],status:'loading',msg:''};
+function drawLinks(){const el=$('#pklist');$('#pklc').textContent=LK.list.length;
+ if(LK.status==='loading'){el.innerHTML='<div class="pkst">Loading your links…</div>';return}
+ if(LK.status==='auth'){el.innerHTML='<div class="pkst"><b>Sign in needed</b>Your shared links are protected. Sign in through Studio Admin, then come back.<br><a class="btn pri" href="/admin/">Open Studio Admin</a></div>';return}
+ if(LK.status==='error'){el.innerHTML='<div class="pkst"><b>Could not load links</b>'+esc(LK.msg)+'<br><button class="btn" type="button" id="pkretry">Try again</button></div>';$('#pkretry').onclick=loadLinks;return}
+ el.innerHTML=LK.list.length?LK.list.map(l=>`<div class="plk${l.active?'':' off'}" data-id="${esc(l.id)}"><div class="plk-t"><b>${esc(l.title||'Photography packages')}</b><span class="pill ${l.active?'sent':'off'}">${l.active?'Active':'Inactive'}</span></div><small>${l.count} ${l.count===1?'package':'packages'}${l.names&&l.names.length?': '+esc(l.names.join(', ')):''}</small><small>${l.client?'For '+esc(l.client)+' · ':''}Created ${esc(fdt(l.created))}</small><a class="plk-u" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.url.replace(/^https?:\/\//,''))}</a><div class="plk-a"><button class="btn sm" type="button" data-lc>Copy</button><button class="btn sm" type="button" data-lp>Preview</button><button class="btn sm" type="button" data-ls>Share</button><button class="btn sm ghost" type="button" data-ld style="${l.active?'color:#e59080':''}">${l.active?'Deactivate':'Activate'}</button></div></div>`).join(''):'<div class="pkst"><b>No links yet</b>Select one or more packages and choose Create package link.</div>'}
+async function loadLinks(){LK.status='loading';drawLinks();try{const d=await pkApi('/pkg/links');LK.list=d.links||[];LK.status='ok'}catch(e){LK.status=e.auth?'auth':'error';LK.msg=e.message}drawLinks()}
+$('#pklist').addEventListener('click',async e=>{const b=e.target.closest('button'),row=e.target.closest('.plk');if(!b||!row)return;const l=LK.list.find(x=>x.id===row.dataset.id);if(!l)return;
+ if(b.hasAttribute('data-lc')){await copy(l.url);toast('Link copied')}
+ else if(b.hasAttribute('data-lp'))window.open(l.url,'_blank','noopener');
+ else if(b.hasAttribute('data-ls'))waOpen(l.url,l.names||[],l.client);
+ else if(b.hasAttribute('data-ld')){const to=!l.active;if(!to&&!await JPDialog.confirm('Clients who open this link will see that it is no longer active. You can switch it back on at any time.',{title:'Deactivate this link?',confirmText:'Deactivate',danger:true}))return;
+  b.disabled=true;try{await pkApi('/pkg/links/'+l.id+'/active',{method:'POST',body:{active:to}});l.active=to;drawLinks();toast(to?'Link activated':'Link deactivated')}catch(x){b.disabled=false;toast(x.message||'Could not update the link')}}});
+$('#pkrf').onclick=loadLinks;
+/* sections, tabs and mode */
+function setPt(t){$('#pkgrid').dataset.pt=t;$$('#pkwt button').forEach(b=>b.classList.toggle('on',b.dataset.pt===t))}
+$('#pkwt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPt(b.dataset.pt)});
+let pkLoaded=false;
+function setMode(m){document.body.classList.toggle('pkmode',m==='p');$$('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));LS.set('q_mode',m);try{const u=new URL(location.href);if(m==='p')u.searchParams.set('view','packages');else u.searchParams.delete('view');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
+ if(m==='p'&&!pkLoaded){pkLoaded=true;libPull();loadLinks()}}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+drawCards();drawLinks();
+{const sp=new URLSearchParams(location.search),fromEnq=sp.has('enq')||location.hash.length>2;setMode(fromEnq?'q':(sp.get('view')==='packages'?'p':'q'))}
+
 /* library */
 const dr=$('#dr'),ov=$('#ov');const open=v=>{dr.classList.toggle('on',v);ov.classList.toggle('on',v);if(v)drawLib()};
 $('#lib').onclick=()=>open(true);$('#dx').onclick=()=>open(false);ov.onclick=()=>open(false);$('#sq').oninput=drawLib;
