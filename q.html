@@ -119,6 +119,24 @@ h1 .xx{color:var(--acc);font-style:italic;font-weight:400;margin:0 .06em}
 .pkc .inc{grid-template-columns:1fr;gap:9px;margin:12px 0 18px;font-size:14px}.pkc .btn{margin-top:auto;width:100%;padding:0 14px;letter-spacing:.14em}
 @media(max-width:640px){.xgrid{grid-template-columns:1fr}.xmid{justify-self:center;font-size:2.2rem}}
 @media print{.pkc .btn{display:none!important}.xcol,.pkc{break-inside:avoid}}
+
+.pnote{margin-top:22px;max-width:620px;font:400 clamp(1.15rem,2.8vw,1.4rem)/1.5 var(--d);color:var(--fg)}
+.pkgp .pkc{cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}.pkgp .pkc:hover{transform:translateY(-3px)}
+.pkgp .pkc.hot{transform:translateY(-6px)}.pkgp .pkc.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc),0 20px 50px color-mix(in srgb,var(--acc) 22%,transparent)}
+.pkgp .pkc:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hint2{text-align:center;color:var(--mute);font-size:13px;margin-top:20px}
+.pk1{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:end}.pk1h{grid-column:1}.pk1d{font:400 clamp(1.2rem,3vw,1.55rem)/1.4 var(--d);color:var(--fg);max-width:520px}.pk1d.mute{color:var(--mute)}.pk1h h3{font:400 clamp(2.2rem,6vw,3.4rem)/1.05 var(--d)}.pk1h .pill{margin:0 0 12px;display:inline-block}
+.pk1p{text-align:right}.pk1p small{display:block;font:500 10px var(--b);letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}.pk1p b{font:500 clamp(2.4rem,7vw,3.6rem)/1.1 var(--d);color:var(--acc)}
+.pk1l{grid-column:1/-1;margin-top:18px;padding-top:22px;border-top:1px solid var(--line)}.pk1>div:last-child{grid-column:1/-1}
+.cpw{overflow-x:auto;margin:0 -4px}.cpt{width:100%;border-collapse:collapse;font-size:14px}.cpt td:first-child,.cpt th:first-child{position:sticky;left:0;background:var(--paper);z-index:1}.cpt th{font:500 1.2rem var(--d);text-align:center;padding:0 10px 14px;border-bottom:1px solid var(--acc)}.cpt th:first-child{width:38%}
+.cpt td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:center;color:var(--mute)}.cpt td:first-child{text-align:left;color:var(--fg)}.cpt td.y{color:var(--acc);font-weight:600;font-size:16px}.cpt td.n{opacity:.4}.cpt tr.pr td{font:500 1.15rem var(--d);color:var(--fg);border-bottom:0;padding-top:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.steps>div{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--paper2)}.steps span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);font-weight:600;font-size:13px;margin-bottom:12px}.steps b{display:block;font:500 1.25rem var(--d);margin-bottom:2px}.steps p{color:var(--mute);font-size:13.5px}
+.pkbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px max(18px,calc((100vw - 960px)/2 + 22px)) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 93%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);box-shadow:0 -18px 40px rgba(0,0,0,.22);animation:up .3s both}
+.pkbar[hidden]{display:none}.pbi small{display:block;font:500 10px var(--b);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}.pbi b{font:500 1.5rem/1.1 var(--d);margin-right:10px}.pbi span{color:var(--acc);font-weight:600}
+body.hasbar .wrap{padding-bottom:96px}
+@media(max-width:640px){.pk1{grid-template-columns:1fr}.pk1p{text-align:left}.pkgp .pkc.hot{transform:none}.pkbar{padding-left:14px;padding-right:14px}.pkbar .btn{flex:none;padding:0 18px;min-height:46px}.pbi b{display:block;margin:0}}
+@media(max-width:640px){.cpt{font-size:12.5px}.cpt th{font-size:1.05rem;padding:0 6px 12px}.cpt td{padding:11px 6px}}
+@media print{.pkbar{display:none!important}}
 </style><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2"></head><body data-theme="noir"><div class="wrap" id="qp"></div>
 <script src="assets/quote.js?v=20261108-revision-state"></script>
 <script>
@@ -137,7 +155,31 @@ const SAMPLE={n:'JP-2611-01',d:isoD(t0),x:isoD(t7),c:'Priya & Rahul',t:'Wedding 
 const SAMPLE_R=Object.assign({},SAMPLE,{r:2,rh:[[1,90000,isoD(t5)]],ds:12000});
 function fonts(){const T=C.theme||{},want=[T.headFont,T.bodyFont].filter(Boolean);want.forEach(f=>{if(document.querySelector('link[data-f="'+f+'"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.f=f;l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f).replace(/%20/g,'+')+':ital,wght@0,400;0,500;1,400&display=swap';document.head.appendChild(l)});
  if(T.headFont)document.documentElement.style.setProperty('--d',`'${T.headFont}',Georgia,serif`);if(T.bodyFont)document.documentElement.style.setProperty('--b',`'${T.bodyFont}',system-ui,sans-serif`)}
+function drawPkgs(q){
+ const Q=C.quote||{},name=C.name||'',th=TH.includes(q.th)?q.th:(TH.includes(Q.theme)?Q.theme:'noir');document.body.dataset.theme=th;
+ const acc=(C.theme&&C.theme.accent)||'';if(acc)document.documentElement.style.setProperty('--site-acc',acc);else document.documentElement.style.removeProperty('--site-acc');fonts();
+ const bar=document.getElementById('pkbar');if(bar)bar.remove();document.body.classList.remove('hasbar');
+ const pk=(Array.isArray(q.pk)?q.pk:[]).slice(0,12).map(p=>({n:String(p.n||''),p:num(p.p),d:String(p.d||''),i:Array.isArray(p.i)?p.i.map(String):[],t:String(p.t||'')})),
+  wa=(C.phone||'').replace(/\D/g,''),client=String(q.c||'').trim(),single=pk.length===1,
+  link=m=>wa?`https://wa.me/${wa}?text=${encodeURIComponent(m)}`:`mailto:${C.email||''}?subject=${encodeURIComponent('Package enquiry')}&body=${encodeURIComponent(m)}`,
+  hot=p=>/recommended|popular|best/i.test(p.t),li=a=>a.map(x=>`<li>${esc(x)}</li>`).join(''),price=p=>p.p>0?inr(p.p):'On request',
+  enq=p=>`Hi ${name}, I would like to enquire about the ${p.n} package${p.p>0?' ('+inr(p.p)+')':''}.${client?' This is '+client+'.':''}`,
+  logo=C.logoImg?`<img class="lgi" src="${esc(imgSrc(C.logoImg))}" alt="${esc(name)}">`:`<span class="lg">${esc(C.logoMark||name.slice(0,2))}<i>.</i>${C.logoText?`<span>${esc(C.logoText)}</span>`:''}</span>`,
+  title=String(q.t||(single?(pk[0]||{}).n:'Photography packages')||'Photography packages');
+ document.title=title+' \u2014 '+name;
+ if(!pk.length){$('#qp').innerHTML='<div class="bad"><h1>No packages <em>here</em></h1><p style="margin-top:16px">This link has no packages in it. Please ask for a fresh one.</p></div>';return}
+ const seen=new Set(),rows=[];pk.forEach(p=>p.i.forEach(x=>{const k=x.trim().toLowerCase();if(k&&!seen.has(k)){seen.add(k);rows.push(x.trim())}}));
+ const card=p=>`<article class="pkc${hot(p)?' hot':''}">${p.t?`<span class="pkt">${esc(p.t)}</span>`:''}<h3>${esc(p.n)}</h3><div class="pkp">${price(p)}</div>${p.d?`<p>${esc(p.d)}</p>`:''}${p.i.length?`<ul class="inc">${li(p.i)}</ul>`:''}<a class="btn ${hot(p)?'f':'g'}" href="${esc(link(enq(p)))}" target="_blank" rel="noopener">Enquire about ${esc(p.n)}</a></article>`;
+ const one=p=>`<section class="sec pk1"><div class="pk1h">${p.t?`<span class="pill">${esc(p.t)}</span>`:''}${title.trim().toLowerCase()!==p.n.trim().toLowerCase()?`<h3>${esc(p.n)}</h3>`:''}${p.d?`<p class="pk1d">${esc(p.d)}</p>`:`<p class="pk1d mute">Everything that is included</p>`}</div><div class="pk1p"><small>Investment</small><b>${price(p)}</b></div>${p.i.length?`<ul class="inc pk1l">${li(p.i)}</ul>`:''}<div class="btns" style="justify-content:flex-start;margin-top:26px"><a class="btn f" href="${esc(link(enq(p)))}" target="_blank" rel="noopener">Enquire about this package</a></div></section>`;
+ const cmpHtml=!single&&rows.length>=2&&rows.length<=24?`<section class="sec"><h2>Compare</h2><div class="cpw"><table class="cpt" style="min-width:${120+pk.length*84}px"><thead><tr><th></th>${pk.map(p=>`<th>${esc(p.n)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>{const k=r.toLowerCase();return `<tr><td>${esc(r)}</td>${pk.map(p=>{const y=p.i.some(x=>x.trim().toLowerCase()===k);return `<td class="${y?'y':'n'}">${y?'\u2713':'\u2014'}</td>`}).join('')}</tr>`}).join('')}<tr class="pr"><td>Investment</td>${pk.map(p=>`<td>${price(p)}</td>`).join('')}</tr></tbody></table></div></section>`:'';
+ $('#qp').innerHTML=`<header class="top">${logo}<div class="no">Packages${client?`<b>${esc(client)}</b>`:''}</div></header>
+ <section class="cover"><div class="eb">${single?'Photography package':'Photography packages'}</div><h1>${esc(title)}</h1>${client?`<div class="for mute">Prepared for <em>${esc(client)}</em></div>`:`<div class="for mute">${single?'Everything included, in one place.':'Pick the one that fits your story.'}</div>`}${q.nt?`<p class="pnote">${esc(q.nt)}</p>`:''}</section>
+ ${single?one(pk[0]):`<section class="sec pks pkgp"><h2>${pk.length} packages</h2><div class="pkg">${pk.map(card).join('')}</div></section>${cmpHtml}`}
+ <section class="sec cta"><h3>${single?'Have a <em>question?</em>':'Not sure which <em>fits?</em>'}</h3><p>Message me and we will find the right fit together.</p><div class="btns"><a class="btn g" href="${esc(link('Hi '+name+', I have a question about your photography packages.'))}" target="_blank" rel="noopener">Message me</a></div></section>
+ <footer class="foot"><div>${esc(name)}</div><div class="c">${wa?`<a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}${C.email?`<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`:''}${C.instagram?`<a href="${esc(C.instagram)}" target="_blank" rel="noopener">Instagram</a>`:''}</div></footer>`;
+}
 function draw(){
+ if(cur&&cur.k==='pkgs')return drawPkgs(cur);
  const q=cur,Q=C.quote||{},name=C.name||'';
  if(!q){$('#qp').innerHTML='<div class="bad"><h1>Quotation not <em>found</em></h1><p style="margin-top:16px">This link looks incomplete. Please ask for a fresh link.</p></div>';return}
  const th=TH.includes(q.th)?q.th:(TH.includes(Q.theme)?Q.theme:'noir');document.body.dataset.theme=th;
@@ -195,8 +237,8 @@ async function load(){
  try{const r=await fetch('content.json?t='+Date.now(),{cache:'no-store'});if(r.ok)C=await r.json()}catch(e){}
  const shortId=new URLSearchParams(location.search).get('c');
  if(shortId){
-  try{const res=await fetch('https://q.sakkhi.co.in/api/'+encodeURIComponent(shortId),{cache:'no-store'});if(!res.ok)throw new Error('Quotation link not found');const data=await res.json();cur=data.quote;if(!cur||!Array.isArray(cur.i))throw new Error('Invalid quotation');}
-  catch(e){cur=null;$('#qp').innerHTML='<div style="padding:48px 20px;text-align:center;color:var(--fg)"><h2>Quotation unavailable</h2><p style="margin-top:10px;color:var(--mute)">This link may have expired or is invalid. Please contact Jashwanth JP for an updated link.</p></div>';return}
+  try{const res=await fetch('https://q.sakkhi.co.in/api/'+encodeURIComponent(shortId),{cache:'no-store'});if(res.status===410)throw new Error('inactive');if(!res.ok)throw new Error('Quotation link not found');const data=await res.json();cur=data.quote;if(!cur||!Array.isArray(cur.i))throw new Error('Invalid quotation');}
+  catch(e){cur=null;if(e&&e.message==='inactive'){const w=(C.phone||'').replace(/\D/g,''),nm=C.name||'';$('#qp').innerHTML='<div class="bad"><h1>This link is <em>no longer active</em></h1><p style="margin:16px auto 24px;max-width:420px">It may have been replaced by a newer one. Please message '+esc(nm||'me')+' for the latest.</p>'+(w?'<a class="btn f" href="https://wa.me/'+w+'" target="_blank" rel="noopener">Message on WhatsApp</a>':'')+'</div>';document.title='Link not active';return}$('#qp').innerHTML='<div style="padding:48px 20px;text-align:center;color:var(--fg)"><h2>Link unavailable</h2><p style="margin-top:10px;color:var(--mute)">This link may have expired or is invalid. Please contact Jashwanth JP for an updated link.</p></div>';return}
  }else{
   try{cur=await QCODEC.dec(location.hash);if(!cur||!Array.isArray(cur.i))throw 0}catch(e){cur=(DEMO||PV)?(/[?&]demo=revised/.test(location.search)?SAMPLE_R:SAMPLE):null}
  }
