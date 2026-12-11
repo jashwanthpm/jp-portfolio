@@ -190,8 +190,10 @@ const EV={status:['Status','#c9a46a'],call:['Call','#6aa8d6'],whatsapp:['WhatsAp
 const isCollab=r=>/collab/i.test(String(r.occasion||'')+' '+String(r.looking_for||''))||/Collab as:/i.test(String(r.message||''))||/^collab/i.test(String(r.source||''));
 function instagramHandle(r){
  const raw=String(r&&r.instagram||'').trim();if(!raw)return '';
- const m=raw.match(/(?:instagram\.com\/|@)?([a-zA-Z0-9._]{1,30})\/?(?:\?.*)?$/i);
- return m&&!/^(?:https?|www)$/i.test(m[1])?m[1]:'';
+ const url=raw.match(/(?:https?:\/\/)?(?:www\.)?instagram\.com\/([a-zA-Z0-9._]{1,30})/i);
+ if(url)return url[1];
+ const handle=raw.replace(/^@/,'').trim().match(/^([a-zA-Z0-9._]{1,30})\/?(?:\?.*)?$/);
+ return handle?handle[1]:'';
 }
 function avatarHtml(r,size){
  const px=size||34,initial=esc((r&&r.name||'?').trim().charAt(0).toUpperCase()),handle=instagramHandle(r);
