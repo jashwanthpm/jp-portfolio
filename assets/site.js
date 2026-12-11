@@ -244,7 +244,13 @@ const demo=n=>Array.from({length:n},(_,i)=>({h:i%5,client:'Client'}));
 const img=(s,h=0)=>s?`<img src="${s}" alt="">`:`<span class="ph" style="--h:${h}"></span>`;
 const txt=(id,v)=>{const e=document.getElementById(id);if(e&&v!=null)e.textContent=v};
 function bind(root,list){root.onclick=e=>{if(e.target.closest('.dli'))return;const f=e.target.closest('.t[data-s]');if(!f)return;LB=list.filter(p=>p.src).map(p=>p.src);LI=LB.indexOf(f.dataset.s);show()}}
-function show(){const l=$('#lb');if(!l.classList.contains('o')&&!window.__lbHistory){try{history.pushState({...history.state,jpGalleryLightbox:true},'',location.href);window.__lbHistory=true}catch{}}l.classList.add('o');setTimeout(lbFav,0);$('img',l).src=LB[LI];setTimeout(wmLb,0);setTimeout(lbName,0);$('small',l).textContent=`${LI+1} / ${LB.length}`;const dl=$('.dl',l);if(dl){if(window.__dlon){dl.hidden=false;dl.href=dlSrc(LB[LI]);dl.setAttribute('download',dlName(LB[LI]))}else dl.hidden=true}}
+const LBPRELOAD=new Map();
+function preloadClientNeighbors(){const c=window.__dlc||{};if(c.type!=='client'||LB.length<2)return;
+ const order=[1,2,-1].map(d=>(LI+d+LB.length)%LB.length).filter((n,i,a)=>n!==LI&&a.indexOf(n)===i);
+ order.forEach((n,k)=>{const src=LB[n];if(!src||LBPRELOAD.has(src))return;const im=new Image();im.decoding='async';im.fetchPriority=k===0?'high':'low';LBPRELOAD.set(src,im);im.src=src});
+ while(LBPRELOAD.size>6)LBPRELOAD.delete(LBPRELOAD.keys().next().value);
+}
+function show(){const l=$('#lb');if(!l.classList.contains('o')&&!window.__lbHistory){try{history.pushState({...history.state,jpGalleryLightbox:true},'',location.href);window.__lbHistory=true}catch{}}l.classList.add('o');setTimeout(lbFav,0);const im=$('img',l);im.decoding='async';im.fetchPriority='high';im.src=LB[LI];preloadClientNeighbors();setTimeout(wmLb,0);setTimeout(lbName,0);$('small',l).textContent=`${LI+1} / ${LB.length}`;const dl=$('.dl',l);if(dl){if(window.__dlon){dl.hidden=false;dl.href=dlSrc(LB[LI]);dl.setAttribute('download',dlName(LB[LI]))}else dl.hidden=true}}
 function footerHtml(){const F=C.ftr||{},s=F.style||'classic',yr=new Date().getFullYear(),cp=(F.copy||'© {year} {name}').replace(/\{year\}/g,yr).replace(/\{name\}/g,C.name||''),tg=F.tagline||'';
  const menu=F.menu!==false?NV().map(n=>`<a href="${n[0]}">${n[1]}</a>`):[],
   con=[F.email!==false&&C.email?`<a href="mailto:${C.email}">${C.email}</a>`:'',F.insta!==false&&C.instagram?`<a href="${C.instagram}" target="_blank" rel="noopener">Instagram</a>`:'',F.wa&&waNumber()?`<a href="${waHref()}" target="_blank" rel="noopener">WhatsApp</a>`:''].filter(Boolean),
