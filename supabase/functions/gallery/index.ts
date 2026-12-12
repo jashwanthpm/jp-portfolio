@@ -60,6 +60,42 @@ Deno.serve(async (req) => {
   const list = txt(b.list, 80) || "My Favorites";
 
   switch (b.action) {
+    case "photo": {
+      const raw = typeof b.source === "string" ? b.source : "";
+      let target: URL;
+      try { target = new URL(raw); } catch { return J({ error: "Invalid photo URL" }, 400); }
+      const allowed = (u: URL) => u.protocol === "https:" && (
+        u.hostname === "googleusercontent.com" || u.hostname.endsWith(".googleusercontent.com") ||
+        u.hostname === "googleapis.com" || u.hostname.endsWith(".googleapis.com") ||
+        u.hostname === "drive.google.com" || u.hostname === "drive.usercontent.google.com" ||
+        u.hostname === "storage.googleapis.com" || u.hostname === "sakkhi.co.in" ||
+        u.hostname.endsWith(".supabase.co")
+      );
+      if (!allowed(target)) return J({ error: "This photo host is not allowed for secure download: " + target.hostname }, 400);
+      let upstream: Response | null = null;
+      for (let redirects = 0; redirects < 4; redirects++) {
+        try { upstream = await fetch(target, { redirect: "manual" }); }
+        catch (e) { return J({ error: "The photo host could not be reached: " + String(e).slice(0, 180) }, 502); }
+        if ([301, 302, 303, 307, 308].includes(upstream.status)) {
+          const location = upstream.headers.get("location");
+          if (!location) return J({ error: "The photo host returned an invalid redirect." }, 502);
+          target = new URL(location, target);
+          if (!allowed(target)) return J({ error: "The photo host redirected to an unsupported address." }, 502);
+          continue;
+        }
+        break;
+      }
+      if (!upstream || !upstream.ok) return J({ error: "The photo host returned HTTP " + (upstream?.status || 502) }, 502);
+      const size = Number(upstream.headers.get("content-length") || 0);
+      if (size > 50 * 1024 * 1024) return J({ error: "This photo is larger than the 50 MB download limit." }, 413);
+      const body = await upstream.arrayBuffer();
+      if (!body.byteLength) return J({ error: "The photo host returned an empty image." }, 502);
+      if (body.byteLength > 50 * 1024 * 1024) return J({ error: "This photo is larger than the 50 MB download limit." }, 413);
+      return new Response(body, { status: 200, headers: {
+        ...cors, "Content-Type": upstream.headers.get("content-type") || "application/octet-stream",
+        "Content-Length": String(body.byteLength), "Cache-Control": "private, max-age=60"
+      }});
+    }
     case "email": {
       if (!visitorId) return J({ error: "Missing visitor id" }, 400);
       if (!email && !visitorName && !phone) return J({ ok: true });
