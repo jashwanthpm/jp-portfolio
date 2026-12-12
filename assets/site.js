@@ -183,6 +183,11 @@ function wmLb(){const l=document.getElementById('lb'),w=WMC();let o=document.get
 addEventListener('resize',()=>{if(document.getElementById('lbwm'))wmLb()});
 const loadImgEl=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 const isIOSBrowser=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+async function downloadSourceBlob(source,slug){
+ const response=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'photo',slug,source})});
+ if(!response.ok){let message='Photo server could not retrieve the original image (HTTP '+response.status+').';try{const j=await response.json();if(j.error)message=j.error}catch{}throw Error(message)}
+ const blob=await response.blob();if(!blob.size)throw Error('The original photo download was empty.');return blob;
+}
 async function wmBake(blob){
  const w=WMC();if(!w)return blob;
  if(!blob||!blob.size)throw Error('The original photo download was empty.');
@@ -258,7 +263,7 @@ function applyDesign(c){coverCss();const d=c.dz||{},f=FONTS[d.font];
  let st=document.getElementById('dzcss');if(!st){st=document.createElement('style');st.id='dzcss';document.head.appendChild(st)}st.textContent=css}
 
 async function dlBlob(a){a.classList.add('busy');const wm=wmDl();let name=a.getAttribute('download')||'photo.jpg';
- try{const r=await fetch(dlFetch(a.href));if(!r.ok)throw 0;let b=await r.blob();if(wm){b=await wmBake(b);name=name.replace(/\.\w+$/,'')+'.jpg'}const u=URL.createObjectURL(b),t=document.createElement('a');t.href=u;t.download=name;document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+ try{let b;if(wm){b=await downloadSourceBlob(dlFetch(a.href),(window.__dlc||{}).slug);b=await wmBake(b);name=name.replace(/\.\w+$/,'')+'.jpg'}else{const r=await fetch(dlFetch(a.href));if(!r.ok)throw Error('Photo could not be fetched');b=await r.blob()}const u=URL.createObjectURL(b),t=document.createElement('a');t.href=u;t.download=name;document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
  catch(err){console.error('Watermarked photo download failed:',err);if(wm)sModal('<h3>Download unavailable</h3><p>'+hx(err&&err.message?err.message:'The browser could not prepare this photo with the watermark.')+'</p><div class="sa"><button class="btn f" data-x>OK</button></div>');
   else{let frame=document.getElementById('jp-gallery-download-frame');if(!frame){frame=document.createElement('iframe');frame.id='jp-gallery-download-frame';frame.title='Photo download';frame.style.cssText='position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none;border:0';document.body.appendChild(frame)}frame.src='about:blank';setTimeout(()=>{frame.src=a.href},40)}}
  a.classList.remove('busy')}
@@ -275,10 +280,7 @@ async function zipAll(c,btn,list,zn,res){if(!(await needEmail()))return;if(!(awa
   for(let part=0;part<total;part++){
    const z=new JSZip(),batch=ps.slice(part*chunkSize,(part+1)*chunkSize);
    for(let i=0;i<batch.length;i++){
-    const p=batch[i],url=dlFetch(res==='web'?p:dlSrc(p));let response=null;
-    for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}
-    if(!response||!response.ok)throw new Error('Could not fetch '+dlName(p));
-    let blob=await response.blob(),name=dlName(p);if(wmDl()){blob=await wmBake(blob);name=name.replace(/\.\w+$/,'')+'.jpg'}
+    const p=batch[i],url=dlFetch(res==='web'?p:dlSrc(p));let blob,name=dlName(p);if(wmDl()){blob=await downloadSourceBlob(url,c.slug);blob=await wmBake(blob);name=name.replace(/\.\w+$/,'')+'.jpg'}else{let response=null;for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}if(!response||!response.ok)throw new Error('Could not fetch '+dlName(p));blob=await response.blob()}
     z.file(name,blob);sp.textContent=`Preparing part ${part+1}/${total} · ${i+1}/${batch.length} photos`;
    }
    const blob=await z.generateAsync({type:'blob',compression:'STORE'},m=>sp.textContent=`Creating part ${part+1}/${total} · ${Math.round(m.percent)}%`);
