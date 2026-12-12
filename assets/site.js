@@ -182,27 +182,33 @@ function wmLb(){const l=document.getElementById('lb'),w=WMC();let o=document.get
  im.onload=place;place()}
 addEventListener('resize',()=>{if(document.getElementById('lbwm'))wmLb()});
 const loadImgEl=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const isIOSBrowser=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 async function wmBake(blob){
  const w=WMC();if(!w)return blob;
  let bm=null,source=null;
  try{
-  if(typeof createImageBitmap==='function'){try{bm=await createImageBitmap(blob)}catch(e){console.warn('Watermark: createImageBitmap fallback',e)}}
+  // iOS Chrome and Safari both use WebKit. HTMLImageElement is more reliable
+  // than createImageBitmap for decoding large downloaded photo blobs there.
+  if(!isIOSBrowser()&&typeof createImageBitmap==='function'){try{bm=await createImageBitmap(blob)}catch(e){console.warn('Watermark bitmap decode fallback',e)}}
   if(!bm){
    const u=URL.createObjectURL(blob);
    try{source=await loadImgEl(u)}finally{URL.revokeObjectURL(u)}
   }
   const iw=bm?bm.width:source.naturalWidth,ih=bm?bm.height:source.naturalHeight;
-  if(!iw||!ih)throw Error('The photo could not be decoded.');
-  const max=(/iPhone|iPad|iPod/i.test(navigator.userAgent)?3200:4096);
+  if(!iw||!ih)throw Error('The photo could not be decoded by this browser.');
+  // Keep iPhone canvas memory use conservative; the original file is fetched
+  // at full quality, then resized only for the watermarked output.
+  const max=isIOSBrowser()?2048:4096;
   const sc=Math.min(1,max/Math.max(iw,ih)),W=Math.max(1,Math.round(iw*sc)),H=Math.max(1,Math.round(ih*sc));
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;
-  const g=cv.getContext('2d',{alpha:false});if(!g)throw Error('Canvas is unavailable in this browser.');
+  const g=cv.getContext('2d',{alpha:false});if(!g)throw Error('This browser could not create the watermark canvas.');
   g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(bm||source,0,0,W,H);
-  const mk=await loadImgEl(w.src),k=wmFor(w,iw/ih),ww=W*k.size/100,wh=ww*mk.naturalHeight/mk.naturalWidth;
-  if(!mk.naturalWidth||!mk.naturalHeight)throw Error('The watermark image could not be loaded.');
+  const mk=await loadImgEl(w.src);
+  if(!mk.naturalWidth||!mk.naturalHeight)throw Error('The watermark logo could not be loaded. Please check the watermark image in Studio settings.');
+  const k=wmFor(w,iw/ih),ww=W*k.size/100,wh=ww*mk.naturalHeight/mk.naturalWidth;
   g.globalAlpha=(w.opacity??80)/100;g.drawImage(mk,W*k.x/100-ww/2,H*k.y/100-wh/2,ww,wh);g.globalAlpha=1;
-  const out=await new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(Error('The browser could not export the watermarked photo.')),'image/jpeg',.94)}catch(e){no(e)}});
-  if(!out||!out.size)throw Error('The watermarked photo was empty.');
+  const out=await new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(Error('This browser ran out of memory while preparing the watermarked photo. Try the Web size download.')),'image/jpeg',.92)}catch(e){no(e)}});
+  if(!out||!out.size)throw Error('The watermarked photo could not be exported.');
   return out;
  }finally{if(bm&&typeof bm.close==='function')bm.close()}
 }
@@ -231,7 +237,7 @@ function applyDesign(c){coverCss();const d=c.dz||{},f=FONTS[d.font];
 
 async function dlBlob(a){a.classList.add('busy');const wm=wmDl();let name=a.getAttribute('download')||'photo.jpg';
  try{const r=await fetch(dlFetch(a.href));if(!r.ok)throw 0;let b=await r.blob();if(wm){b=await wmBake(b);name=name.replace(/\.\w+$/,'')+'.jpg'}const u=URL.createObjectURL(b),t=document.createElement('a');t.href=u;t.download=name;document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
- catch{if(wm)sModal('<h3>Download unavailable</h3><p>This photo could not be prepared with the watermark. Please try again.</p><div class="sa"><button class="btn f" data-x>OK</button></div>');
+ catch(err){console.error('Watermarked photo download failed:',err);if(wm)sModal('<h3>Download unavailable</h3><p>'+hx(err&&err.message?err.message:'The browser could not prepare this photo with the watermark.')+'</p><div class="sa"><button class="btn f" data-x>OK</button></div>');
   else{let frame=document.getElementById('jp-gallery-download-frame');if(!frame){frame=document.createElement('iframe');frame.id='jp-gallery-download-frame';frame.title='Photo download';frame.style.cssText='position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none;border:0';document.body.appendChild(frame)}frame.src='about:blank';setTimeout(()=>{frame.src=a.href},40)}}
  a.classList.remove('busy')}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.dl,a.dli');if(a&&a.href&&!PV){e.preventDefault();e.stopPropagation();needEmail().then(async k=>{if(k&&await needDlPin()){const f=(a.closest&&a.closest('.t')&&a.closest('.t').dataset.s)||(typeof LB!=='undefined'?LB[LI]:'');gcall('download',{file:f,res:'original',set:window.__set||''});dlBlob(a)}})}},true);
