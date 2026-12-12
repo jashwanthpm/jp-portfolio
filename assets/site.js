@@ -192,6 +192,11 @@ async function downloadSourceBlob(source,slug){
  if(!response.ok){let message='Photo server could not retrieve the original image (HTTP '+response.status+').';try{const j=await response.json();if(j.error)message=j.error}catch{}throw Error(message)}
  const blob=await response.blob();if(!blob.size)throw Error('The original photo download was empty.');return blob;
 }
+const WMLOGOS=new Map();
+async function wmLogoBlob(src){
+ if(!WMLOGOS.has(src))WMLOGOS.set(src,fetch(src).then(r=>{if(!r.ok)throw Error('Watermark image could not be loaded (HTTP '+r.status+').');return r.blob()}).then(b=>{if(!b.size)throw Error('The watermark image is empty.');return b}).catch(e=>{WMLOGOS.delete(src);throw e}));
+ return WMLOGOS.get(src);
+}
 async function wmBake(blob){
  const w=WMC();if(!w)return blob;
  if(!blob||!blob.size)throw Error('The original photo download was empty.');
@@ -203,10 +208,7 @@ async function wmBake(blob){
   const iw=source.naturalWidth,ih=source.naturalHeight;
   if(!iw||!ih)throw Error('The downloaded photo could not be decoded.');
   // Fetch the logo as a blob too, avoiding image/CORS caching edge cases.
-  const logoResponse=await fetch(w.src,{cache:'no-store'});
-  if(!logoResponse.ok)throw Error('Watermark image could not be loaded (HTTP '+logoResponse.status+').');
-  const logoBlob=await logoResponse.blob();
-  if(!logoBlob.size)throw Error('The watermark image is empty.');
+  const logoBlob=await wmLogoBlob(w.src);
   logoUrl=URL.createObjectURL(logoBlob);
   const mk=await loadImgEl(logoUrl);
   if(!mk.naturalWidth||!mk.naturalHeight)throw Error('The watermark image could not be decoded.');
