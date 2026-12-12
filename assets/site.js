@@ -99,8 +99,7 @@ async function singleDl(){
  sModal('<div class="dl-head"><h3>Download photo</h3><p>Choose the image quality you need.</p></div><div class="dl-section"><label class="rd"><input type="radio" name="single-res" value="original" checked><span><b>Full resolution</b><small>Original file · best quality</small></span></label><label class="rd"><input type="radio" name="single-res" value="web"><span><b>Web size</b><small>Smaller file · quicker to share</small></span></label></div><div class="sa"><button data-x>Cancel</button><button class="btn f" data-go>Download photo</button></div>',g=>{
   g.querySelector('[data-go]').onclick=async()=>{
    const res=g.querySelector('[name="single-res"]:checked').value,btn=g.querySelector('[data-go]'),name=dlName(p);
-   let saveHandlePromise=null;
-   if(typeof window.showSaveFilePicker==='function'){try{saveHandlePromise=window.showSaveFilePicker({suggestedName:name})}catch(err){saveHandlePromise=Promise.reject(err)}}
+   const saveHandlePromise=null;
    btn.disabled=true;btn.textContent='Preparing…';
    if(!(await needEmail())||!(await needDlPin())){g.remove();return}
    try{
@@ -311,12 +310,8 @@ async function dlBlob(a,saveHandlePromise){
 document.addEventListener('click',e=>{
  const a=e.target.closest&&e.target.closest('a.dl,a.dli');if(!a||!a.href||PV)return;
  e.preventDefault();e.stopPropagation();if(a.dataset.busy==='1')return;a.dataset.busy='1';
- // Chrome/Brave desktop: request the Save dialog during the actual click gesture.
- // Browsers without File System Access use the regular blob-download fallback.
+ // Use the browser's native download handling without opening a competing Save dialog.
  let saveHandlePromise=null;
- if(typeof window.showSaveFilePicker==='function'){
-  try{saveHandlePromise=window.showSaveFilePicker({suggestedName:a.getAttribute('download')||'photo.jpg'})}catch(err){saveHandlePromise=Promise.reject(err)}
- }
  (async()=>{
   try{
    if(!(await needEmail())||!(await needDlPin()))return;
