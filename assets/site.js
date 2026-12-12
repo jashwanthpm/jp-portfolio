@@ -65,21 +65,22 @@ function sModal(html,mount){const g=document.createElement('div');g.className='s
 function sAsk(title,val,ok){sModal(`<h3>${title}</h3><input value="${hx(val)}" maxlength="60" aria-label="${title}"><div class="sa"><button data-x>Cancel</button><button class="btn f" data-ok>Save</button></div>`,g=>{const i=g.querySelector('input');i.focus();i.select();const go=()=>{const v=i.value.trim();if(v){g.remove();ok(v)}};g.querySelector('[data-ok]').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}})}
 const favPending=new Set();
 async function toggleFav(f){
- const c=window.__dlc||{};if(!f||favPending.has(f)||!(await needEmail(true)))return;
+ const c=window.__dlc||{};if(!f||favPending.has(f))return;
  const list=FL.active,L=FL.lists[list]=FL.lists[list]||[],i=L.indexOf(f),adding=i<0;
  if(adding&&c.favLimit>0&&favTotal()>=c.favLimit){sModal(`<h3>Favorite limit reached</h3><p>You can choose up to ${c.favLimit} favorites. Remove one to pick another.</p><div class="sa"><button class="btn f" data-x>OK</button></div>`);return}
- // Optimistic update: reflect the tap immediately, then reconcile with the server.
+ // Update the heart immediately, before any async gate or network request.
  favPending.add(f);
  if(adding)L.push(f);else L.splice(i,1);
  saveFL();favSync();if(document.getElementById('fdr'))favDrawer(true);
  try{
+   if(!(await needEmail(true)))throw Error('__cancelled__');
    const saved=await gcall(adding?'fav':'unfav',{file:f,list});
    if(!saved.ok)throw Error(saved.error||'Please try again.');
  }catch(e){
    const current=FL.lists[list]=FL.lists[list]||[],at=current.indexOf(f);
    if(adding&&at>=0)current.splice(at,1);else if(!adding&&at<0)current.push(f);
    saveFL();favSync();if(document.getElementById('fdr'))favDrawer(true);
-   sModal(`<h3>Could not save favorite</h3><p>${hx(e.message||'Please check your connection and try again.')}</p><div class="sa"><button class="btn f" data-x>OK</button></div>`);
+   if(e.message!=='__cancelled__')sModal(`<h3>Could not save favorite</h3><p>${hx(e.message||'Please check your connection and try again.')}</p><div class="sa"><button class="btn f" data-x>OK</button></div>`);
  }finally{favPending.delete(f)}
 }
 function favDrawer(re){let d=document.getElementById('fdr');if(d&&!re){d.remove();return}if(!d){d=document.createElement('aside');d.id='fdr';document.body.appendChild(d);
@@ -269,12 +270,47 @@ function applyDesign(c){coverCss();const d=c.dz||{},f=FONTS[d.font];
   css+=`body.cg{background:${bg}!important;color:${fg}!important}body.cg #cgbar{background:${bg}f2!important;border-color:${fg}22!important}body.cg #cgbar .cgn small,body.cg #cgbar .cgcompanyname,body.cg #cgt button{color:${fg}99!important}body.cg #cgbar .cgclientname,body.cg #cgt button:hover,body.cg #cgt .on{color:${fg}!important}body.cg #cgt .on{border-color:${acc}!important}body.cg .cgi button{color:${fg}!important}body.cg .cgi button:hover{color:${acc}!important;background:${fg}14!important}body.cg .cgi span{background:${acc}!important;color:${on}!important}body.cg #cgnext b{color:${fg}!important}body.cg #cgnext small{color:${fg}99!important}body.cg #cgnext svg{stroke:${fg}!important}body.cg .t{background:${fg}12!important}body.cg #fdr,body.cg .sb{background:${bg}!important;color:${fg}!important;border-color:${fg}22!important}body.cg .btn.f,body.cg .sa .btn.f{background:${acc}!important;border-color:${acc}!important;color:${on}!important}body.cg #cgclosing{color:${fg}99!important}`}
  let st=document.getElementById('dzcss');if(!st){st=document.createElement('style');st.id='dzcss';document.head.appendChild(st)}st.textContent=css}
 
-async function dlBlob(a){a.classList.add('busy');const wm=wmDl();let name=a.getAttribute('download')||'photo.jpg';
- try{let b;if(wm){b=await downloadSourceBlob(dlFetch(a.href),(window.__dlc||{}).slug);b=await wmBake(b)}else{const r=await fetch(dlFetch(a.href));if(!r.ok)throw Error('Photo could not be fetched');b=await r.blob()}const u=URL.createObjectURL(b),t=document.createElement('a');t.href=u;t.download=name;document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
- catch(err){console.error('Watermarked photo download failed:',err);if(wm)sModal('<h3>Download unavailable</h3><p>'+hx(err&&err.message?err.message:'The browser could not prepare this photo with the watermark.')+'</p><div class="sa"><button class="btn f" data-x>OK</button></div>');
-  else{let frame=document.getElementById('jp-gallery-download-frame');if(!frame){frame=document.createElement('iframe');frame.id='jp-gallery-download-frame';frame.title='Photo download';frame.style.cssText='position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none;border:0';document.body.appendChild(frame)}frame.src='about:blank';setTimeout(()=>{frame.src=a.href},40)}}
- a.classList.remove('busy')}
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.dl,a.dli');if(a&&a.href&&!PV){e.preventDefault();e.stopPropagation();if(a.dataset.busy==='1')return;a.dataset.busy='1';needEmail().then(async k=>{if(k&&await needDlPin()){const f=(a.closest&&a.closest('.t')&&a.closest('.t').dataset.s)||(typeof LB!=='undefined'?LB[LI]:'');gcall('download',{file:f,res:'original',set:window.__set||''});sToast('Preparing download…');await dlBlob(a)}a.dataset.busy='0'}).catch(()=>{a.dataset.busy='0'})}},true);
+async function saveDownloadedBlob(blob,name,saveHandlePromise){
+ if(saveHandlePromise){
+  const handle=await saveHandlePromise,writer=await handle.createWritable();
+  await writer.write(blob);await writer.close();return;
+ }
+ const href=URL.createObjectURL(blob),t=document.createElement('a');
+ t.href=href;t.download=name;t.style.display='none';document.body.appendChild(t);
+ t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);
+}
+async function dlBlob(a,saveHandlePromise){
+ a.classList.add('busy');const wm=wmDl(),name=a.getAttribute('download')||'photo.jpg';
+ try{
+  let b;
+  if(wm){b=await downloadSourceBlob(dlFetch(a.href),(window.__dlc||{}).slug);b=await wmBake(b)}
+  else{const r=await fetch(dlFetch(a.href));if(!r.ok)throw Error('Photo could not be fetched (HTTP '+r.status+').');b=await r.blob()}
+  await saveDownloadedBlob(b,name,saveHandlePromise);sToast('Download started');
+ }catch(err){
+  console.error('Gallery photo download failed:',err);
+  if(err&&err.name==='AbortError')return;
+  sModal('<h3>Download unavailable</h3><p>'+hx(err&&err.message?err.message:'The photo could not be downloaded. Please try again.')+'</p><div class="sa"><button class="btn f" data-x>OK</button></div>');
+ }finally{a.classList.remove('busy')}
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest&&e.target.closest('a.dl,a.dli');if(!a||!a.href||PV)return;
+ e.preventDefault();e.stopPropagation();if(a.dataset.busy==='1')return;a.dataset.busy='1';
+ // Chrome/Brave desktop: request the Save dialog during the actual click gesture.
+ // Browsers without File System Access use the regular blob-download fallback.
+ let saveHandlePromise=null;
+ if(typeof window.showSaveFilePicker==='function'){
+  try{saveHandlePromise=window.showSaveFilePicker({suggestedName:a.getAttribute('download')||'photo.jpg'})}catch(err){saveHandlePromise=Promise.reject(err)}
+ }
+ (async()=>{
+  try{
+   if(!(await needEmail())||!(await needDlPin()))return;
+   const f=(a.closest&&a.closest('.t')&&a.closest('.t').dataset.s)||(typeof LB!=='undefined'?LB[LI]:'');
+   gcall('download',{file:f,res:'original',set:window.__set||''});
+   sToast(saveHandlePromise?'Choose where to save the photo':'Preparing download…');
+   await dlBlob(a,saveHandlePromise);
+  }finally{a.dataset.busy='0'}
+ })().catch(err=>{a.dataset.busy='0';if(err&&err.name!=='AbortError')sModal('<h3>Download unavailable</h3><p>'+hx(err.message||'Please try again.')+'</p><div class="sa"><button class="btn f" data-x>OK</button></div>')});
+},true);
 async function gcover(c){const old=$('#gcov');if(old)old.remove();const pg=$('.pg');if(pg)pg.classList.remove('has-cover');
  const im=c.cover||(c.photos||[])[0];if(!im||c.showCover===false||!pg)return;pg.classList.add('has-cover');
  pg.insertAdjacentHTML('beforebegin',`<section id="gcov" class="gc-${c.coverSize||'full'} cv-${(c.dz||{}).cover||'center'}"><i class="gcb"></i><div class="gct">${c.date?`<span class="eb">${c.date}</span>`:''}<h1>${c.type==='client'?cgLetters(c.name):c.name}</h1><button class="gdn" aria-label="View pictures"><span></span></button>${c.type==='client'?'<button class="gvg" type="button">View gallery</button>':''}</div></section>`);
