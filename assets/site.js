@@ -364,6 +364,10 @@ async function zipAll(c,btn,list,zn,res){
     }
    });
    await Promise.all(workers);
+   if(failed.length){
+    const names=failed.slice(0,8).join(', ')+(failed.length>8?' and '+(failed.length-8)+' more':'');
+    throw Error(`Could not retrieve ${failed.length} photo(s): ${names}. This ZIP part was not created, so you won't receive an incomplete ZIP.`);
+   }
    if(!Object.keys(z.files).length)throw Error('No photos in this ZIP part could be retrieved. Please check the original photo links and try again.');
    const blob=await z.generateAsync({type:'blob',compression:'STORE'},m=>sp.textContent=`Creating part ${part+1}/${total} · ${Math.round(m.percent)}%`);
    const href=URL.createObjectURL(blob),a=document.createElement('a');
@@ -371,12 +375,7 @@ async function zipAll(c,btn,list,zn,res){
    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),120000);
    if(part<total-1)await pause(1200);
   }
-  if(failed.length){
-   await jpDialogReady;
-   const names=failed.slice(0,8).join(', ')+(failed.length>8?' and '+(failed.length-8)+' more':'');
-   if(window.JPDialog)await JPDialog.alert(`ZIP downloaded, but ${failed.length} photo(s) could not be retrieved after retries: ${names}. Please check those original photo files.`);
-   else console.warn('ZIP downloaded with missing photos:',failed);
-  }else{sToast('ZIP download ready')}
+  sToast('ZIP download ready')
  }catch(err){
   console.error('Gallery ZIP download failed:',err);
   await jpDialogReady;
