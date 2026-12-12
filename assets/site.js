@@ -50,7 +50,7 @@ const visitorId=()=>{const c=window.__dlc||{};if(!c.slug)return null;try{let id=
 const gcall=async(action,x={})=>{const c=window.__dlc||{};if(c.type!=='client')return {ok:false,error:'Gallery is not ready'};let em='',nm='',ph='';try{em=localStorage.getItem('em_'+c.slug)||'';nm=localStorage.getItem('nm_'+c.slug)||'';ph=localStorage.getItem('ph_'+c.slug)||''}catch{}
  const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,slug:c.slug,name:c.name,email:em||null,visitor_id:visitorId(),visitor_name:nm,phone:ph,...x})});
  const j=await r.json().catch(()=>({error:'The server returned an unreadable response'}));
- if(!r.ok||j.error||j.ok===false)throw Error(j.error||('Could not save your selection (HTTP '+r.status+')'));
+ if(!r.ok||j.error||j.ok===false)return {ok:false,error:j.error||('Could not save your selection (HTTP '+r.status+')')};
  return j};
 const FL={active:'My Favorites',lists:{'My Favorites':[]}},hx=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const thumb=f=>/googleusercontent\.com\/d\//.test(f)?f.replace(/=w\d+$/,'=w400'):(typeof th==='function'?th(f):f);
@@ -70,7 +70,7 @@ async function toggleFav(f){
  if(adding&&c.favLimit>0&&favTotal()>=c.favLimit){sModal(`<h3>Favorite limit reached</h3><p>You can choose up to ${c.favLimit} favorites. Remove one to pick another.</p><div class="sa"><button class="btn f" data-x>OK</button></div>`);return}
  favPending.add(f);document.body.classList.add('fav-saving');
  try{
-   await gcall(adding?'fav':'unfav',{file:f,list});
+   const saved=await gcall(adding?'fav':'unfav',{file:f,list});if(!saved.ok)throw Error(saved.error||'Please try again.');
    const current=FL.lists[list]=FL.lists[list]||[],at=current.indexOf(f);
    if(adding&&at<0)current.push(f);else if(!adding&&at>=0)current.splice(at,1);
    saveFL();favSync();if(document.getElementById('fdr'))favDrawer(true);
@@ -86,7 +86,7 @@ function favDrawer(re){let d=document.getElementById('fdr');if(d&&!re){d.remove(
   else if(t.dataset.a==='ren')sAsk('Rename list',FL.active,n=>{if(n===FL.active||FL.lists[n])return;const o=FL.active;FL.lists[n]=FL.lists[o];delete FL.lists[o];FL.active=n;saveFL();gcall('rename',{old:o,list:n});favSync();favDrawer(true)});
   else if(t.dataset.a==='del')sModal(`<h3>Delete “${hx(FL.active)}”?</h3><p>The photos stay in the gallery.</p><div class="sa"><button data-x>Cancel</button><button class="btn f" data-ok>Delete</button></div>`,g=>g.querySelector('[data-ok]').onclick=()=>{g.remove();const o=FL.active;delete FL.lists[o];gcall('dellist',{list:o});FL.active=Object.keys(FL.lists)[0]||'My Favorites';FL.lists[FL.active]=FL.lists[FL.active]||[];saveFL();favSync();favDrawer(true)});
   else if(t.dataset.a==='dl'){window.__zset=FL.active;zipAll(c,t,FL.lists[FL.active],c.slug+'-'+FL.active.toLowerCase().replace(/[^a-z0-9]+/g,'-'),'original')}
-  else if(t.dataset.r){const file=t.dataset.r,list=FL.active,L=FL.lists[list],i=L.indexOf(file);if(i>=0&&!favPending.has(file)){favPending.add(file);try{await gcall('unfav',{file,list});L.splice(i,1);saveFL();favSync();favDrawer(true)}catch(err){sModal(`<h3>Could not remove favorite</h3><p>${hx(err.message||'Please try again.')}</p><div class="sa"><button class="btn f" data-x>OK</button></div>`)}finally{favPending.delete(file)}}}}}
+  else if(t.dataset.r){const file=t.dataset.r,list=FL.active,L=FL.lists[list],i=L.indexOf(file);if(i>=0&&!favPending.has(file)){favPending.add(file);try{const saved=await gcall('unfav',{file,list});if(!saved.ok)throw Error(saved.error||'Please try again.');L.splice(i,1);saveFL();favSync();favDrawer(true)}catch(err){sModal(`<h3>Could not remove favorite</h3><p>${hx(err.message||'Please try again.')}</p><div class="sa"><button class="btn f" data-x>OK</button></div>`)}finally{favPending.delete(file)}}}}}
  const L=FL.lists,names=Object.keys(L),files=L[FL.active]||[];
  d.innerHTML=`<div class="fh"><b>Favorites</b><button class="fx" aria-label="Close">✕</button></div><div class="fl">${names.map(n=>`<button data-l="${hx(n)}" class="${n===FL.active?'on':''}">${hx(n)} <i>${L[n].length}</i></button>`).join('')}<button data-a="new">＋ New list</button></div><div class="fb"><button data-a="ren">Rename</button><button data-a="del">Delete</button><button data-a="dl" ${window.__dlon&&files.length?'':'disabled'}>Download list</button></div><div class="fg">${files.map(f=>`<div class="fi"><img src="${hx(thumb(f))}" onerror="this.onerror=null;this.src='${hx(f)}'" alt=""><button data-r="${hx(f)}" aria-label="Remove">✕</button></div>`).join('')||'<p>Tap the heart on any photo to add it to this list.</p>'}</div>`}
 async function singleDl(){
