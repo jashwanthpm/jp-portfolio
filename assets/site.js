@@ -66,17 +66,21 @@ function sAsk(title,val,ok){sModal(`<h3>${title}</h3><input value="${hx(val)}" m
 const favPending=new Set();
 async function toggleFav(f){
  const c=window.__dlc||{};if(!f||favPending.has(f)||!(await needEmail(true)))return;
- const L=FL.lists[FL.active]=FL.lists[FL.active]||[],i=L.indexOf(f),adding=i<0,list=FL.active;
+ const list=FL.active,L=FL.lists[list]=FL.lists[list]||[],i=L.indexOf(f),adding=i<0;
  if(adding&&c.favLimit>0&&favTotal()>=c.favLimit){sModal(`<h3>Favorite limit reached</h3><p>You can choose up to ${c.favLimit} favorites. Remove one to pick another.</p><div class="sa"><button class="btn f" data-x>OK</button></div>`);return}
- favPending.add(f);document.body.classList.add('fav-saving');
+ // Optimistic update: reflect the tap immediately, then reconcile with the server.
+ favPending.add(f);
+ if(adding)L.push(f);else L.splice(i,1);
+ saveFL();favSync();if(document.getElementById('fdr'))favDrawer(true);
  try{
-   const saved=await gcall(adding?'fav':'unfav',{file:f,list});if(!saved.ok)throw Error(saved.error||'Please try again.');
-   const current=FL.lists[list]=FL.lists[list]||[],at=current.indexOf(f);
-   if(adding&&at<0)current.push(f);else if(!adding&&at>=0)current.splice(at,1);
-   saveFL();favSync();if(document.getElementById('fdr'))favDrawer(true);
+   const saved=await gcall(adding?'fav':'unfav',{file:f,list});
+   if(!saved.ok)throw Error(saved.error||'Please try again.');
  }catch(e){
+   const current=FL.lists[list]=FL.lists[list]||[],at=current.indexOf(f);
+   if(adding&&at>=0)current.splice(at,1);else if(!adding&&at<0)current.push(f);
+   saveFL();favSync();if(document.getElementById('fdr'))favDrawer(true);
    sModal(`<h3>Could not save favorite</h3><p>${hx(e.message||'Please check your connection and try again.')}</p><div class="sa"><button class="btn f" data-x>OK</button></div>`);
- }finally{favPending.delete(f);document.body.classList.remove('fav-saving')}
+ }finally{favPending.delete(f)}
 }
 function favDrawer(re){let d=document.getElementById('fdr');if(d&&!re){d.remove();return}if(!d){d=document.createElement('aside');d.id='fdr';document.body.appendChild(d);
  d.onclick=async e=>{const c=window.__dlc,t=e.target.closest('button');if(!t)return;
@@ -100,7 +104,7 @@ async function singleDl(){
     for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}
     if(!response||!response.ok)throw new Error('Photo could not be fetched');
     let blob=await response.blob(),name=dlName(p);
-    if(wmDl()){blob=await wmBake(blob);name=name.replace(/\.\w+$/,'')+'.jpg'}
+    if(wmDl()){blob=await wmBake(blob)}
     const a=document.createElement('a'),href=URL.createObjectURL(blob);a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);g.remove();
    }catch(err){btn.disabled=false;btn.textContent='Try again';let note=g.querySelector('.dl-error');if(!note){note=document.createElement('p');note.className='dl-error';g.querySelector('.dl-head').after(note)}note.textContent=(err&&err.message)?err.message:'Could not prepare this photo. Please try again.'}
   };
@@ -224,7 +228,7 @@ async function wmBake(blob){
     let out=null;
     if(typeof cv.toBlob==='function')out=await new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(Error('Canvas export returned no image.')),'image/jpeg',.92)}catch(e){no(e)}});
     if(!out&&typeof cv.toDataURL==='function'){
-     const data=cv.toDataURL('image/jpeg',.9),parts=data.split(','),raw=atob(parts[1]),bytes=new Uint8Array(raw.length);
+     const data=cv.toDataURL(mime,.9),parts=data.split(','),raw=atob(parts[1]),bytes=new Uint8Array(raw.length);
      for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
      out=new Blob([bytes],{type:'image/jpeg'});
     }
@@ -263,11 +267,11 @@ function applyDesign(c){coverCss();const d=c.dz||{},f=FONTS[d.font];
  let st=document.getElementById('dzcss');if(!st){st=document.createElement('style');st.id='dzcss';document.head.appendChild(st)}st.textContent=css}
 
 async function dlBlob(a){a.classList.add('busy');const wm=wmDl();let name=a.getAttribute('download')||'photo.jpg';
- try{let b;if(wm){b=await downloadSourceBlob(dlFetch(a.href),(window.__dlc||{}).slug);b=await wmBake(b);name=name.replace(/\.\w+$/,'')+'.jpg'}else{const r=await fetch(dlFetch(a.href));if(!r.ok)throw Error('Photo could not be fetched');b=await r.blob()}const u=URL.createObjectURL(b),t=document.createElement('a');t.href=u;t.download=name;document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+ try{let b;if(wm){b=await downloadSourceBlob(dlFetch(a.href),(window.__dlc||{}).slug);b=await wmBake(b)}else{const r=await fetch(dlFetch(a.href));if(!r.ok)throw Error('Photo could not be fetched');b=await r.blob()}const u=URL.createObjectURL(b),t=document.createElement('a');t.href=u;t.download=name;document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
  catch(err){console.error('Watermarked photo download failed:',err);if(wm)sModal('<h3>Download unavailable</h3><p>'+hx(err&&err.message?err.message:'The browser could not prepare this photo with the watermark.')+'</p><div class="sa"><button class="btn f" data-x>OK</button></div>');
   else{let frame=document.getElementById('jp-gallery-download-frame');if(!frame){frame=document.createElement('iframe');frame.id='jp-gallery-download-frame';frame.title='Photo download';frame.style.cssText='position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none;border:0';document.body.appendChild(frame)}frame.src='about:blank';setTimeout(()=>{frame.src=a.href},40)}}
  a.classList.remove('busy')}
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.dl,a.dli');if(a&&a.href&&!PV){e.preventDefault();e.stopPropagation();needEmail().then(async k=>{if(k&&await needDlPin()){const f=(a.closest&&a.closest('.t')&&a.closest('.t').dataset.s)||(typeof LB!=='undefined'?LB[LI]:'');gcall('download',{file:f,res:'original',set:window.__set||''});dlBlob(a)}})}},true);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.dl,a.dli');if(a&&a.href&&!PV){e.preventDefault();e.stopPropagation();if(a.dataset.busy==='1')return;a.dataset.busy='1';needEmail().then(async k=>{if(k&&await needDlPin()){const f=(a.closest&&a.closest('.t')&&a.closest('.t').dataset.s)||(typeof LB!=='undefined'?LB[LI]:'');gcall('download',{file:f,res:'original',set:window.__set||''});sToast('Preparing download…');await dlBlob(a)}a.dataset.busy='0'}).catch(()=>{a.dataset.busy='0'})}},true);
 async function gcover(c){const old=$('#gcov');if(old)old.remove();const pg=$('.pg');if(pg)pg.classList.remove('has-cover');
  const im=c.cover||(c.photos||[])[0];if(!im||c.showCover===false||!pg)return;pg.classList.add('has-cover');
  pg.insertAdjacentHTML('beforebegin',`<section id="gcov" class="gc-${c.coverSize||'full'} cv-${(c.dz||{}).cover||'center'}"><i class="gcb"></i><div class="gct">${c.date?`<span class="eb">${c.date}</span>`:''}<h1>${c.type==='client'?cgLetters(c.name):c.name}</h1><button class="gdn" aria-label="View pictures"><span></span></button>${c.type==='client'?'<button class="gvg" type="button">View gallery</button>':''}</div></section>`);
@@ -280,7 +284,7 @@ async function zipAll(c,btn,list,zn,res){if(!(await needEmail()))return;if(!(awa
   for(let part=0;part<total;part++){
    const z=new JSZip(),batch=ps.slice(part*chunkSize,(part+1)*chunkSize);
    for(let i=0;i<batch.length;i++){
-    const p=batch[i],url=dlFetch(res==='web'?p:dlSrc(p));let blob,name=dlName(p);if(wmDl()){blob=await downloadSourceBlob(url,c.slug);blob=await wmBake(blob);name=name.replace(/\.\w+$/,'')+'.jpg'}else{let response=null;for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}if(!response||!response.ok)throw new Error('Could not fetch '+dlName(p));blob=await response.blob()}
+    const p=batch[i],url=dlFetch(res==='web'?p:dlSrc(p));let blob,name=dlName(p);if(wmDl()){blob=await downloadSourceBlob(url,c.slug);blob=await wmBake(blob)}else{let response=null;for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}if(!response||!response.ok)throw new Error('Could not fetch '+dlName(p));blob=await response.blob()}
     z.file(name,blob);sp.textContent=`Preparing part ${part+1}/${total} · ${i+1}/${batch.length} photos`;
    }
    const blob=await z.generateAsync({type:'blob',compression:'STORE'},m=>sp.textContent=`Creating part ${part+1}/${total} · ${Math.round(m.percent)}%`);
