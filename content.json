@@ -112,6 +112,62 @@
   ],
   "clients": [
     {
+      "name": "Chandana",
+      "slug": "chandana",
+      "date": "",
+      "story": "",
+      "cover": "https://lh3.googleusercontent.com/d/1rXw9vi3k1fsyfcAIMce0E8d_QB9VVlpf=w2000",
+      "photos": [
+        "https://lh3.googleusercontent.com/d/17eSqBlIh4UIHkRR0FwMj8M7IiWKLdPO8=w2000",
+        "https://lh3.googleusercontent.com/d/10LCcm4yul8biCczGZQgqQ-tsBcTN_0MV=w2000",
+        "https://lh3.googleusercontent.com/d/1GB2mu1ubV9MrkJPE_1jxuMO1Op1Wgkgr=w2000",
+        "https://lh3.googleusercontent.com/d/11tBSttZuhJi3m5eH-ViJj-zAFz42r__-=w2000",
+        "https://lh3.googleusercontent.com/d/1ihExffuluF_Gzag3RwCiKwxNfu-JQ0ec=w2000",
+        "https://lh3.googleusercontent.com/d/1wmAcB-Z3ZOs51tzfSffDYxp-K8M-YICH=w2000",
+        "https://lh3.googleusercontent.com/d/1rXw9vi3k1fsyfcAIMce0E8d_QB9VVlpf=w2000",
+        "https://lh3.googleusercontent.com/d/1Ec5gYD1ATU6QtnLWWhA679CuqTGtD7Wk=w2000",
+        "https://lh3.googleusercontent.com/d/1uRp1BMRViJU6d0Bh_Dg6RF2ll4iWg6fu=w2000",
+        "https://lh3.googleusercontent.com/d/1c9qHauNWNKNdbn1F5sEpYeHBOBZXnhN-=w2000",
+        "https://lh3.googleusercontent.com/d/1Y4XcMWh--Z1aarqXZdI6-_gwVMrq7kNW=w2000"
+      ],
+      "private": true,
+      "onHome": false,
+      "ogOn": true,
+      "showCover": true,
+      "coverSize": "full",
+      "download": "orig",
+      "lay": {
+        "style": "rows",
+        "gap": 6,
+        "cols": 4,
+        "mcols": 2,
+        "round": 0
+      },
+      "sets": [
+        {
+          "id": "s1",
+          "name": "Photos",
+          "photos": [
+            "https://lh3.googleusercontent.com/d/17eSqBlIh4UIHkRR0FwMj8M7IiWKLdPO8=w2000",
+            "https://lh3.googleusercontent.com/d/10LCcm4yul8biCczGZQgqQ-tsBcTN_0MV=w2000",
+            "https://lh3.googleusercontent.com/d/1GB2mu1ubV9MrkJPE_1jxuMO1Op1Wgkgr=w2000",
+            "https://lh3.googleusercontent.com/d/11tBSttZuhJi3m5eH-ViJj-zAFz42r__-=w2000",
+            "https://lh3.googleusercontent.com/d/1ihExffuluF_Gzag3RwCiKwxNfu-JQ0ec=w2000",
+            "https://lh3.googleusercontent.com/d/1wmAcB-Z3ZOs51tzfSffDYxp-K8M-YICH=w2000",
+            "https://lh3.googleusercontent.com/d/1rXw9vi3k1fsyfcAIMce0E8d_QB9VVlpf=w2000",
+            "https://lh3.googleusercontent.com/d/1Ec5gYD1ATU6QtnLWWhA679CuqTGtD7Wk=w2000",
+            "https://lh3.googleusercontent.com/d/1uRp1BMRViJU6d0Bh_Dg6RF2ll4iWg6fu=w2000",
+            "https://lh3.googleusercontent.com/d/1c9qHauNWNKNdbn1F5sEpYeHBOBZXnhN-=w2000",
+            "https://lh3.googleusercontent.com/d/1Y4XcMWh--Z1aarqXZdI6-_gwVMrq7kNW=w2000"
+          ]
+        }
+      ],
+      "type": "client",
+      "emailGate": true,
+      "ogs": "",
+      "dz": {}
+    },
+    {
       "name": "Snehal & Sthaireya",
       "slug": "snehal-sthaireya",
       "date": "2026",
@@ -2635,7 +2691,8 @@
     "https://lh3.googleusercontent.com/d/15NlsGWT4fjTb_PsGw6oULjK4DFSNR15w=w2000": "64% 68%",
     "https://lh3.googleusercontent.com/d/1TBMax9Vb5QiP5q6p6sQEEDq7HsoKLj-Q=w2000": "63% 62%",
     "https://lh3.googleusercontent.com/d/1BkkocKpEthERh8IPK--dpjopzM2r-4m-=w2000": "51% 70%",
-    "/images/1796400943306-vako.jpg": "42% 69%"
+    "/images/1796400943306-vako.jpg": "42% 69%",
+    "https://lh3.googleusercontent.com/d/1rXw9vi3k1fsyfcAIMce0E8d_QB9VVlpf=w2000": "47% 25%"
   },
   "favicon": "/images/favicon-1791284648615.png",
   "dims": {
@@ -8430,6 +8487,50 @@
     "/images/1796748802207-7u7x.jpg": [
       2400,
       1600
+    ],
+    "https://lh3.googleusercontent.com/d/17eSqBlIh4UIHkRR0FwMj8M7IiWKLdPO8=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/10LCcm4yul8biCczGZQgqQ-tsBcTN_0MV=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1GB2mu1ubV9MrkJPE_1jxuMO1Op1Wgkgr=w2000": [
+      2798,
+      3498
+    ],
+    "https://lh3.googleusercontent.com/d/11tBSttZuhJi3m5eH-ViJj-zAFz42r__-=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1ihExffuluF_Gzag3RwCiKwxNfu-JQ0ec=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1wmAcB-Z3ZOs51tzfSffDYxp-K8M-YICH=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1rXw9vi3k1fsyfcAIMce0E8d_QB9VVlpf=w2000": [
+      4294,
+      5367
+    ],
+    "https://lh3.googleusercontent.com/d/1Ec5gYD1ATU6QtnLWWhA679CuqTGtD7Wk=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1uRp1BMRViJU6d0Bh_Dg6RF2ll4iWg6fu=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1c9qHauNWNKNdbn1F5sEpYeHBOBZXnhN-=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1Y4XcMWh--Z1aarqXZdI6-_gwVMrq7kNW=w2000": [
+      4672,
+      7008
     ]
   },
   "hi": {
@@ -9448,7 +9549,18 @@
     "https://lh3.googleusercontent.com/d/1Z1mefIwCOTXs9RnY80-Ni-xlktjjHULX=w2000": "https://drive.google.com/uc?export=download&id=1Z1mefIwCOTXs9RnY80-Ni-xlktjjHULX",
     "https://lh3.googleusercontent.com/d/1OtWBIpAT5UbM0Dq1lmfrHGvHmATe4FZd=w2000": "https://drive.google.com/uc?export=download&id=1OtWBIpAT5UbM0Dq1lmfrHGvHmATe4FZd",
     "https://lh3.googleusercontent.com/d/1BKltHFD4t_dRCdgyRwy7Awalnfv5uBoZ=w2000": "https://drive.google.com/uc?export=download&id=1BKltHFD4t_dRCdgyRwy7Awalnfv5uBoZ",
-    "https://lh3.googleusercontent.com/d/1eefGy5CqQtvKofT8E-BWmDzNjso61dXh=w2000": "https://drive.google.com/uc?export=download&id=1eefGy5CqQtvKofT8E-BWmDzNjso61dXh"
+    "https://lh3.googleusercontent.com/d/1eefGy5CqQtvKofT8E-BWmDzNjso61dXh=w2000": "https://drive.google.com/uc?export=download&id=1eefGy5CqQtvKofT8E-BWmDzNjso61dXh",
+    "https://lh3.googleusercontent.com/d/17eSqBlIh4UIHkRR0FwMj8M7IiWKLdPO8=w2000": "https://drive.google.com/uc?export=download&id=17eSqBlIh4UIHkRR0FwMj8M7IiWKLdPO8",
+    "https://lh3.googleusercontent.com/d/10LCcm4yul8biCczGZQgqQ-tsBcTN_0MV=w2000": "https://drive.google.com/uc?export=download&id=10LCcm4yul8biCczGZQgqQ-tsBcTN_0MV",
+    "https://lh3.googleusercontent.com/d/1GB2mu1ubV9MrkJPE_1jxuMO1Op1Wgkgr=w2000": "https://drive.google.com/uc?export=download&id=1GB2mu1ubV9MrkJPE_1jxuMO1Op1Wgkgr",
+    "https://lh3.googleusercontent.com/d/11tBSttZuhJi3m5eH-ViJj-zAFz42r__-=w2000": "https://drive.google.com/uc?export=download&id=11tBSttZuhJi3m5eH-ViJj-zAFz42r__-",
+    "https://lh3.googleusercontent.com/d/1ihExffuluF_Gzag3RwCiKwxNfu-JQ0ec=w2000": "https://drive.google.com/uc?export=download&id=1ihExffuluF_Gzag3RwCiKwxNfu-JQ0ec",
+    "https://lh3.googleusercontent.com/d/1wmAcB-Z3ZOs51tzfSffDYxp-K8M-YICH=w2000": "https://drive.google.com/uc?export=download&id=1wmAcB-Z3ZOs51tzfSffDYxp-K8M-YICH",
+    "https://lh3.googleusercontent.com/d/1rXw9vi3k1fsyfcAIMce0E8d_QB9VVlpf=w2000": "https://drive.google.com/uc?export=download&id=1rXw9vi3k1fsyfcAIMce0E8d_QB9VVlpf",
+    "https://lh3.googleusercontent.com/d/1Ec5gYD1ATU6QtnLWWhA679CuqTGtD7Wk=w2000": "https://drive.google.com/uc?export=download&id=1Ec5gYD1ATU6QtnLWWhA679CuqTGtD7Wk",
+    "https://lh3.googleusercontent.com/d/1uRp1BMRViJU6d0Bh_Dg6RF2ll4iWg6fu=w2000": "https://drive.google.com/uc?export=download&id=1uRp1BMRViJU6d0Bh_Dg6RF2ll4iWg6fu",
+    "https://lh3.googleusercontent.com/d/1c9qHauNWNKNdbn1F5sEpYeHBOBZXnhN-=w2000": "https://drive.google.com/uc?export=download&id=1c9qHauNWNKNdbn1F5sEpYeHBOBZXnhN-",
+    "https://lh3.googleusercontent.com/d/1Y4XcMWh--Z1aarqXZdI6-_gwVMrq7kNW=w2000": "https://drive.google.com/uc?export=download&id=1Y4XcMWh--Z1aarqXZdI6-_gwVMrq7kNW"
   },
   "hdr": {
     "style": "classic"
@@ -9951,7 +10063,25 @@
       "pinHash": "9b7cd069f5a35b9654a52e99818df11568078522b8631278e733a7141e0032ff"
     }
   ],
-  "cloudSettings": {},
+  "cloudSettings": {
+    "watermark": {
+      "src": "/images/watermark.png",
+      "version": "1797101062137",
+      "name": "off beat by jp white .png",
+      "ar": 1,
+      "opacity": 69,
+      "land": {
+        "x": 92,
+        "y": 92,
+        "size": 8
+      },
+      "port": {
+        "x": 94,
+        "y": 96,
+        "size": 12
+      }
+    }
+  },
   "names": {
     "/images/1795690550959-hksb.jpg": "JPM03639.jpg",
     "/images/1795690554450-fcg1.jpg": "JPM03721.jpg",
@@ -10854,7 +10984,18 @@
     "https://lh3.googleusercontent.com/d/1OtWBIpAT5UbM0Dq1lmfrHGvHmATe4FZd=w2000": "JPM02735.jpg",
     "https://lh3.googleusercontent.com/d/1BKltHFD4t_dRCdgyRwy7Awalnfv5uBoZ=w2000": "JPM02849.jpg",
     "https://lh3.googleusercontent.com/d/1eefGy5CqQtvKofT8E-BWmDzNjso61dXh=w2000": "JPM02913.jpg",
-    "/images/1796748802207-7u7x.jpg": "JPM05585.jpg"
+    "/images/1796748802207-7u7x.jpg": "JPM05585.jpg",
+    "https://lh3.googleusercontent.com/d/17eSqBlIh4UIHkRR0FwMj8M7IiWKLdPO8=w2000": "JPM07371.jpg",
+    "https://lh3.googleusercontent.com/d/10LCcm4yul8biCczGZQgqQ-tsBcTN_0MV=w2000": "JPM07380-2.jpg",
+    "https://lh3.googleusercontent.com/d/1GB2mu1ubV9MrkJPE_1jxuMO1Op1Wgkgr=w2000": "JPM07380.jpg",
+    "https://lh3.googleusercontent.com/d/11tBSttZuhJi3m5eH-ViJj-zAFz42r__-=w2000": "JPM07385.jpg",
+    "https://lh3.googleusercontent.com/d/1ihExffuluF_Gzag3RwCiKwxNfu-JQ0ec=w2000": "JPM07387.jpg",
+    "https://lh3.googleusercontent.com/d/1wmAcB-Z3ZOs51tzfSffDYxp-K8M-YICH=w2000": "JPM07389.jpg",
+    "https://lh3.googleusercontent.com/d/1rXw9vi3k1fsyfcAIMce0E8d_QB9VVlpf=w2000": "JPM07392.jpg",
+    "https://lh3.googleusercontent.com/d/1Ec5gYD1ATU6QtnLWWhA679CuqTGtD7Wk=w2000": "JPM07402.jpg",
+    "https://lh3.googleusercontent.com/d/1uRp1BMRViJU6d0Bh_Dg6RF2ll4iWg6fu=w2000": "JPM07403.jpg",
+    "https://lh3.googleusercontent.com/d/1c9qHauNWNKNdbn1F5sEpYeHBOBZXnhN-=w2000": "JPM07409.jpg",
+    "https://lh3.googleusercontent.com/d/1Y4XcMWh--Z1aarqXZdI6-_gwVMrq7kNW=w2000": "JPM07415.jpg"
   },
   "galleryBrand": {
     "logo": "/images/studio-logo-1795875272517.png",
