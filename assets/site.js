@@ -110,7 +110,11 @@ async function singleDl(){
      if(!response||!response.ok)throw new Error('Photo could not be fetched'+(response?' (HTTP '+response.status+')':''));
      blob=await response.blob()}
     await saveDownloadedBlob(blob,name,saveHandlePromise);g.remove();sToast('Download started');
-   }catch(err){if(err&&err.name==='AbortError'){g.remove();return}btn.disabled=false;btn.textContent='Try again';let note=g.querySelector('.dl-error');if(!note){note=document.createElement('p');note.className='dl-error';g.querySelector('.dl-head').after(note)}note.textContent=(err&&err.message)?err.message:'Could not prepare this photo. Please try again.'}
+   }catch(err){
+    if(err&&err.name==='AbortError'){g.remove();return}
+    if(!wmDl()){nativePhotoDownload(url);g.remove();sToast('Starting original photo download…');return}
+    btn.disabled=false;btn.textContent='Try again';let note=g.querySelector('.dl-error');if(!note){note=document.createElement('p');note.className='dl-error';g.querySelector('.dl-head').after(note)}note.textContent=(err&&err.message)?err.message:'Could not prepare this photo. Please try again.'
+   }
   };
  });
 }
@@ -282,6 +286,12 @@ async function saveDownloadedBlob(blob,name,saveHandlePromise){
  t.href=href;t.download=name;t.style.display='none';document.body.appendChild(t);
  t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);
 }
+function nativePhotoDownload(url){
+ let frame=document.getElementById('jp-gallery-download-frame');
+ if(!frame){frame=document.createElement('iframe');frame.id='jp-gallery-download-frame';frame.title='Photo download';frame.setAttribute('aria-hidden','true');frame.style.cssText='position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none;border:0';document.body.appendChild(frame)}
+ frame.src='about:blank';
+ setTimeout(()=>{frame.src=url},40);
+}
 async function dlBlob(a,saveHandlePromise){
  a.classList.add('busy');const wm=wmDl(),name=a.getAttribute('download')||'photo.jpg';
  try{
@@ -292,7 +302,10 @@ async function dlBlob(a,saveHandlePromise){
  }catch(err){
   console.error('Gallery photo download failed:',err);
   if(err&&err.name==='AbortError')return;
-  sModal('<h3>Download unavailable</h3><p>'+hx(err&&err.message?err.message:'The photo could not be downloaded. Please try again.')+'</p><div class="sa"><button class="btn f" data-x>OK</button></div>');
+  // When watermarking is OFF, preserve the original direct-file download path.
+  // Cross-origin hosts often reject fetch(), but the browser can still download the URL itself.
+  if(!wm){nativePhotoDownload(a.href);sToast('Starting original photo download…');}
+  else{sModal('<h3>Download unavailable</h3><p>'+hx(err&&err.message?err.message:'The photo could not be prepared with the watermark. Please try again.')+'</p><div class="sa"><button class="btn f" data-x>OK</button></div>')}
  }finally{a.classList.remove('busy')}
 }
 document.addEventListener('click',e=>{
