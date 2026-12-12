@@ -213,6 +213,7 @@ async function wmBake(blob){
   const k=wmFor(w,iw/ih);
   if(!k)throw Error('Watermark position settings are missing.');
   const max=isIOSBrowser()?2048:4096;
+  const mime=['image/jpeg','image/png','image/webp'].includes(blob.type)?blob.type:'image/jpeg';
   let lastError=null;
   // Retry with smaller canvases if the browser cannot allocate/export the first one.
   for(const limit of [max,2048,1280,960]){
@@ -226,11 +227,11 @@ async function wmBake(blob){
    g.drawImage(mk,W*k.x/100-ww/2,H*k.y/100-wh/2,ww,wh);g.globalAlpha=1;
    try{
     let out=null;
-    if(typeof cv.toBlob==='function')out=await new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(Error('Canvas export returned no image.')),'image/jpeg',.92)}catch(e){no(e)}});
+    if(typeof cv.toBlob==='function')out=await new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(Error('Canvas export returned no image.')),mime,.92)}catch(e){no(e)}});
     if(!out&&typeof cv.toDataURL==='function'){
      const data=cv.toDataURL(mime,.9),parts=data.split(','),raw=atob(parts[1]),bytes=new Uint8Array(raw.length);
      for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
-     out=new Blob([bytes],{type:'image/jpeg'});
+     out=new Blob([bytes],{type:mime});
     }
     if(out&&out.size)return out;
     throw Error('The watermarked photo could not be exported.');
