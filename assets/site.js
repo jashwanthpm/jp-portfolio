@@ -102,7 +102,7 @@ async function singleDl(){
     let blob=await response.blob(),name=dlName(p);
     if(wmDl()){blob=await wmBake(blob);name=name.replace(/\.\w+$/,'')+'.jpg'}
     const a=document.createElement('a'),href=URL.createObjectURL(blob);a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);g.remove();
-   }catch(err){btn.disabled=false;btn.textContent='Try again';let note=g.querySelector('.dl-error');if(!note){note=document.createElement('p');note.className='dl-error';g.querySelector('.dl-head').after(note)}note.textContent='Could not prepare this photo. Please try again.'}
+   }catch(err){btn.disabled=false;btn.textContent='Try again';let note=g.querySelector('.dl-error');if(!note){note=document.createElement('p');note.className='dl-error';g.querySelector('.dl-head').after(note)}note.textContent=(err&&err.message)?err.message:'Could not prepare this photo. Please try again.'}
   };
  });
 }
@@ -185,32 +185,54 @@ const loadImgEl=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i
 const isIOSBrowser=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 async function wmBake(blob){
  const w=WMC();if(!w)return blob;
- let bm=null,source=null;
+ if(!blob||!blob.size)throw Error('The original photo download was empty.');
+ let bm=null,source=null,sourceUrl='',logoUrl='';
  try{
-  // iOS Chrome and Safari both use WebKit. HTMLImageElement is more reliable
-  // than createImageBitmap for decoding large downloaded photo blobs there.
-  if(!isIOSBrowser()&&typeof createImageBitmap==='function'){try{bm=await createImageBitmap(blob)}catch(e){console.warn('Watermark bitmap decode fallback',e)}}
-  if(!bm){
-   const u=URL.createObjectURL(blob);
-   try{source=await loadImgEl(u)}finally{URL.revokeObjectURL(u)}
-  }
-  const iw=bm?bm.width:source.naturalWidth,ih=bm?bm.height:source.naturalHeight;
-  if(!iw||!ih)throw Error('The photo could not be decoded by this browser.');
-  // Keep iPhone canvas memory use conservative; the original file is fetched
-  // at full quality, then resized only for the watermarked output.
+  // Decode the downloaded photo from a local blob URL for consistent browser support.
+  sourceUrl=URL.createObjectURL(blob);
+  source=await loadImgEl(sourceUrl);
+  const iw=source.naturalWidth,ih=source.naturalHeight;
+  if(!iw||!ih)throw Error('The downloaded photo could not be decoded.');
+  // Fetch the logo as a blob too, avoiding image/CORS caching edge cases.
+  const logoResponse=await fetch(w.src,{cache:'no-store'});
+  if(!logoResponse.ok)throw Error('Watermark image could not be loaded (HTTP '+logoResponse.status+').');
+  const logoBlob=await logoResponse.blob();
+  if(!logoBlob.size)throw Error('The watermark image is empty.');
+  logoUrl=URL.createObjectURL(logoBlob);
+  const mk=await loadImgEl(logoUrl);
+  if(!mk.naturalWidth||!mk.naturalHeight)throw Error('The watermark image could not be decoded.');
+  const k=wmFor(w,iw/ih);
+  if(!k)throw Error('Watermark position settings are missing.');
   const max=isIOSBrowser()?2048:4096;
-  const sc=Math.min(1,max/Math.max(iw,ih)),W=Math.max(1,Math.round(iw*sc)),H=Math.max(1,Math.round(ih*sc));
-  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
-  const g=cv.getContext('2d',{alpha:false});if(!g)throw Error('This browser could not create the watermark canvas.');
-  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(bm||source,0,0,W,H);
-  const mk=await loadImgEl(w.src);
-  if(!mk.naturalWidth||!mk.naturalHeight)throw Error('The watermark logo could not be loaded. Please check the watermark image in Studio settings.');
-  const k=wmFor(w,iw/ih),ww=W*k.size/100,wh=ww*mk.naturalHeight/mk.naturalWidth;
-  g.globalAlpha=(w.opacity??80)/100;g.drawImage(mk,W*k.x/100-ww/2,H*k.y/100-wh/2,ww,wh);g.globalAlpha=1;
-  const out=await new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(Error('This browser ran out of memory while preparing the watermarked photo. Try the Web size download.')),'image/jpeg',.92)}catch(e){no(e)}});
-  if(!out||!out.size)throw Error('The watermarked photo could not be exported.');
-  return out;
- }finally{if(bm&&typeof bm.close==='function')bm.close()}
+  let lastError=null;
+  // Retry with smaller canvases if the browser cannot allocate/export the first one.
+  for(const limit of [max,2048,1280,960]){
+   const sc=Math.min(1,limit/Math.max(iw,ih)),W=Math.max(1,Math.round(iw*sc)),H=Math.max(1,Math.round(ih*sc));
+   const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+   const g=cv.getContext('2d',{alpha:false});
+   if(!g){lastError=Error('This browser could not create the watermark canvas.');continue}
+   g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(source,0,0,W,H);
+   const ww=W*k.size/100,wh=ww*mk.naturalHeight/mk.naturalWidth;
+   g.globalAlpha=Math.max(0,Math.min(1,(w.opacity??80)/100));
+   g.drawImage(mk,W*k.x/100-ww/2,H*k.y/100-wh/2,ww,wh);g.globalAlpha=1;
+   try{
+    let out=null;
+    if(typeof cv.toBlob==='function')out=await new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(Error('Canvas export returned no image.')),'image/jpeg',.92)}catch(e){no(e)}});
+    if(!out&&typeof cv.toDataURL==='function'){
+     const data=cv.toDataURL('image/jpeg',.9),parts=data.split(','),raw=atob(parts[1]),bytes=new Uint8Array(raw.length);
+     for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+     out=new Blob([bytes],{type:'image/jpeg'});
+    }
+    if(out&&out.size)return out;
+    throw Error('The watermarked photo could not be exported.');
+   }catch(e){lastError=e;cv.width=1;cv.height=1}
+  }
+  throw Error((lastError&&lastError.message)||'The browser could not prepare this photo with the watermark.');
+ }finally{
+  if(sourceUrl)URL.revokeObjectURL(sourceUrl);
+  if(logoUrl)URL.revokeObjectURL(logoUrl);
+  if(bm&&typeof bm.close==='function')bm.close();
+ }
 }
 function lbName(){let n=document.getElementById('lbname');const c=window.__dlc;if(!c||!c.showFileNames){if(n)n.remove();return}
  if(!n){document.getElementById('lb').insertAdjacentHTML('beforeend','<div id="lbname"></div>');n=document.getElementById('lbname')}
