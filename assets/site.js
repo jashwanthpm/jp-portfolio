@@ -328,20 +328,61 @@ async function gcover(c){const old=$('#gcov');if(old)old.remove();const pg=$('.p
  const gb=document.createElement('div'),brand=C.galleryBrand||{},brandHref=brand.link&&/^https?:\/\//i.test(brand.link)?brand.link:'';gb.id='gbrand';gb.className='gbrand';if(c.type==='client'){const wrap=document.createElement(brandHref?'a':'div');wrap.className='gbrandlink';if(brandHref){wrap.href=brandHref;wrap.target='_blank';wrap.rel='noopener noreferrer'}if(brand.logo){const im=document.createElement('img');im.className='gbrandlogo';im.src=brand.logo;im.alt=brand.companyName||'';wrap.append(im)}if(brand.companyName){const sp=document.createElement('span');sp.className='gbrandname';sp.textContent=brand.companyName;wrap.append(sp)}if(brand.companyName||brand.logo){gb.append(wrap);document.getElementById('gcov').append(gb)}}
  const b=$('#gcov .gcb'),t=new Image();t.onload=()=>b.classList.add('on');t.src=im;b.style.backgroundImage=`url('${im}')`;b.style.backgroundPosition=pos(im);
  const scrollGallery=()=>pg.scrollIntoView({behavior:'smooth'}),down=$('#gcov .gdn'),view=$('#gcov .gvg');if(down)down.onclick=scrollGallery;if(view)view.onclick=scrollGallery}
-async function zipAll(c,btn,list,zn,res){if(!(await needEmail()))return;if(!(await needDlPin()))return;const ps=[...new Set(list||c.photos||[])];if(!ps.length)return;gcall('zip',{n:ps.length,file:zn||c.slug,res:res||'original',set:window.__zset||''});const sp=$('#dlp')||{};btn.disabled=true;
- try{if(!window.JSZip)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-  const chunkSize=80,total=Math.ceil(ps.length/chunkSize);
+async function zipAll(c,btn,list,zn,res){
+ if(!(await needEmail())||!(await needDlPin()))return;
+ const ps=[...new Set(list||c.photos||[])];if(!ps.length)return;
+ gcall('zip',{n:ps.length,file:zn||c.slug,res:res||'original',set:window.__zset||''});
+ const sp=$('#dlp')||{};btn.disabled=true;
+ const failed=[];
+ const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
+ async function getPhoto(p){
+  const url=dlFetch(res==='web'?p:dlSrc(p));let last;
+  for(let attempt=0;attempt<3;attempt++){
+   try{
+    // Always retrieve ZIP contents through the same server-side photo proxy.
+    // Browser fetch() against external photo hosts fails in Safari/Chrome due to CORS.
+    let blob=await downloadSourceBlob(url,c.slug);
+    if(wmDl())blob=await wmBake(blob);
+    return blob;
+   }catch(err){last=err;if(attempt<2)await pause(350*(attempt+1))}
+  }
+  throw last||Error('Photo could not be retrieved.');
+ }
+ try{
+  if(!window.JSZip)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=ok;sc.onerror=()=>no(Error('ZIP library could not be loaded. Please check your connection and retry.'));document.head.appendChild(sc)});
+  const chunkSize=40,total=Math.ceil(ps.length/chunkSize);
   for(let part=0;part<total;part++){
    const z=new JSZip(),batch=ps.slice(part*chunkSize,(part+1)*chunkSize);
-   for(let i=0;i<batch.length;i++){
-    const p=batch[i],url=dlFetch(res==='web'?p:dlSrc(p));let blob,name=dlName(p);if(wmDl()){blob=await downloadSourceBlob(url,c.slug);blob=await wmBake(blob)}else{let response=null;for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}if(!response||!response.ok)throw new Error('Could not fetch '+dlName(p));blob=await response.blob()}
-    z.file(name,blob);sp.textContent=`Preparing part ${part+1}/${total} · ${i+1}/${batch.length} photos`;
-   }
+   let cursor=0,done=0;
+   const workers=Array.from({length:Math.min(3,batch.length)},async()=>{
+    while(true){
+     const i=cursor++;if(i>=batch.length)return;
+     const p=batch[i],name=dlName(p);
+     try{const blob=await getPhoto(p);z.file(name,blob)}
+     catch(err){failed.push(name);console.warn('ZIP photo skipped after retries:',name,err)}
+     done++;sp.textContent=`Preparing part ${part+1}/${total} · ${done}/${batch.length} photos`;
+    }
+   });
+   await Promise.all(workers);
+   if(!Object.keys(z.files).length)throw Error('No photos in this ZIP part could be retrieved. Please check the original photo links and try again.');
    const blob=await z.generateAsync({type:'blob',compression:'STORE'},m=>sp.textContent=`Creating part ${part+1}/${total} · ${Math.round(m.percent)}%`);
-   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(zn||c.slug)+(total>1?'-part-'+String(part+1).padStart(2,'0'):'')+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-   if(part<total-1)await new Promise(ok=>setTimeout(ok,1100));
+   const href=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=href;a.download=(zn||c.slug)+(total>1?'-part-'+String(part+1).padStart(2,'0'):'')+'.zip';
+   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),120000);
+   if(part<total-1)await pause(1200);
   }
- }catch(err){await jpDialogReady;if(window.JPDialog)await JPDialog.alert('The download stopped because one or more photos could not be fetched. Please retry; any ZIP parts already created are safe to keep.');else console.error(err)}sp.textContent='';btn.disabled=false}
+  if(failed.length){
+   await jpDialogReady;
+   const names=failed.slice(0,8).join(', ')+(failed.length>8?' and '+(failed.length-8)+' more':'');
+   if(window.JPDialog)await JPDialog.alert(`ZIP downloaded, but ${failed.length} photo(s) could not be retrieved after retries: ${names}. Please check those original photo files.`);
+   else console.warn('ZIP downloaded with missing photos:',failed);
+  }else{sToast('ZIP download ready')}
+ }catch(err){
+  console.error('Gallery ZIP download failed:',err);
+  await jpDialogReady;
+  if(window.JPDialog)await JPDialog.alert(err&&err.message?err.message:'The ZIP could not be prepared. Please retry.');
+ }finally{sp.textContent='';btn.disabled=false}
+}
 const at=(l,i,x)=>PV?` data-item="${l}:${i}"${x.hide?' data-hid="1"':''}`:'';
 const shown=a=>(a||[]).map((x,i)=>[x,i]).filter(([x])=>PV||!x.hide);
 const em=s=>String(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
