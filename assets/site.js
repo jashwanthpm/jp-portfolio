@@ -182,10 +182,30 @@ function wmLb(){const l=document.getElementById('lb'),w=WMC();let o=document.get
  im.onload=place;place()}
 addEventListener('resize',()=>{if(document.getElementById('lbwm'))wmLb()});
 const loadImgEl=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
-async function wmBake(blob){const w=WMC();if(!w)return blob;const [bm,mk]=await Promise.all([createImageBitmap(blob),loadImgEl(w.src)]);
- const sc=Math.min(1,6000/Math.max(bm.width,bm.height)),W=Math.round(bm.width*sc),H=Math.round(bm.height*sc),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.drawImage(bm,0,0,W,H);
- const k=wmFor(w,bm.width/bm.height),ww=W*k.size/100,wh=ww*mk.naturalHeight/mk.naturalWidth;g.globalAlpha=(w.opacity??80)/100;g.drawImage(mk,W*k.x/100-ww/2,H*k.y/100-wh/2,ww,wh);
- return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(),'image/jpeg',.92))}
+async function wmBake(blob){
+ const w=WMC();if(!w)return blob;
+ let bm=null,source=null;
+ try{
+  if(typeof createImageBitmap==='function'){try{bm=await createImageBitmap(blob)}catch(e){console.warn('Watermark: createImageBitmap fallback',e)}}
+  if(!bm){
+   const u=URL.createObjectURL(blob);
+   try{source=await loadImgEl(u)}finally{URL.revokeObjectURL(u)}
+  }
+  const iw=bm?bm.width:source.naturalWidth,ih=bm?bm.height:source.naturalHeight;
+  if(!iw||!ih)throw Error('The photo could not be decoded.');
+  const max=(/iPhone|iPad|iPod/i.test(navigator.userAgent)?3200:4096);
+  const sc=Math.min(1,max/Math.max(iw,ih)),W=Math.max(1,Math.round(iw*sc)),H=Math.max(1,Math.round(ih*sc));
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const g=cv.getContext('2d',{alpha:false});if(!g)throw Error('Canvas is unavailable in this browser.');
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(bm||source,0,0,W,H);
+  const mk=await loadImgEl(w.src),k=wmFor(w,iw/ih),ww=W*k.size/100,wh=ww*mk.naturalHeight/mk.naturalWidth;
+  if(!mk.naturalWidth||!mk.naturalHeight)throw Error('The watermark image could not be loaded.');
+  g.globalAlpha=(w.opacity??80)/100;g.drawImage(mk,W*k.x/100-ww/2,H*k.y/100-wh/2,ww,wh);g.globalAlpha=1;
+  const out=await new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(Error('The browser could not export the watermarked photo.')),'image/jpeg',.94)}catch(e){no(e)}});
+  if(!out||!out.size)throw Error('The watermarked photo was empty.');
+  return out;
+ }finally{if(bm&&typeof bm.close==='function')bm.close()}
+}
 function lbName(){let n=document.getElementById('lbname');const c=window.__dlc;if(!c||!c.showFileNames){if(n)n.remove();return}
  if(!n){document.getElementById('lb').insertAdjacentHTML('beforeend','<div id="lbname"></div>');n=document.getElementById('lbname')}
  const p=LB[LI];let f=(C.names||{})[p];if(!f){f=String(p||'').split('?')[0].split('/').pop();try{f=decodeURIComponent(f)}catch{}}n.textContent=f}
