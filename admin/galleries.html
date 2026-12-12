@@ -1458,31 +1458,78 @@ function wmPanel(){const w=wmCfg();
 async function ensurePublished(){if(!dirty)return true;
   const ok=await new Promise(res=>{const d=$('#dlg');d.innerHTML=`<div class="dbox" style="width:min(440px,94vw)"><h2>Publish before sharing</h2><p class="muted" style="margin:0 0 14px">You have unpublished changes. Publish them first so your client sees the latest photos and settings.</p><div class="actions"><button class="ghost" id="pbx">Not now</button><button class="primary" id="pbgo">Publish now</button></div></div>`;d.classList.add('on');$('#pbx').onclick=()=>{d.classList.remove('on');res(false)};$('#pbgo').onclick=()=>{d.classList.remove('on');res(true)};d.onclick=e=>{if(e.target===d){d.classList.remove('on');res(false)}}});
   if(!ok)return false;await publish();return !dirty}
+let wmSaveTimer=null,wmSaving=null,wmRevision=0;
+function scheduleWatermarkSave(){
+  wmRevision++;
+  clearTimeout(wmSaveTimer);
+  wmSaveTimer=setTimeout(()=>{wmSaveTimer=null;persistWatermarkSettings()},700);
+}
+async function persistWatermarkSettings(){
+  if(wmSaving){await wmSaving;return persistWatermarkSettings()}
+  const revision=wmRevision;
+  const current=D.cloudSettings?.watermark;
+  const snapshot=current?JSON.parse(JSON.stringify(current)):null;
+  if(snapshot)delete snapshot.previewSrc;
+  wmSaving=(async()=>{
+    for(let attempt=0;attempt<4;attempt++){
+      const latestRes=await fetch(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{headers:hdr(),cache:'no-store'});
+      if(!latestRes.ok)throw Error('Could not load saved gallery settings ('+latestRes.status+').');
+      const latestJson=await latestRes.json();
+      const latest=JSON.parse(decodeURIComponent(escape(atob((latestJson.content||'').replace(/\\n/g,'')))));
+      latest.cloudSettings=latest.cloudSettings||{};
+      if(snapshot)latest.cloudSettings.watermark=snapshot;
+      else delete latest.cloudSettings.watermark;
+      const body={message:'Save persistent gallery watermark settings',content:btoa(unescape(encodeURIComponent(JSON.stringify(latest,null,2)))),sha:latestJson.sha,branch:BR};
+      const response=await fetch(API+'/contents/content.json',{method:'PUT',headers:hdr(),body:JSON.stringify(body)});
+      if(response.ok){
+        const saved=await response.json();sha=saved.content.sha;
+        if(revision!==wmRevision){clearTimeout(wmSaveTimer);wmSaveTimer=setTimeout(()=>{wmSaveTimer=null;persistWatermarkSettings()},250)}
+        else toast(snapshot?'Watermark settings saved permanently.':'Watermark removed and saved.');
+        return;
+      }
+      if(response.status!==409&&response.status!==422){
+        let detail='';try{detail=(await response.json()).message||''}catch{}
+        throw Error('Could not save watermark settings ('+response.status+')'+(detail?': '+detail:'')+'.');
+      }
+    }
+    throw Error('Gallery data changed repeatedly. Please try saving the watermark again.');
+  })();
+  try{await wmSaving}catch(e){toast(e.message);$('#status').textContent='Watermark save failed';$('#dot').classList.add('dirty')}
+  finally{wmSaving=null}
+}
 function proAct(a,el){
  if((a==='copyshare'||a==='cardcopy'||a==='cardshare')&&dirty)return (async()=>!(await ensurePublished()))();
  if(a==='pubshare')return (async()=>{closePop();await publish();if(!dirty){toast('Published. You can share now.');const b=$('[data-act="pop"][data-p="share"]');if(b)popFor(b)}return true})();
  if(a==='dsub'){dsub[el.dataset.sec]=el.dataset.k;render();return true}
  if(a==='stsec'){stSec=el.dataset.s;localStorage.setItem('gm_stsec',stSec);render(true);return true}
- if(a==='wmpos'){const w=wmCfg();if(!w)return true;const o=el.dataset.o,k=el.dataset.k,ky=k==='c'?'m':k[0],kx=k==='c'?'c':k[1],h=w[o].size/2+3,X={l:h,c:50,r:100-h},Y={t:7,m:50,b:93};w[o].x=Math.round(X[kx]);w[o].y=Y[ky];mark();render();return true}
- if(a==='wmreset'){const w=wmCfg();if(w){w.land={...WMDEF.land};w.port={...WMDEF.port};w.opacity=80;mark();render()}return true}
- if(a==='wmremove'){if(confirm('Remove the watermark? Galleries will stop showing it.')){delete D.cloudSettings.watermark;mark();render()}return true}
+ if(a==='wmpos'){const w=wmCfg();if(!w)return true;const o=el.dataset.o,k=el.dataset.k,ky=k==='c'?'m':k[0],kx=k==='c'?'c':k[1],h=w[o].size/2+3,X={l:h,c:50,r:100-h},Y={t:7,m:50,b:93};w[o].x=Math.round(X[kx]);w[o].y=Y[ky];mark();scheduleWatermarkSave();render();return true}
+ if(a==='wmreset'){const w=wmCfg();if(w){w.land={...WMDEF.land};w.port={...WMDEF.port};w.opacity=80;mark();scheduleWatermarkSave();render()}return true}
+ if(a==='wmremove'){if(confirm('Remove the watermark? Galleries will stop showing it.')){delete D.cloudSettings.watermark;mark();scheduleWatermarkSave();render()}return true}
  if(a==='setdlpin')return (async()=>{const c=CUR(),v=$('#dlpin').value.trim();if(v.length<4||v.length>10){toast('PIN must be 4–10 characters');return true}
   const salt=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join(''),dg=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+v));
   c.dlPinSalt=salt;c.dlPinHash=Array.from(new Uint8Array(dg)).map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem(downloadPinKey(c),v);mark();toast('Download PIN set. Publish to apply.');render();return true})();
  if(a==='rmdlpin'){const c=CUR();if(confirm('Remove the download PIN?')){delete c.dlPinHash;delete c.dlPinSalt;localStorage.removeItem(downloadPinKey(c));mark();render()}return true}
  return false}
-const setWm=(o,k,v)=>{const w=wmCfg();if(!w)return;if(k==='opacity'){w.opacity=v;$$('.wmmark').forEach(m=>m.style.opacity=v/100)}else{w[o][k]=v;const m=$(`.wmed[data-o="${o}"] .wmmark`);if(m){m.style.left=w[o].x+'%';m.style.top=w[o].y+'%';m.style.width=w[o].size+'%'}}mark()};
+const setWm=(o,k,v)=>{const w=wmCfg();if(!w)return;if(k==='opacity'){w.opacity=v;$('.wmmark').forEach(m=>m.style.opacity=v/100)}else{w[o][k]=v;const m=$(`.wmed[data-o="${o}"] .wmmark`);if(m){m.style.left=w[o].x+'%';m.style.top=w[o].y+'%';m.style.width=w[o].size+'%'}}mark();scheduleWatermarkSave()};
 async function uploadWatermark(file){if(file.type!=='image/png'){toast('Please choose a PNG file');return}if(file.size>3*1024*1024){toast('Watermark must be 3 MB or smaller');return}
- const preview=URL.createObjectURL(file);let keep=false;
- try{
-  const ar=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth/i.naturalHeight||1);i.onerror=()=>reject(Error('This PNG could not be read. Please choose another file.'));i.src=preview});
-  D.cloudSettings=D.cloudSettings||{};const old=wmCfg()||{};
-  D.cloudSettings.watermark={src:'/images/watermark.png',version:String(Date.now()),previewSrc:preview,name:file.name,ar:+ar.toFixed(4),opacity:old.opacity??80,land:old.land||{...WMDEF.land},port:old.port||{...WMDEF.port}};
-  mark();render();
-  await putReplace('images/watermark.png',await b64(file),'Replace current watermark');
-  keep=true;toast('Watermark uploaded and preview updated. Publish to apply it to galleries.');
- }catch(e){URL.revokeObjectURL(preview);toast(e.message);render()}
- if(!keep)return;
+  const preview=URL.createObjectURL(file);let keep=false;
+  const previous=D.cloudSettings?.watermark?JSON.parse(JSON.stringify(D.cloudSettings.watermark)):null;
+  try{
+   const ar=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth/i.naturalHeight||1);i.onerror=()=>reject(Error('This PNG could not be read. Please choose another file.'));i.src=preview});
+   D.cloudSettings=D.cloudSettings||{};const old=wmCfg()||{};
+   D.cloudSettings.watermark={src:'/images/watermark.png',version:String(Date.now()),previewSrc:preview,name:file.name,ar:+ar.toFixed(4),opacity:old.opacity??80,land:old.land||{...WMDEF.land},port:old.port||{...WMDEF.port}};
+   mark();render();
+   await putReplace('images/watermark.png',await b64(file),'Replace current watermark');
+   keep=true;
+   await persistWatermarkSettings();
+   toast('Watermark uploaded and saved permanently to GitHub.');
+  }catch(e){
+   URL.revokeObjectURL(preview);
+   D.cloudSettings=D.cloudSettings||{};
+   if(previous)D.cloudSettings.watermark=previous;else delete D.cloudSettings.watermark;
+   mark();toast(e.message);render()
+  }
+  if(!keep)return;
 }
 V.addEventListener('input',e=>{const t=e.target;if(t.dataset.wmsize){const o=t.dataset.wmsize;setWm(o,'size',+t.value);const sv=$(`[data-sv="${o}"]`);if(sv)sv.textContent=t.value}else if(t.id==='wmOp'){setWm('','opacity',+t.value);const ov=$('#wmOv');if(ov)ov.textContent=t.value}});
 V.addEventListener('change',e=>{if(e.target.id==='wmFile'&&e.target.files[0])uploadWatermark(e.target.files[0])});
