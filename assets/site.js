@@ -98,16 +98,19 @@ async function singleDl(){
  const c=window.__dlc||{},p=LB[LI];if(!p)return;
  sModal('<div class="dl-head"><h3>Download photo</h3><p>Choose the image quality you need.</p></div><div class="dl-section"><label class="rd"><input type="radio" name="single-res" value="original" checked><span><b>Full resolution</b><small>Original file · best quality</small></span></label><label class="rd"><input type="radio" name="single-res" value="web"><span><b>Web size</b><small>Smaller file · quicker to share</small></span></label></div><div class="sa"><button data-x>Cancel</button><button class="btn f" data-go>Download photo</button></div>',g=>{
   g.querySelector('[data-go]').onclick=async()=>{
-   const res=g.querySelector('[name="single-res"]:checked').value,btn=g.querySelector('[data-go]');btn.disabled=true;btn.textContent='Preparing…';
+   const res=g.querySelector('[name="single-res"]:checked').value,btn=g.querySelector('[data-go]'),name=dlName(p);
+   let saveHandlePromise=null;
+   if(typeof window.showSaveFilePicker==='function'){try{saveHandlePromise=window.showSaveFilePicker({suggestedName:name})}catch(err){saveHandlePromise=Promise.reject(err)}}
+   btn.disabled=true;btn.textContent='Preparing…';
    if(!(await needEmail())||!(await needDlPin())){g.remove();return}
    try{
-    const url=dlFetch(res==='web'?p:dlSrc(p));let response=null;
-    for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}
-    if(!response||!response.ok)throw new Error('Photo could not be fetched');
-    let blob=await response.blob(),name=dlName(p);
-    if(wmDl()){blob=await wmBake(blob)}
-    const a=document.createElement('a'),href=URL.createObjectURL(blob);a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);g.remove();
-   }catch(err){btn.disabled=false;btn.textContent='Try again';let note=g.querySelector('.dl-error');if(!note){note=document.createElement('p');note.className='dl-error';g.querySelector('.dl-head').after(note)}note.textContent=(err&&err.message)?err.message:'Could not prepare this photo. Please try again.'}
+    const url=dlFetch(res==='web'?p:dlSrc(p));let blob;
+    if(wmDl()){blob=await downloadSourceBlob(url,c.slug);blob=await wmBake(blob)}
+    else{let response=null;for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,400*(attempt+1)))}
+     if(!response||!response.ok)throw new Error('Photo could not be fetched'+(response?' (HTTP '+response.status+')':''));
+     blob=await response.blob()}
+    await saveDownloadedBlob(blob,name,saveHandlePromise);g.remove();sToast('Download started');
+   }catch(err){if(err&&err.name==='AbortError'){g.remove();return}btn.disabled=false;btn.textContent='Try again';let note=g.querySelector('.dl-error');if(!note){note=document.createElement('p');note.className='dl-error';g.querySelector('.dl-head').after(note)}note.textContent=(err&&err.message)?err.message:'Could not prepare this photo. Please try again.'}
   };
  });
 }
