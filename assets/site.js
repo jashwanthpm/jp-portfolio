@@ -335,21 +335,40 @@ async function zipAll(c,btn,list,zn,res){
  const sp=$('#dlp')||{};btn.disabled=true;
  const failed=[];
  const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
+ async function directPhoto(url){
+  const response=await fetch(url,{cache:'no-store'});
+  if(!response.ok)throw Error('Original photo returned HTTP '+response.status+'.');
+  const blob=await response.blob();
+  if(!blob.size)throw Error('Original photo was empty.');
+  return blob;
+ }
  async function getPhoto(p){
-  const url=dlFetch(res==='web'?p:dlSrc(p));let last;
+  const url=dlFetch(res==='web'?p:dlSrc(p)),watermark=wmDl();
+  let last=null;
+  // Keep the old direct-fetch route when watermarking is OFF. The server proxy
+  // remains the fallback for hosts that block browser CORS requests.
+  const methods=watermark
+   ?[()=>downloadSourceBlob(url,c.slug),()=>directPhoto(url)]
+   :[()=>directPhoto(url),()=>downloadSourceBlob(url,c.slug)];
   for(let attempt=0;attempt<3;attempt++){
-   try{
-    // Always retrieve ZIP contents through the same server-side photo proxy.
-    // Browser fetch() against external photo hosts fails in Safari/Chrome due to CORS.
-    let blob=await downloadSourceBlob(url,c.slug);
-    if(wmDl())blob=await wmBake(blob);
-    return blob;
-   }catch(err){last=err;if(attempt<2)await pause(350*(attempt+1))}
+   for(const retrieve of methods){
+    try{
+     let blob=await retrieve();
+     if(watermark)blob=await wmBake(blob);
+     return blob;
+    }catch(err){last=err}
+   }
+   if(attempt<2)await pause(350*(attempt+1));
   }
   throw last||Error('Photo could not be retrieved.');
  }
  try{
-  if(!window.JSZip)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=ok;sc.onerror=()=>no(Error('ZIP library could not be loaded. Please check your connection and retry.'));document.head.appendChild(sc)});
+  if(!window.JSZip)await new Promise((ok,no)=>{
+   const sc=document.createElement('script');
+   sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+   sc.onload=ok;sc.onerror=()=>no(Error('ZIP library could not be loaded. Please check your connection and retry.'));
+   document.head.appendChild(sc);
+  });
   const chunkSize=40,total=Math.ceil(ps.length/chunkSize);
   for(let part=0;part<total;part++){
    const z=new JSZip(),batch=ps.slice(part*chunkSize,(part+1)*chunkSize);
@@ -359,14 +378,14 @@ async function zipAll(c,btn,list,zn,res){
      const i=cursor++;if(i>=batch.length)return;
      const p=batch[i],name=dlName(p);
      try{const blob=await getPhoto(p);z.file(name,blob)}
-     catch(err){failed.push(name);console.warn('ZIP photo skipped after retries:',name,err)}
+     catch(err){failed.push({name,error:err&&err.message?err.message:String(err)});console.warn('ZIP photo could not be retrieved:',name,err)}
      done++;sp.textContent=`Preparing part ${part+1}/${total} · ${done}/${batch.length} photos`;
     }
    });
    await Promise.all(workers);
    if(failed.length){
-    const names=failed.slice(0,8).join(', ')+(failed.length>8?' and '+(failed.length-8)+' more':'');
-    throw Error(`Could not retrieve ${failed.length} photo(s): ${names}. This ZIP part was not created, so you won't receive an incomplete ZIP.`);
+    const names=failed.slice(0,8).map(x=>x.name+' ('+x.error+')').join('; ')+(failed.length>8?' and '+(failed.length-8)+' more':'');
+    throw Error('Could not retrieve '+failed.length+' photo(s): '+names+'. No incomplete ZIP part was created.');
    }
    if(!Object.keys(z.files).length)throw Error('No photos in this ZIP part could be retrieved. Please check the original photo links and try again.');
    const blob=await z.generateAsync({type:'blob',compression:'STORE'},m=>sp.textContent=`Creating part ${part+1}/${total} · ${Math.round(m.percent)}%`);
@@ -375,7 +394,7 @@ async function zipAll(c,btn,list,zn,res){
    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),120000);
    if(part<total-1)await pause(1200);
   }
-  sToast('ZIP download ready')
+  sToast('ZIP download ready');
  }catch(err){
   console.error('Gallery ZIP download failed:',err);
   await jpDialogReady;
