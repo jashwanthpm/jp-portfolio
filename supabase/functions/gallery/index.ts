@@ -78,22 +78,31 @@ Deno.serve(async (req) => {
     case "zip":
       await db.from("gallery_events").insert({ gallery_slug: slug, email, visitor_id: visitorId, visitor_name: visitorName, kind: "zip", file, n: Math.min(Math.max(parseInt(String(b.n)) || 1, 1), 5000), resolution: txt(b.res, 20), set_name: txt(b.set, 100) });
       return J({ ok: true });
-    case "fav":
+    case "fav": {
       if (!visitorId || !file) return J({ error: "Missing visitor or file" }, 400);
       if (email) {
-        const { data: byEmail } = await db.from("gallery_favorites").select("id").eq("gallery_slug", slug).eq("email", email).eq("list_name", list).eq("file", file).limit(1);
+        const { data: byEmail, error: lookupError } = await db.from("gallery_favorites").select("id").eq("gallery_slug", slug).eq("email", email).eq("list_name", list).eq("file", file).limit(1);
+        if (lookupError) { console.error("favorite lookup failed", lookupError); return J({ error: "Could not verify this favorite. Please try again." }, 500); }
         if (byEmail?.length) {
-          await db.from("gallery_favorites").update({ visitor_id: visitorId }).eq("id", byEmail[0].id);
+          const { error } = await db.from("gallery_favorites").update({ visitor_id: visitorId }).eq("id", byEmail[0].id);
+          if (error) { console.error("favorite identity update failed", error); return J({ error: "Could not save this favorite. Please try again." }, 500); }
           return J({ ok: true });
         }
       }
-      await db.from("gallery_favorites").upsert({ gallery_slug: slug, email, visitor_id: visitorId, file, list_name: list }, { onConflict: "gallery_slug,visitor_id,list_name,file" });
+      const { error } = await db.from("gallery_favorites").upsert({ gallery_slug: slug, email, visitor_id: visitorId, file, list_name: list }, { onConflict: "gallery_slug,visitor_id,list_name,file" });
+      if (error) { console.error("favorite upsert failed", error); return J({ error: "Could not save this favorite. Please try again." }, 500); }
       return J({ ok: true });
-    case "unfav":
+    }
+    case "unfav": {
       if (!visitorId || !file) return J({ error: "Missing visitor or file" }, 400);
-      await db.from("gallery_favorites").delete().eq("gallery_slug", slug).eq("visitor_id", visitorId).eq("list_name", list).eq("file", file);
-      if (email) await db.from("gallery_favorites").delete().eq("gallery_slug", slug).eq("email", email).eq("list_name", list).eq("file", file);
+      const { error: visitorError } = await db.from("gallery_favorites").delete().eq("gallery_slug", slug).eq("visitor_id", visitorId).eq("list_name", list).eq("file", file);
+      if (visitorError) { console.error("favorite delete failed", visitorError); return J({ error: "Could not remove this favorite. Please try again." }, 500); }
+      if (email) {
+        const { error: emailError } = await db.from("gallery_favorites").delete().eq("gallery_slug", slug).eq("email", email).eq("list_name", list).eq("file", file);
+        if (emailError) { console.error("favorite email delete failed", emailError); return J({ error: "Could not remove this favorite. Please try again." }, 500); }
+      }
       return J({ ok: true });
+    }
     case "rename":
       if (!visitorId) return J({ error: "Missing visitor" }, 400);
       await db.from("gallery_favorites").update({ list_name: list }).eq("gallery_slug", slug).eq("visitor_id", visitorId).eq("list_name", txt(b.old, 80) || "My Favorites");
