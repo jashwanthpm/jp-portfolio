@@ -165,7 +165,8 @@
       "type": "client",
       "emailGate": true,
       "ogs": "",
-      "dz": {}
+      "dz": {},
+      "wmOn": true
     },
     {
       "name": "Snehal & Sthaireya",
