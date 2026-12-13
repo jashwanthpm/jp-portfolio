@@ -158,7 +158,7 @@ if(!document.getElementById('cgcss5'))document.head.insertAdjacentHTML('beforeen
  cgBar(c);
  const lb=document.getElementById('lb');if(lb&&!lb.querySelector('#lbtools'))lb.insertAdjacentHTML('beforeend',`<div id="lbtools">${window.__fav?`<button class="lbh" aria-label="Favorite">${HRT}</button>`:''}${window.__dlon?`<a class="dl lbd" aria-label="Download original" title="Download" href="#">${CGI.dl}</a>`:''}</div>`);
  favHeader();lbFav();let em='';try{em=localStorage.getItem('em_'+c.slug)||''}catch{}if(window.__fav)loadFavs()}
-function needEmail(force){const c=window.__dlc||{},slug=c.slug||'gallery',askName=c.askName??!!c.emailGate,askEmail=c.askEmail??!!c.emailGate,askPhone=!!c.askPhone;
+function needEmail(force){const c=window.__dlc||{},slug=c.slug||'gallery',askName=!!force||(c.askName??!!c.emailGate),askEmail=!!force||(c.askEmail??!!c.emailGate),askPhone=!!c.askPhone;
  const cv0=c.cover||(c.photos||[])[0],bgs=cv0?'linear-gradient(#0e0d0cdb,#0e0d0cdb),url('+cv0+') center/cover':'#0e0d0ccc';
  if(!askName&&!askEmail&&!askPhone)return Promise.resolve(true);
  const stored=k=>{try{return localStorage.getItem(k+'_'+slug)||''}catch{return ''}};
@@ -328,80 +328,73 @@ async function gcover(c){const old=$('#gcov');if(old)old.remove();const pg=$('.p
  const gb=document.createElement('div'),brand=C.galleryBrand||{},brandHref=brand.link&&/^https?:\/\//i.test(brand.link)?brand.link:'';gb.id='gbrand';gb.className='gbrand';if(c.type==='client'){const wrap=document.createElement(brandHref?'a':'div');wrap.className='gbrandlink';if(brandHref){wrap.href=brandHref;wrap.target='_blank';wrap.rel='noopener noreferrer'}if(brand.logo){const im=document.createElement('img');im.className='gbrandlogo';im.src=brand.logo;im.alt=brand.companyName||'';wrap.append(im)}if(brand.companyName){const sp=document.createElement('span');sp.className='gbrandname';sp.textContent=brand.companyName;wrap.append(sp)}if(brand.companyName||brand.logo){gb.append(wrap);document.getElementById('gcov').append(gb)}}
  const b=$('#gcov .gcb'),t=new Image();t.onload=()=>b.classList.add('on');t.src=im;b.style.backgroundImage=`url('${im}')`;b.style.backgroundPosition=pos(im);
  const scrollGallery=()=>pg.scrollIntoView({behavior:'smooth'}),down=$('#gcov .gdn'),view=$('#gcov .gvg');if(down)down.onclick=scrollGallery;if(view)view.onclick=scrollGallery}
+function zipProgress(total){
+ let root=document.getElementById('jp-zip-progress');
+ if(!root){
+  root=document.createElement('div');root.id='jp-zip-progress';
+  root.style.cssText='position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;background:#090807b8;backdrop-filter:blur(5px)';
+  root.innerHTML='<section style="width:min(390px,100%);box-sizing:border-box;background:#171513;color:#efe9df;border:1px solid #ffffff20;border-radius:16px;padding:22px;box-shadow:0 20px 70px #0009;font:14px/1.5 system-ui"><div style="font:11px system-ui;letter-spacing:.18em;text-transform:uppercase;color:#c9a46a;margin-bottom:9px">OFFBEAT BY JP</div><h3 style="font:400 23px Georgia,serif;margin:0 0 6px">Preparing your gallery</h3><p id="jp-zip-status" style="color:#b9b1a7;margin:0 0 16px">Getting your photos ready…</p><div style="height:6px;border-radius:10px;background:#39332c;overflow:hidden"><div id="jp-zip-bar" style="height:100%;width:0;background:#c9a46a;border-radius:10px;transition:width .2s"></div></div><div style="display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:#a9a095;font-size:12px"><span id="jp-zip-count">0 of '+total+' photos</span><b id="jp-zip-pct" style="color:#efe9df">0%</b></div><p style="font-size:11px;color:#8f877d;margin:15px 0 0">Keep this gallery open while your ZIP is being prepared.</p></section>';
+  document.body.appendChild(root);
+ }
+ const status=root.querySelector('#jp-zip-status'),count=root.querySelector('#jp-zip-count'),bar=root.querySelector('#jp-zip-bar'),pct=root.querySelector('#jp-zip-pct');
+ return {update(done,message){const n=Math.max(0,Math.min(total,done)),p=Math.round(n/Math.max(1,total)*100);count.textContent=n+' of '+total+' photos';bar.style.width=p+'%';pct.textContent=p+'%';if(message)status.textContent=message},phase(message,p){status.textContent=message;bar.style.width=Math.max(0,Math.min(100,p||0))+'%';pct.textContent=Math.max(0,Math.min(100,p||0))+'%'},close(){root.remove()}};
+}
 async function zipAll(c,btn,list,zn,res){
- if(!(await needEmail())||!(await needDlPin()))return;
+ if(!(await needEmail(true))||!(await needDlPin()))return;
  const ps=[...new Set(list||c.photos||[])];if(!ps.length)return;
+ const watermarked=wmDl(),failed=[],progress=zipProgress(ps.length);
  gcall('zip',{n:ps.length,file:zn||c.slug,res:res||'original',set:window.__zset||''});
- const sp=$('#dlp')||{};btn.disabled=true;
- const failed=[];
+ btn.disabled=true;
  const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
  async function directPhoto(url){
   const response=await fetch(url,{cache:'force-cache'});
   if(!response.ok)throw Error('Original photo returned HTTP '+response.status+'.');
-  const blob=await response.blob();
-  if(!blob.size)throw Error('Original photo was empty.');
-  return blob;
+  const blob=await response.blob();if(!blob.size)throw Error('Original photo was empty.');return blob;
  }
  async function getPhoto(p){
-  const url=dlFetch(res==='web'?p:dlSrc(p)),watermark=wmDl();
-  let last=null;
-  // The server proxy avoids cross-origin browser fetch failures. Try it first;
-  // only fall back to a direct fetch if the proxy cannot retrieve this source.
+  const url=dlFetch(res==='web'?p:dlSrc(p));let last=null;
+  const methods=watermarked?[()=>downloadSourceBlob(url,c.slug),()=>directPhoto(url)]:[()=>downloadSourceBlob(url,c.slug),()=>directPhoto(url)];
   for(let attempt=0;attempt<2;attempt++){
-   try{
-    let blob=await downloadSourceBlob(url,c.slug);
-    if(watermark)blob=await wmBake(blob);
-    return blob;
-   }catch(err){last=err}
-   if(attempt===0)await pause(250);
+   for(const retrieve of methods){try{let blob=await retrieve();if(watermarked)blob=await wmBake(blob);return blob}catch(err){last=err}}
+   if(attempt===0)await pause(180);
   }
-  // Direct retrieval is a final compatibility fallback, not the normal path.
-  try{
-   let blob=await directPhoto(url);
-   if(watermark)blob=await wmBake(blob);
-   return blob;
-  }catch(err){last=err}
   throw last||Error('Photo could not be retrieved.');
  }
  try{
+  progress.phase('Loading the ZIP engine…',0);
   if(!window.JSZip)await new Promise((ok,no)=>{
-   const sc=document.createElement('script');
-   sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+   const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
    sc.onload=ok;sc.onerror=()=>no(Error('ZIP library could not be loaded. Please check your connection and retry.'));
    document.head.appendChild(sc);
   });
-  const chunkSize=40,total=Math.ceil(ps.length/chunkSize);
-  for(let part=0;part<total;part++){
-   const z=new JSZip(),batch=ps.slice(part*chunkSize,(part+1)*chunkSize);
-   let cursor=0,done=0;
-   // Keep watermark canvas work conservative; original downloads can run in parallel.
-   const workers=Array.from({length:Math.min(wmDl()?3:8,batch.length)},async()=>{
-    while(true){
-     const i=cursor++;if(i>=batch.length)return;
-     const p=batch[i],name=dlName(p);
-     try{const blob=await getPhoto(p);z.file(name,blob)}
-     catch(err){failed.push({name,error:err&&err.message?err.message:String(err)});console.warn('ZIP photo could not be retrieved:',name,err)}
-     done++;sp.textContent=`Preparing part ${part+1}/${total} · ${done}/${batch.length} photos`;
-    }
-   });
-   await Promise.all(workers);
-   if(failed.length){
-    const names=failed.slice(0,8).map(x=>x.name+' ('+x.error+')').join('; ')+(failed.length>8?' and '+(failed.length-8)+' more':'');
-    throw Error('Could not retrieve '+failed.length+' photo(s): '+names+'. No incomplete ZIP part was created.');
+  const z=new JSZip();let cursor=0,done=0;
+  progress.phase('Downloading photos in the background…',0);
+  const workers=Array.from({length:Math.min(watermarked?3:8,ps.length)},async()=>{
+   while(true){
+    const i=cursor++;if(i>=ps.length)return;
+    const p=ps[i],name=dlName(p);
+    try{const blob=await getPhoto(p);z.file(name,blob)}
+    catch(err){failed.push({name,error:err&&err.message?err.message:String(err)});console.warn('ZIP photo could not be retrieved:',name,err)}
+    done++;progress.update(done,'Downloading photos in the background…');
    }
-   if(!Object.keys(z.files).length)throw Error('No photos in this ZIP part could be retrieved. Please check the original photo links and try again.');
-   const blob=await z.generateAsync({type:'blob',compression:'STORE',streamFiles:true},m=>sp.textContent=`Creating part ${part+1}/${total} · ${Math.round(m.percent)}%`);
-   const href=URL.createObjectURL(blob),a=document.createElement('a');
-   a.href=href;a.download=(zn||c.slug)+(total>1?'-part-'+String(part+1).padStart(2,'0'):'')+'.zip';
-   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),120000);
-   if(part<total-1)await pause(500);
+  });
+  await Promise.all(workers);
+  if(failed.length){
+   const names=failed.slice(0,8).map(x=>x.name+' ('+x.error+')').join('; ')+(failed.length>8?' and '+(failed.length-8)+' more':'');
+   throw Error('Could not retrieve '+failed.length+' photo(s): '+names+'. Please retry; no incomplete ZIP was downloaded.');
   }
-  sToast('ZIP download ready');
+  if(!Object.keys(z.files).length)throw Error('No photos could be added to the ZIP. Please retry.');
+  progress.phase('Combining all photos into one ZIP file…',0);
+  const blob=await z.generateAsync({type:'blob',compression:'STORE',streamFiles:true},m=>progress.phase('Creating your ZIP file…',Math.round(m.percent)));
+  if(!blob.size)throw Error('The ZIP file was empty. Please retry.');
+  progress.phase('Starting your download…',100);
+  const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=(zn||c.slug)+'.zip';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),180000);
+  progress.phase('Your ZIP is ready.',100);sToast('Gallery ZIP download started');await pause(900);
  }catch(err){
-  console.error('Gallery ZIP download failed:',err);
-  await jpDialogReady;
+  console.error('Gallery ZIP download failed:',err);progress.close();await jpDialogReady;
   if(window.JPDialog)await JPDialog.alert(err&&err.message?err.message:'The ZIP could not be prepared. Please retry.');
- }finally{sp.textContent='';btn.disabled=false}
+ }finally{progress.close();btn.disabled=false}
 }
 const at=(l,i,x)=>PV?` data-item="${l}:${i}"${x.hide?' data-hid="1"':''}`:'';
 const shown=a=>(a||[]).map((x,i)=>[x,i]).filter(([x])=>PV||!x.hide);
