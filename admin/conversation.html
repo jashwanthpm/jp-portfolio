@@ -121,6 +121,7 @@ h1{font:500 clamp(35px,5vw,52px)/1.02 'Cormorant Garamond',Georgia,serif;letter-
  $("copy").addEventListener("click",async()=>{const v=$("result").value.trim();if(!v)return;try{await navigator.clipboard.writeText(v);toast("Copied to clipboard.")}catch{ $("result").focus();$("result").select();try{document.execCommand("copy");toast("Copied to clipboard.")}catch{toast("Select and copy the message.")}}});
  $("source").addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")generate()});
  mode("reply");
+ $("signout").addEventListener("click",async()=>{try{await fetch("/api/conversation/logout",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:"{}"})}catch{}location.replace("/admin/conversation.html")});
 })();
 </script>
 </body>
