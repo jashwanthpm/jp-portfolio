@@ -370,7 +370,6 @@ async function zipAll(c,btn,list,zn,res){
   }
   throw last||Error('Photo could not be retrieved.');
  }
- }
  try{
   progress.phase('Loading the ZIP engine…',0);
   if(!window.JSZip)await new Promise((ok,no)=>{
