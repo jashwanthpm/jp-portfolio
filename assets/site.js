@@ -332,8 +332,8 @@ function zipProgress(total){
  let root=document.getElementById('jp-zip-progress');
  if(!root){
   root=document.createElement('div');root.id='jp-zip-progress';
-  root.style.cssText='position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;background:#090807b8;backdrop-filter:blur(5px)';
-  root.innerHTML='<section style="width:min(390px,100%);box-sizing:border-box;background:#171513;color:#efe9df;border:1px solid #ffffff20;border-radius:16px;padding:22px;box-shadow:0 20px 70px #0009;font:14px/1.5 system-ui"><div style="font:11px system-ui;letter-spacing:.18em;text-transform:uppercase;color:#c9a46a;margin-bottom:9px">OFFBEAT BY JP</div><h3 style="font:400 23px Georgia,serif;margin:0 0 6px">Preparing your gallery</h3><p id="jp-zip-status" style="color:#b9b1a7;margin:0 0 16px">Getting your photos ready…</p><div style="height:6px;border-radius:10px;background:#39332c;overflow:hidden"><div id="jp-zip-bar" style="height:100%;width:0;background:#c9a46a;border-radius:10px;transition:width .2s"></div></div><div style="display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:#a9a095;font-size:12px"><span id="jp-zip-count">0 of '+total+' photos</span><b id="jp-zip-pct" style="color:#efe9df">0%</b></div><p style="font-size:11px;color:#8f877d;margin:15px 0 0">Keep this gallery open while your ZIP is being prepared.</p></section>';
+  root.style.cssText='position:fixed;right:18px;bottom:18px;z-index:9999;width:min(340px,calc(100vw - 28px));pointer-events:none';
+  root.innerHTML='<section role="status" aria-live="polite" style="pointer-events:auto;box-sizing:border-box;background:#171513;color:#efe9df;border:1px solid #ffffff20;border-radius:14px;padding:16px 17px;box-shadow:0 12px 42px #0008;font:13px/1.45 Inter,system-ui,sans-serif"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px"><span style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#c9a46a">OFFBEAT BY JP</span><span id="jp-zip-pct" style="font-size:11px;color:#d8c6a6">0%</span></div><div id="jp-zip-status" style="font-size:14px;color:#efe9df;margin-bottom:10px">Preparing your gallery…</div><div style="height:4px;border-radius:10px;background:#39332c;overflow:hidden"><div id="jp-zip-bar" style="height:100%;width:0;background:#c9a46a;border-radius:10px;transition:width .2s"></div></div><div style="display:flex;justify-content:space-between;gap:12px;margin-top:8px;color:#aaa196;font-size:11px"><span id="jp-zip-count">0 of '+total+' photos</span><span>Keep browsing</span></div></section>';
   document.body.appendChild(root);
  }
  const status=root.querySelector('#jp-zip-status'),count=root.querySelector('#jp-zip-count'),bar=root.querySelector('#jp-zip-bar'),pct=root.querySelector('#jp-zip-pct');
@@ -353,7 +353,9 @@ async function zipAll(c,btn,list,zn,res){
  }
  async function getPhoto(p){
   const url=dlFetch(res==='web'?p:dlSrc(p));let last=null;
-  const methods=watermarked?[()=>downloadSourceBlob(url,c.slug),()=>directPhoto(url)]:[()=>downloadSourceBlob(url,c.slug),()=>directPhoto(url)];
+  // Match the single-photo download path: fetch the original directly first.
+  // The Supabase proxy is only a fallback for hosts that block browser fetches.
+  const methods=[()=>directPhoto(url),()=>downloadSourceBlob(url,c.slug)];
   for(let attempt=0;attempt<2;attempt++){
    for(const retrieve of methods){try{let blob=await retrieve();if(watermarked)blob=await wmBake(blob);return blob}catch(err){last=err}}
    if(attempt===0)await pause(180);
@@ -368,14 +370,14 @@ async function zipAll(c,btn,list,zn,res){
    document.head.appendChild(sc);
   });
   const z=new JSZip();let cursor=0,done=0;
-  progress.phase('Downloading photos in the background…',0);
+  progress.phase('Preparing photos in the background…',0);
   const workers=Array.from({length:Math.min(watermarked?3:8,ps.length)},async()=>{
    while(true){
     const i=cursor++;if(i>=ps.length)return;
     const p=ps[i],name=dlName(p);
     try{const blob=await getPhoto(p);z.file(name,blob)}
     catch(err){failed.push({name,error:err&&err.message?err.message:String(err)});console.warn('ZIP photo could not be retrieved:',name,err)}
-    done++;progress.update(done,'Downloading photos in the background…');
+    done++;progress.update(done,'Preparing photos in the background…');
    }
   });
   await Promise.all(workers);
@@ -384,10 +386,10 @@ async function zipAll(c,btn,list,zn,res){
    throw Error('Could not retrieve '+failed.length+' photo(s): '+names+'. Please retry; no incomplete ZIP was downloaded.');
   }
   if(!Object.keys(z.files).length)throw Error('No photos could be added to the ZIP. Please retry.');
-  progress.phase('Combining all photos into one ZIP file…',0);
+  progress.phase('Combining photos into one ZIP…',0);
   const blob=await z.generateAsync({type:'blob',compression:'STORE',streamFiles:true},m=>progress.phase('Creating your ZIP file…',Math.round(m.percent)));
   if(!blob.size)throw Error('The ZIP file was empty. Please retry.');
-  progress.phase('Starting your download…',100);
+  progress.phase('Your ZIP is ready — starting download…',100);
   const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=(zn||c.slug)+'.zip';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),180000);
   progress.phase('Your ZIP is ready.',100);sToast('Gallery ZIP download started');await pause(900);
