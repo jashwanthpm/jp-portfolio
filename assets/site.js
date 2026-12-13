@@ -336,7 +336,7 @@ async function zipAll(c,btn,list,zn,res){
  const failed=[];
  const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
  async function directPhoto(url){
-  const response=await fetch(url,{cache:'no-store'});
+  const response=await fetch(url,{cache:'force-cache'});
   if(!response.ok)throw Error('Original photo returned HTTP '+response.status+'.');
   const blob=await response.blob();
   if(!blob.size)throw Error('Original photo was empty.');
@@ -345,21 +345,22 @@ async function zipAll(c,btn,list,zn,res){
  async function getPhoto(p){
   const url=dlFetch(res==='web'?p:dlSrc(p)),watermark=wmDl();
   let last=null;
-  // Keep the old direct-fetch route when watermarking is OFF. The server proxy
-  // remains the fallback for hosts that block browser CORS requests.
-  const methods=watermark
-   ?[()=>downloadSourceBlob(url,c.slug),()=>directPhoto(url)]
-   :[()=>directPhoto(url),()=>downloadSourceBlob(url,c.slug)];
-  for(let attempt=0;attempt<3;attempt++){
-   for(const retrieve of methods){
-    try{
-     let blob=await retrieve();
-     if(watermark)blob=await wmBake(blob);
-     return blob;
-    }catch(err){last=err}
-   }
-   if(attempt<2)await pause(350*(attempt+1));
+  // The server proxy avoids cross-origin browser fetch failures. Try it first;
+  // only fall back to a direct fetch if the proxy cannot retrieve this source.
+  for(let attempt=0;attempt<2;attempt++){
+   try{
+    let blob=await downloadSourceBlob(url,c.slug);
+    if(watermark)blob=await wmBake(blob);
+    return blob;
+   }catch(err){last=err}
+   if(attempt===0)await pause(250);
   }
+  // Direct retrieval is a final compatibility fallback, not the normal path.
+  try{
+   let blob=await directPhoto(url);
+   if(watermark)blob=await wmBake(blob);
+   return blob;
+  }catch(err){last=err}
   throw last||Error('Photo could not be retrieved.');
  }
  try{
@@ -373,7 +374,8 @@ async function zipAll(c,btn,list,zn,res){
   for(let part=0;part<total;part++){
    const z=new JSZip(),batch=ps.slice(part*chunkSize,(part+1)*chunkSize);
    let cursor=0,done=0;
-   const workers=Array.from({length:Math.min(3,batch.length)},async()=>{
+   // Keep watermark canvas work conservative; original downloads can run in parallel.
+   const workers=Array.from({length:Math.min(wmDl()?3:8,batch.length)},async()=>{
     while(true){
      const i=cursor++;if(i>=batch.length)return;
      const p=batch[i],name=dlName(p);
@@ -388,11 +390,11 @@ async function zipAll(c,btn,list,zn,res){
     throw Error('Could not retrieve '+failed.length+' photo(s): '+names+'. No incomplete ZIP part was created.');
    }
    if(!Object.keys(z.files).length)throw Error('No photos in this ZIP part could be retrieved. Please check the original photo links and try again.');
-   const blob=await z.generateAsync({type:'blob',compression:'STORE'},m=>sp.textContent=`Creating part ${part+1}/${total} · ${Math.round(m.percent)}%`);
+   const blob=await z.generateAsync({type:'blob',compression:'STORE',streamFiles:true},m=>sp.textContent=`Creating part ${part+1}/${total} · ${Math.round(m.percent)}%`);
    const href=URL.createObjectURL(blob),a=document.createElement('a');
    a.href=href;a.download=(zn||c.slug)+(total>1?'-part-'+String(part+1).padStart(2,'0'):'')+'.zip';
    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),120000);
-   if(part<total-1)await pause(1200);
+   if(part<total-1)await pause(500);
   }
   sToast('ZIP download ready');
  }catch(err){
