@@ -244,7 +244,7 @@ async function load(){
  }
  draw()}
 addEventListener('hashchange',async()=>{try{cur=await QCODEC.dec(location.hash);if(!cur||!Array.isArray(cur.i))throw 0}catch(e){cur=null}draw()});
-if(PV)addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='content'||!e.data.data)return;C=e.data.data;if(!location.hash||location.hash==='#')cur=SAMPLE;draw()});
+if(PV)addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='content'||!e.data.data)return;C=e.data.data;if(!location.hash||location.hash==='#'){if(/[?&]demo=collab\b/.test(location.search)){const Q=C.quote||{};cur=Object.assign({},SAMPLE,{k:'collab',c:'Your collaborator',t:'Creative collaboration',i:[],nt:'',tm:'',cb:{t:Q.collabType||'Barter',r:Q.collabRole||'',g:lines(Q.collabGet||'Professionally edited photos\nInstagram-ready reels'),u:lines(Q.collabUse||'Portfolio and website\nInstagram posts and stories'),a:lines(Q.collabAsk||'Tag @offbeatbyjp on every post you share\nCredit “Photography: Offbeat by JP”'),c:lines(Q.collabConditions||''),tl:'',du:Q.collabUsagePeriod||'Forever',v:''}})}else cur=SAMPLE;}draw()});
 load();
 })();
 </script><script src="/assets/interface.js?v=20261124-studio"></script></body></html>
