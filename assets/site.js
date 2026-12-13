@@ -353,14 +353,23 @@ async function zipAll(c,btn,list,zn,res){
  }
  async function getPhoto(p){
   const url=dlFetch(res==='web'?p:dlSrc(p));let last=null;
-  // Match the single-photo download path: fetch the original directly first.
-  // The Supabase proxy is only a fallback for hosts that block browser fetches.
-  const methods=[()=>directPhoto(url),()=>downloadSourceBlob(url,c.slug)];
+  // A direct fetch commonly fails immediately for cross-origin sources.
+  // Try the proxy once, then retry only the proxy for a transient network failure.
+  try{
+   let blob=await directPhoto(url);
+   if(watermarked)blob=await wmBake(blob);
+   return blob;
+  }catch(err){last=err}
   for(let attempt=0;attempt<2;attempt++){
-   for(const retrieve of methods){try{let blob=await retrieve();if(watermarked)blob=await wmBake(blob);return blob}catch(err){last=err}}
+   try{
+    let blob=await downloadSourceBlob(url,c.slug);
+    if(watermarked)blob=await wmBake(blob);
+    return blob;
+   }catch(err){last=err}
    if(attempt===0)await pause(180);
   }
   throw last||Error('Photo could not be retrieved.');
+ }
  }
  try{
   progress.phase('Loading the ZIP engine…',0);
@@ -371,7 +380,7 @@ async function zipAll(c,btn,list,zn,res){
   });
   const z=new JSZip();let cursor=0,done=0;
   progress.phase('Preparing photos in the background…',0);
-  const workers=Array.from({length:Math.min(watermarked?3:8,ps.length)},async()=>{
+  const workers=Array.from({length:Math.min(watermarked?4:10,ps.length)},async()=>{
    while(true){
     const i=cursor++;if(i>=ps.length)return;
     const p=ps[i],name=dlName(p);
