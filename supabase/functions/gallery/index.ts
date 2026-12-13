@@ -88,13 +88,26 @@ Deno.serve(async (req) => {
       if (!upstream || !upstream.ok) return J({ error: "The photo host returned HTTP " + (upstream?.status || 502) }, 502);
       const size = Number(upstream.headers.get("content-length") || 0);
       if (size > 50 * 1024 * 1024) return J({ error: "This photo is larger than the 50 MB download limit." }, 413);
-      const body = await upstream.arrayBuffer();
-      if (!body.byteLength) return J({ error: "The photo host returned an empty image." }, 502);
-      if (body.byteLength > 50 * 1024 * 1024) return J({ error: "This photo is larger than the 50 MB download limit." }, 413);
-      return new Response(body, { status: 200, headers: {
-        ...cors, "Content-Type": upstream.headers.get("content-type") || "application/octet-stream",
-        "Content-Length": String(body.byteLength), "Cache-Control": "private, max-age=60"
-      }});
+      const MAX = 50 * 1024 * 1024;
+      if (size > MAX) return J({ error: "This photo is larger than the 50 MB download limit." }, 413);
+      if (!upstream.body) return J({ error: "The photo host returned an empty image." }, 502);
+      // Stream the photo through instead of buffering the complete file in memory.
+      let seen = 0;
+      const limited = upstream.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+        transform(chunk, ctl) {
+          seen += chunk.byteLength;
+          if (seen > MAX) { ctl.error(new Error("Photo exceeds the 50 MB download limit.")); return; }
+          ctl.enqueue(chunk);
+        },
+      }));
+      const headers: Record<string, string> = {
+        ...cors,
+        "Content-Type": upstream.headers.get("content-type") || "application/octet-stream",
+        "Cache-Control": "private, max-age=300",
+        "Access-Control-Expose-Headers": "Content-Length, Content-Type",
+      };
+      if (size && !upstream.headers.get("content-encoding")) headers["Content-Length"] = String(size);
+      return new Response(limited, { status: 200, headers });
     }
     case "email": {
       if (!visitorId) return J({ error: "Missing visitor id" }, 400);
