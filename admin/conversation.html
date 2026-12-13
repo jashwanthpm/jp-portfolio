@@ -61,6 +61,10 @@ h1{font:500 clamp(35px,5vw,52px)/1.02 'Cormorant Garamond',Georgia,serif;letter-
 @media(max-width:620px){.top{height:56px;padding:0 16px}.top a{font-size:11px}main{width:calc(100% - 24px);margin-top:32px}.modebar{padding:8px;gap:5px}.mode{padding:10px 9px}.mode small{font-size:10px}.controls{grid-template-columns:1fr;gap:13px}.field textarea{min-height:160px}.actions .spacer{display:none}.actions{align-items:stretch}.actions .btn{flex:1}.actions .primary{flex:2}.status{width:100%;order:5}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>
+/* Guard direct .html access: send unauthenticated visitors through the Worker login route. */
+(async()=>{try{const r=await fetch("/api/conversation/session",{credentials:"same-origin",cache:"no-store"});const j=await r.json();if(!j.authenticated)location.replace("/admin/conversation")}catch{location.replace("/admin/conversation")}})();
+</script>
 </head>
 <body>
 <header class="top">
@@ -121,7 +125,7 @@ h1{font:500 clamp(35px,5vw,52px)/1.02 'Cormorant Garamond',Georgia,serif;letter-
  $("copy").addEventListener("click",async()=>{const v=$("result").value.trim();if(!v)return;try{await navigator.clipboard.writeText(v);toast("Copied to clipboard.")}catch{ $("result").focus();$("result").select();try{document.execCommand("copy");toast("Copied to clipboard.")}catch{toast("Select and copy the message.")}}});
  $("source").addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")generate()});
  mode("reply");
- $("signout").addEventListener("click",async()=>{try{await fetch("/api/conversation/logout",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:"{}"})}catch{}location.replace("/admin/conversation.html")});
+ $("signout").addEventListener("click",async()=>{try{await fetch("/api/conversation/logout",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:"{}"})}catch{}location.replace("/admin/conversation")});
 })();
 </script>
 </body>
