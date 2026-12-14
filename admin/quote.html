@@ -208,7 +208,7 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
  <input id="sq" placeholder="Search quotes" style="margin-bottom:12px"><div id="ll"></div>
 </div></aside>
 <div id="toast"></div>
-<script src="/assets/quote.js"></script><script src="/assets/enqdb.js?v=20261107-jp-only"></script>
+<script src="/assets/share-card.js?v=20261214-card"></script><script src="/assets/quote.js"></script><script src="/assets/enqdb.js?v=20261107-jp-only"></script>
 <script src="../assets/dialog.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -229,7 +229,7 @@ let PKS=J('q_pkgs',null)||JSON.parse(JSON.stringify(PK_SEED));const savePks=()=>
 let rates=J('q_rates',{}),st,tmr,cur='',shareUrl='';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const newNo=()=>{const d=new Date(),p=(String((QC.quote||{}).prefix||'JP').trim()||'JP')+'-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+'-',mx=J('q_lib',[]).reduce((m,x)=>{const s=String(x.n||'');return s.startsWith(p)?Math.max(m,+s.slice(p.length)||0):m},0);return p+String(mx+1).padStart(2,'0')};
-const blank=()=>({id:uid(),sent:false,rev:0,hist:[],link:'',enq:null,enqId:null,pk:[],pkr:'',items:[['','',1,0]],f:(()=>{const Q=QC.quote||{},pick=(a,b,c)=>String(a||'').trim()?a:(b||c);return{c:'',ph:'',t:'',e:'',l:'',n:newNo(),d:today(),vd:num(Q.validDays)||7,ds:0,g:String(Q.gst||'0'),a:Q.advance!==undefined&&String(Q.advance).trim()!==''?num(Q.advance):50,nt:String(Q.included||''),upi:pick(Q.upi,LS.get('q_upi',''),''),pb:pick(Q.payment,LS.get('q_pb'),''),tm:pick(Q.terms,LS.get('q_tm'),DT),th:'',kd:'quote',cbt:'Barter',cbr:'',cbh:'',cbd:'Forever',cbg:LS.get('q_cbg')||CB_DEF.g,cbu:LS.get('q_cbu')||CB_DEF.u,cba:LS.get('q_cba')||CB_DEF.a,cbc:LS.get('q_cbc')||CB_DEF.c,cbtl:'',cbv:''}})()});
+const blank=()=>({id:uid(),sent:false,rev:0,hist:[],link:'',enq:null,enqId:null,pk:[],pkr:'',items:[['','',1,0]],f:(()=>{const Q=QC.quote||{},pick=(a,b,c)=>String(a||'').trim()?a:(b||c);return{c:'',ph:'',t:'',e:'',l:'',n:newNo(),d:today(),vd:num(Q.validDays)||7,ds:0,g:String(Q.gst||'0'),a:Q.advance!==undefined&&String(Q.advance).trim()!==''?num(Q.advance):50,nt:String(Q.included||''),upi:pick(Q.upi,LS.get('q_upi',''),''),pb:pick(Q.payment,LS.get('q_pb'),''),tm:pick(Q.terms,LS.get('q_tm'),DT),th:'',kd:'quote',cbt:'Barter',cbr:'',cbh:'',cbd:'Forever',cbg:LS.get('q_cbg')||CB_DEF.g,cbu:pick(Q.colUse,LS.get('q_cbu'),CB_DEF.u),cba:pick(Q.colAsk,LS.get('q_cba'),CB_DEF.a),cbc:pick(Q.colTerms,LS.get('q_cbc'),CB_DEF.c),cbtl:'',cbv:''}})()});
 const phone=v=>{v=String(v||'').replace(/\D/g,'');return v.length==10?'91'+v:v};
 const fdate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):(s||'');
 const dn=()=>String(st.f.n||'')+((st.rev||0)>0?' \u00b7 R'+st.rev:'');
@@ -312,7 +312,7 @@ async function makeShortLink(){
  try{
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);
   let r,d={};
-  try{await drawOg($('#ogc'));let og=null;try{og=$('#ogc').toDataURL('image/jpeg',.84)}catch(e){}r=await fetch('https://q.sakkhi.co.in/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},payload(),og&&og.startsWith('data:image/jpeg')?{og}:{})),signal:controller.signal});try{d=await r.json()}catch{}}
+  try{const pvm=JPCard.meta(QC.quote,st.f.kd==='collab'?'collab':'quote',st.f.c,'https://jp.sakkhi.co.in');await drawOg($('#ogc'));let og=null;try{og=$('#ogc').toDataURL('image/jpeg',.84)}catch(e){}r=await fetch('https://q.sakkhi.co.in/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},payload(),{pv:pvm},(og&&!pvm.i&&og.startsWith('data:image/jpeg'))?{og}:{})),signal:controller.signal});try{d=await r.json()}catch{}}
   finally{clearTimeout(timer)}
   if(!r.ok||!d.url)throw new Error(d.error||'Short-link service unavailable');
   shareUrl=d.url;linkMode='short';
@@ -350,20 +350,8 @@ $('#tp').onclick=()=>{$('#work').classList.add('showpv');$('#tp').classList.add(
 const OGC={noir:['#0c0b0a','#c9a46a','#f0eae0','#9a8f82'],ivory:['#ece4d6','#a67c3d','#27221b','#7b6f60'],blush:['#f4e6e2','#b05b5b','#3b2b2b','#8d6f6c'],editorial:['#f3f3f1','#111111','#111111','#6c6c6c']};
 const hexA=(h,a)=>{h=h.replace('#','');const n=parseInt(h,16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 let logoP=null;const getLogo=()=>logoP||(logoP=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='/images/favicon-1791284648615.png'}));
-async function drawOg(cv,o){o=o||{};if(!cv)return null;const ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return null;
- const th0=o.th!==undefined?o.th:st.f.th,th=OGC[th0]?th0:'noir',[bg,ac,fg,mu]=OGC[th],W=1200,H=630,collab=!o.label&&st.f.kd==='collab',name=String(o.name!==undefined?o.name:(st.f.c||'')).trim()||'Your name';
- try{await Promise.all([document.fonts.load('500 80px "Cormorant Garamond"'),document.fonts.load('italic 500 80px "Cormorant Garamond"'),document.fonts.load('600 20px Inter')])}catch(e){}
- ctx.clearRect(0,0,W,H);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- const g=ctx.createRadialGradient(W*.9,0,0,W*.9,0,W*.75);g.addColorStop(0,hexA(ac,.24));g.addColorStop(1,hexA(ac,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- ctx.strokeStyle=hexA(ac,.5);ctx.lineWidth=2;ctx.strokeRect(30,30,W-60,H-60);
- const logo=await getLogo();if(logo){ctx.save();ctx.beginPath();ctx.arc(W/2,112,36,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,W/2-36,76,72,72);ctx.restore();ctx.strokeStyle=hexA(ac,.65);ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,112,37,0,Math.PI*2);ctx.stroke()}
- ctx.textAlign='center';ctx.textBaseline='alphabetic';
- ctx.fillStyle=ac;ctx.font='600 20px Inter,sans-serif';try{ctx.letterSpacing='7px'}catch(e){}ctx.fillText(o.label||(collab?'COLLABORATION PROPOSAL':'PHOTOGRAPHY QUOTATION'),W/2+4,208);try{ctx.letterSpacing='0px'}catch(e){}
- ctx.fillStyle=fg;ctx.font='500 96px "Cormorant Garamond",Georgia,serif';ctx.fillText('Offbeat by JP',W/2,312);
- ctx.fillStyle=ac;ctx.font='italic 500 64px "Cormorant Garamond",Georgia,serif';ctx.fillText('×',W/2,376);
- let fs=104;ctx.fillStyle=fg;do{ctx.font=`500 ${fs}px "Cormorant Garamond",Georgia,serif`;fs-=4}while(ctx.measureText(name).width>980&&fs>40);ctx.fillText(name,W/2,486);
- ctx.fillStyle=mu;ctx.font='500 18px Inter,sans-serif';try{ctx.letterSpacing='4px'}catch(e){}ctx.fillText('JP.SAKKHI.CO.IN',W/2+2,560);try{ctx.letterSpacing='0px'}catch(e){}
- return cv.toDataURL('image/jpeg',.84)}
+async function drawOg(cv,o){o=o||{};if(!cv)return null;const Q=QC.quote||{},kind=(!o.label&&st.f.kd==='collab')?'collab':'quote',name=String(o.name!==undefined?o.name:(st.f.c||'')).trim()||'Your name',raw=String((kind==='collab'?Q.cardCImg:Q.cardQImg)||'').trim(),img=(!o.label&&raw&&!/^(blob:|data:)/.test(raw))?(/^(https?:)?\//.test(raw)?raw:'/'+raw):'';
+ return JPCard.draw(cv,Q,{kind,name,th:o.th!==undefined?o.th:st.f.th,label:o.label,img})}
 /* ================= Package links (separate from quotations) ================= */
 const PSEL=new Set(),SHORT_API='https://q.sakkhi.co.in';
 const normPk=p=>({id:String(p.id||uid()),name:String(p.name||'').slice(0,80),price:Math.max(0,Math.round(+p.price||0)),tag:String(p.tag||''),desc:String(p.desc||''),inc:Array.isArray(p.inc)?p.inc.map(String).filter(Boolean):[]});
