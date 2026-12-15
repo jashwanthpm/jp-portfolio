@@ -74,7 +74,7 @@ async function toggleFav(f){
  saveFL();favSync();if(document.getElementById('fdr'))favDrawer(true);
  try{
    if(!(await needEmail(true)))throw Error('__cancelled__');
-   const saved=await gcall(adding?'fav':'unfav',{file:f,list});
+   const saved=await gcall(adding?'fav':'unfav',{file:f,list,name:dlName(f)});
    if(!saved.ok)throw Error(saved.error||'Please try again.');
  }catch(e){
    const current=FL.lists[list]=FL.lists[list]||[],at=current.indexOf(f);
