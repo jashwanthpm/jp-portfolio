@@ -98,7 +98,7 @@
  function Catalog(dir,fh){
   this.dir=dir;this.fh=fh;this.name=fh.name;this.base=fh.name.replace(/\.lrcat$/i,'');
   this.db=null;this.photos=[];this.byId=new Map();this.pending=new Map();
-  this.pv=new Map();this.pvDirName='';this.cache=new Map();
+  this.pv=new Map();this.pvDirName='';this.cache=new Map();this.rawCache=new Map();
   this.mtime=0;this.size=0;this.ignoreLock=false;this.saving=false;this.timer=0;this.lastFlushMs=0;
   this.backupName='';this.onSave=null;this.diag={};this.ratingNotNull=false;
  }
@@ -297,11 +297,21 @@
   if(hit){this.cache.delete(key);this.cache.set(key,hit);return hit}
   var p=this.byId.get(id);if(!p||!p.p)return null;
   var ent=this.pv.get(p.key);if(!ent)return null;
-  var fh=await ent.dir.getFileHandle(ent.name),buf=await(await fh.getFile()).arrayBuffer(),u8=new Uint8Array(buf);
-  var levels=scanJpegs(u8),thumb=variant==='t',target=thumb?320:1440,lv=pickLevel(levels,target);
-  if(!lv){lv=naiveJpeg(u8);if(!lv)return null}
-  var raw=new Blob([u8.subarray(lv.start,lv.end)],{type:'image/jpeg'});
-  var out=await resize(raw,lv.w,lv.h,target,thumb?0.72:0.8,thumb||!lv.w);
+  /* Read and index each Lightroom preview package once. Both the grid thumbnail
+     and the full image reuse the same bytes/JPEG index instead of rescanning it. */
+  var rawEntry=this.rawCache.get(p.key);
+  if(rawEntry){this.rawCache.delete(p.key);this.rawCache.set(p.key,rawEntry)}
+  else{
+   var fh=await ent.dir.getFileHandle(ent.name),buf=await(await fh.getFile()).arrayBuffer(),u8=new Uint8Array(buf);
+   var levels=scanJpegs(u8);
+   if(!levels.length){var fallback=naiveJpeg(u8);if(fallback)levels=[fallback]}
+   rawEntry={u8:u8,levels:levels};this.rawCache.set(p.key,rawEntry);
+   while(this.rawCache.size>10)this.rawCache.delete(this.rawCache.keys().next().value);
+  }
+  var thumb=variant==='t',target=thumb?320:1200,lv=pickLevel(rawEntry.levels,target);
+  if(!lv)return null;
+  var raw=new Blob([rawEntry.u8.subarray(lv.start,lv.end)],{type:'image/jpeg'});
+  var out=await resize(raw,lv.w,lv.h,target,thumb?0.68:0.76,thumb||!lv.w);
   out.cmw=lv.w;out.cmh=lv.h;
   this.cache.set(key,out);
   if(this.cache.size>160)this.cache.delete(this.cache.keys().next().value);
