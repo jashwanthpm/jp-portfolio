@@ -10,7 +10,14 @@
 <style>
 :root{color-scheme:dark;--bg:#0e0d0c;--panel:#171513;--line:#302a25;--fg:#efe9df;--muted:#a69b8e;--gold:#c9a46a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,sans-serif}
-header{max-width:1500px;margin:auto;padding:34px clamp(18px,4vw,56px) 24px;border-bottom:1px solid var(--line)}
+header{position:relative;isolation:isolate;min-height:clamp(260px,38vw,470px);max-width:1500px;margin:auto;padding:34px clamp(18px,4vw,56px) 36px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#171513}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:block}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b0908d9 0%,#0b09089c 52%,#0b09084d 100%),linear-gradient(0deg,#0b0908c9,transparent 70%)}
+.hero-copy{position:relative;max-width:1100px;margin:0 auto;width:100%}
+.hero-line{width:42px;height:1px;background:var(--gold);margin:18px 0}
+header .kicker{color:#e0bd83}
+header h1{font-size:clamp(42px,7vw,76px);max-width:900px;letter-spacing:-.02em}
+header .sub{color:#e1d8ca;font-size:13px;letter-spacing:.04em}
 .kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 h1{font:500 clamp(32px,5vw,52px)/1.05 'Cormorant Garamond',Georgia,serif;margin:9px 0 4px}
 .sub{color:var(--muted);font-size:12px}
@@ -35,12 +42,12 @@ figure:hover figcaption{opacity:1}
 .lbname{position:absolute;bottom:18px;left:70px;right:70px;text-align:center;color:var(--muted);font-size:12px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#211d18;border:1px solid var(--gold);border-radius:30px;padding:10px 17px;z-index:10;display:none;max-width:90vw}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}}
-@media(max-width:560px){header{padding-top:25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}main{padding-left:4px;padding-right:4px}.toolbar{padding-top:12px;padding-bottom:12px}button{padding:8px 13px;font-size:12px}}
+@media(max-width:560px){header{min-height:300px;padding-top:25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}main{padding-left:4px;padding-right:4px}.toolbar{padding-top:12px;padding-bottom:12px}button{padding:8px 13px;font-size:12px}}
 </style>
 </head>
 <body>
-<header><div class="kicker">A personal selection</div><h1 id="title">Favourite photographs</h1><div class="sub" id="subtitle">A collection selected from the gallery</div></header>
-<div class="toolbar"><span class="count" id="count">Loading favourites…</span><button id="copy">Copy link</button><button class="primary" id="download" disabled>Download all</button></div>
+<header id="hero"><img id="cover" class="cover-img" alt="" hidden><div class="hero-copy"><div class="kicker">A personal selection</div><h1 id="title">Client gallery</h1><div class="hero-line"></div><div class="sub" id="subtitle">My favourites</div></div></header>
+<div class="toolbar"><span class="count" id="count">Loading favourites…</span><button class="primary" id="download" disabled>Download all</button></div>
 <div class="status" id="status" aria-live="polite"></div>
 <main><div class="grid" id="grid"></div><section class="empty" id="empty" hidden><h2>Could not open this selection</h2><p id="error">This link may be invalid or unavailable.</p></section></main>
 <div id="lightbox"><button class="lbclose" id="lbclose" aria-label="Close">×</button><button class="lbprev" id="lbprev" aria-label="Previous">‹</button><img id="lbimg" alt=""><button class="lbnext" id="lbnext" aria-label="Next">›</button><div class="lbname" id="lbname"></div></div>
@@ -61,7 +68,6 @@ function move(n){if(!items.length)return;index=(index+n+items.length)%items.leng
 $('#grid').onclick=e=>{const f=e.target.closest('figure[data-i]');if(f)open(+f.dataset.i)};
 $('#lbclose').onclick=()=>$('#lightbox').classList.remove('on');$('#lbprev').onclick=()=>move(-1);$('#lbnext').onclick=()=>move(1);
 document.addEventListener('keydown',e=>{if(!$('#lightbox').classList.contains('on'))return;if(e.key==='Escape')$('#lightbox').classList.remove('on');if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);say('Link copied')}catch{prompt('Copy this link:',location.href)}};
 $('#download').onclick=async()=>{if(busy||!items.length)return;busy=true;const b=$('#download');b.disabled=true;b.textContent='Preparing…';$('#status').textContent='Loading ZIP tools…';
  try{if(!window.JSZip)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=()=>no(Error('ZIP library could not be loaded'));document.head.appendChild(s)});
  const zip=new JSZip(),used=new Set(),names=items.map(x=>{let name=filename(x),base=name.replace(/\.[^.]+$/,''),ext=(name.match(/\.[^.]+$/)||['.jpg'])[0],n=1;while(used.has(name.toLowerCase()))name=base+' ('+(n++)+')'+ext;used.add(name.toLowerCase());return name});let cursor=0,done=0;await Promise.all(Array.from({length:Math.min(6,items.length)},async()=>{while(true){const i=cursor++;if(i>=items.length)return;const blob=await getBlob(items[i]);zip.file(names[i],blob);done++;$('#status').textContent='Preparing '+done+' of '+items.length+' photos…'}}));
@@ -69,7 +75,7 @@ $('#download').onclick=async()=>{if(busy||!items.length)return;busy=true;const b
  }catch(e){say(e.message||'Could not create ZIP');$('#status').textContent=e.message||'Download failed.'}
  finally{busy=false;b.disabled=!items.length;b.textContent='Download all'}};
 async function start(){if(!/^[a-f0-9]{48}$/.test(token)){throw Error('This favorites link is invalid.')}
- const data=await call({action:'getfavshare',token});items=Array.isArray(data.items)?data.items.filter(x=>x&&typeof x.file==='string'&&/^https:\/\//i.test(x.file)):[];if(!items.length)throw Error('This favorite list has no photos.');$('#title').textContent=data.list||'Favourite photographs';$('#subtitle').textContent=[data.gallery||'Client gallery',data.selectedBy?'Selected by '+data.selectedBy:''].filter(Boolean).join(' · ');render();document.title=(data.list||'Favorites')+' — Jashwanth JP'}
+ const data=await call({action:'getfavshare',token});items=Array.isArray(data.items)?data.items.filter(x=>x&&typeof x.file==='string'&&/^https:\/\//i.test(x.file)):[];if(!items.length)throw Error('This favorite list has no photos.');const galleryName=String(data.gallery||'Client');$('#title').textContent=/gallery/i.test(galleryName)?galleryName:galleryName+"'s gallery";$('#subtitle').textContent=[data.list||'My favourites',items.length+' selected photographs',data.selectedBy?'Selected by '+data.selectedBy:''].filter(Boolean).join(' · ');const cover=data.cover||items[0]?.file;if(cover){$('#cover').src=cover;$('#cover').hidden=false}render();document.title=(galleryName+" — "+(data.list||'Favourites'))+' | Jashwanth JP'}
 start().catch(e=>{$('#grid').hidden=true;$('#count').textContent='';$('#empty').hidden=false;$('#error').textContent=e.message||'This link is unavailable.';$('#download').disabled=true});
 })();
 </script>
