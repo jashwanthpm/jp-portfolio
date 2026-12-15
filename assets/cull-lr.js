@@ -78,20 +78,28 @@
   for(var i=0;i<s.length;i++)if(Math.max(s[i].w,s[i].h)>=target)return s[i];
   return s[s.length-1];
  }
- async function resize(blob,w,h,maxEdge,q,force,expectedW,expectedH){
-  /* Apply browser EXIF decoding, then verify the resulting orientation against
-     Lightroom's catalog dimensions. Some Lightroom preview JPEGs retain the
-     un-oriented pixel dimensions even when their source photo is portrait. */
-  var bmp=await createImageBitmap(blob,{imageOrientation:'from-image'}),
-      rotate=!!(expectedW&&expectedH&&((expectedW<expectedH)!==(bmp.width<bmp.height))),
-      srcW=bmp.width,srcH=bmp.height,
-      sc=Math.min(1,maxEdge/Math.max(srcW,srcH)),
-      sw=Math.max(1,Math.round(srcW*sc)),sh=Math.max(1,Math.round(srcH*sc)),
-      W=rotate?sh:sw,H=rotate?sw:sh,cv,out;
+ async function resize(blob,w,h,maxEdge,q,force,o){
+  /* Lightroom previews are often stored the way the camera wrote them (landscape), with the "this is a portrait"
+     information kept only in the catalog. Work out from the catalog how this photo should be turned, and turn it. */
+  o=o||{};
+  var bmp=await createImageBitmap(blob,{imageOrientation:'from-image'}),bw=bmp.width,bh=bmp.height,
+      deg=({BC:90,CD:180,DA:270})[o.orient]||0;
+  if(o.flip&&(deg===90||deg===270))deg=360-deg;
+  var asp=o.asp>0?o.asp:0,nearSquare=asp&&Math.abs(asp-1)<0.03,needSwap;
+  if(asp&&!nearSquare)needSwap=(asp<1)!==(bh>bw);                      /* catalog says portrait/landscape; is the picture the other way round? */
+  else needSwap=(deg===90||deg===270)&&((o.rawW>=o.rawH)===(bw>=bh));
+  var turn=0;
+  if(needSwap)turn=(deg===90||deg===270)?deg:90;
+  else if(deg===180&&o.unrot!==false)turn=180;
+  if(o.learn&&(deg===90||deg===270))o.learn(needSwap);                  /* remember whether this catalog's previews are stored un-turned */
+  var sc=Math.min(1,maxEdge/Math.max(bw,bh)),sw=Math.max(1,Math.round(bw*sc)),sh=Math.max(1,Math.round(bh*sc)),
+      sideways=(turn===90||turn===270),W=sideways?sh:sw,H=sideways?sw:sh,cv,out;
   if(typeof OffscreenCanvas!=='undefined')cv=new OffscreenCanvas(W,H);else{cv=document.createElement('canvas');cv.width=W;cv.height=H}
   var g=cv.getContext('2d');g.imageSmoothingQuality='high';
-  if(rotate){g.translate(W,0);g.rotate(Math.PI/2);g.drawImage(bmp,0,0,sw,sh)}
-  else g.drawImage(bmp,0,0,sw,sh);
+  if(turn===90){g.translate(W,0);g.rotate(Math.PI/2)}
+  else if(turn===270){g.translate(0,H);g.rotate(-Math.PI/2)}
+  else if(turn===180){g.translate(W,H);g.rotate(Math.PI)}
+  g.drawImage(bmp,0,0,sw,sh);
   if(bmp.close)bmp.close();
   out=cv.convertToBlob?await cv.convertToBlob({type:'image/jpeg',quality:q}):await new Promise(function(r){cv.toBlob(r,'image/jpeg',q)});
   return out;
@@ -146,14 +154,14 @@
   step&&step('Reading photos','');
   var col=function(n,alias,dflt){return has[n]?('i.'+n+' AS '+alias):((dflt||'NULL')+' AS '+alias)};
   var joinFile=!!this.db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name='AgLibraryFile'").length&&has.rootFile;
-  var sql='SELECT i.id_local AS id,'+col('id_global','gid')+','+col('rating','rating')+','+col('pick','pick')+','+col('colorLabels','color')+','+col('captureTime','ct')+','+col('fileWidth','w')+','+col('fileHeight','h')+','+col('pyramidIDCache','py')+','+col('masterImage','master')+','+col('copyName','copy')+
+  var sql='SELECT i.id_local AS id,'+col('id_global','gid')+','+col('rating','rating')+','+col('pick','pick')+','+col('colorLabels','color')+','+col('captureTime','ct')+','+col('fileWidth','w')+','+col('fileHeight','h')+','+col('pyramidIDCache','py')+','+col('masterImage','master')+','+col('copyName','copy')+','+col('orientation','orient')+','+col('aspectRatioCache','asp')+
    (joinFile?',f.baseName AS bn,f.extension AS ext,f.originalFilename AS orig,f.id_global AS fgid FROM Adobe_images i LEFT JOIN AgLibraryFile f ON f.id_local=i.rootFile':',NULL AS bn,NULL AS ext,NULL AS orig,NULL AS fgid FROM Adobe_images i')+' ORDER BY ct,i.id_local';
   var res=this.db.exec(sql),rows=res.length?res[0].values:[],photos=[];
   for(var k=0;k<rows.length;k++){
-   var r=rows[k],name=r[11]?(r[11]+(r[12]?'.'+r[12]:'')):(r[13]||('Photo '+r[0]));
+   var r=rows[k],name=r[13]?(r[13]+(r[14]?'.'+r[14]:'')):(r[15]||('Photo '+r[0]));
    if(r[10])name+=' ('+r[10]+')';
    var rating=Math.max(0,Math.min(5,Math.round(Number(r[2])||0))),pick=Number(r[3])||0;
-   photos.push({id:Number(r[0]),gid:r[1]?String(r[1]):'',rating:rating,pick:pick<0?-1:(pick>0?1:0),color:r[4]||'',ct:r[5]||'',w:Number(r[6])||0,h:Number(r[7])||0,py:r[8]?String(r[8]).toUpperCase():'',virt:!!r[9],name:name,p:0,key:'',fgid:r[14]?String(r[14]):''});
+   photos.push({id:Number(r[0]),gid:r[1]?String(r[1]):'',rating:rating,pick:pick<0?-1:(pick>0?1:0),color:r[4]||'',ct:r[5]||'',w:Number(r[6])||0,h:Number(r[7])||0,py:r[8]?String(r[8]).toUpperCase():'',virt:!!r[9],name:name,p:0,key:'',fgid:r[16]?String(r[16]):'',orient:r[11]?String(r[11]).toUpperCase():'AB',asp:Number(r[12])||0});
   }
   this.photos=photos;this.byId=new Map(photos.map(function(p){return[p.id,p]}));
  };
@@ -321,7 +329,7 @@
   var thumb=variant==='t',target=thumb?320:3840,lv=pickLevel(rawEntry.levels,target);
   if(!lv)return null;
   var raw=new Blob([rawEntry.u8.subarray(lv.start,lv.end)],{type:'image/jpeg'});
-  var out=await resize(raw,lv.w,lv.h,target,thumb?0.68:0.98,thumb||!lv.w,p.w,p.h);
+  var self=this,out=await resize(raw,lv.w,lv.h,target,thumb?0.68:0.98,thumb||!lv.w,{orient:p.orient,asp:p.asp,rawW:p.w,rawH:p.h,flip:this.flipRot,unrot:this.unrot,learn:function(v){self.unrot=v}});
   out.cmw=lv.w;out.cmh=lv.h;
   this.cache.set(key,out);
   if(this.cache.size>160)this.cache.delete(this.cache.keys().next().value);
