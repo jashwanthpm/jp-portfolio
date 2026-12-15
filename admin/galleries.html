@@ -756,7 +756,7 @@ function activityHTML(c){
   }else if(aSec==='favorites'){
     body=`<div class="mh2"><h2 class="sh">Favorite Activity</h2></div>`+(favRows.length?`<div class="scard tight"><table class="tbl"><tr><th>Email</th><th>Favorite list</th><th>Photos</th><th>Date created</th><th>Date updated</th><th></th></tr>${favRows.map((r,i)=>`<tr class="clk" data-act="favview" data-i="${i}"><td>${who(r.email,r.visitorName,r.visitor_id)}</td><td><span class="thc"><img src="${esc(tsrc(r.items[0].file,120))}" alt=""><span>${esc(r.name)}</span></span></td><td>${r.items.length}${lim}</td><td>${dt(r.created)}</td><td>${dt(r.updated)}</td><td><button class="tb" data-act="favmenu" data-i="${i}" aria-label="List options">⋯</button></td></tr>`).join('')}</table></div>`:'<div class="empty"><p>No favorites yet. Clients mark favorites with the heart on each photo.</p></div>');
   }else body=`<div class="mh2"><h2 class="sh">Client Registration</h2><button data-act="emexport">Export</button></div>`+(emails.length?`<div class="scard tight"><table class="tbl"><tr><th>Name</th><th>Email (optional)</th><th>Phone</th><th>Registered</th><th>Downloaded</th><th>Favorites</th></tr>${emails.map(e=>`<tr><td>${esc(e.visitor_name||'')}</td><td>${esc(e.email||'')}</td><td>${esc(e.phone||'')}</td><td>${dt(e.created_at)}</td><td>${events.filter(x=>e.visitor_id?x.visitor_id===e.visitor_id:x.email===e.email).reduce((a,x)=>a+x.n,0)}</td><td>${favorites.filter(x=>e.visitor_id?x.visitor_id===e.visitor_id:x.email===e.email).length}</td></tr>`).join('')}</table></div>`:'<div class="empty"><p>No one has registered yet.</p></div>');
-  const r=favRows[favOpen],drawer=aSec==='favorites'&&r?`<aside class="adr"><div class="adh"><h2>Favorite List Details</h2><button class="tb" data-act="favclose" aria-label="Close">✕</button></div><div class="adt"><button data-act="favcopy" data-i="${favOpen}">Copy filenames</button><button data-act="favexport" data-i="${favOpen}">Export</button></div><dl class="adm"><dt>Name</dt><dd>${esc(r.name)}</dd><dt>Email</dt><dd>${esc(r.email)}</dd><dt>No. of photos</dt><dd>${r.items.length}${lim}</dd><dt>Last modified</dt><dd>${dt(r.updated)}</dd></dl><div class="adl">${r.items.map(x=>`<div class="adi"><img src="${esc(tsrc(x.file,200))}" alt=""><div><b>${esc(fname(x.file))}</b><small style="margin:2px 0 0">${dt(x.t)} · ${esc(setOf(c,x.file))}</small></div></div>`).join('')}</div></aside>`:'';
+  const r=favRows[favOpen],drawer=aSec==='favorites'&&r?`<aside class="adr"><div class="adh"><h2>Favorite List Details</h2><button class="tb" data-act="favclose" aria-label="Close">✕</button></div><div class="adt"><button data-act="favcopy" data-i="${favOpen}">Copy filenames</button><button data-act="favexport" data-i="${favOpen}">Export</button><button data-act="favshare" data-i="${favOpen}">Copy link</button><button data-act="favopen" data-i="${favOpen}">Open gallery ↗</button></div><dl class="adm"><dt>Name</dt><dd>${esc(r.name)}</dd><dt>Email</dt><dd>${esc(r.email)}</dd><dt>No. of photos</dt><dd>${r.items.length}${lim}</dd><dt>Last modified</dt><dd>${dt(r.updated)}</dd></dl><div class="adl">${r.items.map(x=>`<div class="adi"><img src="${esc(tsrc(x.file,200))}" alt=""><div><b>${esc(fname(x.file))}</b><small style="margin:2px 0 0">${dt(x.t)} · ${esc(setOf(c,x.file))}</small></div></div>`).join('')}</div></aside>`:'';
   return `<div class="gbody wideb">${body}</div>${drawer}`;
 }
 function copyNames(paths){
@@ -848,7 +848,20 @@ async function act(a,el){
   else if(a==='favclose'){favOpen=-1;render()}
   else if(a==='favcopy')copyNames(favRows[+el.dataset.i].items.map(x=>x.file));
   else if(a==='favexport'){const r=favRows[+el.dataset.i];csv([['File name','Set','Date added']].concat(r.items.map(x=>[fname(x.file),setOf(CUR(),x.file),x.t])),(r.email+'-'+r.name+'.csv').replace(/[^\w.@-]+/g,'-'))}
-  else if(a==='favmenu'){const i=el.dataset.i;openPop(el,`<button data-act="favcopy" data-i="${i}">Copy filenames</button><button data-act="favview" data-i="${i}">View list</button><button data-act="favexport" data-i="${i}">Export</button>`,'fav'+i,200)}
+  else if(a==='favshare'||a==='favopen'){
+    const r=favRows[+el.dataset.i];if(!r)return;
+    try{
+      const response=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json','x-gh-token':token},body:JSON.stringify({action:'sharefav',slug:CUR().slug,name:CUR().name,gallery_name:CUR().name,list:r.name,visitor_id:r.visitor_id||null,email:r.email||null,visitor_name:r.visitorName||'',names:Object.fromEntries(r.items.map(x=>[x.file,fname(x.file)]))})});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok||!result.ok)throw Error(result.error||'Could not create the favorites link.');
+      const url=location.origin+'/favorites.html?token='+encodeURIComponent(result.token);
+      if(a==='favshare'){
+        try{await navigator.clipboard.writeText(url);toast('Favorites link copied');}
+        catch{prompt('Copy this favorites link:',url)}
+      }else window.open(url,'_blank','noopener');
+    }catch(err){toast(err.message||'Could not create the favorites link.')}
+  }
+  else if(a==='favmenu'){const i=el.dataset.i;openPop(el,`<button data-act="favcopy" data-i="${i}">Copy filenames</button><button data-act="favview" data-i="${i}">View list</button><button data-act="favexport" data-i="${i}">Export</button><button data-act="favshare" data-i="${i}">Copy share link</button><button data-act="favopen" data-i="${i}">Open favorites gallery ↗</button>`,'fav'+i,200)}
   else if(a==='feedgo'){pendingTab='activity';go('client/'+encodeURIComponent(el.dataset.s))}
   else if(a==='setval'){const k=el.dataset.k;let v=el.dataset.v;if(k.startsWith('lay.')&&k!=='lay.style')v=+v;setf(c,k,v);mark();render()}
   else if(a==='copylr'||a==='copydl'||a==='copyfavall'){const L=a==='copylr'?favGroups[+el.dataset.i].files:a==='copydl'?dlFiles:[...new Set(favGroups.flatMap(g=>g.files))];navigator.clipboard.writeText(L.map(x=>fname(x).replace(/\.[^.]+$/,'')).join(', ')).then(()=>toast(L.length+' names copied for Lightroom'))}
