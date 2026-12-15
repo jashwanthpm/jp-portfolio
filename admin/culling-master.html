@@ -131,7 +131,7 @@ label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.
    <div class="only r"><h2>Lightroom closed</h2><p class="lead">Reading your latest changes from the catalog…</p></div>
    <div class="only o"><h2>Can't reach the link server</h2><p class="lead" id="offp">Check this laptop's internet connection. Your catalog is untouched and safe.</p></div>
 
-   <div class="linkrow"><input id="link" readonly><button class="btn gold" id="copy">Copy link</button></div>
+   <div class="linkrow"><input id="link" readonly><button class="btn" id="share">Share</button><button class="btn gold" id="copy">Copy link</button></div>
    <div class="actions"><button class="btn" id="savenow">Save now</button><button class="btn danger" id="end">End session</button></div>
   </div>
 
@@ -457,6 +457,7 @@ async function loadLast(){
 $('#chg').onclick=function(){endSession(false)};
 $('#end').onclick=async function(){await endSession(false);toast('Session ended \u2014 catalog saved')};
 $('#copy').onclick=async function(){try{await navigator.clipboard.writeText(S.here);toast('Link copied \u2014 paste it on your phone')}catch(e){$('#link').select();document.execCommand('copy');toast('Link copied')}};
+ $('#share').onclick=async function(){var msg='Culling Master'+(S.cat?' — '+S.cat.base:'')+'\n\nSwipe right: 5★ — Liked\nSwipe left: 0★ — Seen, not selected\nSwipe up: Flag — Hero / Favourite shot\n\nOpen the culling link:\n'+S.here;try{if(navigator.share){await navigator.share({title:'Culling Master',text:msg})}else{await navigator.clipboard.writeText(msg);toast('Link and swipe guide copied — paste it in your chat')}}catch(e){if(e&&e.name!=='AbortError'){try{await navigator.clipboard.writeText(msg);toast('Link and swipe guide copied')}catch(x){toast('Could not share — use Copy link')}}}};
 $('#savenow').onclick=async function(){if(!S.cat)return;if(!S.cat.pending.size){toast('Nothing waiting \u2014 all saved');return}var r=await S.cat.flush();toast(r==='blocked'?'Lightroom has the catalog open \u2014 will save when it closes':'Saved')};
 $('#force').onclick=function(){if(S.cat){S.cat.ignoreLock=true;tick()}};
 $('#nobk').onchange=function(){if(S.cat)S.cat.noBackup=this.checked};
