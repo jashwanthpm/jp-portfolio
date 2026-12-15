@@ -74,20 +74,35 @@ $('#download').onclick=async()=>{if(busy||!items.length)return;busy=true;const b
  $('#status').textContent='Creating ZIP…';const blob=await zip.generateAsync({type:'blob',compression:'STORE',streamFiles:true});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(new URLSearchParams(location.search).get('name')||'favorites')+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),180000);say('Favorites ZIP is ready');$('#status').textContent=done+' photos included.';
  }catch(e){say(e.message||'Could not create ZIP');$('#status').textContent=e.message||'Download failed.'}
  finally{busy=false;b.disabled=!items.length;b.textContent='Download all'}};
+let faceDetectorPromise=null;
+async function loadFaceDetector(){
+ if(faceDetectorPromise)return faceDetectorPromise;
+ faceDetectorPromise=(async()=>{
+  if(!window.vision){
+   await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.js';s.onload=resolve;s.onerror=()=>reject(Error('Face detector could not load'));document.head.appendChild(s)});
+  }
+  const v=window.vision;
+  const files=await v.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+  return v.FaceDetector.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite',delegate:'CPU'},runningMode:'IMAGE',minDetectionConfidence:.55});
+ })();
+ return faceDetectorPromise;
+}
 async function autoAlignFace(url,fallback){
  try{
-  if(!('FaceDetector' in window)||!('createImageBitmap' in window))return;
-  const response=await fetch(url,{mode:'cors',cache:'force-cache'});if(!response.ok)return;
-  const bitmap=await createImageBitmap(await response.blob());
-  const detector=new FaceDetector({fastMode:true,maxDetectedFaces:5});
-  const faces=await detector.detect(bitmap);bitmap.close?.();
-  if(!faces||!faces.length)return;
-  const face=faces.sort((a,b)=>(b.boundingBox.width*b.boundingBox.height)-(a.boundingBox.width*a.boundingBox.height))[0];
-  const box=face.boundingBox;
-  const x=Math.max(0,Math.min(100,((box.x+box.width/2)/bitmap.width)*100));
-  const y=Math.max(0,Math.min(100,((box.y+box.height/2)/bitmap.height)*100));
+  const img=new Image();img.crossOrigin='anonymous';img.src=url;await img.decode();
+  let box=null;
+  if('FaceDetector' in window){
+   try{const d=await new FaceDetector({fastMode:true,maxDetectedFaces:5}).detect(img);if(d.length)box=d.sort((a,b)=>(b.boundingBox.width*b.boundingBox.height)-(a.boundingBox.width*a.boundingBox.height))[0].boundingBox}catch(_){}
+  }
+  if(!box){
+   const detector=await loadFaceDetector(),result=detector.detect(img),faces=result.detections||[];
+   if(faces.length){const face=faces.sort((a,b)=>(b.boundingBox.width*b.boundingBox.height)-(a.boundingBox.width*a.boundingBox.height))[0];box=face.boundingBox}
+  }
+  if(!box)return;
+  const x=Math.max(0,Math.min(100,((box.originX+box.width/2)/img.naturalWidth)*100));
+  const y=Math.max(0,Math.min(100,((box.originY+box.height/2)/img.naturalHeight)*100));
   $('#hero').style.setProperty('--cover-position',x.toFixed(1)+'% '+y.toFixed(1)+'%');
- }catch(_){/* Keep the saved Gallery Manager focus position when face detection is unavailable. */}
+ }catch(_){/* Retain the crop focus saved in Gallery Manager if detection is unavailable. */}
 }
 async function start(){if(!/^[a-f0-9]{48}$/.test(token)){throw Error('This favorites link is invalid.')}
  const data=await call({action:'getfavshare',token});items=Array.isArray(data.items)?data.items.filter(x=>x&&typeof x.file==='string'&&/^https:\/\//i.test(x.file)):[];if(!items.length)throw Error('This favorite list has no photos.');const galleryName=String(data.gallery||'Client');$('#title').textContent=/gallery/i.test(galleryName)?galleryName:galleryName+"'s gallery";$('#subtitle').textContent=[data.list||'My favourites',items.length+' selected photographs',data.selectedBy?'Selected by '+data.selectedBy:''].filter(Boolean).join(' · ');const cover=data.cover||items[0]?.file;if(cover){$('#cover').src=cover;$('#cover').hidden=false;$('#hero').style.setProperty('--cover-position',data.coverPosition||'50% 35%');autoAlignFace(cover,data.coverPosition||'50% 35%')}if(data.logo){$('#brandLogo').src=data.logo;$('#brand').hidden=false;$('#brandName').textContent=data.companyName||'Off beat by JP'}render();document.title=(galleryName+" — "+(data.list||'Favourites'))+' | Jashwanth JP'}
