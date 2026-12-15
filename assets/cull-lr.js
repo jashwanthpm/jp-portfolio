@@ -78,42 +78,20 @@
   for(var i=0;i<s.length;i++)if(Math.max(s[i].w,s[i].h)>=target)return s[i];
   return s[s.length-1];
  }
- function jpegOrientation(u8,start,end){
-  var i=start+2,limit=Math.min(end,u8.length);
-  while(i+4<limit&&u8[i]===0xFF){
-   var marker=u8[i+1];if(marker===0xDA||marker===0xD9)break;
-   var len=(u8[i+2]<<8)|u8[i+3];if(len<2||i+2+len>limit)break;
-   if(marker===0xE1&&len>=10&&u8[i+4]===0x45&&u8[i+5]===0x78&&u8[i+6]===0x69&&u8[i+7]===0x66){
-    var t=i+10,le=u8[t]===0x49&&u8[t+1]===0x49,be=u8[t]===0x4D&&u8[t+1]===0x4D;
-    if(!le&&!be)return 0;
-    function u16(p){return le?(u8[p]|u8[p+1]<<8):(u8[p]<<8|u8[p+1])}
-    function u32(p){return le?(u8[p]|u8[p+1]<<8|u8[p+2]<<16|u8[p+3]<<24):(u8[p]<<24|u8[p+1]<<16|u8[p+2]<<8|u8[p+3])}
-    if(u16(t+2)!==42)return 0;
-    var ifd=t+u32(t+4),count=u16(ifd);
-    for(var n=0,p=ifd+2;n<count;n++,p+=12)if(u16(p)===0x0112){var v=u16(p+8);return v>=1&&v<=8?v:0}
-    return 0;
-   }
-   i+=2+len;
-  }
-  return 0;
- }
- async function resize(blob,w,h,maxEdge,q,force,orientation,expectedW,expectedH){
-  var bmp,alreadyOriented=false;
-  try{bmp=await createImageBitmap(blob,{imageOrientation:'none'})}
-  catch(e){bmp=await createImageBitmap(blob,{imageOrientation:'from-image'});alreadyOriented=true}
-  var o=alreadyOriented?1:orientation;
-  if(!o)o=expectedW&&expectedH&&((expectedW<expectedH)!==(bmp.width<bmp.height))?6:1;
-  var srcW=bmp.width,srcH=bmp.height,
+ async function resize(blob,w,h,maxEdge,q,force,expectedW,expectedH){
+  /* Apply browser EXIF decoding, then verify the resulting orientation against
+     Lightroom's catalog dimensions. Some Lightroom preview JPEGs retain the
+     un-oriented pixel dimensions even when their source photo is portrait. */
+  var bmp=await createImageBitmap(blob,{imageOrientation:'from-image'}),
+      rotate=!!(expectedW&&expectedH&&((expectedW<expectedH)!==(bmp.width<bmp.height))),
+      srcW=bmp.width,srcH=bmp.height,
       sc=Math.min(1,maxEdge/Math.max(srcW,srcH)),
       sw=Math.max(1,Math.round(srcW*sc)),sh=Math.max(1,Math.round(srcH*sc)),
-      swap=o>=5,W=swap?sh:sw,H=swap?sw:sh,cv,out;
+      W=rotate?sh:sw,H=rotate?sw:sh,cv,out;
   if(typeof OffscreenCanvas!=='undefined')cv=new OffscreenCanvas(W,H);else{cv=document.createElement('canvas');cv.width=W;cv.height=H}
   var g=cv.getContext('2d');g.imageSmoothingQuality='high';
-  var transforms={
-   1:[1,0,0,1,0,0],2:[-1,0,0,1,sw,0],3:[-1,0,0,-1,sw,sh],4:[1,0,0,-1,0,sh],
-   5:[0,1,1,0,0,0],6:[0,1,-1,0,sh,0],7:[0,-1,-1,0,sh,sw],8:[0,-1,1,0,0,sw]
-  };
-  g.setTransform.apply(g,transforms[o]||transforms[1]);g.drawImage(bmp,0,0,sw,sh);
+  if(rotate){g.translate(W,0);g.rotate(Math.PI/2);g.drawImage(bmp,0,0,sw,sh)}
+  else g.drawImage(bmp,0,0,sw,sh);
   if(bmp.close)bmp.close();
   out=cv.convertToBlob?await cv.convertToBlob({type:'image/jpeg',quality:q}):await new Promise(function(r){cv.toBlob(r,'image/jpeg',q)});
   return out;
@@ -343,7 +321,7 @@
   var thumb=variant==='t',target=thumb?320:3840,lv=pickLevel(rawEntry.levels,target);
   if(!lv)return null;
   var raw=new Blob([rawEntry.u8.subarray(lv.start,lv.end)],{type:'image/jpeg'});
-  var orientation=jpegOrientation(rawEntry.u8,lv.start,lv.end);\n  var out=await resize(raw,lv.w,lv.h,target,thumb?0.68:0.98,thumb||!lv.w,orientation,p.w,p.h);
+  var out=await resize(raw,lv.w,lv.h,target,thumb?0.68:0.98,thumb||!lv.w,p.w,p.h);
   out.cmw=lv.w;out.cmh=lv.h;
   this.cache.set(key,out);
   if(this.cache.size>160)this.cache.delete(this.cache.keys().next().value);
