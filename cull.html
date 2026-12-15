@@ -59,6 +59,7 @@ select{background:var(--s2);color:var(--tx);border:1px solid var(--line2);border
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.chip{padding:8px 14px;border-radius:999px;background:var(--s2);border:1px solid var(--line2);font-size:13px}.chip.on{background:var(--gold);border-color:var(--gold);color:#17120a;font-weight:600}
 .toast{position:fixed;left:50%;bottom:calc(150px + var(--sb));transform:translate(-50%,20px);background:var(--s3);border:1px solid var(--line2);padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.22s;z-index:50;max-width:88vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
 .hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:var(--mu);font-size:11px;pointer-events:none;transition:opacity .6s}
+#guide{position:absolute;inset:0;z-index:12;display:none;place-items:center;padding:18px;background:#080706a8;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);touch-action:pan-y}#guide.on{display:grid}#guide .panel{width:min(100%,430px);background:#151311f2;border:1px solid #c9a46a66;border-radius:20px;padding:20px 16px;box-shadow:0 18px 60px #0009;text-align:center}#guide .eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}#guide h2{font:500 29px/1.05 'Cormorant Garamond',serif;margin-bottom:7px}#guide p{font-size:12px;color:var(--mu);margin-bottom:15px}#guide .moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#guide .move{min-width:0;background:var(--s2);border:1px solid var(--line2);border-radius:13px;padding:12px 5px 10px}#guide .arrow{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 7px;border-radius:50%;background:#c9a46a20;color:var(--gold2);font-size:23px;font-weight:600}#guide .move b{display:block;font-size:11px;line-height:1.25}#guide .move small{display:block;color:var(--mu);font-size:10px;margin-top:4px;line-height:1.25}#guide .start{width:100%;margin-top:15px;padding:12px 18px;border-radius:999px;background:var(--gold);color:#17120a;font-weight:600;font-size:13px}#guide .foot{font-size:10px;color:var(--mu);margin-top:9px}
 </style>
 </head>
 <body>
@@ -73,7 +74,8 @@ select{background:var(--s2);color:var(--tx);border:1px solid var(--line2);border
   <div id="card"><img id="photo" alt="" draggable="false"><div id="spin"></div><div id="nopv">This photo’s preview could not be read from the catalog.<br>Check the preview status on the laptop.</div></div>
   <div class="stamp" id="stR"></div><div class="stamp" id="stL"></div><div class="stamp" id="stU"></div>
   <div class="badge" id="badge"></div><div id="fname"></div>
-  <div class="hint" id="hint">Swipe right to pick · left to reject · up to flag</div>
+  <div class="hint" id="hint">Right · 5★ liked &nbsp;·&nbsp; Left · 0★ seen &nbsp;·&nbsp; Up · Hero favourite</div>
+  <div id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="panel"><div class="eyebrow">Quick guide</div><h2 id="guideTitle">Three simple swipes.</h2><p>Use these gestures to sort the photos as you go.</p><div class="moves"><div class="move"><span class="arrow">→</span><b>5★ · Liked</b><small>Keep this good shot</small></div><div class="move"><span class="arrow">←</span><b>0★ · Seen</b><small>Not selected for now</small></div><div class="move"><span class="arrow">↑</span><b>Hero · Favourite</b><small>Flag the standout shot</small></div></div><button class="start" id="guideStart">Got it — start culling</button><div class="foot">You can change swipe actions anytime in the menu.</div></div></div>
  </div>
  <div class="dock">
   <div class="row2">
@@ -118,7 +120,8 @@ if(!token){$('#ovLoad').classList.remove('on');$('#ovNone').classList.add('on');
 var dev=(function(){try{var d=localStorage.getItem('cull_dev');if(!d){d=CullLink.rid(6);localStorage.setItem('cull_dev',d)}return d}catch(e){return CullLink.rid(6)}})();
 var ua=navigator.userAgent,devName=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?(/Mobile/.test(ua)?'Android phone':'Android tablet'):'Phone';
 var ACT=[['star5','5 stars'],['star4','4 stars'],['star3','3 stars'],['star2','2 stars'],['star1','1 star'],['star0','0 stars (seen)'],['rej','Reject'],['flag','Flag'],['none','Nothing']];
-var cfg=Object.assign({R:'star1',L:'star0',U:'star5',hap:true,filter:'todo'},JSON.parse(localStorage.getItem('cull_cfg')||'{}'));
+var cfg=Object.assign({R:'star5',L:'star0',U:'flag',hap:true,filter:'todo'},JSON.parse(localStorage.getItem('cull_cfg')||'{}'));
+var cfgVersion='2';try{if(localStorage.getItem('cull_cfg_version')!==cfgVersion){if(cfg.R==='star1'&&cfg.L==='star0'&&cfg.U==='star5'){cfg.R='star5';cfg.U='flag';localStorage.setItem('cull_cfg',JSON.stringify(cfg))}localStorage.setItem('cull_cfg_version',cfgVersion)}}catch(e){}
 function saveCfg(){try{localStorage.setItem('cull_cfg',JSON.stringify(cfg))}catch(e){}}
 var seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('cull_seen_'+token)||'[]'))}catch(e){}
 var seenT=0;function saveSeen(){clearTimeout(seenT);seenT=setTimeout(function(){try{localStorage.setItem('cull_seen_'+token,JSON.stringify(Array.from(seen)))}catch(e){}},600)}
@@ -189,7 +192,7 @@ function onMsg(m){
  }else if(m.t==='listend'&&m.b===boot){
   var first=!ready;ready=true;$('#ovLoad').classList.remove('on');
   rebuild(first?null:curId);if(first){pos=0;curId=view.length?view[0]:null}
-  show();setTimeout(function(){var h=$('#hint');if(h)h.style.opacity=0},5000);
+  show();if(!localStorage.getItem('cull_guide_seen'))openGuide();setTimeout(function(){var h=$('#hint');if(h&&!$('#guide').classList.contains('on'))h.style.opacity=0},9000);
  }else if(m.t==='hb'){
   if(m.b!==boot){join()}
   hostSeen=Date.now();hostSt=m.st;hostSave=m.sv==='saving'?'saving':(m.dirty?'dirty':'saved');setConn();
@@ -204,6 +207,12 @@ function onMsg(m){
  else if(m.t==='flush'){imgs.forEach(function(u){URL.revokeObjectURL(u)});thumbs.forEach(function(u){URL.revokeObjectURL(u)});imgs.clear();thumbs.clear();asm.clear();wantT.clear();noimg.clear();var ph0=$('#photo');ph0.dataset.k='';if(ready){show(true);if(gridOn)openGrid()}}
  else if(m.t==='bye'){bye=true;ready=false;$('#ovBye').classList.add('on');setConn()}
 }
+function openGuide(){var g=$('#guide');if(g)g.classList.add('on')}
+function closeGuide(){var g=$('#guide');if(g)g.classList.remove('on');try{localStorage.setItem('cull_guide_seen','1')}catch(e){}var h=$('#hint');if(h)h.style.opacity=1;setTimeout(function(){if(h)h.style.opacity=0},9000)}
+$('#guideStart').onclick=closeGuide;
+$('#guide').addEventListener('pointerdown',function(e){e.stopPropagation()});
+$('#guide').addEventListener('pointerup',function(e){e.stopPropagation()});
+$('#guide').addEventListener('pointermove',function(e){e.stopPropagation()});
 /* ---------- pictures ---------- */
 function b64blob(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function onChunk(m){
