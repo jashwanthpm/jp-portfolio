@@ -33,11 +33,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #stR{left:18px;color:var(--green);border-color:var(--green)}#stL{right:18px;transform:rotate(8deg);color:var(--red);border-color:var(--red)}#stU{left:50%;margin-left:-60px;top:auto;bottom:24px;color:var(--gold2);border-color:var(--gold2);min-width:120px;text-align:center}
 .badge{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;align-items:center;background:#000a;backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;font-size:13px;pointer-events:none}.badge .s{color:var(--gold);letter-spacing:.08em}.badge .r{color:var(--red);font-weight:600}
 #fname{position:absolute;right:10px;bottom:10px;background:#000a;backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;font-size:12px;color:var(--mu);pointer-events:none;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dock{flex:0 0 auto;padding:5px 10px calc(5px + var(--sb));display:grid;gap:4px}
-.stars{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.stars button{height:40px;min-height:40px;border-radius:11px;background:var(--s2);border:1px solid var(--line2);font:600 15px Inter;display:flex;align-items:center;justify-content:center;gap:3px;transition:.12s}.stars button span{color:var(--gold)}.stars button:active{transform:scale(.94);background:var(--s3)}.stars button.on{background:var(--gold);border-color:var(--gold);color:#17120a}.stars button.on span{color:#17120a}
-.row2{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.row2 button{height:34px;min-height:34px;border-radius:10px;background:var(--s1);border:1px solid var(--line);font-size:11px;color:var(--mu);display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px}.row2 button:active{background:var(--s3)}.row2 svg{width:13px;height:13px}.row2 .rej{color:var(--red)}.row2 .rej.on{background:var(--redbg);border-color:var(--redbg);color:#fff}.row2 svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock{flex:0 0 auto;padding:4px 10px calc(4px + var(--sb));display:block}
+.row2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.row2 button{height:32px;min-height:32px;border-radius:9px;background:var(--s1);border:1px solid var(--line);font-size:11px;color:var(--mu);display:flex;align-items:center;justify-content:center;gap:4px;padding:0 3px;white-space:nowrap}.row2 button:active{background:var(--s3)}.row2 svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.row2 .rej{color:var(--red)}.row2 .rej.on{background:var(--redbg);border-color:var(--redbg);color:#fff}
 .savebar{position:absolute;top:calc(var(--st) + 60px);left:50%;transform:translateX(-50%);font-size:11px;color:var(--mu);letter-spacing:.06em;pointer-events:none}
 
 /* overlays */
@@ -75,15 +73,14 @@ select{background:var(--s2);color:var(--tx);border:1px solid var(--line2);border
   <div id="card"><img id="photo" alt="" draggable="false"><div id="spin"></div><div id="nopv">This photo’s preview could not be read from the catalog.<br>Check the preview status on the laptop.</div></div>
   <div class="stamp" id="stR"></div><div class="stamp" id="stL"></div><div class="stamp" id="stU"></div>
   <div class="badge" id="badge"></div><div id="fname"></div>
-  <div class="hint" id="hint">Swipe right · left · up — or tap the stars</div>
+  <div class="hint" id="hint">Swipe right to pick · left to reject · up to flag</div>
  </div>
  <div class="dock">
-  <div class="stars" id="stars"></div>
   <div class="row2">
-   <button id="bUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+   <button id="bPrev" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>Previous</button>
+   <button id="bNext" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>Next</button>
    <button id="bRej" class="rej"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>Reject</button>
    <button id="bZero">0 ★</button>
-   <button id="bFlag"><svg viewBox="0 0 24 24"><path d="M6 21V4m0 0h11l-2 4 2 4H6"/></svg>Flag</button>
   </div>
  </div>
 </div>
@@ -259,8 +256,6 @@ function show(soft){
  $('#count').textContent=cfg.filter==='todo'?(view.length+' left'):(view.length?(pos+1)+' / '+view.length:'0');
  $('#fl').textContent=(FILTERS.filter(function(f){return f[0]===cfg.filter})[0]||[0,''])[1]+(cfg.filter==='todo'?'':'')+' \u00b7 '+catName;
  var rb=$('#bRej');rb.classList.toggle('on',!!p&&p.pick<0);
- $('#bFlag').style.color=p&&p.pick>0?'var(--gold2)':'';
- document.querySelectorAll('#stars button').forEach(function(b){b.classList.toggle('on',!!p&&p.pick>=0&&p.rating===+b.dataset.n)});
  $('#badge').innerHTML=p?('<span class="s">'+stars(p.rating)+'</span>'+(p.pick<0?'<span class="r">REJECTED</span>':'')+(p.pick>0?'<span class="s">\u2691</span>':'')):'';
  $('#badge').style.display=p?'flex':'none';$('#fname').textContent=p?p.name:'';$('#fname').style.display=p?'':'none';
  var done=!view.length;$('#ovDone').classList.toggle('on',done&&!bye);
@@ -348,12 +343,16 @@ stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercance
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
 
 /* ---------- buttons ---------- */
-var sb=$('#stars');for(var n=1;n<=5;n++){var b=document.createElement('button');b.dataset.n=n;b.innerHTML=n+'<span>\u2605</span>';sb.appendChild(b)}
-sb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!curId)return;hap(8);apply('star'+b.dataset.n,curId,true)});
+function stepPhoto(delta){
+ if(!view.length)return;
+ var next=Math.max(0,Math.min(view.length-1,pos+delta));
+ if(next===pos)return;
+ pos=next;curId=view[pos];show();
+}
+$('#bPrev').onclick=function(){stepPhoto(-1)};
+$('#bNext').onclick=function(){stepPhoto(1)};
 $('#bZero').onclick=function(){if(curId){hap(8);apply('star0',curId,true)}};
 $('#bRej').onclick=function(){if(curId){hap(12);apply('rej',curId,false)}};
-$('#bFlag').onclick=function(){if(curId){hap(8);apply('flag',curId,false,true)}};
-$('#bUndo').onclick=undoLast;
 $('#doneAll').onclick=function(){cfg.filter='all';saveCfg();rebuild(null);pos=0;curId=view[0];show();syncFilters()};
 $('#doneRej').onclick=function(){cfg.filter='rej';saveCfg();rebuild(null);pos=0;curId=view[0];show();syncFilters()};
 
