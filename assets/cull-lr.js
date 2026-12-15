@@ -204,9 +204,41 @@
   var b=count();
   photos.forEach(function(p){var k=p.py&&p.py!=='NONE'?p.py:'';if(k&&self.pv.has(k)){p.p=1;p.key=k}});m.by.pyramidIDCache=count()-b;
   if(!done()){b=count();photos.forEach(function(p){if(p.p)return;[p.gid,p.fgid].forEach(function(g){var k=g&&g.toUpperCase();if(!p.p&&k&&self.pv.has(k)){p.p=1;p.key=k}})});m.by.imageId=count()-b}
+  if(!done()&&this.pv.size&&this.pvRoot){b=count();try{await this._viaPreviewsDb(byG)}catch(e){m.previewsDbError=String(e&&e.message||e)}m.by.previewsDb=count()-b}
   if(!done()&&this.pv.size&&this.pvRoot){b=count();try{await this._viaRootPixels(byG)}catch(e){m.rootPixelsError=String(e&&e.message||e)}m.by.rootPixels=count()-b}
   if(!done()&&this.pv.size){b=count();try{await this._viaHeaders(byG,step)}catch(e){m.headerError=String(e&&e.message||e)}m.by.fileHeaders=count()-b}
   m.matched=count();
+ };
+ /* The previews database is the authoritative link between catalog image IDs and .lrprev UUIDs.
+    Do this before heuristics: pyramidIDCache is not populated consistently across Lightroom versions. */
+ Catalog.prototype._viaPreviewsDb=async function(byG){
+  var fh;
+  try{fh=await this.pvRoot.getFileHandle('previews.db')}catch(e){this.diag.previewsDb={available:false,reason:'previews.db not found'};return}
+  var f=await fh.getFile();
+  if(f.size>600*1048576){this.diag.previewsDb={available:true,skipped:'database larger than 600 MB'};return}
+  var SQL=await getSQL(),db=new SQL.Database(new Uint8Array(await f.arrayBuffer())),self=this;
+  try{
+   var tabs=db.exec("SELECT name FROM sqlite_master WHERE type='table'"),names=tabs.length?tabs[0].values.map(function(r){return r[0]}):[];
+   var table=names.filter(function(n){return n.toLowerCase()==='imagecacheentry'})[0];
+   if(!table){this.diag.previewsDb={available:true,tables:names,reason:'ImageCacheEntry table not found'};return}
+   var cols=db.exec('PRAGMA table_info("'+table.replace(/"/g,'""')+'")')[0].values.map(function(r){return r[1]}),lower={};
+   cols.forEach(function(c){lower[c.toLowerCase()]=c});
+   var imageCol=lower.imageid,uuidCol=lower.uuid;
+   if(!imageCol||!uuidCol){this.diag.previewsDb={available:true,columns:cols,reason:'imageId or uuid column not found'};return}
+   var sql='SELECT "'+imageCol.replace(/"/g,'""')+'","'+uuidCol.replace(/"/g,'""')+'" FROM "'+table.replace(/"/g,'""')+'" WHERE "'+uuidCol.replace(/"/g,'""')+'" IS NOT NULL';
+   var res=db.exec(sql),rows=res.length?res[0].values:[],matched=0,seen=0;
+   rows.forEach(function(r){
+    var rawId=r[0],uuid=String(r[1]||'').toUpperCase();
+    if(!uuid||!self.pv.has(uuid))return;
+    var p=null;
+    if(rawId!==null&&rawId!==undefined){
+     p=self.byId.get(Number(rawId))||byG.get(String(rawId).toUpperCase())||null;
+    }
+    if(p&&!p.p){p.p=1;p.key=uuid;matched++}
+    seen++;
+   });
+   this.diag.previewsDb={available:true,table:table,columns:cols,rows:rows.length,rowsWithPreviewFile:seen,matched:matched};
+  }finally{db.close()}
  };
  Catalog.prototype._viaRootPixels=async function(byG){
   var fh=await this.pvRoot.getFileHandle('root-pixels.db'),f=await fh.getFile();
