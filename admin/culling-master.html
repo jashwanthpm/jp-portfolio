@@ -169,7 +169,7 @@ label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.
 <div class="modal" id="modal"><div class="box"><h3 id="m-t"></h3><p id="m-p"></p><div id="m-o"></div></div></div>
 
 <script src="../assets/cull-link.js?v=20261215-cm2"></script>
-<script src="../assets/cull-lr.js?v=20261215-cm5"></script>
+<script src="../assets/cull-lr.js?v=20261215-cm6"></script>
 <script>
 (function(){
 'use strict';
@@ -375,7 +375,7 @@ function onRate(m){
 function queueWant(m){
  var v=m.v==='t'?'t':'m';
  S.jobs=S.jobs.filter(function(j){return!(j.d===m.d&&j.v===v)});
- (m.ids||[]).forEach(function(id,i){S.jobs.push({d:m.d,id:id,v:v,pri:(v==='m'?0:1000)+i})});
+ (m.ids||[]).forEach(function(id,i){S.jobs.push({d:m.d,id:id,v:v,pri:(v==='t'?0:1000)+i})});
  S.jobs.sort(function(a,b){return a.pri-b.pri});
  pump();
 }
