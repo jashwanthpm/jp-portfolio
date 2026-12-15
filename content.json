@@ -132,9 +132,8 @@
         "https://lh3.googleusercontent.com/d/1wn4kZ1Bx-rcIwbmzgpU0k8MCxOu6j4Zi=w2000",
         "https://lh3.googleusercontent.com/d/1Tpj8221QAi5XllN5xel44eqOJo-q50Zw=w2000",
         "https://lh3.googleusercontent.com/d/1ToRC7OQT6w4wk0nwbLAeamMYKU1r7cbx=w2000",
-        "https://lh3.googleusercontent.com/d/1DgjjjZ-6wzXw9gEQOZfUX73JIqrA6AwT=w2000",
         "https://lh3.googleusercontent.com/d/11L807n-_-gYqUsM6UFrwplXp5MiYBPy5=w2000",
-        "https://lh3.googleusercontent.com/d/19ygfOPRJnOdOz9MX9q8gCmiYcO1NSA0p=w2000",
+        "https://lh3.googleusercontent.com/d/11AStImJj67lO8krIzTtKXATl0J6Ug-jD=w2000",
         "https://lh3.googleusercontent.com/d/1MJG8OX23nMIi5J0-6mDhysjYi_oAWao0=w2000",
         "https://lh3.googleusercontent.com/d/1jcUnYcI3TYQNxqiwy2EY2HxF2cFcXquA=w2000",
         "https://lh3.googleusercontent.com/d/1SdoomuB0O7jmkzToBOvjfPtv4AfuNwoW=w2000",
@@ -215,15 +214,14 @@
           ]
         },
         {
-          "id": "smxoi0amd",
-          "name": "Inats Post",
+          "id": "smxoikao4",
+          "name": "Insta post",
           "photos": [
             "https://lh3.googleusercontent.com/d/1wn4kZ1Bx-rcIwbmzgpU0k8MCxOu6j4Zi=w2000",
             "https://lh3.googleusercontent.com/d/1Tpj8221QAi5XllN5xel44eqOJo-q50Zw=w2000",
             "https://lh3.googleusercontent.com/d/1ToRC7OQT6w4wk0nwbLAeamMYKU1r7cbx=w2000",
-            "https://lh3.googleusercontent.com/d/1DgjjjZ-6wzXw9gEQOZfUX73JIqrA6AwT=w2000",
             "https://lh3.googleusercontent.com/d/11L807n-_-gYqUsM6UFrwplXp5MiYBPy5=w2000",
-            "https://lh3.googleusercontent.com/d/19ygfOPRJnOdOz9MX9q8gCmiYcO1NSA0p=w2000",
+            "https://lh3.googleusercontent.com/d/11AStImJj67lO8krIzTtKXATl0J6Ug-jD=w2000",
             "https://lh3.googleusercontent.com/d/1MJG8OX23nMIi5J0-6mDhysjYi_oAWao0=w2000"
           ]
         },
@@ -8863,6 +8861,10 @@
     "https://lh3.googleusercontent.com/d/1DgjjjZ-6wzXw9gEQOZfUX73JIqrA6AwT=w2000": [
       2400,
       3000
+    ],
+    "https://lh3.googleusercontent.com/d/11AStImJj67lO8krIzTtKXATl0J6Ug-jD=w2000": [
+      4672,
+      5840
     ]
   },
   "hi": {
@@ -9945,7 +9947,8 @@
     "https://lh3.googleusercontent.com/d/1ToRC7OQT6w4wk0nwbLAeamMYKU1r7cbx=w2000": "https://drive.google.com/uc?export=download&id=1ToRC7OQT6w4wk0nwbLAeamMYKU1r7cbx",
     "https://lh3.googleusercontent.com/d/1MJG8OX23nMIi5J0-6mDhysjYi_oAWao0=w2000": "https://drive.google.com/uc?export=download&id=1MJG8OX23nMIi5J0-6mDhysjYi_oAWao0",
     "https://lh3.googleusercontent.com/d/1Tpj8221QAi5XllN5xel44eqOJo-q50Zw=w2000": "https://drive.google.com/uc?export=download&id=1Tpj8221QAi5XllN5xel44eqOJo-q50Zw",
-    "https://lh3.googleusercontent.com/d/1DgjjjZ-6wzXw9gEQOZfUX73JIqrA6AwT=w2000": "https://drive.google.com/uc?export=download&id=1DgjjjZ-6wzXw9gEQOZfUX73JIqrA6AwT"
+    "https://lh3.googleusercontent.com/d/1DgjjjZ-6wzXw9gEQOZfUX73JIqrA6AwT=w2000": "https://drive.google.com/uc?export=download&id=1DgjjjZ-6wzXw9gEQOZfUX73JIqrA6AwT",
+    "https://lh3.googleusercontent.com/d/11AStImJj67lO8krIzTtKXATl0J6Ug-jD=w2000": "https://drive.google.com/uc?export=download&id=11AStImJj67lO8krIzTtKXATl0J6Ug-jD"
   },
   "hdr": {
     "style": "classic"
@@ -11433,7 +11436,8 @@
     "https://lh3.googleusercontent.com/d/1ToRC7OQT6w4wk0nwbLAeamMYKU1r7cbx=w2000": "Artboard 4.jpg",
     "https://lh3.googleusercontent.com/d/1MJG8OX23nMIi5J0-6mDhysjYi_oAWao0=w2000": "Artboard 5.jpg",
     "https://lh3.googleusercontent.com/d/1Tpj8221QAi5XllN5xel44eqOJo-q50Zw=w2000": "Artboard 6.jpg",
-    "https://lh3.googleusercontent.com/d/1DgjjjZ-6wzXw9gEQOZfUX73JIqrA6AwT=w2000": "Artboard 7.jpg"
+    "https://lh3.googleusercontent.com/d/1DgjjjZ-6wzXw9gEQOZfUX73JIqrA6AwT=w2000": "Artboard 7.jpg",
+    "https://lh3.googleusercontent.com/d/11AStImJj67lO8krIzTtKXATl0J6Ug-jD=w2000": "JPM07400.jpg"
   },
   "galleryBrand": {
     "logo": "/images/studio-logo-1795875272517.png",
