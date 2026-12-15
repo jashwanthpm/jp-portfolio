@@ -169,7 +169,7 @@ label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.
 <div class="modal" id="modal"><div class="box"><h3 id="m-t"></h3><p id="m-p"></p><div id="m-o"></div></div></div>
 
 <script src="../assets/cull-link.js?v=20261215-cm2"></script>
-<script src="../assets/cull-lr.js?v=20261215-cm3"></script>
+<script src="../assets/cull-lr.js?v=20261215-cm4"></script>
 <script>
 (function(){
 'use strict';
@@ -253,10 +253,12 @@ async function goLive(){
  await openLink();
  clearInterval(S.watch);S.watch=setInterval(tick,2500);clearInterval(S.hb);S.hb=setInterval(heartbeat,4000);
  if(n<c.photos.length*0.6)setTimeout(function(){
-  if(!c.pvDirName)toast('No \u201cPreviews.lrdata\u201d folder found next to the catalog \u2014 drop the whole folder, not just the .lrcat');
-  else if(!(mt.files))toast('The previews folder is empty \u2014 in Lightroom: Library \u2192 Previews \u2192 Build Standard-Sized Previews');
-  else if(!n)toast('Found '+mt.files+' preview files but couldn\u2019t match them to your photos \u2014 open Details and tap \u201cCopy diagnostics\u201d');
-  else toast('Some photos have no preview \u2014 in Lightroom: Library \u2192 Previews \u2192 Build Standard-Sized Previews');
+  var pd=c.diag.previewsDb||{};
+  if(!c.pvDirName)toast('No Previews.lrdata folder found beside this catalog. Drop the complete catalog folder.');
+  else if(!(mt.files))toast('No .lrprev preview files were found inside '+c.pvDirName+'. Open Details and copy diagnostics.');
+  else if(!n)toast('Found '+mt.files+' preview files, but could not link them to catalog photos. Open Details and copy diagnostics.');
+  else if(pd.missingPreviewFiles)toast(pd.missingPreviewFiles+' preview records point to missing files. Rebuild Standard-Sized Previews for those photos, then reopen the catalog.');
+  else toast('Only '+n+' of '+c.photos.length+' photos have usable previews. Open Details and copy diagnostics before rebuilding anything.');
  },1200);
  tick();
 }
