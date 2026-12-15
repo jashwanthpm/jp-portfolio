@@ -60,6 +60,18 @@
   }
   return out;
  }
+ function naiveJpeg(u8){
+  var starts=[],i=0,n=u8.length;
+  while(i<n-3){i=u8.indexOf(0xFF,i);if(i<0)break;if(u8[i+1]===0xD8&&u8[i+2]===0xFF)starts.push(i);i++}
+  var best=null;
+  for(var k=0;k<starts.length;k++){
+   var s0=starts[k],e0=(k+1<starts.length?starts[k+1]:n),j=e0-2;
+   while(j>s0&&!(u8[j]===0xFF&&u8[j+1]===0xD9))j--;
+   if(j<=s0)continue;var len=j+2-s0;
+   if(!best||len>best.end-best.start)best={start:s0,end:j+2,w:0,h:0};
+  }
+  return best;
+ }
  function pickLevel(levels,target){
   if(!levels.length)return null;
   var s=levels.slice().sort(function(a,b){return Math.max(a.w,a.h)-Math.max(b.w,b.h)});
@@ -111,7 +123,7 @@
   var buf=await file.arrayBuffer(),SQL=await getSQL();
   step&&step('Opening catalog','');
   if(this.db){try{this.db.close()}catch(e){}this.db=null}
-  var head=new Uint8Array(buf,0,16),txt=String.fromCharCode.apply(null,head.subarray(0,15));
+  var head=new Uint8Array(buf,0,32),txt=String.fromCharCode.apply(null,head.subarray(0,15));this.hdr=[head[18],head[19]];
   if(txt!=='SQLite format 3')throw new Error('That is not a Lightroom catalog (.lrcat) file.');
   this.db=new SQL.Database(new Uint8Array(buf));buf=null;
   this.mtime=file.lastModified;this.size=file.size;
@@ -125,13 +137,13 @@
   var col=function(n,alias,dflt){return has[n]?('i.'+n+' AS '+alias):((dflt||'NULL')+' AS '+alias)};
   var joinFile=!!this.db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name='AgLibraryFile'").length&&has.rootFile;
   var sql='SELECT i.id_local AS id,'+col('id_global','gid')+','+col('rating','rating')+','+col('pick','pick')+','+col('colorLabels','color')+','+col('captureTime','ct')+','+col('fileWidth','w')+','+col('fileHeight','h')+','+col('pyramidIDCache','py')+','+col('masterImage','master')+','+col('copyName','copy')+
-   (joinFile?',f.baseName AS bn,f.extension AS ext,f.originalFilename AS orig FROM Adobe_images i LEFT JOIN AgLibraryFile f ON f.id_local=i.rootFile':',NULL AS bn,NULL AS ext,NULL AS orig FROM Adobe_images i')+' ORDER BY ct,i.id_local';
+   (joinFile?',f.baseName AS bn,f.extension AS ext,f.originalFilename AS orig,f.id_global AS fgid FROM Adobe_images i LEFT JOIN AgLibraryFile f ON f.id_local=i.rootFile':',NULL AS bn,NULL AS ext,NULL AS orig,NULL AS fgid FROM Adobe_images i')+' ORDER BY ct,i.id_local';
   var res=this.db.exec(sql),rows=res.length?res[0].values:[],photos=[];
   for(var k=0;k<rows.length;k++){
    var r=rows[k],name=r[11]?(r[11]+(r[12]?'.'+r[12]:'')):(r[13]||('Photo '+r[0]));
    if(r[10])name+=' ('+r[10]+')';
    var rating=Math.max(0,Math.min(5,Math.round(Number(r[2])||0))),pick=Number(r[3])||0;
-   photos.push({id:Number(r[0]),gid:r[1]?String(r[1]):'',rating:rating,pick:pick<0?-1:(pick>0?1:0),color:r[4]||'',ct:r[5]||'',w:Number(r[6])||0,h:Number(r[7])||0,py:r[8]?String(r[8]).toUpperCase():'',virt:!!r[9],name:name,p:0});
+   photos.push({id:Number(r[0]),gid:r[1]?String(r[1]):'',rating:rating,pick:pick<0?-1:(pick>0?1:0),color:r[4]||'',ct:r[5]||'',w:Number(r[6])||0,h:Number(r[7])||0,py:r[8]?String(r[8]).toUpperCase():'',virt:!!r[9],name:name,p:0,key:'',fgid:r[14]?String(r[14]):''});
   }
   this.photos=photos;this.byId=new Map(photos.map(function(p){return[p.id,p]}));
  };
@@ -146,7 +158,8 @@
  };
 
  Catalog.prototype._indexPreviews=async function(step){
-  this.pv=new Map();this.pvDirName='';
+  this.pv=new Map();this.pvDirName='';this.pvRoot=null;
+  this.diag.match={files:0,photos:this.photos.length,by:{}};
   if(!this.dir)return;
   var root=null,pref=this.base+' Previews.lrdata',alt=null;
   for await(var ent of this.dir.entries()){
@@ -156,42 +169,81 @@
   }
   if(!root&&alt){root=alt[1];this.pvDirName=alt[0]}
   if(!root)return;
-  var tops=[];
-  for await(var e1 of root.entries())if(e1[1].kind==='directory')tops.push(e1[1]);
-  var subs=[];
-  for(var a=0;a<tops.length;a++){for await(var e2 of tops[a].entries())if(e2[1].kind==='directory')subs.push(e2[1])}
-  var self=this,done=0;
+  this.pvRoot=root;
+  var self=this,dirs=0,q=[root],busy=0;
   async function walk(d){
-   for await(var e3 of d.entries()){
-    if(e3[1].kind!=='file'||!/\.lrprev$/i.test(e3[0]))continue;
-    var stem=e3[0].replace(/\.lrprev$/i,''),cut=stem.lastIndexOf('-'),uuid=(cut>0?stem.slice(0,cut):stem).toUpperCase();
-    self.pv.set(uuid,{dir:d,name:e3[0]});
+   var subs=[];
+   for await(var e of d.entries()){
+    if(e[1].kind==='directory')subs.push(e[1]);
+    else if(/\.lrprev$/i.test(e[0])){
+     var stem=e[0].replace(/\.lrprev$/i,''),cut=stem.lastIndexOf('-'),uuid=(cut>0?stem.slice(0,cut):stem).toUpperCase();
+     self.pv.set(uuid,{dir:d,name:e[0]});
+    }
    }
-   done++;if(step&&done%40===0)step('Finding previews',done+' of '+subs.length+' folders');
+   dirs++;if(step&&dirs%25===0)step('Finding previews',self.pv.size+' preview files found');
+   return subs;
   }
-  var q=subs.slice(),workers=[];
-  for(var w=0;w<8;w++)workers.push((async function(){while(q.length)await walk(q.shift())})());
-  await Promise.all(workers);
-  this._matchPreviews();
-  /* fallback: some catalogs do not fill pyramidIDCache; root-pixels.db knows the link */
-  var matched=this.photos.filter(function(p){return p.p}).length;
-  if(this.photos.length&&matched<this.photos.length*0.5&&this.pv.size){
-   try{await this._fallbackPyramid(root)}catch(e){this.diag.fallbackError=String(e&&e.message||e)}
-  }
+  await new Promise(function(resolve,reject){
+   (function next(){
+    while(busy<8&&q.length){var d=q.shift();busy++;walk(d).then(function(subs){subs.forEach(function(x){q.push(x)});busy--;next()},reject)}
+    if(!busy&&!q.length)resolve();
+   })();
+  });
+  this.diag.match.files=this.pv.size;
+  this.diag.sampleFiles=Array.from(this.pv.values()).slice(0,3).map(function(x){return x.name});
+  this.diag.sampleIds=this.photos.slice(0,3).map(function(p){return p.gid+' / '+p.fgid});
+  await this._autoMatch(step);
  };
- Catalog.prototype._matchPreviews=function(){
-  for(var i=0;i<this.photos.length;i++){var p=this.photos[i];p.p=(p.py&&this.pv.has(p.py))?1:0}
+ /* Lightroom versions link photos to preview files in different ways. Try each until (nearly) everything matches. */
+ Catalog.prototype._autoMatch=async function(step){
+  var self=this,photos=this.photos,n=photos.length,m=this.diag.match;m.by={};
+  var byG=new Map();photos.forEach(function(p){if(p.gid)byG.set(p.gid.toUpperCase(),p);if(p.fgid)byG.set(p.fgid.toUpperCase(),p)});
+  function count(){var c=0;for(var i=0;i<n;i++)if(photos[i].p)c++;return c}
+  photos.forEach(function(p){p.p=0;p.key=''});
+  var done=function(){return count()>=n*0.98};
+  var b=count();
+  photos.forEach(function(p){var k=p.py&&p.py!=='NONE'?p.py:'';if(k&&self.pv.has(k)){p.p=1;p.key=k}});m.by.pyramidIDCache=count()-b;
+  if(!done()){b=count();photos.forEach(function(p){if(p.p)return;[p.gid,p.fgid].forEach(function(g){var k=g&&g.toUpperCase();if(!p.p&&k&&self.pv.has(k)){p.p=1;p.key=k}})});m.by.imageId=count()-b}
+  if(!done()&&this.pv.size&&this.pvRoot){b=count();try{await this._viaRootPixels(byG)}catch(e){m.rootPixelsError=String(e&&e.message||e)}m.by.rootPixels=count()-b}
+  if(!done()&&this.pv.size){b=count();try{await this._viaHeaders(byG,step)}catch(e){m.headerError=String(e&&e.message||e)}m.by.fileHeaders=count()-b}
+  m.matched=count();
  };
- Catalog.prototype._fallbackPyramid=async function(root){
-  var fh=await root.getFileHandle('root-pixels.db'),f=await fh.getFile();
-  if(f.size>400*1048576)return;
-  var SQL=await getSQL(),db=new SQL.Database(new Uint8Array(await f.arrayBuffer()));
+ Catalog.prototype._viaRootPixels=async function(byG){
+  var fh=await this.pvRoot.getFileHandle('root-pixels.db'),f=await fh.getFile();
+  if(f.size>600*1048576)return;
+  var SQL=await getSQL(),db=new SQL.Database(new Uint8Array(await f.arrayBuffer())),self=this,best=null,info={};
   try{
-   var r=db.exec('SELECT uuid,fileUuid FROM Pyramid'),map=new Map();
-   if(r.length)r[0].values.forEach(function(v){if(v[1])map.set(String(v[1]).toUpperCase(),String(v[0]).toUpperCase())});
-   this.photos.forEach(function(p){if(!p.p&&p.gid&&map.has(p.gid.toUpperCase())){p.py=map.get(p.gid.toUpperCase())}});
-   this._matchPreviews();this.diag.usedFallback=true;
+   var t0=db.exec("SELECT name FROM sqlite_master WHERE type='table'"),tabs=t0.length?t0[0].values.map(function(r){return r[0]}):[];
+   tabs.forEach(function(t){
+    var cols=db.exec('PRAGMA table_info("'+t+'")')[0].values.map(function(r){return r[1]});info[t]=cols;
+    var c=db.exec('SELECT COUNT(*) FROM "'+t+'"');if(!c.length||!c[0].values[0][0]||c[0].values[0][0]>250000)return;
+    for(var i=0;i<cols.length;i++)for(var j=0;j<cols.length;j++){
+     if(i===j)continue;
+     var r=db.exec('SELECT "'+cols[i]+'","'+cols[j]+'" FROM "'+t+'"');if(!r.length)continue;
+     var rows=r[0].values,hit=0;
+     for(var k=0;k<rows.length;k++){var a=rows[k][0],b=rows[k][1];if(typeof a==='string'&&typeof b==='string'&&self.pv.has(a.toUpperCase())&&byG.has(b.toUpperCase()))hit++}
+     if(hit&&(!best||hit>best.hit))best={t:t,a:cols[i],b:cols[j],hit:hit,rows:rows};
+    }
+   });
+   this.diag.rootPixels={tables:info,used:best?{table:best.t,preview:best.a,photo:best.b,rows:best.hit}:null};
+   if(best)best.rows.forEach(function(r){
+    var a=typeof r[0]==='string'?r[0].toUpperCase():'',b=typeof r[1]==='string'?r[1].toUpperCase():'',p=byG.get(b);
+    if(p&&!p.p&&self.pv.has(a)){p.p=1;p.key=a}
+   });
   }finally{db.close()}
+ };
+ /* last resort: the preview files themselves usually state which photo they belong to */
+ Catalog.prototype._viaHeaders=async function(byG,step){
+  var self=this,taken=new Set(this.photos.filter(function(p){return p.p}).map(function(p){return p.key})),
+   list=Array.from(this.pv.entries()).filter(function(e){return!taken.has(e[0])}).slice(0,8000),i=0,done=0,re=/[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}/g;
+  async function one(e){
+   var f=await e[1].dir.getFileHandle(e[1].name).then(function(h){return h.getFile()}),buf=new Uint8Array(await f.slice(0,16384).arrayBuffer()),txt=String.fromCharCode.apply(null,buf.subarray(0,buf.length>8192?8192:buf.length)),mm=txt.match(re)||[];
+   if(!self.diag.headerSample){self.diag.headerSample=txt.replace(/[^\x20-\x7e]+/g,'.').slice(0,360)}
+   for(var k=0;k<mm.length;k++){var u=mm[k].toUpperCase();if(u===e[0])continue;var p=byG.get(u);if(p&&!p.p){p.p=1;p.key=e[0];break}}
+   done++;if(step&&done%80===0)step('Finding previews','Matching '+done+' of '+list.length+' preview files');
+  }
+  var workers=[];for(var w=0;w<6;w++)workers.push((async function(){while(i<list.length)await one(list[i++])})());
+  await Promise.all(workers);
  };
 
  /* ---------- pictures for the phone ---------- */
@@ -199,12 +251,12 @@
   var key=id+variant,hit=this.cache.get(key);
   if(hit){this.cache.delete(key);this.cache.set(key,hit);return hit}
   var p=this.byId.get(id);if(!p||!p.p)return null;
-  var ent=this.pv.get(p.py);if(!ent)return null;
+  var ent=this.pv.get(p.key);if(!ent)return null;
   var fh=await ent.dir.getFileHandle(ent.name),buf=await(await fh.getFile()).arrayBuffer(),u8=new Uint8Array(buf);
   var levels=scanJpegs(u8),thumb=variant==='t',target=thumb?320:1440,lv=pickLevel(levels,target);
-  if(!lv)return null;
+  if(!lv){lv=naiveJpeg(u8);if(!lv)return null}
   var raw=new Blob([u8.subarray(lv.start,lv.end)],{type:'image/jpeg'});
-  var out=await resize(raw,lv.w,lv.h,target,thumb?0.72:0.8,thumb);
+  var out=await resize(raw,lv.w,lv.h,target,thumb?0.72:0.8,thumb||!lv.w);
   out.cmw=lv.w;out.cmh=lv.h;
   this.cache.set(key,out);
   if(this.cache.size>160)this.cache.delete(this.cache.keys().next().value);
@@ -219,7 +271,7 @@
    if(await exists(this.dir,n+'.lock')){r.lock=true;r.why='lock file'}
    else{
     var w=await fileSize(this.dir,n+'-wal'),j=await fileSize(this.dir,n+'-journal');
-    if(w>0||j>0){r.lock=true;r.why=w>0?'write-ahead file':'journal file'}
+    if(w>0||j>0){r.lock=true;r.hard=true;r.why=w>0?'write-ahead file':'journal file'}
    }
   }
   try{var f=await this.fh.getFile();r.external=(f.lastModified!==this.mtime||f.size!==this.size)}catch(e){r.missing=true}
@@ -254,12 +306,13 @@
   if(this.timer){clearTimeout(this.timer);this.timer=0}
   if(!this.pending.size||this.saving)return this.pending.size?'busy':'clean';
   var pr=await this.probe();
-  if((pr.lock&&!this.ignoreLock)||pr.external){this.onSave&&this.onSave('blocked',pr);return'blocked'}
+  if((pr.lock&&(!this.ignoreLock||pr.hard))||pr.external){this.onSave&&this.onSave('blocked',pr);return'blocked'}
   this.saving=true;this.onSave&&this.onSave('saving');
   var snap=new Map(this.pending),t0=Date.now();
   try{
    await this.ensureBackup();
-   var bytes=this.db.export(),w=await this.fh.createWritable();
+   var bytes=this.db.export();if(this.hdr&&bytes.length>20&&bytes[18]!==this.hdr[0]){bytes[18]=this.hdr[0];bytes[19]=this.hdr[1]}
+   var w=await this.fh.createWritable();
    await w.write(bytes);await w.close();
    var f=await this.fh.getFile();this.mtime=f.lastModified;this.size=f.size;
    snap.forEach(function(v,k){var cur=this.pending.get(k);if(cur&&cur.rating===v.rating&&cur.pick===v.pick)this.pending.delete(k)},this);
@@ -272,9 +325,9 @@
 
  /* Lightroom (or anything else) changed the file: read it again, keep our unsaved ratings on top. */
  Catalog.prototype.refresh=async function(step){
-  var old=new Map(this.photos.map(function(p){return[p.id,{rating:p.rating,pick:p.pick}]})),oldPy=new Map(this.photos.map(function(p){return[p.id,p.py]}));
+  var old=new Map(this.photos.map(function(p){return[p.id,{rating:p.rating,pick:p.pick,p:p.p,key:p.key}]}));
   await this._readDb(step);
-  this._matchPreviews();
+  var self0=this;this.photos.forEach(function(p){var o=old.get(p.id);if(o&&o.p){p.p=o.p;p.key=o.key}else{[p.gid,p.fgid,p.py].forEach(function(g){var k=g&&String(g).toUpperCase();if(!p.p&&k&&self0.pv.has(k)){p.p=1;p.key=k}})}});
   var self=this;
   this.pending.forEach(function(v,id){var p=self.byId.get(id);if(p){p.rating=v.rating;p.pick=v.pick;self._sql(id,v)}else self.pending.delete(id)});
   var changed=[],added=0,removed=0;
