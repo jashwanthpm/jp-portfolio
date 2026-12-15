@@ -4,55 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Favourite photographs — Jashwanth JP</title>
+<title>Client gallery — Jashwanth JP</title>
+<link rel="stylesheet" href="/assets/site.css?v=20261215-favorites-gallery"><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e0d0c;--panel:#171513;--line:#302a25;--fg:#efe9df;--muted:#a69b8e;--gold:#c9a46a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,sans-serif}
-header{position:relative;isolation:isolate;min-height:clamp(260px,38vw,470px);max-width:1500px;margin:auto;padding:34px clamp(18px,4vw,56px) 36px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#171513}
-.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--cover-position,50% 35%);z-index:-2;display:block}.brand-mark{position:absolute;top:clamp(18px,3vw,34px);left:clamp(18px,4vw,56px);display:flex;align-items:center;gap:11px;z-index:1;color:#fff;text-decoration:none}.brand-mark img{width:auto;height:42px;max-width:160px;object-fit:contain;filter:drop-shadow(0 2px 12px #0008)}.brand-mark span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 10px #000}
-header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b0908d9 0%,#0b09089c 52%,#0b09084d 100%),linear-gradient(0deg,#0b0908c9,transparent 70%)}
-.hero-copy{position:relative;max-width:1100px;margin:0 auto;width:100%}
-.hero-line{width:42px;height:1px;background:var(--gold);margin:18px 0}
-header .kicker{color:#e0bd83}
-header h1{font-size:clamp(42px,7vw,76px);max-width:900px;letter-spacing:-.02em}
-header .sub{color:#e1d8ca;font-size:13px;letter-spacing:.04em}
-.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-h1{font:500 clamp(32px,5vw,52px)/1.05 'Cormorant Garamond',Georgia,serif;margin:9px 0 4px}
-.sub{color:var(--muted);font-size:12px}
-.toolbar{max-width:1500px;margin:auto;padding:16px clamp(18px,4vw,56px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.count{color:var(--muted);margin-right:auto}
-button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:9px 16px;cursor:pointer}
-button:hover{border-color:var(--gold)}button.primary{background:var(--gold);border-color:var(--gold);color:#17120b;font-weight:600}button:disabled{opacity:.5;cursor:wait}
-main{max-width:1500px;margin:auto;padding:6px clamp(10px,2.5vw,34px) 80px}
-.grid{columns:4;column-gap:12px}
-figure{display:inline-block;width:100%;margin:0 0 12px;break-inside:avoid;position:relative;background:#171513;overflow:hidden;cursor:pointer}
-figure img{width:100%;height:auto;max-height:none;display:block;object-fit:contain;transition:transform .35s}
-figure:hover img{transform:scale(1.012)}
-figcaption{position:static;padding:7px 3px 2px;background:none;font-size:11px;line-height:1.4;color:var(--muted);opacity:1;overflow-wrap:anywhere;word-break:break-word}
-.empty{max-width:520px;margin:14vh auto;text-align:center;padding:30px 18px;color:var(--muted)}
-.empty h2{font:500 32px 'Cormorant Garamond',serif;color:var(--fg);margin:0 0 8px}
-.status{max-width:1500px;margin:0 auto;padding:0 clamp(18px,4vw,56px);color:var(--muted);font-size:12px}
-#lightbox{position:fixed;inset:0;background:#050505f2;z-index:5;display:none;align-items:center;justify-content:center;padding:24px}
+body.cg{background:var(--bg);color:var(--fg);min-height:100vh}
+.fav-page{padding-top:170px}
+.fav-page .wrap{max-width:none;width:100%;padding-left:4px;padding-right:4px}
+#cgbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:26px;padding:14px 18px;margin:0 -4px 6px;background:#0d0c0bf2;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff14}
+#cgbar .cgn b{display:block;font:400 22px/1.1 Georgia,serif;letter-spacing:-.01em}
+#cgbar .cgn small{display:block;letter-spacing:.18em;font-size:9px;color:#9d9387;text-transform:uppercase;margin-top:4px}
+#cgbar .cgi{display:flex;gap:4px;margin-left:auto}
+#cgbar .cgi button{background:none;border:1px solid #ffffff40;color:inherit;border-radius:30px;padding:8px 15px;cursor:pointer;font:inherit;font-size:12px}
+#cgbar .cgi button:hover{border-color:#c9a46a;color:#c9a46a}
+.fav-heading{padding:28px 18px 30px}
+.fav-heading .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.fav-heading h1{font:400 clamp(38px,6vw,68px)/1.05 var(--d);margin:8px 0 6px}
+.fav-heading p{color:var(--mute);font-size:12px;letter-spacing:.06em;margin:0}
+.fav-count{color:var(--mute);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:0 18px 14px}
+#grid.mas{display:flex;gap:var(--g,14px);align-items:flex-start;padding:0 4px}
+#grid.mas .mc{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--g,14px)}
+#grid.mas .t{position:relative;overflow:hidden;background:#1a1512;margin:0;cursor:zoom-in;min-width:0;display:block}
+#grid.mas .t img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;filter:none;transition:transform .7s}
+#grid.mas .t:hover img{transform:scale(1.012)}
+#grid.mas .t figcaption{position:static;display:block;padding:7px 4px 1px;font:400 10px/1.45 Inter,system-ui,sans-serif;letter-spacing:.04em;color:#9d9387;opacity:1;transform:none;text-shadow:none;overflow-wrap:anywhere}
+#grid.mas.gridl{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));align-items:start}
+#grid.mas.gridl .t{aspect-ratio:auto!important}
+#grid.mas.gridl .t img{height:auto;object-fit:contain}
+#grid.mas.rowsl{display:block}
+#grid.mas.rowsl .fr2{display:flex;gap:var(--g,14px);margin-bottom:var(--g,14px)}
+#grid.mas.rowsl .t{min-width:0}
+#grid.mas.stackl{display:flex;flex-direction:column;max-width:920px;margin:0 auto}
+#grid.mas.stackl .mc{display:contents}
+#grid.mas.portl{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));align-items:start}
+#grid.mas.stripl{display:block;overflow:hidden}
+#grid.mas .film-track{display:flex;align-items:flex-start;gap:var(--g,14px);width:max-content;animation:galleryFilmMoveRTL var(--film-duration,36s) linear infinite}
+#grid.mas.stripl .t{flex:none;width:min(34vw,360px)}
+#grid.mas.stripl .t img{width:100%;height:auto}
+@keyframes galleryFilmMoveRTL{to{transform:translateX(-50%)}}
+#status{padding:12px 18px 30px;color:var(--mute);font-size:11px}
+#empty{max-width:600px;margin:80px auto;text-align:center;color:var(--mute)}
+#empty h2{font:400 34px var(--d);color:var(--fg)}
+#lightbox{position:fixed;inset:0;background:#080706f5;z-index:99;display:none;align-items:center;justify-content:center;padding:24px}
 #lightbox.on{display:flex}#lightbox img{max-width:90vw;max-height:82vh;object-fit:contain}
 .lbclose,.lbprev,.lbnext{position:absolute;border-radius:50%;width:42px;height:42px;padding:0;font-size:20px}
 .lbclose{top:18px;right:18px}.lbprev{left:18px;top:50%}.lbnext{right:18px;top:50%}
-.lbname{position:absolute;bottom:18px;left:70px;right:70px;text-align:center;color:var(--muted);font-size:12px}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#211d18;border:1px solid var(--gold);border-radius:30px;padding:10px 17px;z-index:10;display:none;max-width:90vw}
-@media(max-width:1100px){.grid{columns:3}}
-@media(max-width:700px){.grid{columns:2;column-gap:6px}figure{margin-bottom:7px}}
-@media(max-width:560px){header{min-height:300px;padding-top:25px}main{padding-left:6px;padding-right:6px}.toolbar{padding-top:12px;padding-bottom:12px}button{padding:8px 13px;font-size:12px}}
+.lbname{position:absolute;bottom:18px;left:70px;right:70px;text-align:center;color:#b8ada0;font-size:12px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#211d18;border:1px solid var(--acc);border-radius:30px;padding:10px 17px;z-index:110;display:none;max-width:90vw}
+@media(max-width:700px){#cgbar{padding:8px 10px;gap:8px;flex-wrap:wrap}#cgbar .cgn b{font-size:17px}#cgbar .cgn small{font-size:8px}#cgbar .cgi button{padding:7px 11px;font-size:11px}.fav-page{padding-top:115px}.fav-heading{padding:22px 12px}.fav-heading h1{font-size:42px}#grid.mas{gap:7px;padding:0 3px}#grid.mas .mc{gap:7px}#grid.mas.rowsl .fr2{gap:7px;margin-bottom:7px}#grid.mas.gridl,#grid.mas.portl{grid-template-columns:repeat(var(--mn,2),minmax(0,1fr))}}
 </style>
 </head>
-<body>
-<header id="hero"><img id="cover" class="cover-img" alt="" hidden><div class="brand-mark" id="brand" hidden><img id="brandLogo" alt="Studio logo"><span id="brandName"></span></div><div class="hero-copy"><div class="kicker">A personal selection</div><h1 id="title">Client gallery</h1><div class="hero-line"></div><div class="sub" id="subtitle">My favourites</div></div></header>
-<div class="toolbar"><span class="count" id="count">Loading favourites…</span><button class="primary" id="download" disabled>Download all</button></div>
-<div class="status" id="status" aria-live="polite"></div>
-<main><div class="grid" id="grid"></div><section class="empty" id="empty" hidden><h2>Could not open this selection</h2><p id="error">This link may be invalid or unavailable.</p></section></main>
-<div id="lightbox"><button class="lbclose" id="lbclose" aria-label="Close">×</button><button class="lbprev" id="lbprev" aria-label="Previous">‹</button><img id="lbimg" alt=""><button class="lbnext" id="lbnext" aria-label="Next">›</button><div class="lbname" id="lbname"></div></div>
-<div id="toast"></div>
-<script>
+<body class="cg" data-p="gallery">
+<section class="pg fav-page"><div class="wrap">
+<div id="cgbar"><div class="cgn"><b id="clientName">Client gallery</b><small id="companyName">Off beat by JP</small></div><div class="cgi"><button id="download" disabled>Download all</button></div></div>
+<div class="fav-heading"><div class="eyebrow" id="listLabel">A personal selection</div><h1 id="title">Favourite photographs</h1><p id="subtitle">Selected photographs</p></div>
+<div class="fav-count" id="count">Loading favourites…</div>
+<div class="mas" id="grid"></div><div id="status" aria-live="polite"></div><section id="empty" hidden><h2>Could not open this selection</h2><p id="error">This link may be invalid or unavailable.</p></section>
+</div></section>
+<div id="lightbox"><button class="lbclose" id="lbclose" aria-label="Close">×</button><button class="lbprev" id="lbprev" aria-label="Previous">‹</button><img id="lbimg" alt=""><button class="lbnext" id="lbnext" aria-label="Next">›</button><div class="lbname" id="lbname"></div></div><div id="toast"></div><script>
 (()=>{'use strict';
 const FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/gallery';
 const $=s=>document.querySelector(s),token=new URLSearchParams(location.search).get('token')||'';
@@ -62,7 +72,31 @@ const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const filename=x=>String(x.name||x.file.split('/').pop()||'photo');
 const zipFilename=x=>filename(x).replace(/[\\/:*?"<>|]/g,'_');
 async function call(body){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Error(j.error||('Request failed ('+r.status+')'));return j}
-function render(){const g=$('#grid');g.innerHTML=items.map((x,i)=>'<figure data-i="'+i+'"><img loading="'+(i<8?'eager':'lazy')+'" src="'+safe(x.file)+'" alt=""><figcaption>'+safe(filename(x))+'</figcaption></figure>').join('');$('#count').textContent=items.length+' selected photo'+(items.length===1?'':'s');$('#download').disabled=!items.length}
+async function imageRatio(url){return new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:1);im.onerror=()=>resolve(1);im.src=url})}
+async function render(layout={}){
+ const g=$('#grid'),L={style:layout.style||'masonry',gap:layout.gap==null?14:+layout.gap,cols:+layout.cols||3,mcols:+layout.mcols||2};
+ const ready=await Promise.all(items.map(async x=>({...x,r:await imageRatio(x.file)})));
+ const mobile=innerWidth<700,n=L.style==='pair'?2:(mobile?L.mcols:L.cols);
+ g.style.setProperty('--g',L.gap+'px');g.style.setProperty('--n',n);g.style.setProperty('--mn',mobile?L.mcols: L.cols);
+ const tile=(x,i)=>'<figure class="t" data-i="'+i+'" style="aspect-ratio:auto"><img loading="'+(i<8?'eager':'lazy')+'" src="'+safe(x.file)+'" alt=""><figcaption>'+safe(filename(x))+'</figcaption></figure>';
+ const tiles=ready.map(tile);
+ let html='';
+ if(L.style==='grid'||L.style==='portrait') {g.className='mas '+(L.style==='portrait'?'portl':'gridl');html=tiles.join('')}
+ else if(L.style==='rows'||L.style==='pair'){
+  g.className='mas rowsl';let rows=[],cur=[],sum=0,W=g.clientWidth||innerWidth;
+  ready.forEach((x,i)=>{cur.push([x,i]);sum+=x.r;if(sum*W/(n*1.3)+L.gap*(cur.length-1)>=W){rows.push(cur);cur=[];sum=0}});
+  if(cur.length)rows.push(cur);
+  html=rows.map(row=>'<div class="fr2">'+row.map(([x,i])=>'<figure class="t" data-i="'+i+'" style="flex:'+x.r+' 1 0"><img loading="'+(i<8?'eager':'lazy')+'" src="'+safe(x.file)+'" alt=""><figcaption>'+safe(filename(x))+'</figcaption></figure>').join('')+'</div>').join('');
+ }
+ else if(L.style==='stack'){g.className='mas stackl';html='<div class="mc">'+tiles.join('')+'</div>'}
+ else if(L.style==='strip'){g.className='mas stripl';const row=tiles.join('');html='<div class="film-track" style="--film-duration:'+Math.max(24,items.length*6)+'s">'+row+row+'</div>'}
+ else {
+  g.className='mas masonryl';const heights=Array(n).fill(0),cols=Array.from({length:n},()=>[]);
+  ready.forEach((x,i)=>{const k=heights.indexOf(Math.min(...heights));cols[k].push([x,i]);heights[k]+=1/x.r});
+  html=cols.map(col=>'<div class="mc">'+col.map(([x,i])=>tile(x,i)).join('')+'</div>').join('');
+ }
+ g.innerHTML=html;$('#count').textContent=items.length+' selected photographs';$('#download').disabled=!items.length;
+}
 async function getBlob(item){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'photo',source:item.file})});if(!r.ok){const j=await r.json().catch(()=>({}));throw Error(j.error||'Could not retrieve '+filename(item))}const b=await r.blob();if(!b.size)throw Error('Empty file: '+filename(item));return b}
 function open(i){index=i;const x=items[index];$('#lbimg').src=x.file;$('#lbname').textContent=(index+1)+' / '+items.length+' · '+filename(x);$('#lightbox').classList.add('on')}
 function move(n){if(!items.length)return;index=(index+n+items.length)%items.length;const x=items[index];$('#lbimg').src=x.file;$('#lbname').textContent=(index+1)+' / '+items.length+' · '+filename(x)}
@@ -106,7 +140,7 @@ async function autoAlignFace(url,fallback){
  }catch(_){/* Retain the crop focus saved in Gallery Manager if detection is unavailable. */}
 }
 async function start(){if(!/^[a-f0-9]{48}$/.test(token)){throw Error('This favorites link is invalid.')}
- const data=await call({action:'getfavshare',token});items=Array.isArray(data.items)?data.items.filter(x=>x&&typeof x.file==='string'&&/^https:\/\//i.test(x.file)):[];if(!items.length)throw Error('This favorite list has no photos.');const galleryName=String(data.gallery||'Client');$('#title').textContent=/gallery/i.test(galleryName)?galleryName:galleryName+"'s gallery";$('#subtitle').textContent=[data.list||'My favourites',items.length+' selected photographs',data.selectedBy?'Selected by '+data.selectedBy:''].filter(Boolean).join(' · ');const cover=data.cover||items[0]?.file;if(cover){$('#cover').src=cover;$('#cover').hidden=false;$('#hero').style.setProperty('--cover-position',data.coverPosition||'50% 35%');autoAlignFace(cover,data.coverPosition||'50% 35%')}if(data.logo){$('#brandLogo').src=data.logo;$('#brand').hidden=false;$('#brandName').textContent=data.companyName||'Off beat by JP'}render();document.title=(galleryName+" — "+(data.list||'Favourites'))+' | Jashwanth JP'}
+ const data=await call({action:'getfavshare',token});items=Array.isArray(data.items)?data.items.filter(x=>x&&typeof x.file==='string'&&/^https:\/\//i.test(x.file)):[];if(!items.length)throw Error('This favorite list has no photos.');const galleryName=String(data.gallery||'Client');$('#clientName').textContent=galleryName;$('#companyName').textContent=data.companyName||'Off beat by JP';$('#title').textContent=data.list||'My favourites';$('#listLabel').textContent='Client favourites';$('#subtitle').textContent=[items.length+' selected photographs',data.selectedBy?'Selected by '+data.selectedBy:''].filter(Boolean).join(' · ');await render(data.layout||{});document.title=(galleryName+' — '+(data.list||'Favourites'))+' | Jashwanth JP'}
 start().catch(e=>{$('#grid').hidden=true;$('#count').textContent='';$('#empty').hidden=false;$('#error').textContent=e.message||'This link is unavailable.';$('#download').disabled=true});
 })();
 </script>
