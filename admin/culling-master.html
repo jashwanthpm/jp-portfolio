@@ -1,171 +1,468 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Culling Master — JP Saki</title>
-<link rel="icon" href="../images/favicon-1791284648615.png">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Culling Master · Offbeat by JP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#0c0b0a;--p:#141210;--p2:#1a1714;--p3:#221e1a;--l:#2a2521;--l2:#38312b;--fg:#f0eae0;--m:#9a8f82;--a:#c9a46a;--red:#e59080;--green:#7fc29b}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:13px/1.5 Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
-button,input,select{font:inherit;color:inherit}button{border:1px solid var(--l2);background:var(--p2);border-radius:10px;padding:9px 13px;cursor:pointer;transition:.15s}button:hover{border-color:var(--a)}button:disabled{opacity:.4;cursor:default}.primary{background:var(--a);color:#18120a;border-color:var(--a);font-weight:600}.ghost{background:none}.danger{color:var(--red)}[hidden]{display:none!important}
-.top{height:60px;flex:none;display:flex;align-items:center;gap:12px;padding:0 18px;background:var(--p);border-bottom:1px solid var(--l)}.brand{display:flex;align-items:baseline;gap:9px}.brand b{font:500 25px 'Cormorant Garamond',Georgia,serif}.brand small{color:var(--m);font-size:11px}.sp{flex:1}.status{display:flex;align-items:center;gap:7px;color:var(--m);font-size:12px}.status i{width:7px;height:7px;border-radius:50%;background:var(--green)}
-.login{flex:1;display:grid;place-items:center;padding:20px}.loginbox{width:min(400px,100%);background:var(--p);border:1px solid var(--l);border-radius:18px;padding:28px}.loginbox h1{font:500 32px 'Cormorant Garamond',serif;margin:0 0 5px}.loginbox p{color:var(--m);margin:0 0 16px}.loginbox input{width:100%;padding:12px;border:1px solid var(--l);background:var(--p2);border-radius:10px;margin-bottom:10px}
-.app{flex:1;min-height:0;display:flex;flex-direction:column}.stats{display:grid;grid-template-columns:repeat(4,minmax(100px,1fr));gap:10px;padding:14px 18px 8px}.stat{background:var(--p);border:1px solid var(--l);border-radius:13px;padding:11px 14px}.stat small{color:var(--m);font-size:11px;letter-spacing:.06em;text-transform:uppercase}.stat b{display:block;font:500 29px/1.1 'Cormorant Garamond',serif;margin-top:3px}.stat.pick b{color:var(--green)}.stat.hero b{color:var(--a)}.stat.reject b{color:var(--red)}
-.toolbar{display:flex;gap:8px;align-items:center;padding:8px 18px 12px;flex-wrap:wrap}.toolbar select{background:var(--p2);border:1px solid var(--l);border-radius:9px;padding:9px 28px 9px 11px}.toolbar .muted{color:var(--m);font-size:12px}
-.workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px;padding:0 18px 16px}.viewer{min-width:0;min-height:0;height:100%;background:#090807;border:1px solid var(--l);border-radius:15px;display:flex;flex-direction:column;overflow:hidden;position:relative}.vhead{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--l);color:var(--m);font-size:12px}.vhead strong{color:var(--fg);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.photoarea{flex:1 1 0;height:0;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px;position:relative;overflow:hidden;touch-action:pan-y}.photoarea img{display:block;flex:0 1 auto;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 8px 24px #0008)}.empty{max-width:520px;text-align:center;padding:32px}.empty .mark{font:500 64px 'Cormorant Garamond',serif;color:var(--a);line-height:1}.empty h2{font:500 30px 'Cormorant Garamond',serif;margin:12px 0 6px}.empty p{color:var(--m);line-height:1.7}.drop{border:1px dashed #65533a;border-radius:12px;padding:16px;margin-top:15px;color:var(--a);font-size:12px}
-.badge{position:absolute;top:16px;left:16px;padding:5px 10px;border-radius:99px;background:#000b;color:var(--a);font-size:11px;letter-spacing:.05em}.vfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--l);color:var(--m);font-size:12px}.controls{display:flex;gap:8px;align-items:center}.action{width:44px;height:44px;border-radius:50%;font-size:18px;padding:0;display:grid;place-items:center}.action.left{color:var(--m)}.action.right{color:var(--green)}.action.up{color:var(--a);font-size:20px}.action.reject{color:var(--red);font-size:15px}
-.panel{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}.card{background:var(--p);border:1px solid var(--l);border-radius:13px;padding:14px}.card h3{font:500 21px 'Cormorant Garamond',serif;margin:0 0 9px}.card p{color:var(--m);font-size:12px;margin:0;line-height:1.6}.session{display:flex;align-items:center;gap:8px;margin-bottom:10px}.session input{min-width:0;flex:1}.field{margin-top:11px}.field label{display:block;color:var(--m);font-size:11px;margin-bottom:5px}.field select,.field input{width:100%;padding:9px 10px;background:var(--p2);border:1px solid var(--l);border-radius:9px}.mapping{display:grid;grid-template-columns:1fr 1fr;gap:7px}.map{background:var(--p2);border:1px solid var(--l);border-radius:9px;padding:8px}.map small{display:block;color:var(--m);font-size:11px;margin-bottom:5px}.map select{width:100%;background:var(--p3);border:1px solid var(--l);border-radius:7px;padding:7px;font-size:12px}.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}.thumb{aspect-ratio:1;background:var(--p2);border:1px solid var(--l);border-radius:6px;overflow:hidden;cursor:pointer;position:relative}.thumb img{width:100%;height:100%;object-fit:cover}.thumb.active{outline:2px solid var(--a);outline-offset:-2px}.thumb .tflag{position:absolute;bottom:2px;right:3px;font-size:10px;text-shadow:0 1px 3px #000}.foot{padding:8px 18px;color:#71685e;font-size:11px;display:flex;justify-content:space-between;gap:10px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--p3);border:1px solid var(--a);border-radius:10px;padding:10px 15px;transition:.2s;z-index:10}.toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:900px){body{overflow:auto;min-height:100dvh;height:auto}.app{flex:1;min-height:0}.workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(360px,65dvh) auto}.panel{display:grid;grid-template-columns:1fr 1fr;overflow:auto}.panel .card{min-width:0}.stats{grid-template-columns:repeat(4,minmax(75px,1fr));padding:10px}.stat{padding:8px}.stat b{font-size:24px}.toolbar{padding:6px 10px 10px}.workspace{padding:0 10px 10px}.top{padding:0 12px}.status{display:none}}
-@media(max-width:560px){.photoarea{padding:6px}.workspace{grid-template-rows:minmax(320px,62dvh) auto}.stats{gap:5px}.stat small{font-size:9px}.stat b{font-size:22px}.panel{grid-template-columns:1fr 1fr}.panel .card:last-child{grid-column:1/-1}.vfoot{padding:8px}.toolbar .muted{display:none}.brand small{display:none}.controls{gap:5px}.action{width:39px;height:39px}}
-<style>#app{display:none!important}.clean-admin{max-width:1120px;margin:auto;padding:28px 20px 48px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%}.clean-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.clean-head h1{font:500 36px 'Cormorant Garamond',serif;margin:4px 0}.clean-head p{color:var(--m);margin:0}.clean-kicker{color:var(--a);font-size:10px;letter-spacing:.15em;text-transform:uppercase}.clean-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.clean-box{background:var(--p);border:1px solid var(--l);border-radius:15px;padding:20px}.clean-drop{min-height:230px;border:1px dashed #65533a;border-radius:12px;background:linear-gradient(145deg,#201b15,#171513);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}.clean-drop h2{font:500 25px 'Cormorant Garamond',serif;margin:0 0 6px}.clean-drop p,.clean-box p{color:var(--m);font-size:12px;max-width:450px}.clean-note{border-left:2px solid var(--a);background:#211c15;color:#d4c5ae;padding:10px 12px;font-size:12px;margin-top:15px}.clean-stats{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;margin:16px 0}.clean-stat{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:10px;min-width:0}.clean-stat small{display:block;color:var(--m);font-size:9px;text-transform:uppercase;white-space:nowrap}.clean-stat b{display:block;font:500 25px 'Cormorant Garamond',serif;margin-top:4px}.clean-stat.sel b{color:var(--green)}.clean-stat.rej b{color:var(--red)}.clean-stat.star b{color:var(--a)}.clean-sessions{margin-top:24px}.clean-sessions h2{font:500 26px 'Cormorant Garamond',serif}.clean-session{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-top:1px solid var(--l);padding:14px 0}.clean-session b{display:block}.clean-session small{display:block;color:var(--m);font-size:11px;margin-top:4px}.clean-actions{display:flex;gap:7px}.clean-actions button{font-size:12px;padding:8px 11px}.clean-progress{font-size:12px;color:var(--m);margin-top:12px}.clean-progress.error{color:var(--red)}.clean-progress.ok{color:var(--green)}@media(max-width:900px){.clean-stats{grid-template-columns:repeat(5,1fr)}}@media(max-width:650px){.clean-admin{padding:18px 12px}.clean-head{align-items:start;flex-direction:column}.clean-grid{grid-template-columns:1fr}.clean-stats{grid-template-columns:repeat(3,1fr)}.clean-session{grid-template-columns:1fr}.clean-actions button{flex:1}}.clean-guide{margin:14px 0;border:1px solid var(--l);border-radius:14px;background:var(--p);overflow:hidden}.clean-guide summary{cursor:pointer;padding:16px 18px;font-weight:600;color:var(--fg);list-style:none}.clean-guide summary::-webkit-details-marker{display:none}.clean-guide summary:after{content:"＋";float:right;color:var(--a)}.clean-guide[open] summary:after{content:"−"}.clean-guide-body{padding:0 18px 18px;color:var(--m);max-width:850px}.clean-guide-body p{margin:12px 0}.clean-guide-body strong{color:var(--fg)}.clean-guide-body a{color:var(--a);text-underline-offset:3px}.clean-guide-body code{color:var(--fg);background:var(--p3);padding:2px 5px;border-radius:4px}.clean-download{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;margin-top:12px;padding:11px 14px;border-radius:10px;font-weight:600}
-.connection-pill{font-weight:600}.connection-pill.online{color:var(--green)}.connection-pill.offline{color:var(--m)}
-.clean-guide[open]{position:fixed;z-index:1000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--p);border:1px solid var(--l2);border-radius:18px;box-shadow:0 24px 100px #000c}
-body:has(.clean-guide[open])::before{content:"";position:fixed;inset:0;background:#000b;z-index:999;pointer-events:none}
-.clean-guide[open]::before{content:none}
-.clean-guide summary{position:sticky;top:0;background:var(--p);border-bottom:1px solid var(--l);font-size:15px;padding:17px 56px 17px 20px}
-.clean-guide[open] summary:after{content:""}
-.clean-guide-body{position:relative;padding:12px 22px 22px;max-width:none;overflow:visible}
-.guide-close{position:absolute;top:10px;right:14px;width:34px;height:34px;border-radius:50%;padding:0;font-size:22px;line-height:1;background:var(--p3);z-index:2}
-.clean-guide[open] .clean-guide-body p{line-height:1.75}
-.clean-guide[open] .clean-guide-body .clean-note{margin-top:18px}
-@media(max-width:650px){.clean-guide[open]{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:14px}.clean-guide-body{padding:10px 15px 18px}.clean-guide summary{padding-left:15px}.clean-admin{padding:16px 12px 30px}}
-</style></head><body>
-<header class="top"><div class="brand"><b>Culling Master</b><small>JP Saki · Admin</small></div><div class="sp"></div><div class="status"><i></i><span id="saved">Local workspace ready</span></div><button class="ghost" onclick="location.href='all/'">← All tools</button></header>
-<section class="login" id="login"><div class="loginbox"><h1>Admin access</h1><p>Connect with the same GitHub token you use in Studio. It is stored only in this browser.</p><input id="token" type="password" placeholder="GitHub personal access token" autocomplete="off"><button class="primary" id="connect" style="width:100%">Connect to JP portfolio</button><p id="loginerr" style="color:var(--red);margin-top:10px"></p></div></section>
-<main class="app" id="app" hidden>
-<div class="stats"><div class="stat"><small>Catalog photos</small><b id="total">0</b></div><div class="stat pick"><small>1★ · Picks</small><b id="picks">0</b></div><div class="stat hero"><small>5★ · Hero</small><b id="heroes">0</b></div><div class="stat reject"><small>Rejected</small><b id="rejects">0</b></div></div>
-<div class="toolbar"><button class="primary" id="createShare">Create cloud share link</button><button id="uploadCatalog">＋ Upload Lightroom catalog</button><button id="export">Export ratings</button><button id="csv">CSV</button><span class="sp"></span><select id="filter"><option value="all">All photos</option><option value="unrated">Unrated</option><option value="pick">1★ picks</option><option value="hero">5★ hero shots</option><option value="zero">0★ rated</option><option value="reject">Rejected</option></select><span class="muted" id="position">No catalog loaded</span></div>
-<div class="workspace"><section class="viewer" id="viewer"><div class="vhead"><strong id="filename">Ready for a catalog</strong><span class="sp"></span><span id="meta">Catalog upload</span><button id="removeCurrent" class="danger ghost" style="padding:5px 8px;font-size:11px;white-space:nowrap" disabled>Remove photo</button></div><div class="photoarea" id="photoarea"><div class="empty"><div class="mark">CM</div><h2>Your culling desk</h2><p>Choose your Lightroom catalog right here to upload it. Culling Master accepts catalog files only — no separate photo imports.</p><button class="primary" id="emptyCatalogUpload">Choose Lightroom catalog</button><div class="drop">or drag and drop your .lrcat / .zip file anywhere in this main window</div></div></div><div class="vfoot"><span id="ratingLabel">← 0★ · → 1★ · ↑ 5★</span><div class="controls"><button class="action left" id="left" title="Left: 0 stars">←</button><button class="action right" id="right" title="Right: 1 star">→</button><button class="action up" id="up" title="Up: 5 stars">↑</button><button class="action reject" id="reject" title="Mark rejected">×</button></div></div></section>
-<aside class="panel">
-<div class="card"><h3>Session</h3><div class="session"><input id="sessionname" placeholder="Catalog / shoot name"><button id="saveName">Save</button></div><p id="sessioninfo">Import preview photos to begin.</p><div class="field"><label>Session transfer</label><button id="share" style="width:100%">Export session file</button><button id="restore" style="width:100%;margin-top:6px">Import session file</button><p style="margin-top:7px">Move the session file between devices to carry ratings. Live cloud sync and Lightroom write-back need the Mac companion connection.</p></div></div>
-<div class="card"><h3>Shared culling sessions</h3><p>Create a link that syncs ratings across devices.</p><button id="refreshShared" style="width:100%;margin-top:9px">Refresh shared sessions</button><div id="sharedSessions" style="margin-top:9px"></div></div><div class="card"><h3>My uploaded catalogs</h3><p>Catalog upload is available from the main photo screen only.</p><button id="refreshCatalogs" style="width:100%;margin-top:9px">Refresh catalog list</button><div id="catalogUploads" style="margin-top:9px"></div></div><div class="card"><h3>Swipe actions</h3><p>Change what each gesture applies. Zero-star is a normal rating, not a rejection.</p><div class="mapping" style="margin-top:10px"><div class="map"><small>← Left</small><select id="mapleft"><option value="0">0 stars</option><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option><option value="reject">Reject</option></select></div><div class="map"><small>→ Right</small><select id="mapright"><option value="0">0 stars</option><option value="1" selected>1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option><option value="reject">Reject</option></select></div><div class="map"><small>↑ Up</small><select id="mapup"><option value="0">0 stars</option><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5" selected>5 stars</option><option value="reject">Reject</option></select></div><div class="map"><small>× Reject</small><select id="mapreject"><option value="reject" selected>Reject flag</option><option value="0">0 stars</option><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option></select></div></div></div>
-<div class="card"><h3>Catalog overview</h3><p id="overview">No photos yet.</p><div class="thumbs" id="thumbs"></div><button id="clearRatings" class="ghost" style="width:100%;margin-top:10px">Clear all ratings</button><button id="removeAllPhotos" class="danger ghost" style="width:100%;margin-top:6px">Remove all imported photos</button></div>
-</aside></div><div class="foot"><span>Swipe left / right / up · keyboard ← → ↑ · ratings are editable</span><span>Catalog write-back: not connected</span></div></main>
-<main class="clean-admin" id="cleanAdmin" hidden><div class="clean-head"><div><div class="clean-kicker">JP · Studio</div><h1>Web culling, simply.</h1><p>Upload previews once. Keep your ratings on one share link across every device.</p></div><button id="cleanSignout" class="ghost">Sign out</button></div><div class="clean-grid"><section class="clean-box"><div class="clean-drop" id="cleanDrop"><div style="font:500 52px 'Cormorant Garamond',serif;color:var(--a)">CM</div><h2>Upload your Lightroom catalog</h2><p>Select the actual <code>.lrcat</code> catalog file from your Mac. Culling Master creates a private session and share link; Lightroom Classic and the JP Sync plugin will send the photo previews and ratings from your local catalog.</p><input id="cleanName" class="field" style="width:min(360px,100%);padding:10px 12px;background:var(--p2);border:1px solid var(--l);border-radius:9px;margin:8px 0" placeholder="Shoot / catalog name"><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="primary" id="cleanChoose">Choose .lrcat catalog</button></div><div class="clean-progress" id="cleanProgress">Lightroom Classic · private upload · share link</div><input id="cleanPackage" type="file" accept=".lrcat,application/octet-stream" hidden></div></section><aside class="clean-box"><div class="clean-kicker">Lightroom Classic · Cloud culling</div><h2 style="font:500 24px 'Cormorant Garamond',serif;margin:0 0 8px">Cull on any device.</h2><p>Open your catalog in Lightroom Classic on your Mac, connect the JP Culling Sync plugin, then use the share link on your phone or iPad. Previews and ratings sync through Lightroom.</p><div class="clean-note">Keep the original catalog on your Mac. The website's uploaded .lrcat copy is stored privately; Lightroom's plugin reads your open local catalog and applies rating/reject changes through Lightroom.</div><button id="openCleanGuide" style="width:100%;margin-top:12px">How to connect · Step-by-step</button><button class="clean-download primary" href="#" id="downloadLightroomPlugin" style="border:0;cursor:pointer">Download Lightroom plugin (.zip)</button><div id="pluginDownloadStatus" class="clean-progress">Click to package the current plugin source.</div></aside></div>
-<details class="clean-guide" id="cleanGuide"><summary>Lightroom catalog & sync guide</summary><div class="clean-guide-body"><button id="closeCleanGuide" class="guide-close" aria-label="Close guide">×</button>
-<p><strong>1. Upload your catalog</strong><br>Choose the actual <code>.lrcat</code> file from your Mac. Culling Master uploads a private copy and creates a share link plus a Lightroom connection code.</p>
-<p><strong>2. Download and install the plugin</strong><br>Use the Download Lightroom plugin button in the panel to build a ZIP from the plugin files in this repository. Extract it, keep the <code>JP-Culling-Sync.lrplugin</code> folder in a permanent location, then in Lightroom Classic open <strong>File → Plug-in Manager → Add</strong> and select that folder.</p>
-<p><strong>3. Connect the correct catalog</strong><br>Open the same catalog in Lightroom Classic. In Culling Master, copy the Lightroom connection code for the session. In Lightroom, choose <strong>Library → Plug-in Extras → JP Culling Sync — Connect / Sync Now</strong> (menu placement may vary by Lightroom version) and paste the code.</p>
-<p><strong>4. Cull on your phone or iPad</strong><br>Open the share link. The plugin sends previews from the local Lightroom catalog and syncs ratings/reject flags. Keep Lightroom Classic and the plugin running on your Mac for live sync.</p>
-<p><strong>5. Keep in mind</strong><br>The uploaded <code>.lrcat</code> copy is stored privately and is not processed as a source of photo pixels by the website. The local Lightroom plugin reads the active catalog and handles rating changes. Do not delete your original catalog or its photo folders.</p>
-<p class="clean-note">Use the <strong>Download Lightroom plugin (.zip)</strong> button in the panel above to get the current plugin package.</p>
-</div></details>
-<div class="clean-stats" id="cleanStats"></div><section class="clean-sessions"><h2>Your Lightroom culling links</h2><div id="cleanSessions"><div class="clean-box">Your share links will appear here.</div></div></section><section class="clean-sessions"><h2>Older catalog uploads</h2><p style="color:var(--m);font-size:12px">Private catalog copies uploaded for your sessions. The Lightroom plugin reads your active local catalog to sync previews and rating changes.</p><div id="cleanCatalogFiles"><div class="clean-box">Your uploaded catalog files will appear here.</div></div></section></main>
-<input type="file" id="previewfiles" accept="image/jpeg,image/png,image/webp" multiple hidden><input type="file" id="sessionfile" accept=".json,application/json" hidden><input type="file" id="catalogfile" accept=".lrcat,.zip,.catalog,.previewcatalog,.lrcat-data,application/octet-stream,application/zip" hidden><div class="toast" id="toast"></div>
-<script>
-const $=s=>document.querySelector(s),DBNAME='jp-culling-master',STORE='albums',PHOTO='photos',CATALOG_API='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/jp-culling-catalog';let token=localStorage.getItem('jp_tok')||'',db=null,album=null,idx=0,filter='all',visible=[],touch=null,urls=new Map();
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)}
-function status(s){$('#saved').textContent=s}
-function openDB(){return new Promise((res,rej)=>{const q=indexedDB.open(DBNAME,1);q.onupgradeneeded=()=>{const d=q.result;d.createObjectStore(STORE,{keyPath:'id'});d.createObjectStore(PHOTO,{keyPath:'key'})};q.onsuccess=()=>{db=q.result;res(db)};q.onerror=()=>rej(q.error)})}
-function req(store,mode,fn){return new Promise((res,rej)=>{const tx=db.transaction(store,mode),r=fn(tx.objectStore(store));tx.oncomplete=()=>res(r?.result);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
-const get=(s,k)=>new Promise((res,rej)=>{const r=db.transaction(s).objectStore(s).get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
-const put=(s,v)=>req(s,'readwrite',o=>o.put(v)),del=(s,k)=>req(s,'readwrite',o=>o.delete(k));
-async function auth(t){const r=await fetch('https://api.github.com/repos/jashwanthpm/jp-portfolio',{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}});if(!r.ok)throw Error(r.status===401?'Token not accepted. Check your GitHub token.':'Token needs repository access.');return true}
-async function boot(){try{await openDB()}catch(e){toast('Browser storage unavailable');}if(new URLSearchParams(location.search).has('share'))return;if(token){try{await auth(token);showApp()}catch(e){token='';localStorage.removeItem('jp_tok')}}}
-function showApp(){$('#login').hidden=true;$('#app').hidden=false;status('Local workspace ready');refreshCatalogs()}
-$('#connect').onclick=async()=>{const t=$('#token').value.trim();if(!t)return;$('#connect').disabled=true;$('#loginerr').textContent='Checking access…';try{await auth(t);token=t;localStorage.setItem('jp_tok',t);showApp()}catch(e){$('#loginerr').textContent=e.message}finally{$('#connect').disabled=false}};
-$('#token').addEventListener('keydown',e=>{if(e.key==='Enter')$('#connect').click()});
-function makeId(){return 'cm-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
-function rating(p){return p.rating??null}
-async function saveAlbum(){if(!album)return;album.updated=new Date().toISOString();await put(STORE,album);status('Saved on this device')}
-function counts(){const a=album?.photos||[];return{total:a.length,picks:a.filter(p=>p.rating===1).length,heroes:a.filter(p=>p.rating===5).length,rejects:a.filter(p=>p.rejected).length,zero:a.filter(p=>p.rating===0).length,unrated:a.filter(p=>p.rating==null&&!p.rejected).length}}
-function renderStats(){const c=counts();for(const k of ['total','picks','heroes','rejects'])$('#'+k).textContent=c[k];$('#position').textContent=album?visible.length+' in view':'No catalog loaded';$('#overview').textContent=album?c.unrated+' unrated · '+c.zero+' at 0★ · '+c.picks+' picks · '+c.heroes+' hero · '+c.rejects+' rejected':'No photos yet.'}
-function makeVisible(){if(!album){visible=[];return}const a=album.photos;visible=a.map((p,i)=>i).filter(i=>{const p=a[i];return filter==='all'||filter==='unrated'?(filter==='all'||(p.rating==null&&!p.rejected)):filter==='pick'?p.rating===1:filter==='hero'?p.rating===5:filter==='zero'?p.rating===0:filter==='reject'?p.rejected:false});if(idx>=visible.length)idx=Math.max(0,visible.length-1)}
-async function imageURL(p){if(urls.has(p.key))return urls.get(p.key);const rec=await get(PHOTO,p.key);if(!rec)return '';const u=URL.createObjectURL(rec.blob);urls.set(p.key,u);return u}
-async function render(){makeVisible();renderStats();const area=$('#photoarea');if(!album||!visible.length){area.innerHTML='<div class="empty"><div class="mark">CM</div><h2>'+(!album?'Your culling desk':'No photos in this filter')+'</h2><p>'+(!album?'Upload a catalog file to the main screen to get started.':'No preview photos are loaded from this catalog yet.')+'</p><button class="primary" id="emptyCatalogUpload">Choose Lightroom catalog</button></div>';$('#emptyCatalogUpload').onclick=()=>$('#catalogfile').click();$('#filename').textContent=album?.name||'Ready for a catalog';$('#meta').textContent=album?0+' / '+album.photos.length:'Catalog upload';$('#removeCurrent').disabled=true;$('#ratingLabel').textContent='← 0★ · → 1★ · ↑ 5★';$('#thumbs').innerHTML='';return}
-idx=Math.min(idx,visible.length-1);const real=visible[idx],p=album.photos[real],u=await imageURL(p);area.innerHTML='<span class="badge">'+(p.rating===5?'HERO · 5★':p.rating===1?'PICK · 1★':p.rating===0?'0 STAR':p.rejected?'REJECTED':'UNRATED')+'</span><img src="'+u+'" alt="">';$('#filename').textContent=p.name;$('#removeCurrent').disabled=false;$('#meta').textContent=(real+1)+' / '+album.photos.length;$('#position').textContent=(idx+1)+' of '+visible.length+' in view';$('#ratingLabel').textContent='← '+$('#mapleft').value+' · → '+$('#mapright').value+' · ↑ '+$('#mapup').value;$('#sessioninfo').textContent=album.photos.length+' locally imported previews · last saved '+new Date(album.updated||Date.now()).toLocaleTimeString();const th=album.photos.slice(Math.max(0,real-2),Math.min(album.photos.length,real+3));await Promise.all(th.map(imageURL));$('#thumbs').innerHTML=th.map(x=>'<button class="thumb '+(x.id===p.id?'active':'')+'" data-id="'+esc(x.id)+'"><img src="'+(urls.get(x.key)||'')+'" alt=""><span class="tflag">'+(x.rating===5?'★':x.rating===1?'1':x.rejected?'×':'')+'</span></button>').join('');$('#thumbs').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{idx=visible.findIndex(i=>album.photos[i].id===b.dataset.id);render()});$('#sessionname').value=album.name}
-async function importFiles(files){const list=[...files].filter(f=>f.type.startsWith('image/'));if(!list.length){toast('Choose preview images, not an .lrcat database');return}const id=makeId(),added=[];if(!album)album={id,name:$('#sessionname').value.trim()||list[0].webkitRelativePath?.split('/')[0]||'Untitled culling session',photos:[],created:new Date().toISOString(),updated:new Date().toISOString()};const existing=new Set(album.photos.map(p=>p.name+'|'+(p.size||0)));status('Importing '+list.length+' previews…');for(let i=0;i<list.length;i++){const f=list[i],name=f.webkitRelativePath||f.name,signature=name+'|'+f.size;if(existing.has(signature))continue;const key=id+':'+i,ph={id:key,key,name,size:f.size,rating:null,rejected:false};try{await put(PHOTO,{key,blob:f});album.photos.push(ph);added.push(ph);existing.add(signature)}catch(e){toast('Storage limit reached. Remove some photos or import a smaller batch.');break}}if(!album.photos.length){toast('No photos were added');return}idx=0;filter='all';$('#filter').value='all';await saveAlbum();for(const p of added.slice(0,6))await imageURL(p);status('Imported · saved locally');await render();toast(added.length+' photos added')}
-$('#photoarea').addEventListener('click',e=>{if(e.target.closest('#emptyCatalogUpload'))$('#catalogfile').click()});
-$('#viewer').addEventListener('dragover',e=>{e.preventDefault();$('#viewer').style.borderColor='var(--a)'});$('#viewer').addEventListener('dragleave',()=>$('#viewer').style.borderColor='');$('#viewer').addEventListener('drop',e=>{e.preventDefault();$('#viewer').style.borderColor='';handleCatalogFile(e.dataTransfer.files?.[0])});
-async function act(key){if(!album||!visible.length)return;const p=album.photos[visible[idx]],v=$('#map'+key).value;if(v==='reject'){p.rejected=true;p.rating=null}else{p.rating=Number(v);p.rejected=false}await saveAlbum();const old=idx;idx=filter==='unrated'?idx:Math.min(idx+1,visible.length-1);await render();if(old===idx&&filter!=='unrated')toast('Rated · end of this view')}
-$('#left').onclick=()=>act('left');$('#right').onclick=()=>act('right');$('#up').onclick=()=>act('up');$('#reject').onclick=()=>act('reject');
-document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key==='ArrowLeft'){e.preventDefault();act('left')}if(e.key==='ArrowRight'){e.preventDefault();act('right')}if(e.key==='ArrowUp'){e.preventDefault();act('up')}if(e.key==='x'||e.key==='X')act('reject')});
-$('#photoarea').addEventListener('touchstart',e=>{if(e.touches.length===1)touch={x:e.touches[0].clientX,y:e.touches[0].clientY}}, {passive:true});
-$('#photoarea').addEventListener('touchend',e=>{if(!touch)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))act(dx<0?'left':'right');else if(dy<-55)act('up')},{passive:true});
-$('#photoarea').addEventListener('mousedown',e=>{touch={x:e.clientX,y:e.clientY}});document.addEventListener('mouseup',e=>{if(!touch)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;touch=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy))act(dx<0?'left':'right');else if(dy<-70)act('up')});
-$('#filter').onchange=e=>{filter=e.target.value;idx=0;render()};['left','right','up','reject'].forEach(k=>$('#map'+k).onchange=()=>render());
-$('#saveName').onclick=async()=>{if(!album)return;album.name=$('#sessionname').value.trim()||'Untitled session';await saveAlbum();render();toast('Session name saved')};
-$('#export').onclick=()=>{if(!album)return toast('Import photos first');const data={format:'jp-culling-master-session',version:1,name:album.name,photos:album.photos.map(({name,rating,rejected,id})=>({id,name,rating,rejected}))};download(JSON.stringify(data,null,2),slug(album.name)+'-ratings.json','application/json')};
-$('#csv').onclick=()=>{if(!album)return;const rows=[['Filename','Rating','Rejected','Hero'],...album.photos.map(p=>[p.name,p.rating??'',p.rejected?'yes':'no',p.rating===5?'yes':'no'])];download(rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'),slug(album.name)+'-ratings.csv','text/csv')};
-$('#share').onclick=()=>$('#sessionfile').click();$('#restore').onclick=()=>$('#sessionfile').click();$('#sessionfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.format!=='jp-culling-master-session')throw Error('Not a Culling Master session file');if(!album){toast('Import the same photo folder first, then import ratings');return}const byName=new Map(album.photos.map(p=>[p.name,p]));let n=0;for(const r of j.photos){const p=byName.get(r.name);if(p){p.rating=r.rating??null;p.rejected=!!r.rejected;n++}}await saveAlbum();render();toast('Applied ratings to '+n+' matching filenames')}catch(err){toast(err.message)}e.target.value=''};
-$('#clearRatings').onclick=async()=>{if(!album||!confirm('Clear all ratings and reject flags for this session?'))return;album.photos.forEach(p=>{p.rating=null;p.rejected=false});await saveAlbum();render();toast('Ratings cleared')};
-async function removeCurrentPhoto(){if(!album||!visible.length)return;const real=visible[idx],p=album.photos[real];if(!confirm('Remove “'+p.name+'” from this culling session?'))return;album.photos.splice(real,1);await del(PHOTO,p.key);if(urls.has(p.key)){URL.revokeObjectURL(urls.get(p.key));urls.delete(p.key)}if(!album.photos.length){await del(STORE,album.id);album=null;idx=0;status('Photos removed')}else{idx=Math.min(real,album.photos.length-1);await saveAlbum()}await render();toast('Photo removed')}
-$('#removeCurrent').onclick=removeCurrentPhoto;
-$('#removeAllPhotos').onclick=async()=>{if(!confirm('Remove all imported photos and saved culling sessions from this browser? This cannot be undone.'))return;for(const u of urls.values())URL.revokeObjectURL(u);urls.clear();await new Promise((res,rej)=>{const tx=db.transaction([STORE,PHOTO],'readwrite');tx.objectStore(STORE).clear();tx.objectStore(PHOTO).clear();tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});album=null;idx=0;filter='all';$('#filter').value='all';$('#sessionname').value='';status('Local photos removed');await render();toast('All imported photos removed')};
-function download(data,name,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function slug(s){return String(s||'culling').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'culling'}
-$('#openCatalog').onclick=()=>$('#sessionfile').click();
-async function catalogApi(action,extra={}){const r=await fetch(CATALOG_API,{method:'POST',headers:{'Content-Type':'application/json','x-gh-token':token},body:JSON.stringify({action,...extra})});const j=await r.json().catch(()=>({error:'Invalid server response'}));if(!r.ok)throw Error(j.error||'Catalog request failed');return j}
-function fmtSize(n){return n<1024*1024?(n/1024).toFixed(0)+' KB':(n/1024/1024).toFixed(1)+' MB'}
-async function refreshCatalogs(){const el=$('#catalogUploads');el.innerHTML='<p>Loading private catalog uploads…</p>';try{const j=await catalogApi('list');el.innerHTML=j.uploads.length?j.uploads.map(u=>'<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--l)"><div style="min-width:0;flex:1"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px">'+esc(u.file_name)+'</b><small style="color:var(--m)">'+fmtSize(u.file_size)+' · '+new Date(u.created_at).toLocaleDateString()+'</small></div><button data-path="'+esc(u.storage_path)+'">Download</button></div>').join(''):'<p>No catalog uploaded yet.</p>';el.querySelectorAll('[data-path]').forEach(b=>b.onclick=async()=>{try{const d=await catalogApi('download',{path:b.dataset.path});const a=document.createElement('a');a.href=d.url;a.download='';a.click()}catch(e){toast(e.message)}})}catch(e){el.innerHTML='<p style="color:var(--red)">'+esc(e.message)+'</p>'}}
-$('#refreshCatalogs').onclick=refreshCatalogs;
+:root{--bg:#0b0a09;--s1:#151311;--s2:#1c1a17;--s3:#262320;--line:#ffffff14;--line2:#ffffff24;--tx:#efe9df;--mu:#9d9488;--gold:#c9a46a;--gold2:#e2c590;--green:#7bc47f;--amber:#e3ad4f;--red:#ff8f80;--redbg:#e5584a;--r:18px}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:12px}.brand b{font:600 26px "Cormorant Garamond",serif;letter-spacing:.01em}.brand b i{color:var(--gold);font-style:normal}.brand span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.top-r{display:flex;align-items:center;gap:10px}
+.btn{border:1px solid var(--line2);background:var(--s2);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:500;transition:.18s}.btn:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.gold{background:var(--gold);color:#17120a;border-color:var(--gold);font-weight:600}.btn.gold:hover{background:var(--gold2);color:#17120a}
+.btn.sm{padding:6px 12px;font-size:12px}.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.danger:hover{border-color:var(--redbg);color:var(--red)}
+main{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,40px) 80px}
+.view{display:none}.view.on{display:block;animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-async function handleCatalogFile(f){if(!f)return;try{const allowed=/\.(lrcat|zip|catalog|previewcatalog|lrcat-data)$/i;if(!allowed.test(f.name))throw Error('Choose a Lightroom catalog (.lrcat) or a catalog package (.zip).');if(f.size>100*1024*1024)throw Error('Catalog is larger than the 100 MB upload limit.');status('Preparing secure upload…');const s=await catalogApi('sign-upload',{file_name:f.name,file_size:f.size});const project='https://kcihpkcpmklzytbsekhy.supabase.co';let signed=String(s.signedUrl||'');if(!signed)throw Error('Secure upload URL was not returned.');let u=new URL(signed,project);if(u.pathname.startsWith('/object/'))u.pathname='/storage/v1'+u.pathname;else if(!u.pathname.startsWith('/storage/v1/'))throw Error('The storage service returned an unexpected upload URL.');status('Uploading catalog '+fmtSize(f.size)+'…');const up=await fetch(u.toString(),{method:'PUT',headers:{'Content-Type':f.type||'application/octet-stream','x-upsert':'false'},body:f});if(!up.ok){const detail=await up.text().catch(()=> '');throw Error('Catalog storage upload failed ('+up.status+'): '+detail.slice(0,220));}status('Saving catalog details…');await catalogApi('complete',{path:s.path,file_name:f.name,file_size:f.size,content_type:f.type||'application/octet-stream'});status('Catalog uploaded securely');toast('Catalog uploaded');await refreshCatalogs()}catch(err){status('Upload not completed');toast(err.message)}}$('#catalogfile').onchange=e=>{handleCatalogFile(e.target.files?.[0]);e.target.value=''};
-boot().then(async()=>{if(new URLSearchParams(location.search).has('share'))return;if(db){const all=await new Promise(res=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result||[])});if(all.length){album=all.sort((a,b)=>b.updated.localeCompare(a.updated))[0];for(const p of album.photos.slice(0,8))await imageURL(p);await render()}}});
-</script>
-<style>
-.shared-shell{height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
-.shared-toolbar{display:flex;gap:9px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--l);flex-wrap:wrap}
-.shared-counts{display:flex;gap:12px;color:var(--m);font-size:12px;margin-left:auto}
-.shared-stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px;padding:12px}
-.shared-photo{min-height:0;display:flex;align-items:center;justify-content:center;background:#080706;border:1px solid var(--l);border-radius:14px;position:relative;overflow:hidden}
-.shared-photo img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;padding:10px}
-.shared-side{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
-.shared-side .card{padding:12px}.shared-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.shared-buttons button{padding:10px 0}
-.shared-list{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px;max-height:42vh;overflow:auto;overscroll-behavior:contain;contain:content}.shared-thumb{aspect-ratio:1;overflow:hidden;padding:0;border-radius:5px}.shared-thumb img{width:100%;height:100%;object-fit:cover}.shared-thumb.active{outline:2px solid var(--a)}
-@media(max-width:700px){.shared-stage{grid-template-columns:1fr;grid-template-rows:minmax(250px,58dvh) auto}.shared-side{display:grid;grid-template-columns:1fr 1fr}.shared-side .card:last-child{grid-column:1/-1}.shared-counts{margin-left:0}}
-/* Image-first public culling gallery */
-.shared-shell{height:auto;min-height:100dvh;overflow:visible;background:radial-gradient(ellipse at top,#211b14 0%,var(--bg) 55%)}
-.shared-toolbar{position:sticky;top:0;z-index:20;background:#0c0b0aeF;backdrop-filter:blur(18px);padding:12px clamp(12px,3vw,30px);border-bottom:1px solid #ffffff12}
-.shared-stage{grid-template-columns:minmax(0,1fr);padding:clamp(8px,2vw,22px);gap:14px;min-height:calc(100dvh - 78px)}
-.shared-photo{min-height:0;height:calc(100dvh - 155px);max-height:1100px;border-radius:20px;border:1px solid #ffffff16;box-shadow:0 24px 80px #0007;background:#050505;touch-action:pan-y;isolation:isolate}
-.shared-photo img{padding:0;object-fit:contain;transition:transform .24s cubic-bezier(.2,.75,.25,1),opacity .2s;will-change:transform;user-select:none;-webkit-user-drag:none}
-.shared-photo.swipe-left img{transform:translateX(-24%) rotate(-4deg);opacity:.25}.shared-photo.swipe-right img{transform:translateX(24%) rotate(4deg);opacity:.25}.shared-photo.swipe-up img{transform:translateY(-22%) scale(.96);opacity:.25}
-.shared-photo .badge{top:18px;left:18px;padding:7px 13px;font-size:11px;background:#080706c9;border:1px solid #ffffff18;backdrop-filter:blur(12px)}
-.shared-rating-overlay{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(40px,9vw,92px);font-weight:600;letter-spacing:.04em;color:#f7d58a;text-shadow:0 5px 30px #000;pointer-events:none;white-space:nowrap;animation:rating-pop .32s ease-out}.shared-rating-overlay.zero{font-size:clamp(32px,7vw,70px);color:#fff}
-@keyframes rating-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}65%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}100%{transform:translate(-50%,-50%) scale(1)}}
-.shared-photo .shared-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);padding:7px 13px;border-radius:99px;background:#050505b8;border:1px solid #ffffff18;color:#eee;font-size:11px;white-space:nowrap;backdrop-filter:blur(12px)}
-.shared-side{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:1180px;width:100%;margin:0 auto;padding-bottom:22px}.shared-side .card{border-radius:16px;background:linear-gradient(145deg,#191613,#100f0e);border-color:#ffffff12;padding:18px}.shared-side .card h3{font-size:24px}
-.shared-buttons{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.shared-buttons button{padding:12px 4px;border-radius:12px;font-size:16px;font-weight:600}.shared-buttons button[aria-pressed=true]{background:#c9a46a;color:#18120a;border-color:#c9a46a;box-shadow:0 0 0 2px #c9a46a33}
-.shared-review-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.shared-review-tile{border:1px solid var(--l);border-radius:12px;padding:12px;background:#0e0d0c}.shared-review-tile b{display:block;font:500 26px 'Cormorant Garamond',serif;color:var(--a)}.shared-review-tile small{color:var(--m);font-size:10px;text-transform:uppercase;letter-spacing:.06em}
-.shared-list{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));max-height:none;gap:7px}.shared-thumb{aspect-ratio:1;border-radius:8px;border:1px solid #ffffff14;position:relative}.shared-thumb.active{outline:2px solid var(--a);outline-offset:1px}.shared-thumb .thumb-mark{position:absolute;right:3px;bottom:3px;border-radius:5px;padding:2px 4px;background:#000b;color:#f7d58a;font-size:10px}
-@media(max-width:700px){.shared-stage{grid-template-columns:1fr;grid-template-rows:auto;min-height:0;padding:8px}.shared-photo{height:calc(100dvh - 128px);min-height:390px;max-height:none;border-radius:15px}.shared-side{display:grid;grid-template-columns:1fr;padding:0 8px 20px}.shared-side .card:last-child{grid-column:auto}.shared-toolbar{gap:7px;padding:9px 11px}.shared-counts{width:100%;font-size:11px;overflow-x:auto;white-space:nowrap}.shared-review-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.shared-buttons button{padding:11px 2px}.shared-list{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}}
+.hero{text-align:center;max-width:720px;margin:2vh auto 28px}
+.hero h1{font:500 clamp(36px,6vw,60px)/1.05 "Cormorant Garamond",serif;letter-spacing:-.01em}.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:var(--mu);margin-top:14px;font-size:16px}
+.drop{position:relative;max-width:720px;margin:0 auto;border:1.5px dashed var(--line2);border-radius:26px;padding:clamp(34px,7vw,64px) 24px;text-align:center;background:radial-gradient(120% 140% at 50% 0%,#c9a46a14,transparent 60%),var(--s1);transition:.2s}
+.drop.over{border-color:var(--gold);background:radial-gradient(120% 140% at 50% 0%,#c9a46a30,transparent 60%),var(--s2);transform:scale(1.01)}
+.drop svg{width:54px;height:54px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.drop h2{font:500 28px "Cormorant Garamond",serif;margin:14px 0 4px}.drop p{color:var(--mu);font-size:14px}
+.drop .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:720px;margin:26px auto 0}
+.steps div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;color:var(--mu)}.steps b{display:block;color:var(--gold);font:600 22px "Cormorant Garamond",serif;margin-bottom:2px}
+.note{max-width:720px;margin:18px auto 0;text-align:center;color:var(--mu);font-size:12.5px}
+.warn{max-width:720px;margin:0 auto 18px;background:#e3ad4f1a;border:1px solid #e3ad4f55;color:#f0cf93;padding:12px 16px;border-radius:14px;font-size:14px}
+.err{max-width:720px;margin:0 auto 18px;background:#e5584a1a;border:1px solid #e5584a66;color:#ffc2b9;padding:12px 16px;border-radius:14px;font-size:14px;display:none}.err.on{display:block}
+
+.load{max-width:520px;margin:10vh auto;text-align:center}
+.spin{width:46px;height:46px;border-radius:50%;border:3px solid var(--s3);border-top-color:var(--gold);margin:0 auto 22px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.load h2{font:500 30px "Cormorant Garamond",serif}.load p{color:var(--mu);margin-top:6px;min-height:22px}
+.lsteps{display:flex;justify-content:center;gap:8px;margin-top:22px;flex-wrap:wrap}.lsteps span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mu)}.lsteps span.on{border-color:var(--gold);color:var(--gold2)}.lsteps span.done{color:var(--green);border-color:#7bc47f55}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px)}
+.state{position:relative;overflow:hidden}
+.state::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 90% at 100% 0%,var(--glow,#c9a46a22),transparent 70%);pointer-events:none;transition:.4s}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--mu);position:relative}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mu)}
+[data-st=waiting] .pill{color:var(--gold2);border-color:#c9a46a55}[data-st=waiting] .dot{background:var(--gold);animation:pulse 1.8s infinite}
+[data-st=connected]{--glow:#7bc47f2e}[data-st=connected] .pill{color:var(--green);border-color:#7bc47f66}[data-st=connected] .dot{background:var(--green);animation:pulse 1.6s infinite}
+[data-st=paused]{--glow:#e3ad4f33}[data-st=paused] .pill{color:var(--amber);border-color:#e3ad4f77}[data-st=paused] .dot{background:var(--amber)}
+[data-st=reading]{--glow:#c9a46a33}[data-st=reading] .pill{color:var(--gold2)}[data-st=reading] .dot{background:var(--gold);animation:pulse .8s infinite}
+[data-st=offline]{--glow:#e5584a2a}[data-st=offline] .pill{color:var(--red);border-color:#e5584a77}[data-st=offline] .dot{background:var(--redbg)}
+@keyframes pulse{50%{opacity:.35;transform:scale(1.35)}}
+.state h2{font:500 clamp(30px,4.4vw,44px)/1.08 "Cormorant Garamond",serif;margin:16px 0 8px;position:relative}
+.state p.lead{color:var(--mu);position:relative;max-width:46ch}
+.only{display:none;position:relative}[data-st=waiting] .only.w,[data-st=connected] .only.c,[data-st=paused] .only.p,[data-st=reading] .only.r,[data-st=offline] .only.o{display:block}
+.linkrow{display:flex;gap:10px;margin-top:20px;position:relative}
+.linkrow input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line2);color:var(--tx);border-radius:12px;padding:11px 14px;font:13px ui-monospace,Menlo,monospace}
+.qrwrap{display:flex;gap:20px;align-items:center;margin-top:22px;position:relative;flex-wrap:wrap}
+.qr{background:#fff;border-radius:14px;padding:10px;width:152px;height:152px;flex:none}.qr svg{width:100%;height:100%;display:block}
+.qrtext{font-size:13.5px;color:var(--mu);max-width:30ch}.qrtext b{color:var(--tx);display:block;margin-bottom:4px;font-size:15px}
+.nowv{margin-top:20px;display:flex;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative}
+.nowv img{width:84px;height:56px;object-fit:cover;border-radius:8px;background:var(--s3)}.nowv small{color:var(--mu);display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.nowv b{font-weight:500}
+.steps2{margin:18px 0 0;padding-left:18px;color:#e8d6b0;font-size:14px;position:relative}.steps2 li{margin:4px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.tile small{display:block;color:var(--mu);font-size:11px;letter-spacing:.1em;text-transform:uppercase}.tile b{display:block;font:600 34px/1.1 "Cormorant Garamond",serif;margin-top:2px}.tile.wide{grid-column:span 2}
+.bars{display:flex;gap:6px;align-items:flex-end;height:46px;margin-top:10px}.bars i{flex:1;background:var(--s3);border-radius:4px 4px 0 0;min-height:3px;position:relative;transition:height .4s}.bars i.f{background:var(--gold)}.bars i u{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font:10px Inter;color:var(--mu);text-decoration:none;white-space:nowrap}
+.save{display:flex;align-items:center;gap:10px;font-size:13.5px}.save .dot{background:var(--green)}.save.busy .dot{background:var(--gold);animation:pulse .8s infinite}.save.wait .dot{background:var(--amber)}.save.bad .dot{background:var(--redbg)}
+h3{font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:14px}
+.feed{display:grid;gap:8px}.feed .it{display:flex;align-items:center;gap:12px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;animation:fade .3s}.feed img{width:56px;height:38px;object-fit:cover;border-radius:6px;background:var(--s3)}.feed .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}.feed .st{color:var(--gold);letter-spacing:.06em;font-size:13px}.feed .st.rej{color:var(--red)}.feed .tm{color:var(--mu);font-size:11.5px}
+.empty{color:var(--mu);font-size:14px;padding:12px 0}
+details{margin-top:20px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px 22px}summary{cursor:pointer;color:var(--mu);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.kv{display:grid;grid-template-columns:170px 1fr;gap:8px 16px;margin-top:14px;font-size:13.5px}.kv span:nth-child(odd){color:var(--mu)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-all}
+label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.5px;color:var(--tx)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--s3);border:1px solid var(--line2);padding:11px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:60;padding:20px}.modal.on{display:grid}.modal .box{background:var(--s1);border:1px solid var(--line2);border-radius:20px;padding:26px;max-width:460px;width:100%}.modal h3{font:500 26px "Cormorant Garamond",serif;letter-spacing:0;text-transform:none;color:var(--tx);margin-bottom:6px}.modal p{color:var(--mu);font-size:14px;margin-bottom:14px}.modal .opt{display:flex;justify-content:space-between;width:100%;text-align:left;margin-top:8px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.modal .opt:hover{border-color:var(--gold)}
 </style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><b>JP<i>.</i></b><span>Culling Master</span></div>
+ <div class="top-r"><a class="btn sm" href="all/" style="text-decoration:none">← All tools</a><span id="catchip" class="pill" style="display:none"><span class="dot"></span><span id="catname"></span></span><button class="btn" id="chg" style="display:none">Change catalog</button></div>
+</header>
+<main>
+
+<section class="view on" id="v-start">
+ <div class="hero"><h1>Cull on your phone.<br><em>Saved straight into Lightroom.</em></h1><p>Drop your catalog here, open the link on your phone or iPad, and swipe through your shoot. Ratings are written into the catalog for you — no plugin, no code.</p></div>
+ <div class="warn" id="unsupported" style="display:none">This browser can't open folders on your computer. Please open this page in <b>Google Chrome</b> or <b>Microsoft Edge</b> on your laptop.</div>
+ <div class="err" id="starterr"></div>
+ <div class="drop" id="drop">
+  <svg viewBox="0 0 48 48"><path d="M6 14a4 4 0 0 1 4-4h9l4 5h15a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M24 32V21m-5 5 5-5 5 5"/></svg>
+  <h2>Drop your catalog folder here</h2>
+  <p>The folder that holds your <b>.lrcat</b> file and its <b>Previews</b> folder</p>
+  <div class="row"><button class="btn gold" id="pick">Choose folder</button><button class="btn" id="reopen" style="display:none"></button></div>
+ </div>
+ <div class="steps"><div><b>1</b>Drop the catalog folder</div><div><b>2</b>Open the link on your phone</div><div><b>3</b>Swipe to rate</div><div><b>4</b>Open in Lightroom — it's all there</div></div>
+ <p class="note">Everything stays on this laptop. Only small preview pictures travel to your phone, and only while this page is open. Close the catalog in Lightroom first — if Lightroom has it open, Culling Master waits.</p>
+</section>
+
+<section class="view" id="v-load">
+ <div class="load"><div class="spin"></div><h2 id="lt">Opening your catalog…</h2><p id="ls"></p>
+  <div class="lsteps" id="lsteps"><span data-s="Reading catalog">Read</span><span data-s="Opening catalog">Open</span><span data-s="Reading photos">Photos</span><span data-s="Finding previews">Previews</span></div></div>
+</section>
+
+<section class="view" id="v-live">
+ <div class="grid">
+  <div class="card state" id="state" data-st="waiting">
+   <span class="pill"><span class="dot"></span><span id="pilltxt">Waiting for your phone</span></span>
+
+   <div class="only w">
+    <h2>Open this link on your phone</h2>
+    <p class="lead">Scan the code, or copy the link and send it to your phone or iPad. This page will say <i>connected</i> the moment it opens.</p>
+    <div class="qrwrap"><div class="qr" id="qr"></div><div class="qrtext"><b>Keep this tab open</b>Culling Master needs this page running to save your ratings into the catalog.</div></div>
+   </div>
+   <div class="only c">
+    <h2 id="conn-h">Connected</h2>
+    <p class="lead">Culling is happening on your phone. You don't need to touch anything here — ratings are saved into the catalog as you go.</p>
+    <div class="nowv"><img id="nowimg" alt=""><div><small>Now viewing</small><b id="nowname">—</b><div style="color:var(--mu);font-size:12.5px" id="nowpos"></div></div></div>
+   </div>
+   <div class="only p">
+    <h2>Paused — catalog is open in Lightroom</h2>
+    <p class="lead">To keep your catalog safe, nothing is written while Lightroom is using it. Your phone is paused too.</p>
+    <ol class="steps2"><li>Finish what you're doing in Lightroom</li><li>Close the catalog (quit Lightroom, or open a different catalog)</li><li>Culling Master resumes by itself and picks up your Lightroom changes</li></ol>
+    <div class="actions"><button class="btn" id="force">Lightroom is already closed — resume</button></div>
+   </div>
+   <div class="only r"><h2>Lightroom closed</h2><p class="lead">Reading your latest changes from the catalog…</p></div>
+   <div class="only o"><h2>Can't reach the link server</h2><p class="lead" id="offp">Check this laptop's internet connection. Your catalog is untouched and safe.</p></div>
+
+   <div class="linkrow"><input id="link" readonly><button class="btn gold" id="copy">Copy link</button></div>
+   <div class="actions"><button class="btn" id="savenow">Save now</button><button class="btn danger" id="end">End session</button></div>
+  </div>
+
+  <div style="display:grid;gap:20px;align-content:start">
+   <div class="card">
+    <h3>Your shoot</h3>
+    <div class="tiles">
+     <div class="tile"><small>Photos</small><b id="s-total">0</b></div>
+     <div class="tile"><small>Still to rate</small><b id="s-unrated">0</b></div>
+     <div class="tile"><small>Rejected</small><b id="s-rej">0</b></div>
+     <div class="tile"><small>Flagged</small><b id="s-pick">0</b></div>
+     <div class="tile wide"><small>Star ratings</small><div class="bars" id="bars"></div><div style="height:16px"></div></div>
+    </div>
+    <div class="save" id="savebar" style="margin-top:18px"><span class="dot"></span><span id="savetxt">Everything is saved to your catalog</span></div>
+   </div>
+   <div class="card"><h3>Just rated</h3><div class="feed" id="feed"><div class="empty">Photos you rate on your phone appear here.</div></div></div>
+  </div>
+ </div>
+
+ <details id="details"><summary>Details &amp; safety</summary>
+  <div class="kv">
+   <span>Catalog</span><span id="d-cat" class="mono"></span>
+   <span>Size</span><span id="d-size"></span>
+   <span>Previews</span><span id="d-prev"></span>
+   <span>Safety copy</span><span id="d-bk">Made automatically before the first change this session.</span>
+   <span>Link server</span><span id="d-link"></span>
+   <span>Phones</span><span id="d-phones">None connected</span>
+  </div>
+  <label class="chk"><input type="checkbox" id="nobk"> Skip the safety copy (faster for very large catalogs — not recommended)</label>
+  <div class="actions"><button class="btn sm" id="newlink">New link (disconnects phones)</button><button class="btn sm" id="diag">Copy diagnostics</button></div>
+ </details>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box"><h3 id="m-t"></h3><p id="m-p"></p><div id="m-o"></div></div></div>
+
+<script src="../assets/cull-link.js?v=20261214-cm1"></script>
+<script src="../assets/cull-lr.js?v=20261214-cm1"></script>
 <script>
-const SHARE_API='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/jp-culling-share';
-async function shareApi(action,data={}){const r=await fetch(SHARE_API,{method:'POST',headers:{'Content-Type':'application/json',...(token?{'x-gh-token':token}:{})},body:JSON.stringify({action,...data})});const j=await r.json().catch(()=>({error:'Invalid server response'}));if(!r.ok)throw Error(j.error||'Cloud request failed');return j}
-function uploadUrl(raw){const project='https://kcihpkcpmklzytbsekhy.supabase.co';const u=new URL(raw,project);if(u.pathname.startsWith('/object/'))u.pathname='/storage/v1'+u.pathname;else if(!u.pathname.startsWith('/storage/v1/'))throw Error('Unexpected storage URL');return u.toString()}
-$('#createShare').onclick=()=>$('#previewfiles').click();
-$('#previewfiles').onchange=async e=>{const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));e.target.value='';if(!files.length)return;const name=prompt('Name this shared culling session:',($('#sessionname').value||'Culling session'));if(name===null)return;const b=$('#createShare');b.disabled=true;try{status('Preparing cloud session…');const created=await shareApi('create',{name,photos:files.map(f=>({name:f.webkitRelativePath||f.name,size:f.size}))});for(let i=0;i<files.length;i++){status('Uploading previews '+(i+1)+' / '+files.length+'…');const p=created.photos[i],res=await fetch(uploadUrl(p.signedUrl),{method:'PUT',headers:{'Content-Type':files[i].type||'image/jpeg','x-upsert':'false'},body:files[i]});if(!res.ok)throw Error('Preview upload failed ('+res.status+') for '+files[i].name)}status('Publishing share link…');const done=await shareApi('finish',{session_id:created.session_id});const link=location.origin+location.pathname+'?share='+encodeURIComponent(done.share_token);try{await navigator.clipboard.writeText(link);toast('Share link copied — ready on any device')}catch{prompt('Copy your culling share link:',link)}status('Cloud session published');await refreshShared()}catch(err){status('Cloud upload not completed');alert(err.message)}finally{b.disabled=false}};
-async function refreshShared(){const el=$('#sharedSessions');if(!el)return;el.innerHTML='<p>Loading…</p>';try{const j=await shareApi('list');el.innerHTML=j.sessions.length?j.sessions.map(s=>'<div style="padding:9px 0;border-top:1px solid var(--l)"><b style="display:block;font-size:12px">'+esc(s.name)+'</b><small style="color:var(--m)">'+(s.ready?'Published':'Not published')+' · '+new Date(s.created_at).toLocaleDateString()+'</small><small style="display:block;color:var(--m);margin-top:3px">'+(s.counts?.total||0)+' photos · '+(s.counts?.picks||0)+' picks · '+(s.counts?.heroes||0)+' hero · '+(s.counts?.rejects||0)+' rejected · '+(s.counts?.unrated||0)+' unrated</small><button data-share="'+esc(s.share_token)+'" style="width:100%;margin-top:6px">Copy / open link</button></div>').join(''):'<p>No shared sessions yet.</p>';el.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const link=location.origin+location.pathname+'?share='+encodeURIComponent(b.dataset.share);try{await navigator.clipboard.writeText(link);toast('Link copied')}catch{prompt('Share link:',link)}})}catch(e){el.innerHTML='<p style="color:var(--red)">'+esc(e.message)+'</p>'}}
-$('#refreshShared').onclick=refreshShared;
-const shareParam=new URLSearchParams(location.search).get('share');
-if(shareParam){
- $('#login').hidden=true;$('#app').hidden=true;
- document.querySelector('.top').style.display='none';
- const shell=document.createElement('div');shell.className='shared-shell';shell.innerHTML='<header class="top"><div class="brand"><b>Culling Master</b><small>Shared review</small></div><div class="sp"></div><div class="status"><i></i><span id="cloudstatus">Connecting…</span></div></header><div class="shared-toolbar"><button id="s-prev">← Previous</button><button id="s-next">Next →</button><span id="s-name" style="font-weight:600"></span><div class="shared-counts" id="s-counts"></div></div><div class="shared-stage"><section class="shared-photo" id="s-photo"><p>Loading shared photos…</p></section><aside class="shared-side"><div class="card"><h3 id="s-filename">Shared culling</h3><p id="s-position"></p><div class="shared-buttons"><button data-shared-rate="0">0★</button><button data-shared-rate="1">1★</button><button data-shared-rate="2">2★</button><button data-shared-rate="3">3★</button><button data-shared-rate="4">4★</button><button data-shared-rate="5">5★</button><button id="s-reject" title="Reject">×</button></div><p style="margin-top:8px">← 0★ · → 1★ · ↑ 5★ · X reject. Changes save to the cloud.</p></div><div class="card"><h3>Review overview</h3><div class="shared-review-grid" id="s-review-stats"></div><p class="shared-help">Selected means 1★–5★. 0★ stays unrated for selection and is not rejected. Rejected photos are marked separately.</p></div><div class="card"><h3>All photos <span id="s-filter-label" style="color:var(--m);font:12px Inter,sans-serif">· complete filmstrip</span></h3><div class="shared-list" id="s-thumbs"></div></div></aside></div>';document.body.appendChild(shell);
- let sharedPhotos=[],sharedIndex=0,sharedName='Shared culling',sharedSince=null,lastFullViewAt=Date.now();
- function sharedConnectionLabel(s){const online=!!s?.last_seen_at&&(Date.now()-Date.parse(s.last_seen_at)<75000);return online?'Lightroom connected · '+(s.last_sync_at?'last synced '+new Date(s.last_sync_at).toLocaleTimeString():'waiting for first sync'):'Lightroom offline · your culling ratings are saved';}
- const stats=()=>{const p=sharedPhotos;return{total:p.length,selected:p.filter(x=>x.rating>=1&&!x.rejected).length,stars:[0,1,2,3,4,5].map(n=>p.filter(x=>x.rating===n&&!x.rejected).length),rejects:p.filter(x=>x.rejected).length,unrated:p.filter(x=>x.rating==null&&!x.rejected).length}};
- function sharedRender(){if(!sharedPhotos.length)return;const p=sharedPhotos[sharedIndex];$('#s-name').textContent=sharedName;$('#s-filename').textContent=p.file_name;$('#s-position').textContent=(sharedIndex+1)+' / '+sharedPhotos.length;$('#s-photo').innerHTML=(p.url?'<img id="sharedPreview" src="'+p.url+'" alt="">':'<div class="empty"><h2>Preview is still syncing</h2><p>Keep Lightroom Classic open and run JP Culling Sync → Sync Now. Missing previews will be retried automatically.</p></div>')+'<span class="badge">'+(p.rejected?'REJECTED':p.rating===5?'HERO · 5★':p.rating===1?'PICK · 1★':p.rating===0?'0 STAR':'UNRATED')+'</span>'+(p.rejected?'<div class="shared-rating-overlay">× REJECT</div>':p.rating!=null?'<div class="shared-rating-overlay '+(p.rating===0?'zero':'')+'">'+(p.rating===0?'0 STAR':'★'.repeat(p.rating))+'</div>':'<div class="shared-rating-overlay zero">UNRATED</div>')+'<div class="shared-hint">Swipe ← 0★ · → 1★ · ↑ 5★ · ↓ next</div>';const preview=$('#sharedPreview');if(preview)preview.onerror=()=>{$('#s-photo').innerHTML='<div class="empty"><h2>Preview not available yet</h2><p>Keep Lightroom Classic open and run JP Culling Sync → Sync Now to retry uploading this preview.</p></div>'};const s=stats();$('#s-counts').textContent=s.selected+' selected · '+s.rejects+' rejected · '+s.stars.map((n,i)=>i+'★ '+n).join(' · ');$('#s-review-stats').innerHTML='<div class="shared-review-tile"><small>Selected</small><b>'+s.selected+'</b></div><div class="shared-review-tile"><small>Not selected</small><b>'+s.stars[0]+'</b></div><div class="shared-review-tile"><small>Rejected</small><b>'+s.rejects+'</b></div><div class="shared-review-tile"><small>Unrated</small><b>'+s.unrated+'</b></div>';const thumbStart=Math.max(0,Math.min(sharedIndex-30,sharedPhotos.length-60)),thumbEnd=Math.min(sharedPhotos.length,thumbStart+60);$('#s-thumbs').innerHTML=sharedPhotos.slice(thumbStart,thumbEnd).map((x,i)=>'<button class="shared-thumb '+(thumbStart+i===sharedIndex?'active':'')+'" data-i="'+(thumbStart+i)+'"><img loading="lazy" src="'+(x.url||'')+'" alt=""><span class="thumb-mark">'+(x.rejected?'×':x.rating==null?'·':x.rating+'★')+'</span></button>').join('');$('#s-thumbs').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{sharedIndex=Number(b.dataset.i);sharedRender()})}
- function sharedMove(d){sharedIndex=Math.max(0,Math.min(sharedPhotos.length-1,sharedIndex+d));sharedRender()}
- async function sharedRate(r,rejected=false,gesture=''){const p=sharedPhotos[sharedIndex];if(!p)return;const stage=$('#s-photo');stage.classList.remove('swipe-left','swipe-right','swipe-up');if(gesture){stage.classList.add('swipe-'+gesture);setTimeout(()=>stage.classList.remove('swipe-'+gesture),260)}$('#cloudstatus').textContent='Saving…';try{await shareApi('rate',{share_token:shareParam,photo_id:p.id,rating:rejected?null:r,rejected});p.rating=rejected?null:r;p.rejected=rejected;$('#cloudstatus').textContent='Saved to cloud';sharedRender();if(sharedIndex<sharedPhotos.length-1)sharedMove(1)}catch(e){$('#cloudstatus').textContent='Save failed';alert(e.message)}}
- let swipeStart=null;const swipeSurface=$('#s-photo');swipeSurface.addEventListener('touchstart',e=>{const t=e.changedTouches[0];swipeStart={x:t.clientX,y:t.clientY,time:Date.now()}},{passive:true});swipeSurface.addEventListener('touchend',e=>{if(!swipeStart)return;const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y,elapsed=Date.now()-swipeStart.time;swipeStart=null;if(Math.max(Math.abs(dx),Math.abs(dy))<45||elapsed>700)return;if(Math.abs(dx)>Math.abs(dy)){if(dx<0)sharedRate(0,false,'left');else sharedRate(1,false,'right')}else if(dy<0)sharedRate(5,false,'up');else sharedMove(1)},{passive:true});$('#s-prev').onclick=()=>sharedMove(-1);$('#s-next').onclick=()=>sharedMove(1);document.querySelectorAll('[data-shared-rate]').forEach(b=>b.onclick=()=>sharedRate(Number(b.dataset.sharedRate)));$('#s-reject').onclick=()=>sharedRate(null,true);
- document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key==='ArrowLeft'){e.preventDefault();sharedRate(0)}else if(e.key==='ArrowRight'){e.preventDefault();sharedRate(1)}else if(e.key==='ArrowUp'){e.preventDefault();sharedRate(5)}else if(e.key==='x'||e.key==='X')sharedRate(null,true)});
- async function refreshSharedFromCloud(){try{const known=sharedPhotos.map(p=>p.id);const j=await shareApi('updates',{share_token:shareParam,since:sharedSince||new Date(0).toISOString(),known_ids:known});const byId=new Map(sharedPhotos.map(p=>[p.id,p]));for(const item of j.items||[]){const old=byId.get(item.id);if(old){old.rating=item.rating;old.rejected=item.rejected;old.updated_at=item.updated_at;if(item.url)old.url=item.url}else{sharedPhotos.push(item);byId.set(item.id,item)}}sharedPhotos.sort((a,b)=>(a.sort_order||0)-(b.sort_order||0));sharedSince=j.server_time||sharedSince;if(!sharedPhotos.length){$('#s-photo').innerHTML='<div class="empty"><h2>Waiting for Lightroom</h2><p>Connect the JP Culling Sync plug-in in Lightroom Classic. Your catalog photos and ratings will appear here automatically.</p></div>';$('#cloudstatus').textContent='Waiting for Lightroom';return}sharedIndex=Math.min(sharedIndex,sharedPhotos.length-1);$('#cloudstatus').textContent=sharedConnectionLabel(j.session);sharedRender()}catch(e){$('#cloudstatus').textContent='Reconnect when online'}};(async()=>{try{const j=await shareApi('view',{share_token:shareParam});sharedName=j.session.name;sharedPhotos=j.photos;sharedSince=j.session.updated_at||j.session.created_at;lastFullViewAt=Date.now();$('#cloudstatus').textContent=sharedConnectionLabel(j.session);if(!sharedPhotos.length){$('#s-photo').innerHTML='<div class="empty"><h2>Waiting for Lightroom</h2><p>Connect the JP Culling Sync plug-in in Lightroom Classic. Your catalog photos and ratings will appear here automatically.</p></div>';return}sharedRender()}catch(e){$('#s-photo').innerHTML='<div class="empty"><h2>Share link unavailable</h2><p>'+esc(e.message)+'</p></div>';$('#cloudstatus').textContent='Unavailable'}})();setInterval(async()=>{if(Date.now()-lastFullViewAt>45*60*1000){try{const fresh=await shareApi('view',{share_token:shareParam});sharedName=fresh.session.name;sharedPhotos=fresh.photos;sharedSince=fresh.session.updated_at||fresh.session.created_at;lastFullViewAt=Date.now();$('#cloudstatus').textContent=sharedConnectionLabel(fresh.session);sharedRender()}catch(e){$('#cloudstatus').textContent='Reconnecting…'}}else{await refreshSharedFromCloud()}},15000);
-}else{refreshShared();}
-</script><script>
-function showApp(){document.getElementById('login').hidden=true;document.getElementById('app').hidden=true;document.getElementById('cleanAdmin').hidden=false;document.getElementById('cleanSignout').onclick=()=>{localStorage.removeItem('jp_tok');token='';document.getElementById('cleanAdmin').hidden=true;document.getElementById('login').hidden=false};loadCleanSessions()}
-const cleanEndpoint='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/jp-culling-share';
-async function cleanCall(action,data={}){const r=await fetch(cleanEndpoint,{method:'POST',headers:{'Content-Type':'application/json','x-gh-token':token},body:JSON.stringify({action,...data})});const j=await r.json().catch(()=>({error:'Invalid response'}));if(!r.ok)throw Error(j.error||'Request failed');return j}
-function cleanStorageUrl(raw){const u=new URL(raw,'https://kcihpkcpmklzytbsekhy.supabase.co');if(u.pathname.startsWith('/object/'))u.pathname='/storage/v1'+u.pathname;else if(!u.pathname.startsWith('/storage/v1/'))throw Error('Unexpected storage URL');return u.toString()}
-function cleanStatHTML(c){const a=c.stars||[0,0,0,0,0,0];return '<div class="clean-stat"><small>Photos</small><b>'+c.total+'</b></div><div class="clean-stat sel"><small>Selected</small><b>'+c.selected+'</b></div><div class="clean-stat rej"><small>Rejected</small><b>'+c.rejects+'</b></div>'+a.map((n,i)=>'<div class="clean-stat star"><small>'+i+' Star</small><b>'+n+'</b></div>').join('')}
-async function loadCleanSessions(){const el=document.getElementById('cleanSessions');el.innerHTML='<div class="clean-box">Loading…</div>';try{const j=await cleanCall('list'),ss=j.sessions||[],sum=ss.reduce((a,s)=>{const x=s.counts||{};a.total+=x.total||0;a.selected+=x.selected||0;a.rejects+=x.rejects||0;(x.stars||[0,0,0,0,0,0]).forEach((n,i)=>a.stars[i]+=n);return a},{total:0,selected:0,rejects:0,stars:[0,0,0,0,0,0]});document.getElementById('cleanStats').innerHTML=cleanStatHTML(sum);if(!ss.length){el.innerHTML='<div class="clean-box">No web culling sessions yet. Upload photos or a preview folder to begin.</div>';return}el.innerHTML=ss.map(s=>'<div class="clean-session"><div><b>'+esc(s.name)+'</b><small>'+(s.counts?.total||0)+' photos · '+(s.counts?.selected||0)+' selected · '+(s.counts?.rejects||0)+' rejected · '+(s.counts?.stars||[]).map((n,i)=>i+'★ '+n).join(' · ')+'</small><small>'+new Date(s.created_at).toLocaleString()+'</small></div><div class="clean-actions"><button data-copy-share="'+esc(s.share_token)+'">Copy link</button><button class="primary" data-open-share="'+esc(s.share_token)+'">Open</button><button class="danger" data-delete-session="'+esc(s.id)+'">Delete</button></div></div>').join('');el.querySelectorAll('[data-copy-share]').forEach(b=>b.onclick=async()=>{const link=location.origin+location.pathname+'?share='+encodeURIComponent(b.dataset.copyShare);try{await navigator.clipboard.writeText(link);toast('Share link copied')}catch{prompt('Copy link:',link)}});el.querySelectorAll('[data-open-share]').forEach(b=>b.onclick=()=>location.href=location.pathname+'?share='+encodeURIComponent(b.dataset.openShare));el.querySelectorAll('[data-delete-session]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this culling session and its uploaded preview files? This cannot be undone.'))return;b.disabled=true;try{await cleanCall('delete',{session_id:b.dataset.deleteSession});toast('Culling session deleted');await loadCleanSessions()}catch(e){b.disabled=false;alert(e.message)}})}catch(e){el.innerHTML='<div class="clean-box">'+esc(e.message)+'</div>'}}
-// Legacy image-folder import was removed. Culling Sync handles .lrcat uploads and catalog drag-and-drop.
-</script><script src="culling-sync.js"></script><script>
-const guide=document.getElementById('cleanGuide');
-document.getElementById('openCleanGuide').onclick=()=>{guide.open=true;guide.querySelector('summary').focus?.()};
-document.getElementById('closeCleanGuide').onclick=e=>{e.preventDefault();guide.open=false};
-guide.addEventListener('click',e=>{if(e.target===guide)guide.open=false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&guide.open)guide.open=false});
-</script></body></html>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var LR=window.CullLR,Catalog=LR.Catalog;
+var S={cat:null,link:null,token:localStorage.getItem('cm_token')||'',phones:new Map(),status:'live',linkState:'connecting',boot:CullLink.rid(6),activity:[],thumbs:new Map(),jobs:[],active:0,busy:false,here:'',saveState:'saved',watch:0,hb:0,ended:false,running:new Set(),listing:false};
+if(!S.token){S.token=CullLink.rid(16);localStorage.setItem('cm_token',S.token)}
+
+function view(id){document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id===id)});$('#chg').style.display=(id==='v-live')?'':'none';$('#catchip').style.display=(id==='v-live')?'':'none'}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2800)}
+function showErr(m){var e=$('#starterr');e.textContent=m;e.classList.add('on')}
+function ask(title,text,opts){return new Promise(function(ok){
+ $('#m-t').textContent=title;$('#m-p').textContent=text;var box=$('#m-o');box.innerHTML='';
+ opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.innerHTML='<span>'+esc(o.label)+'</span><span style="color:var(--mu)">'+esc(o.hint||'')+'</span>';b.onclick=function(){$('#modal').classList.remove('on');ok(o.value)};box.appendChild(b)});
+ var c=document.createElement('button');c.className='btn sm';c.style.marginTop='14px';c.textContent='Cancel';c.onclick=function(){$('#modal').classList.remove('on');ok(null)};box.appendChild(c);$('#modal').classList.add('on');
+})}
+function u8b64(u8){var s='',n=0x8000;for(var i=0;i<u8.length;i+=n)s+=String.fromCharCode.apply(null,u8.subarray(i,i+n));return btoa(s)}
+function ago(t){var s=Math.round((Date.now()-t)/1000);return s<5?'just now':s<60?s+'s ago':Math.round(s/60)+' min ago'}
+
+/* ---------- opening a catalog ---------- */
+async function openHandle(h){
+ $('#starterr').classList.remove('on');
+ try{
+  if(!h)return;
+  var dir=null,fh=null;
+  if(h.kind==='file'){
+   if(!/\.lrcat$/i.test(h.name))throw new Error('Please drop the folder that contains your Lightroom catalog (.lrcat), or the .lrcat file itself.');
+   toast('Now choose the folder this catalog lives in');
+   try{dir=await window.showDirectoryPicker({mode:'readwrite',startIn:h,id:'jp-culling'})}catch(e){return}
+   var okFile=false;try{await dir.getFileHandle(h.name);okFile=true}catch(e){}
+   if(!okFile)throw new Error('That folder doesn\u2019t contain '+h.name+'. Pick the folder that holds it.');
+   fh=await dir.getFileHandle(h.name);
+  }else{
+   dir=h;
+   if(h.requestPermission&&(await h.requestPermission({mode:'readwrite'}))!=='granted')throw new Error('Culling Master needs permission to read and update the catalog folder.');
+  }
+  if(!fh){
+   var list=await Catalog.scan(dir);
+   if(!list.length){
+    for await(var e of dir.entries()){if(e[1].kind==='directory'&&!/\.lrdata$|^Backups$/i.test(e[0])){var sub=await Catalog.scan(e[1]).catch(function(){return[]});sub.forEach(function(x){x.dir=e[1];x.label=e[0]+' / '+x.name});list=list.concat(sub)}}
+   }
+   if(!list.length)throw new Error('No Lightroom catalog (.lrcat) found in that folder.');
+   var pick=list[0];
+   if(list.length>1){
+    pick=await ask('Which catalog?','Only one catalog can be culled at a time.',list.map(function(x){return{label:x.label||x.name,hint:(x.size/1048576).toFixed(0)+' MB',value:x}}));
+    if(!pick)return;
+   }
+   if(pick.dir)dir=pick.dir;fh=pick.handle;
+  }
+  await startCatalog(dir,fh);
+ }catch(e){console.error(e);view('v-start');showErr(friendly(e))}
+}
+function friendly(e){
+ var m=e&&e.message||String(e);
+ if(e&&(e.name==='SecurityError'||/system files|not allowed|permission/i.test(m)))return'Chrome won\u2019t open this folder (it blocks Desktop, Documents, Downloads and drive roots themselves). Move your catalog folder inside another folder \u2014 for example Pictures \u2192 Lightroom \u2192 your shoot \u2014 and try again.';
+ return m;
+}
+async function startCatalog(dir,fh){
+ if(S.cat){await endSession(true)}
+ S.ended=false;view('v-load');
+ var order=['Reading catalog','Opening catalog','Reading photos','Finding previews'];
+ var cat=new Catalog(dir,fh);cat.noBackup=$('#nobk').checked;
+ var step=function(name,sub){
+  $('#lt').textContent=name==='Finding previews'?'Finding your previews…':'Opening your catalog…';$('#ls').textContent=sub||'';
+  document.querySelectorAll('#lsteps span').forEach(function(s){var i=order.indexOf(s.dataset.s),c=order.indexOf(name);s.className=i<c?'done':(i===c?'on':'')});
+ };
+ var pr=await cat.probe();
+ await cat.load(step);
+ if(!cat.photos.length)throw new Error('That catalog has no photos in it.');
+ cat.onSave=onSave;S.cat=cat;S.phones.clear();S.activity=[];S.status=pr.lock?'paused':'live';S.saveState='saved';
+ LR.IDB.set('last',dir);
+ await goLive();
+}
+async function goLive(){
+ var c=S.cat;
+ $('#catname').textContent=c.base;$('#d-cat').textContent=c.name;$('#d-size').textContent=(c.size/1048576).toFixed(0)+' MB';
+ var n=c.photos.filter(function(p){return p.p}).length;
+ $('#d-prev').textContent=n+' of '+c.photos.length+' photos have previews'+(c.pvDirName?' (\u201c'+c.pvDirName+'\u201d)':' \u2014 no previews folder found');
+ view('v-live');renderStats();renderState();renderFeed();onSave('saved');
+ var url=new URL('../cull.html',location.href);url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);
+ await openLink();
+ clearInterval(S.watch);S.watch=setInterval(tick,2500);clearInterval(S.hb);S.hb=setInterval(heartbeat,4000);
+ if(n<c.photos.length*0.6)setTimeout(function(){toast('Some photos have no preview \u2014 in Lightroom: Library \u2192 Previews \u2192 Build Standard-Sized Previews')},1200);
+ tick();
+}
+async function openLink(){
+ if(S.link){S.link.close();S.link=null}
+ try{S.linkErr='';S.link=await CullLink.open(S.token,{onmsg:onMsg,onstatus:function(s){S.linkState=s;renderState();if(s==='online')heartbeat()}})}
+ catch(e){S.linkState='error';S.linkErr=e&&e.message;renderState()}
+}
+
+/* ---------- state & stats ---------- */
+function mode(){
+ if(S.linkState==='error'||S.linkState==='offline')return'offline';
+ if(S.status==='paused')return'paused';
+ if(S.status==='reading')return'reading';
+ return S.phones.size?'connected':'waiting';
+}
+function renderState(){
+ var m=mode(),el=$('#state');el.dataset.st=m;
+ var names=Array.from(S.phones.values()).map(function(p){return p.name});
+ $('#pilltxt').textContent={waiting:'Waiting for your phone',connected:'Connected to mobile',paused:'Paused \u00b7 Lightroom is open',reading:'Reading changes\u2026',offline:'Link offline'}[m];
+ if(m==='connected')$('#conn-h').textContent='Connected to '+(names.length===1?names[0]:names.length+' devices');
+ if(m==='offline')$('#offp').textContent=S.linkErr||'Check this laptop\u2019s internet connection. Your catalog is untouched and safe.';
+ $('#d-link').textContent={connecting:'Connecting\u2026',online:'Connected',offline:'Offline',error:'Problem'}[S.linkState]||S.linkState;
+ $('#d-phones').textContent=names.length?names.join(', '):'None connected';
+ document.title=(m==='connected'?'\u25cf ':m==='paused'?'\u23f8 ':'')+'Culling Master';
+}
+function renderStats(){
+ var c=S.cat.counts();
+ $('#s-total').textContent=c.total;$('#s-unrated').textContent=c.unrated;$('#s-rej').textContent=c.rejects;$('#s-pick').textContent=c.picks;
+ var max=Math.max(1,Math.max.apply(null,c.stars.slice(1))),h='';
+ for(var i=1;i<=5;i++)h+='<i class="'+(c.stars[i]?'f':'')+'" style="height:'+Math.max(6,Math.round(c.stars[i]/max*100))+'%"><u>'+i+'\u2605 '+c.stars[i]+'</u></i>';
+ $('#bars').innerHTML=h;
+}
+function onSave(st,e){
+ if(!S.cat)return;
+ var b=$('#savebar'),t=$('#savetxt'),pend=S.cat.pending.size;
+ if(st==='saved'||st==='wait'){S.saveState=pend?'dirty':'saved'}else S.saveState=st;
+ b.className='save'+(st==='saving'?' busy':st==='blocked'?' wait':st==='error'?' bad':pend?' wait':'');
+ if(st==='saving')t.textContent='Saving to your catalog\u2026';
+ else if(st==='blocked')t.textContent=pend+' change(s) waiting \u2014 Lightroom has the catalog open';
+ else if(st==='error'){t.textContent='Couldn\u2019t save: '+(e&&e.message||'unknown error')+' \u2014 will retry';console.error(e);setTimeout(function(){S.cat&&S.cat.pending.size&&S.cat.flush()},4000)}
+ else t.textContent=pend?pend+' change(s) saving in a moment\u2026':'Everything is saved to your catalog';
+ if(S.cat.backupName)$('#d-bk').textContent='Saved as \u201c'+S.cat.backupName+'\u201d in the same folder';
+ heartbeat();
+}
+function renderFeed(){
+ var f=$('#feed');if(!S.activity.length){f.innerHTML='<div class="empty">Photos you rate on your phone appear here.</div>';return}
+ f.innerHTML=S.activity.map(function(a){
+  var st=a.pick<0?'<span class="st rej">REJECTED</span>':a.rating>0?'<span class="st">'+'\u2605'.repeat(a.rating)+'</span>':'<span class="st">0\u2605</span>';
+  return'<div class="it"><img data-id="'+a.id+'"'+(S.thumbs.get(a.id)?' src="'+S.thumbs.get(a.id)+'"':'')+' alt=""><div class="nm">'+esc(a.name)+'</div>'+st+'<span class="tm">'+ago(a.t)+'</span></div>';
+ }).join('');
+ S.activity.forEach(function(a){if(!S.thumbs.has(a.id))thumbFor(a.id)});
+}
+async function thumbFor(id){
+ if(S.thumbs.has(id))return;S.thumbs.set(id,'');
+ try{var b=await S.cat.image(id,'t');if(b){var u=URL.createObjectURL(b);S.thumbs.set(id,u);var im=document.querySelector('#feed img[data-id="'+id+'"]');if(im)im.src=u;if(S.nowId===id)$('#nowimg').src=u}}catch(e){}
+ if(S.thumbs.size>80){var k=S.thumbs.keys().next().value,v=S.thumbs.get(k);if(v)URL.revokeObjectURL(v);S.thumbs.delete(k)}
+}
+function drawQR(text){
+ var box=$('#qr');box.innerHTML='';box.parentNode.style.display='';
+ function make(){try{var q=window.qrcode(0,'M');q.addData(text);q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){box.style.display='none'}}
+ if(window.qrcode)return make();
+ var s=document.createElement('script');s.src=window.CULL_QR||'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=make;s.onerror=function(){box.style.display='none'};document.head.appendChild(s);
+}
+
+/* ---------- talking to phones ---------- */
+function send(m,urgent){return S.link?S.link.send(m,urgent):Promise.resolve()}
+function statusMsg(){var c=S.cat?S.cat.counts():{};return{t:'hb',b:S.boot,st:S.status,dirty:S.cat?S.cat.pending.size:0,sv:S.saveState,tot:c.total,un:c.unrated}}
+function heartbeat(){
+ if(!S.cat)return;
+ var now=Date.now(),drop=[];S.phones.forEach(function(p,id){if(now-p.seen>16000)drop.push(id)});
+ if(drop.length){drop.forEach(function(id){S.phones.delete(id)});renderState()}
+ if(S.link&&S.link.status()==='online')send(statusMsg(),true);
+}
+async function sendList(to){
+ if(S.listing)return;S.listing=true;
+ try{
+ var ph=S.cat.photos,B=250;
+ await send({t:'hello',to:to,b:S.boot,name:S.cat.base,n:ph.length,st:S.status},true);
+ for(var o=0;o<ph.length;o+=B){
+  var rows=ph.slice(o,o+B).map(function(p){return[p.id,p.name,p.rating,p.pick,p.p,p.w,p.h]});
+  await send({t:'list',to:to,b:S.boot,o:o,n:ph.length,rows:rows});
+ }
+ await send({t:'listend',to:to,b:S.boot,n:ph.length});
+ }finally{S.listing=false}
+}
+function onMsg(m){
+ if(!S.cat||S.ended)return;
+ var d=m.d,ph=d&&S.phones.get(d);
+ if(m.t==='join'){S.phones.set(d,{name:m.n||'Phone',seen:Date.now()});renderState();if(!ph)toast((m.n||'A phone')+' connected');sendList(d);return}
+ if(!d)return;
+ if(!ph&&m.t!=='bye'){S.phones.set(d,ph={name:m.n||'Phone',seen:Date.now()});renderState()}
+ if(ph)ph.seen=Date.now();
+ if(m.t==='ping'){if(m.pos)showNow(m.pos);send(statusMsg(),true)}
+ else if(m.t==='bye'){S.phones.delete(d);renderState()}
+ else if(m.t==='want')queueWant(m);
+ else if(m.t==='rate')onRate(m);
+}
+function showNow(pos){
+ var p=S.cat.byId.get(pos.id);if(!p)return;S.nowId=pos.id;
+ $('#nowname').textContent=p.name;$('#nowpos').textContent=pos.i+' of '+pos.n;
+ var u=S.thumbs.get(pos.id);if(u)$('#nowimg').src=u;else thumbFor(pos.id);
+}
+function onRate(m){
+ if(S.status!=='live'){send({t:'nack',to:m.d,s:m.s,id:m.id,why:'paused'},true);return}
+ var patch={};if(m.r!==undefined)patch.rating=m.r;if(m.p!==undefined)patch.pick=m.p;
+ var p=S.cat.rate(m.id,patch);if(!p)return;
+ send({t:'ack',to:m.d,s:m.s,id:p.id,r:p.rating,p:p.pick},true);
+ send({t:'upd',from:m.d,rows:[[p.id,p.rating,p.pick]]});
+ S.activity.unshift({id:p.id,name:p.name,rating:p.rating,pick:p.pick,t:Date.now()});S.activity=S.activity.slice(0,10);
+ renderFeed();renderStats();onSave(S.cat.saving?'saving':'wait');
+}
+function queueWant(m){
+ var v=m.v==='t'?'t':'m';
+ S.jobs=S.jobs.filter(function(j){return!(j.d===m.d&&j.v===v)});
+ (m.ids||[]).forEach(function(id,i){S.jobs.push({d:m.d,id:id,v:v,pri:(v==='m'?0:1000)+i})});
+ S.jobs.sort(function(a,b){return a.pri-b.pri});
+ pump();
+}
+function pump(){
+ while(S.active<2&&S.jobs.length){
+  if(S.link&&S.link.backlog()>24){setTimeout(pump,120);return}
+  var j=S.jobs.shift(),k=j.d+j.id+j.v;if(S.running.has(k))continue;S.running.add(k);S.active++;
+  doJob(j).catch(function(e){console.warn('image job',e)}).then(function(){S.running.delete(k);S.active--;pump()});
+ }
+}
+async function doJob(j){
+ var b=null;try{b=await S.cat.image(j.id,j.v)}catch(e){console.warn(e)}
+ if(!b){await send({t:'noimg',to:j.d,id:j.id,v:j.v});return}
+ var u8=new Uint8Array(await b.arrayBuffer()),CH=96*1024,n=Math.ceil(u8.length/CH);
+ for(var i=0;i<n;i++)await send({t:'img',to:j.d,id:j.id,v:j.v,i:i,n:n,w:b.cmw,h:b.cmh,d:u8b64(u8.subarray(i*CH,(i+1)*CH))});
+}
+
+/* ---------- Lightroom watcher ---------- */
+async function tick(){
+ var c=S.cat;if(!c||S.busy||c.saving||S.ended)return;S.busy=true;
+ try{
+  var pr=await c.probe();
+  if(pr.missing){toast('The catalog file can\u2019t be found any more');return}
+  if(pr.lock&&!c.ignoreLock){
+   if(S.status!=='paused'){S.status='paused';renderState();heartbeat();if(c.pending.size)onSave('blocked')}
+  }else{
+   if(!pr.lock)c.ignoreLock=false;
+   if(pr.external||S.status==='paused'){
+    S.status='reading';renderState();heartbeat();
+    if(pr.external){
+     var diff=await c.refresh();
+     if(diff.added||diff.removed){await sendList(undefined)}
+     else if(diff.changed.length){
+      var rows=diff.changed.map(function(id){var p=c.byId.get(id);return[p.id,p.rating,p.pick]});
+      for(var i=0;i<rows.length;i+=200)await send({t:'upd',rows:rows.slice(i,i+200)});
+     }
+     if(diff.changed.length||diff.added||diff.removed)toast('Picked up '+(diff.changed.length+diff.added+diff.removed)+' change(s) from Lightroom');
+     renderStats();
+    }
+    S.status='live';renderState();heartbeat();
+    if(c.pending.size)c.flush();
+   }
+  }
+ }catch(e){console.warn('watch',e)}finally{S.busy=false}
+}
+
+/* ---------- ending ---------- */
+async function endSession(silent){
+ S.ended=true;clearInterval(S.watch);clearInterval(S.hb);
+ try{if(S.link){await send({t:'bye',b:S.boot},true);await new Promise(function(r){setTimeout(r,250)});S.link.close();S.link=null}}catch(e){}
+ if(S.cat){try{await S.cat.flush()}catch(e){}S.cat.close();S.cat=null}
+ S.phones.clear();S.jobs=[];
+ if(!silent){view('v-start');loadLast()}
+}
+
+/* ---------- wire up ---------- */
+var drop=$('#drop');
+['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(){drop.classList.remove('over')})});
+drop.addEventListener('drop',async function(e){
+ e.preventDefault();
+ var items=Array.from(e.dataTransfer.items||[]).filter(function(i){return i.kind==='file'});
+ if(!items.length)return;
+ if(!items[0].getAsFileSystemHandle){showErr('This browser can\u2019t open folders directly. Please use Google Chrome or Microsoft Edge on your laptop.');return}
+ var h=await items[0].getAsFileSystemHandle();openHandle(h);
+});
+document.addEventListener('dragover',function(e){e.preventDefault()});document.addEventListener('drop',function(e){e.preventDefault()});
+$('#pick').onclick=async function(){
+ if(!window.showDirectoryPicker){showErr('This browser can\u2019t open folders directly. Please use Google Chrome or Microsoft Edge on your laptop.');return}
+ try{var h=await window.showDirectoryPicker({mode:'readwrite',id:'jp-culling'});openHandle(h)}catch(e){if(e&&e.name!=='AbortError')showErr(friendly(e))}
+};
+$('#reopen').onclick=function(){if(S.last)openHandle(S.last)};
+async function loadLast(){
+ var h=await LR.IDB.get('last');
+ if(h&&h.kind==='directory'){S.last=h;var b=$('#reopen');b.textContent='Reopen \u201c'+h.name+'\u201d';b.style.display=''}
+}
+$('#chg').onclick=function(){endSession(false)};
+$('#end').onclick=async function(){await endSession(false);toast('Session ended \u2014 catalog saved')};
+$('#copy').onclick=async function(){try{await navigator.clipboard.writeText(S.here);toast('Link copied \u2014 paste it on your phone')}catch(e){$('#link').select();document.execCommand('copy');toast('Link copied')}};
+$('#savenow').onclick=async function(){if(!S.cat)return;if(!S.cat.pending.size){toast('Nothing waiting \u2014 all saved');return}var r=await S.cat.flush();toast(r==='blocked'?'Lightroom has the catalog open \u2014 will save when it closes':'Saved')};
+$('#force').onclick=function(){if(S.cat){S.cat.ignoreLock=true;tick()}};
+$('#nobk').onchange=function(){if(S.cat)S.cat.noBackup=this.checked};
+$('#newlink').onclick=async function(){
+ S.token=CullLink.rid(16);localStorage.setItem('cm_token',S.token);
+ await send({t:'bye',b:S.boot},true);S.phones.clear();
+ var url=new URL('../cull.html',location.href);url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);await openLink();renderState();toast('New link ready \u2014 old links no longer work');
+};
+$('#diag').onclick=async function(){
+ var c=S.cat,o={ua:navigator.userAgent,catalog:c&&c.name,sizeMB:c&&Math.round(c.size/1048576),diag:c&&c.diag,counts:c&&c.counts(),previewFolder:c&&c.pvDirName,previewFiles:c&&c.pv.size,status:S.status,link:S.linkState,pending:c&&c.pending.size,backup:c&&c.backupName};
+ try{await navigator.clipboard.writeText(JSON.stringify(o,null,1));toast('Diagnostics copied')}catch(e){toast('Could not copy')}
+};
+window.addEventListener('beforeunload',function(e){if(S.cat&&S.cat.pending.size){e.preventDefault();e.returnValue='Some ratings are still being saved to your catalog.';try{S.cat.flush()}catch(x){}}});
+if(!window.showDirectoryPicker){$('#unsupported').style.display='block';$('#pick').disabled=true}
+loadLast();
+window.CM={openHandle:openHandle,S:S,tick:tick,startCatalog:startCatalog};
+})();
+</script>
+</body>
+</html>
