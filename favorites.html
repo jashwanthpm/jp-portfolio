@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Favourite photographs — Jashwanth JP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0d0c;--panel:#171513;--line:#302a25;--fg:#efe9df;--muted:#a69b8e;--gold:#c9a46a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,sans-serif}
+header{max-width:1500px;margin:auto;padding:34px clamp(18px,4vw,56px) 24px;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font:500 clamp(32px,5vw,52px)/1.05 'Cormorant Garamond',Georgia,serif;margin:9px 0 4px}
+.sub{color:var(--muted);font-size:12px}
+.toolbar{max-width:1500px;margin:auto;padding:16px clamp(18px,4vw,56px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.count{color:var(--muted);margin-right:auto}
+button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:9px 16px;cursor:pointer}
+button:hover{border-color:var(--gold)}button.primary{background:var(--gold);border-color:var(--gold);color:#17120b;font-weight:600}button:disabled{opacity:.5;cursor:wait}
+main{max-width:1500px;margin:auto;padding:6px clamp(10px,2.5vw,34px) 80px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+figure{margin:0;position:relative;aspect-ratio:1;background:#171513;overflow:hidden;cursor:pointer}
+figure img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s}
+figure:hover img{transform:scale(1.025)}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 8px;background:linear-gradient(transparent,#0009);font-size:10px;color:#fff;opacity:0;transition:opacity .2s;overflow-wrap:anywhere}
+figure:hover figcaption{opacity:1}
+.empty{max-width:520px;margin:14vh auto;text-align:center;padding:30px 18px;color:var(--muted)}
+.empty h2{font:500 32px 'Cormorant Garamond',serif;color:var(--fg);margin:0 0 8px}
+.status{max-width:1500px;margin:0 auto;padding:0 clamp(18px,4vw,56px);color:var(--muted);font-size:12px}
+#lightbox{position:fixed;inset:0;background:#050505f2;z-index:5;display:none;align-items:center;justify-content:center;padding:24px}
+#lightbox.on{display:flex}#lightbox img{max-width:90vw;max-height:82vh;object-fit:contain}
+.lbclose,.lbprev,.lbnext{position:absolute;border-radius:50%;width:42px;height:42px;padding:0;font-size:20px}
+.lbclose{top:18px;right:18px}.lbprev{left:18px;top:50%}.lbnext{right:18px;top:50%}
+.lbname{position:absolute;bottom:18px;left:70px;right:70px;text-align:center;color:var(--muted);font-size:12px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#211d18;border:1px solid var(--gold);border-radius:30px;padding:10px 17px;z-index:10;display:none;max-width:90vw}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}}
+@media(max-width:560px){header{padding-top:25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}main{padding-left:4px;padding-right:4px}.toolbar{padding-top:12px;padding-bottom:12px}button{padding:8px 13px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="kicker">A personal selection</div><h1 id="title">Favourite photographs</h1><div class="sub" id="subtitle">A collection selected from the gallery</div></header>
+<div class="toolbar"><span class="count" id="count">Loading favourites…</span><button id="copy">Copy link</button><button class="primary" id="download" disabled>Download all</button></div>
+<div class="status" id="status" aria-live="polite"></div>
+<main><div class="grid" id="grid"></div><section class="empty" id="empty" hidden><h2>Could not open this selection</h2><p id="error">This link may be invalid or unavailable.</p></section></main>
+<div id="lightbox"><button class="lbclose" id="lbclose" aria-label="Close">×</button><button class="lbprev" id="lbprev" aria-label="Previous">‹</button><img id="lbimg" alt=""><button class="lbnext" id="lbnext" aria-label="Next">›</button><div class="lbname" id="lbname"></div></div>
+<div id="toast"></div>
+<script>
+(()=>{'use strict';
+const FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/gallery';
+const $=s=>document.querySelector(s),token=new URLSearchParams(location.search).get('token')||'';
+let items=[],index=0,busy=false;
+const say=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>t.style.display='none',2600)};
+const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const filename=x=>String(x.name||x.file.split('/').pop()||'photo').replace(/[\\/:*?"<>|]/g,'_');
+async function call(body){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Error(j.error||('Request failed ('+r.status+')'));return j}
+function render(){const g=$('#grid');g.innerHTML=items.map((x,i)=>'<figure data-i="'+i+'"><img loading="'+(i<8?'eager':'lazy')+'" src="'+safe(x.file)+'" alt=""><figcaption>'+safe(filename(x))+'</figcaption></figure>').join('');$('#count').textContent=items.length+' selected photo'+(items.length===1?'':'s');$('#download').disabled=!items.length}
+async function getBlob(item){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'photo',source:item.file})});if(!r.ok){const j=await r.json().catch(()=>({}));throw Error(j.error||'Could not retrieve '+filename(item))}const b=await r.blob();if(!b.size)throw Error('Empty file: '+filename(item));return b}
+function open(i){index=i;const x=items[index];$('#lbimg').src=x.file;$('#lbname').textContent=(index+1)+' / '+items.length+' · '+filename(x);$('#lightbox').classList.add('on')}
+function move(n){if(!items.length)return;index=(index+n+items.length)%items.length;const x=items[index];$('#lbimg').src=x.file;$('#lbname').textContent=(index+1)+' / '+items.length+' · '+filename(x)}
+$('#grid').onclick=e=>{const f=e.target.closest('figure[data-i]');if(f)open(+f.dataset.i)};
+$('#lbclose').onclick=()=>$('#lightbox').classList.remove('on');$('#lbprev').onclick=()=>move(-1);$('#lbnext').onclick=()=>move(1);
+document.addEventListener('keydown',e=>{if(!$('#lightbox').classList.contains('on'))return;if(e.key==='Escape')$('#lightbox').classList.remove('on');if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);say('Link copied')}catch{prompt('Copy this link:',location.href)}};
+$('#download').onclick=async()=>{if(busy||!items.length)return;busy=true;const b=$('#download');b.disabled=true;b.textContent='Preparing…';$('#status').textContent='Loading ZIP tools…';
+ try{if(!window.JSZip)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=()=>no(Error('ZIP library could not be loaded'));document.head.appendChild(s)});
+ const zip=new JSZip(),used=new Set();let done=0;for(let i=0;i<items.length;i++){const x=items[i];$('#status').textContent='Preparing photo '+(i+1)+' of '+items.length+'…';const blob=await getBlob(x);let name=filename(x),base=name.replace(/\.[^.]+$/,''),ext=(name.match(/\.[^.]+$/)||['.jpg'])[0],n=1;while(used.has(name.toLowerCase()))name=base+' ('+(n++)+')'+ext;used.add(name.toLowerCase());zip.file(name,blob);done++}
+ $('#status').textContent='Creating ZIP…';const blob=await zip.generateAsync({type:'blob',compression:'STORE',streamFiles:true});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(new URLSearchParams(location.search).get('name')||'favorites')+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),180000);say('Favorites ZIP is ready');$('#status').textContent=done+' photos included.';
+ }catch(e){say(e.message||'Could not create ZIP');$('#status').textContent=e.message||'Download failed.'}
+ finally{busy=false;b.disabled=!items.length;b.textContent='Download all'}};
+async function start(){if(!/^[a-f0-9]{48}$/.test(token)){throw Error('This favorites link is invalid.')}
+ const data=await call({action:'getfavshare',token});items=Array.isArray(data.items)?data.items.filter(x=>x&&typeof x.file==='string'&&/^https:\/\//i.test(x.file)):[];if(!items.length)throw Error('This favorite list has no photos.');$('#title').textContent=data.list||'Favourite photographs';$('#subtitle').textContent=[data.gallery||'Client gallery',data.selectedBy?'Selected by '+data.selectedBy:''].filter(Boolean).join(' · ');render();document.title=(data.list||'Favorites')+' — Jashwanth JP'}
+start().catch(e=>{$('#grid').hidden=true;$('#count').textContent='';$('#empty').hidden=false;$('#error').textContent=e.message||'This link is unavailable.';$('#download').disabled=true});
+})();
+</script>
+</body></html>
