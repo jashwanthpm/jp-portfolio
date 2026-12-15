@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return J({ error: "Bad request" }, 400); }
   const slug = b.slug;
-  if (!okSlug(slug)) return J({ error: "Bad gallery" }, 400);
+  if (b.action !== "getfavshare" && !okSlug(slug)) return J({ error: "Bad gallery" }, 400);
   const email = okEmail(b.email) ? (b.email as string).toLowerCase() : null;
   const visitorId = okVisitor(b.visitor_id) ? String(b.visitor_id).toLowerCase() : null;
   const visitorName = txt(b.visitor_name, 100);
