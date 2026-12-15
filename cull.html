@@ -201,6 +201,7 @@ function onMsg(m){
  else if(m.t==='nack'){var o=outbox.filter(function(x){return x.s===m.s})[0];outbox=outbox.filter(function(x){return x.s!==m.s});if(o&&o.prev){var p2=byId.get(o.id);if(p2){p2.rating=o.prev.rating;p2.pick=o.prev.pick;rebuild(curId);show(true)}}toast('Paused \u2014 not saved')}
  else if(m.t==='img')onChunk(m);
  else if(m.t==='noimg'){noimg.add(m.id);if(m.id===curId)show(true)}
+ else if(m.t==='flush'){imgs.forEach(function(u){URL.revokeObjectURL(u)});thumbs.forEach(function(u){URL.revokeObjectURL(u)});imgs.clear();thumbs.clear();asm.clear();wantT.clear();noimg.clear();var ph0=$('#photo');ph0.dataset.k='';if(ready){show(true);if(gridOn)openGrid()}}
  else if(m.t==='bye'){bye=true;ready=false;$('#ovBye').classList.add('on');setConn()}
 }
 /* ---------- pictures ---------- */

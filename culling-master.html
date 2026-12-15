@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Culling Master · Offbeat by JP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0b0a09;--s1:#151311;--s2:#1c1a17;--s3:#262320;--line:#ffffff14;--line2:#ffffff24;--tx:#efe9df;--mu:#9d9488;--gold:#c9a46a;--gold2:#e2c590;--green:#7bc47f;--amber:#e3ad4f;--red:#ff8f80;--redbg:#e5584a;--r:18px}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:12px}.brand b{font:600 26px "Cormorant Garamond",serif;letter-spacing:.01em}.brand b i{color:var(--gold);font-style:normal}.brand span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.top-r{display:flex;align-items:center;gap:10px}
+.btn{border:1px solid var(--line2);background:var(--s2);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:500;transition:.18s}.btn:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.gold{background:var(--gold);color:#17120a;border-color:var(--gold);font-weight:600}.btn.gold:hover{background:var(--gold2);color:#17120a}
+.btn.sm{padding:6px 12px;font-size:12px}.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.danger:hover{border-color:var(--redbg);color:var(--red)}
+main{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,40px) 80px}
+.view{display:none}.view.on{display:block;animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.hero{text-align:center;max-width:720px;margin:2vh auto 28px}
+.hero h1{font:500 clamp(36px,6vw,60px)/1.05 "Cormorant Garamond",serif;letter-spacing:-.01em}.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:var(--mu);margin-top:14px;font-size:16px}
+.drop{position:relative;max-width:720px;margin:0 auto;border:1.5px dashed var(--line2);border-radius:26px;padding:clamp(34px,7vw,64px) 24px;text-align:center;background:radial-gradient(120% 140% at 50% 0%,#c9a46a14,transparent 60%),var(--s1);transition:.2s}
+.drop.over{border-color:var(--gold);background:radial-gradient(120% 140% at 50% 0%,#c9a46a30,transparent 60%),var(--s2);transform:scale(1.01)}
+.drop svg{width:54px;height:54px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.drop h2{font:500 28px "Cormorant Garamond",serif;margin:14px 0 4px}.drop p{color:var(--mu);font-size:14px}
+.drop .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:720px;margin:26px auto 0}
+.steps div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;color:var(--mu)}.steps b{display:block;color:var(--gold);font:600 22px "Cormorant Garamond",serif;margin-bottom:2px}
+.note{max-width:720px;margin:18px auto 0;text-align:center;color:var(--mu);font-size:12.5px}
+.warn{max-width:720px;margin:0 auto 18px;background:#e3ad4f1a;border:1px solid #e3ad4f55;color:#f0cf93;padding:12px 16px;border-radius:14px;font-size:14px}
+.err{max-width:720px;margin:0 auto 18px;background:#e5584a1a;border:1px solid #e5584a66;color:#ffc2b9;padding:12px 16px;border-radius:14px;font-size:14px;display:none}.err.on{display:block}
+
+.load{max-width:520px;margin:10vh auto;text-align:center}
+.spin{width:46px;height:46px;border-radius:50%;border:3px solid var(--s3);border-top-color:var(--gold);margin:0 auto 22px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.load h2{font:500 30px "Cormorant Garamond",serif}.load p{color:var(--mu);margin-top:6px;min-height:22px}
+.lsteps{display:flex;justify-content:center;gap:8px;margin-top:22px;flex-wrap:wrap}.lsteps span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mu)}.lsteps span.on{border-color:var(--gold);color:var(--gold2)}.lsteps span.done{color:var(--green);border-color:#7bc47f55}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px)}
+.state{position:relative;overflow:hidden}
+.state::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 90% at 100% 0%,var(--glow,#c9a46a22),transparent 70%);pointer-events:none;transition:.4s}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--mu);position:relative}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mu)}
+[data-st=waiting] .pill{color:var(--gold2);border-color:#c9a46a55}[data-st=waiting] .dot{background:var(--gold);animation:pulse 1.8s infinite}
+[data-st=connected]{--glow:#7bc47f2e}[data-st=connected] .pill{color:var(--green);border-color:#7bc47f66}[data-st=connected] .dot{background:var(--green);animation:pulse 1.6s infinite}
+[data-st=paused]{--glow:#e3ad4f33}[data-st=paused] .pill{color:var(--amber);border-color:#e3ad4f77}[data-st=paused] .dot{background:var(--amber)}
+[data-st=reading]{--glow:#c9a46a33}[data-st=reading] .pill{color:var(--gold2)}[data-st=reading] .dot{background:var(--gold);animation:pulse .8s infinite}
+[data-st=offline]{--glow:#e5584a2a}[data-st=offline] .pill{color:var(--red);border-color:#e5584a77}[data-st=offline] .dot{background:var(--redbg)}
+@keyframes pulse{50%{opacity:.35;transform:scale(1.35)}}
+.state h2{font:500 clamp(30px,4.4vw,44px)/1.08 "Cormorant Garamond",serif;margin:16px 0 8px;position:relative}
+.state p.lead{color:var(--mu);position:relative;max-width:46ch}
+.only{display:none;position:relative}[data-st=waiting] .only.w,[data-st=connected] .only.c,[data-st=paused] .only.p,[data-st=reading] .only.r,[data-st=offline] .only.o{display:block}
+.linkrow{display:flex;gap:10px;margin-top:20px;position:relative}
+.linkrow input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line2);color:var(--tx);border-radius:12px;padding:11px 14px;font:13px ui-monospace,Menlo,monospace}
+.qrwrap{display:flex;gap:20px;align-items:center;margin-top:22px;position:relative;flex-wrap:wrap}
+.qr{background:#fff;border-radius:14px;padding:10px;width:152px;height:152px;flex:none}.qr svg{width:100%;height:100%;display:block}
+.qrtext{font-size:13.5px;color:var(--mu);max-width:30ch}.qrtext b{color:var(--tx);display:block;margin-bottom:4px;font-size:15px}
+.nowv{margin-top:20px;display:flex;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative}
+.nowv img{width:84px;height:56px;object-fit:cover;border-radius:8px;background:var(--s3)}.nowv small{color:var(--mu);display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.nowv b{font-weight:500}
+.steps2{margin:18px 0 0;padding-left:18px;color:#e8d6b0;font-size:14px;position:relative}.steps2 li{margin:4px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.tile small{display:block;color:var(--mu);font-size:11px;letter-spacing:.1em;text-transform:uppercase}.tile b{display:block;font:600 34px/1.1 "Cormorant Garamond",serif;margin-top:2px}.tile.wide{grid-column:span 2}
+.bars{display:flex;gap:6px;align-items:flex-end;height:46px;margin-top:10px}.bars i{flex:1;background:var(--s3);border-radius:4px 4px 0 0;min-height:3px;position:relative;transition:height .4s}.bars i.f{background:var(--gold)}.bars i u{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font:10px Inter;color:var(--mu);text-decoration:none;white-space:nowrap}
+.save{display:flex;align-items:center;gap:10px;font-size:13.5px}.save .dot{background:var(--green)}.save.busy .dot{background:var(--gold);animation:pulse .8s infinite}.save.wait .dot{background:var(--amber)}.save.bad .dot{background:var(--redbg)}
+h3{font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:14px}
+.feed{display:grid;gap:8px}.feed .it{display:flex;align-items:center;gap:12px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;animation:fade .3s}.feed img{width:56px;height:38px;object-fit:cover;border-radius:6px;background:var(--s3)}.feed .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}.feed .st{color:var(--gold);letter-spacing:.06em;font-size:13px}.feed .st.rej{color:var(--red)}.feed .tm{color:var(--mu);font-size:11.5px}
+.empty{color:var(--mu);font-size:14px;padding:12px 0}
+details{margin-top:20px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px 22px}summary{cursor:pointer;color:var(--mu);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.kv{display:grid;grid-template-columns:170px 1fr;gap:8px 16px;margin-top:14px;font-size:13.5px}.kv span:nth-child(odd){color:var(--mu)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-all}
+label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.5px;color:var(--tx)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--s3);border:1px solid var(--line2);padding:11px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:60;padding:20px}.modal.on{display:grid}.modal .box{background:var(--s1);border:1px solid var(--line2);border-radius:20px;padding:26px;max-width:460px;width:100%}.modal h3{font:500 26px "Cormorant Garamond",serif;letter-spacing:0;text-transform:none;color:var(--tx);margin-bottom:6px}.modal p{color:var(--mu);font-size:14px;margin-bottom:14px}.modal .opt{display:flex;justify-content:space-between;width:100%;text-align:left;margin-top:8px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.modal .opt:hover{border-color:var(--gold)}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><b>JP<i>.</i></b><span>Culling Master</span></div>
+ <div class="top-r"><a class="btn sm" href="all/" style="text-decoration:none">← All tools</a><span id="catchip" class="pill" style="display:none"><span class="dot"></span><span id="catname"></span></span><button class="btn" id="chg" style="display:none">Change catalog</button></div>
+</header>
+<main>
+
+<section class="view on" id="v-start">
+ <div class="hero"><h1>Cull on your phone.<br><em>Saved straight into Lightroom.</em></h1><p>Drop your catalog here, open the link on your phone or iPad, and swipe through your shoot. Ratings are written into the catalog for you — no plugin, no code.</p></div>
+ <div class="warn" id="unsupported" style="display:none">This browser can't open folders on your computer. Please open this page in <b>Google Chrome</b> or <b>Microsoft Edge</b> on your laptop.</div>
+ <div class="err" id="starterr"></div>
+ <div class="drop" id="drop">
+  <svg viewBox="0 0 48 48"><path d="M6 14a4 4 0 0 1 4-4h9l4 5h15a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M24 32V21m-5 5 5-5 5 5"/></svg>
+  <h2>Drop your catalog folder here</h2>
+  <p>The folder that holds your <b>.lrcat</b> file and its <b>Previews</b> folder</p>
+  <div class="row"><button class="btn gold" id="pick">Choose folder</button><button class="btn" id="reopen" style="display:none"></button></div>
+ </div>
+ <div class="steps"><div><b>1</b>Drop the catalog folder</div><div><b>2</b>Open the link on your phone</div><div><b>3</b>Swipe to rate</div><div><b>4</b>Open in Lightroom — it's all there</div></div>
+ <p class="note">Everything stays on this laptop. Only small preview pictures travel to your phone, and only while this page is open. Close the catalog in Lightroom first — if Lightroom has it open, Culling Master waits.</p>
+</section>
+
+<section class="view" id="v-load">
+ <div class="load"><div class="spin"></div><h2 id="lt">Opening your catalog…</h2><p id="ls"></p>
+  <div class="lsteps" id="lsteps"><span data-s="Reading catalog">Read</span><span data-s="Opening catalog">Open</span><span data-s="Reading photos">Photos</span><span data-s="Finding previews">Previews</span></div></div>
+</section>
+
+<section class="view" id="v-live">
+ <div class="grid">
+  <div class="card state" id="state" data-st="waiting">
+   <span class="pill"><span class="dot"></span><span id="pilltxt">Waiting for your phone</span></span>
+
+   <div class="only w">
+    <h2>Open this link on your phone</h2>
+    <p class="lead">Scan the code, or copy the link and send it to your phone or iPad. This page will say <i>connected</i> the moment it opens.</p>
+    <div class="qrwrap"><div class="qr" id="qr"></div><div class="qrtext"><b>Keep this tab open</b>Culling Master needs this page running to save your ratings into the catalog.</div></div>
+   </div>
+   <div class="only c">
+    <h2 id="conn-h">Connected</h2>
+    <p class="lead">Culling is happening on your phone. You don't need to touch anything here — ratings are saved into the catalog as you go.</p>
+    <div class="nowv"><img id="nowimg" alt=""><div><small>Now viewing</small><b id="nowname">—</b><div style="color:var(--mu);font-size:12.5px" id="nowpos"></div></div></div>
+   </div>
+   <div class="only p">
+    <h2>Paused — catalog is open in Lightroom</h2>
+    <p class="lead">To keep your catalog safe, nothing is written while Lightroom is using it. Your phone is paused too.</p>
+    <ol class="steps2"><li>Finish what you're doing in Lightroom</li><li>Close the catalog (quit Lightroom, or open a different catalog)</li><li>Culling Master resumes by itself and picks up your Lightroom changes</li></ol>
+    <p class="lead" id="pwhy" style="margin-top:12px"></p>
+    <div class="actions"><button class="btn" id="force">Lightroom is already closed — resume</button></div>
+   </div>
+   <div class="only r"><h2>Lightroom closed</h2><p class="lead">Reading your latest changes from the catalog…</p></div>
+   <div class="only o"><h2>Can't reach the link server</h2><p class="lead" id="offp">Check this laptop's internet connection. Your catalog is untouched and safe.</p></div>
+
+   <div class="linkrow"><input id="link" readonly><button class="btn gold" id="copy">Copy link</button></div>
+   <div class="actions"><button class="btn" id="savenow">Save now</button><button class="btn danger" id="end">End session</button></div>
+  </div>
+
+  <div style="display:grid;gap:20px;align-content:start">
+   <div class="card">
+    <h3>Your shoot</h3>
+    <div class="tiles">
+     <div class="tile"><small>Photos</small><b id="s-total">0</b></div>
+     <div class="tile"><small>Still to rate</small><b id="s-unrated">0</b></div>
+     <div class="tile"><small>Rejected</small><b id="s-rej">0</b></div>
+     <div class="tile"><small>Flagged</small><b id="s-pick">0</b></div>
+     <div class="tile wide"><small>Star ratings</small><div class="bars" id="bars"></div><div style="height:16px"></div></div>
+    </div>
+    <div class="save" id="savebar" style="margin-top:18px"><span class="dot"></span><span id="savetxt">Everything is saved to your catalog</span></div>
+   </div>
+   <div class="card"><h3>Just rated</h3><div class="feed" id="feed"><div class="empty">Photos you rate on your phone appear here.</div></div></div>
+  </div>
+ </div>
+
+ <details id="details"><summary>Details &amp; safety</summary>
+  <div class="kv">
+   <span>Catalog</span><span id="d-cat" class="mono"></span>
+   <span>Size</span><span id="d-size"></span>
+   <span>Previews</span><span id="d-prev"></span>
+   <span>Safety copy</span><span id="d-bk">Made automatically before the first change this session.</span>
+   <span>Link server</span><span id="d-link"></span>
+   <span>Phones</span><span id="d-phones">None connected</span>
+  </div>
+  <label class="chk"><input type="checkbox" id="flip"> Portrait photos look sideways or upside-down? Tick this to turn them the other way</label>
+  <label class="chk"><input type="checkbox" id="nobk"> Skip the safety copy (faster for very large catalogs — not recommended)</label>
+  <div class="actions"><button class="btn sm" id="newlink">New link (disconnects phones)</button><button class="btn sm" id="diag">Copy diagnostics</button></div>
+ </details>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box"><h3 id="m-t"></h3><p id="m-p"></p><div id="m-o"></div></div></div>
+
+<script src="../assets/cull-link.js?v=20261215-cm2"></script>
+<script src="../assets/cull-lr.js?v=20261215-cm11"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var LR=window.CullLR,Catalog=LR.Catalog;
+var S={cat:null,link:null,token:localStorage.getItem('cm_token')||'',phones:new Map(),status:'live',linkState:'connecting',boot:CullLink.rid(6),activity:[],thumbs:new Map(),jobs:[],active:0,busy:false,here:'',saveState:'saved',watch:0,hb:0,ended:false,running:new Set(),listing:false};
+if(!S.token){S.token=CullLink.rid(16);localStorage.setItem('cm_token',S.token)}
+
+function view(id){document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id===id)});$('#chg').style.display=(id==='v-live')?'':'none';$('#catchip').style.display=(id==='v-live')?'':'none'}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2800)}
+function showErr(m){var e=$('#starterr');e.textContent=m;e.classList.add('on')}
+function ask(title,text,opts){return new Promise(function(ok){
+ $('#m-t').textContent=title;$('#m-p').textContent=text;var box=$('#m-o');box.innerHTML='';
+ opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.innerHTML='<span>'+esc(o.label)+'</span><span style="color:var(--mu)">'+esc(o.hint||'')+'</span>';b.onclick=function(){$('#modal').classList.remove('on');ok(o.value)};box.appendChild(b)});
+ var c=document.createElement('button');c.className='btn sm';c.style.marginTop='14px';c.textContent='Cancel';c.onclick=function(){$('#modal').classList.remove('on');ok(null)};box.appendChild(c);$('#modal').classList.add('on');
+})}
+function u8b64(u8){var s='',n=0x8000;for(var i=0;i<u8.length;i+=n)s+=String.fromCharCode.apply(null,u8.subarray(i,i+n));return btoa(s)}
+function ago(t){var s=Math.round((Date.now()-t)/1000);return s<5?'just now':s<60?s+'s ago':Math.round(s/60)+' min ago'}
+
+/* ---------- opening a catalog ---------- */
+async function openHandle(h){
+ $('#starterr').classList.remove('on');
+ try{
+  if(!h)return;
+  var dir=null,fh=null;
+  if(h.kind==='file'){
+   if(!/\.lrcat$/i.test(h.name))throw new Error('Please drop the folder that contains your Lightroom catalog (.lrcat), or the .lrcat file itself.');
+   toast('Now choose the folder this catalog lives in');
+   try{dir=await window.showDirectoryPicker({mode:'readwrite',startIn:h,id:'jp-culling'})}catch(e){return}
+   var okFile=false;try{await dir.getFileHandle(h.name);okFile=true}catch(e){}
+   if(!okFile)throw new Error('That folder doesn\u2019t contain '+h.name+'. Pick the folder that holds it.');
+   fh=await dir.getFileHandle(h.name);
+  }else{
+   dir=h;
+   if(h.requestPermission&&(await h.requestPermission({mode:'readwrite'}))!=='granted')throw new Error('Culling Master needs permission to read and update the catalog folder.');
+  }
+  if(!fh){
+   var list=await Catalog.scan(dir);
+   if(!list.length){
+    for await(var e of dir.entries()){if(e[1].kind==='directory'&&!/\.lrdata$|^Backups$/i.test(e[0])){var sub=await Catalog.scan(e[1]).catch(function(){return[]});sub.forEach(function(x){x.dir=e[1];x.label=e[0]+' / '+x.name});list=list.concat(sub)}}
+   }
+   if(!list.length)throw new Error('No Lightroom catalog (.lrcat) found in that folder.');
+   var pick=list[0];
+   if(list.length>1){
+    pick=await ask('Which catalog?','Only one catalog can be culled at a time.',list.map(function(x){return{label:x.label||x.name,hint:(x.size/1048576).toFixed(0)+' MB',value:x}}));
+    if(!pick)return;
+   }
+   if(pick.dir)dir=pick.dir;fh=pick.handle;
+  }
+  await startCatalog(dir,fh);
+ }catch(e){console.error(e);view('v-start');showErr(friendly(e))}
+}
+function friendly(e){
+ var m=e&&e.message||String(e);
+ if(e&&(e.name==='SecurityError'||/system files|not allowed|permission/i.test(m)))return'Chrome won\u2019t open this folder (it blocks Desktop, Documents, Downloads and drive roots themselves). Move your catalog folder inside another folder \u2014 for example Pictures \u2192 Lightroom \u2192 your shoot \u2014 and try again.';
+ return m;
+}
+async function startCatalog(dir,fh){
+ if(S.cat){await endSession(true)}
+ S.ended=false;view('v-load');
+ var order=['Reading catalog','Opening catalog','Reading photos','Finding previews'];
+ var cat=new Catalog(dir,fh);cat.noBackup=$('#nobk').checked;cat.flipRot=localStorage.getItem('cm_flip')==='1';$('#flip').checked=cat.flipRot;
+ var step=function(name,sub){
+  $('#lt').textContent=name==='Finding previews'?'Finding your previews…':'Opening your catalog…';$('#ls').textContent=sub||'';
+  document.querySelectorAll('#lsteps span').forEach(function(s){var i=order.indexOf(s.dataset.s),c=order.indexOf(name);s.className=i<c?'done':(i===c?'on':'')});
+ };
+ var pr=await cat.probe();
+ await cat.load(step);
+ if(!cat.photos.length)throw new Error('That catalog has no photos in it.');
+ cat.onSave=onSave;S.cat=cat;S.phones.clear();S.activity=[];S.status=pr.lock?'paused':'live';S.saveState='saved';
+ LR.IDB.set('last',dir);
+ await goLive();
+}
+async function goLive(){
+ var c=S.cat;
+ $('#catname').textContent=c.base;$('#d-cat').textContent=c.name;$('#d-size').textContent=(c.size/1048576).toFixed(0)+' MB';
+ var n=c.photos.filter(function(p){return p.p}).length,mt=c.diag.match||{},by=mt.by||{},how=Object.keys(by).filter(function(k){return by[k]>0}).join(' + ');
+ $('#d-prev').textContent=n+' of '+c.photos.length+' photos matched to previews \u2014 '+(mt.files||0)+' preview files found'+(c.pvDirName?' in \u201c'+c.pvDirName+'\u201d':'')+(how?' (matched by '+how+')':'');
+ view('v-live');renderStats();renderState();renderFeed();onSave('saved');
+ var url=new URL('../cull.html',location.href);url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);
+ await openLink();
+ clearInterval(S.watch);S.watch=setInterval(tick,2500);clearInterval(S.hb);S.hb=setInterval(heartbeat,4000);
+ if(n<c.photos.length*0.6)setTimeout(function(){
+  var pd=c.diag.previewsDb||{};
+  if(!c.pvDirName)toast('No Previews.lrdata folder found beside this catalog. Drop the complete catalog folder.');
+  else if(!(mt.files))toast('No .lrprev preview files were found inside '+c.pvDirName+'. Open Details and copy diagnostics.');
+  else if(!n)toast('Found '+mt.files+' preview files, but could not link them to catalog photos. Open Details and copy diagnostics.');
+  else if(pd.missingPreviewFiles)toast(pd.missingPreviewFiles+' preview records point to missing files. Rebuild Standard-Sized Previews for those photos, then reopen the catalog.');
+  else toast('Only '+n+' of '+c.photos.length+' photos have usable previews. Open Details and copy diagnostics before rebuilding anything.');
+ },1200);
+ tick();
+}
+async function openLink(){
+ if(S.link){S.link.close();S.link=null}
+ try{S.linkErr='';S.link=await CullLink.open(S.token,{onmsg:onMsg,onstatus:function(s){S.linkState=s;renderState();if(s==='online')heartbeat()}})}
+ catch(e){S.linkState='error';S.linkErr=e&&e.message;renderState()}
+}
+
+/* ---------- state & stats ---------- */
+function mode(){
+ if(S.linkState==='error'||S.linkState==='offline')return'offline';
+ if(S.status==='paused')return'paused';
+ if(S.status==='reading')return'reading';
+ return S.phones.size?'connected':'waiting';
+}
+function renderState(){
+ var m=mode(),el=$('#state');el.dataset.st=m;
+ var names=Array.from(S.phones.values()).map(function(p){return p.name});
+ $('#pilltxt').textContent={waiting:'Waiting for your phone',connected:'Connected to mobile',paused:'Paused \u00b7 Lightroom is open',reading:'Reading changes\u2026',offline:'Link offline'}[m];
+ if(m==='connected')$('#conn-h').textContent='Connected to '+(names.length===1?names[0]:names.length+' devices');
+ if(m==='paused'){var hard=!!S.hard;$('#force').style.display=hard?'none':'';$('#pwhy').textContent=hard?'Lightroom left unsaved changes next to the catalog (a \u201c-wal\u201d file). Open the catalog in Lightroom once and quit Lightroom normally to clear it \u2014 this then resumes by itself.':''}
+ if(m==='offline')$('#offp').textContent=S.linkErr||'Check this laptop\u2019s internet connection. Your catalog is untouched and safe.';
+ $('#d-link').textContent={connecting:'Connecting\u2026',online:'Connected',offline:'Offline',error:'Problem'}[S.linkState]||S.linkState;
+ $('#d-phones').textContent=names.length?names.join(', '):'None connected';
+ document.title=(m==='connected'?'\u25cf ':m==='paused'?'\u23f8 ':'')+'Culling Master';
+}
+function renderStats(){
+ var c=S.cat.counts();
+ $('#s-total').textContent=c.total;$('#s-unrated').textContent=c.unrated;$('#s-rej').textContent=c.rejects;$('#s-pick').textContent=c.picks;
+ var max=Math.max(1,Math.max.apply(null,c.stars.slice(1))),h='';
+ for(var i=1;i<=5;i++)h+='<i class="'+(c.stars[i]?'f':'')+'" style="height:'+Math.max(6,Math.round(c.stars[i]/max*100))+'%"><u>'+i+'\u2605 '+c.stars[i]+'</u></i>';
+ $('#bars').innerHTML=h;
+}
+function onSave(st,e){
+ if(!S.cat)return;
+ var b=$('#savebar'),t=$('#savetxt'),pend=S.cat.pending.size;
+ if(st==='saved'||st==='wait'){S.saveState=pend?'dirty':'saved'}else S.saveState=st;
+ b.className='save'+(st==='saving'?' busy':st==='blocked'?' wait':st==='error'?' bad':pend?' wait':'');
+ if(st==='saving')t.textContent='Saving to your catalog\u2026';
+ else if(st==='blocked')t.textContent=pend+' change(s) waiting \u2014 Lightroom has the catalog open';
+ else if(st==='error'){t.textContent='Couldn\u2019t save: '+(e&&e.message||'unknown error')+' \u2014 will retry';console.error(e);setTimeout(function(){S.cat&&S.cat.pending.size&&S.cat.flush()},4000)}
+ else t.textContent=pend?pend+' change(s) saving in a moment\u2026':'Everything is saved to your catalog';
+ if(S.cat.backupName)$('#d-bk').textContent='Saved as \u201c'+S.cat.backupName+'\u201d in the same folder';
+ heartbeat();
+}
+function renderFeed(){
+ var f=$('#feed');if(!S.activity.length){f.innerHTML='<div class="empty">Photos you rate on your phone appear here.</div>';return}
+ f.innerHTML=S.activity.map(function(a){
+  var st=a.pick<0?'<span class="st rej">REJECTED</span>':a.rating>0?'<span class="st">'+'\u2605'.repeat(a.rating)+'</span>':'<span class="st">0\u2605</span>';
+  return'<div class="it"><img data-id="'+a.id+'"'+(S.thumbs.get(a.id)?' src="'+S.thumbs.get(a.id)+'"':'')+' alt=""><div class="nm">'+esc(a.name)+'</div>'+st+'<span class="tm">'+ago(a.t)+'</span></div>';
+ }).join('');
+ S.activity.forEach(function(a){if(!S.thumbs.has(a.id))thumbFor(a.id)});
+}
+async function thumbFor(id){
+ if(S.thumbs.has(id))return;S.thumbs.set(id,'');
+ try{var b=await S.cat.image(id,'t');if(b){var u=URL.createObjectURL(b);S.thumbs.set(id,u);var im=document.querySelector('#feed img[data-id="'+id+'"]');if(im)im.src=u;if(S.nowId===id)$('#nowimg').src=u}}catch(e){}
+ if(S.thumbs.size>80){var k=S.thumbs.keys().next().value,v=S.thumbs.get(k);if(v)URL.revokeObjectURL(v);S.thumbs.delete(k)}
+}
+function drawQR(text){
+ var box=$('#qr');box.innerHTML='';box.parentNode.style.display='';
+ function make(){try{var q=window.qrcode(0,'M');q.addData(text);q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){box.style.display='none'}}
+ if(window.qrcode)return make();
+ var s=document.createElement('script');s.src=window.CULL_QR||'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=make;s.onerror=function(){box.style.display='none'};document.head.appendChild(s);
+}
+
+/* ---------- talking to phones ---------- */
+function send(m,urgent){return S.link?S.link.send(m,urgent):Promise.resolve()}
+function statusMsg(){var c=S.cat?S.cat.counts():{};return{t:'hb',b:S.boot,st:S.status,dirty:S.cat?S.cat.pending.size:0,sv:S.saveState,tot:c.total,un:c.unrated}}
+function heartbeat(){
+ if(!S.cat)return;
+ var now=Date.now(),drop=[];S.phones.forEach(function(p,id){if(now-p.seen>16000)drop.push(id)});
+ if(drop.length){drop.forEach(function(id){S.phones.delete(id)});renderState()}
+ if(S.link&&S.link.status()==='online')send(statusMsg(),true);
+}
+async function sendList(to){
+ if(S.listing)return;S.listing=true;
+ try{
+ var ph=S.cat.photos,B=250;
+ await send({t:'hello',to:to,b:S.boot,name:S.cat.base,n:ph.length,st:S.status},true);
+ for(var o=0;o<ph.length;o+=B){
+  var rows=ph.slice(o,o+B).map(function(p){return[p.id,p.name,p.rating,p.pick,p.p,p.w,p.h]});
+  await send({t:'list',to:to,b:S.boot,o:o,n:ph.length,rows:rows});
+ }
+ await send({t:'listend',to:to,b:S.boot,n:ph.length});
+ }finally{S.listing=false}
+}
+function onMsg(m){
+ if(!S.cat||S.ended)return;
+ var d=m.d,ph=d&&S.phones.get(d);
+ if(m.t==='join'){S.phones.set(d,{name:m.n||'Phone',seen:Date.now()});renderState();if(!ph)toast((m.n||'A phone')+' connected');sendList(d);return}
+ if(!d)return;
+ if(!ph&&m.t!=='bye'){S.phones.set(d,ph={name:m.n||'Phone',seen:Date.now()});renderState()}
+ if(ph)ph.seen=Date.now();
+ if(m.t==='ping'){if(m.pos)showNow(m.pos);send(statusMsg(),true)}
+ else if(m.t==='bye'){S.phones.delete(d);renderState()}
+ else if(m.t==='want')queueWant(m);
+ else if(m.t==='rate')onRate(m);
+}
+function showNow(pos){
+ var p=S.cat.byId.get(pos.id);if(!p)return;S.nowId=pos.id;
+ $('#nowname').textContent=p.name;$('#nowpos').textContent=pos.i+' of '+pos.n;
+ var u=S.thumbs.get(pos.id);if(u)$('#nowimg').src=u;else thumbFor(pos.id);
+}
+function onRate(m){
+ if(S.status!=='live'){send({t:'nack',to:m.d,s:m.s,id:m.id,why:'paused'},true);return}
+ var patch={};if(m.r!==undefined)patch.rating=m.r;if(m.p!==undefined)patch.pick=m.p;
+ var p=S.cat.rate(m.id,patch);if(!p)return;
+ send({t:'ack',to:m.d,s:m.s,id:p.id,r:p.rating,p:p.pick},true);
+ send({t:'upd',from:m.d,rows:[[p.id,p.rating,p.pick]]});
+ S.activity.unshift({id:p.id,name:p.name,rating:p.rating,pick:p.pick,t:Date.now()});S.activity=S.activity.slice(0,10);
+ renderFeed();renderStats();onSave(S.cat.saving?'saving':'wait');
+}
+function queueWant(m){
+ var v=m.v==='t'?'t':'m';
+ S.jobs=S.jobs.filter(function(j){return!(j.d===m.d&&j.v===v)});
+ (m.ids||[]).forEach(function(id,i){S.jobs.push({d:m.d,id:id,v:v,pri:(v==='t'?0:1000)+i})});
+ S.jobs.sort(function(a,b){return a.pri-b.pri});
+ pump();
+}
+function pump(){
+ while(S.active<2&&S.jobs.length){
+  if(S.link&&S.link.backlog()>24){setTimeout(pump,120);return}
+  var j=S.jobs.shift(),k=j.d+j.id+j.v;if(S.running.has(k))continue;S.running.add(k);S.active++;
+  doJob(j).catch(function(e){console.warn('image job',e)}).then(function(){S.running.delete(k);S.active--;pump()});
+ }
+}
+async function doJob(j){
+ var b=null;try{b=await S.cat.image(j.id,j.v)}catch(e){console.warn(e)}
+ if(!b){await send({t:'noimg',to:j.d,id:j.id,v:j.v});return}
+ var u8=new Uint8Array(await b.arrayBuffer()),CH=96*1024,n=Math.ceil(u8.length/CH);
+ for(var i=0;i<n;i++)await send({t:'img',to:j.d,id:j.id,v:j.v,i:i,n:n,w:b.cmw,h:b.cmh,d:u8b64(u8.subarray(i*CH,(i+1)*CH))});
+}
+
+/* ---------- Lightroom watcher ---------- */
+async function tick(){
+ var c=S.cat;if(!c||S.busy||c.saving||S.ended)return;S.busy=true;
+ try{
+  var pr=await c.probe();
+  if(pr.missing){toast('The catalog file can\u2019t be found any more');return}
+  if(pr.lock&&(!c.ignoreLock||pr.hard)){
+   S.why=pr.why;S.hard=!!pr.hard;
+   if(S.status!=='paused'){S.status='paused';renderState();heartbeat();if(c.pending.size)onSave('blocked')}else renderState();
+  }else{
+   if(!pr.lock)c.ignoreLock=false;
+   if(pr.external||S.status==='paused'){
+    S.status='reading';renderState();heartbeat();
+    if(pr.external){
+     var diff=await c.refresh();
+     if(diff.added||diff.removed){await sendList(undefined)}
+     else if(diff.changed.length){
+      var rows=diff.changed.map(function(id){var p=c.byId.get(id);return[p.id,p.rating,p.pick]});
+      for(var i=0;i<rows.length;i+=200)await send({t:'upd',rows:rows.slice(i,i+200)});
+     }
+     if(diff.changed.length||diff.added||diff.removed)toast('Picked up '+(diff.changed.length+diff.added+diff.removed)+' change(s) from Lightroom');
+     renderStats();
+    }
+    S.status='live';renderState();heartbeat();
+    if(c.pending.size)c.flush();
+   }
+  }
+ }catch(e){console.warn('watch',e)}finally{S.busy=false}
+}
+
+/* ---------- ending ---------- */
+async function endSession(silent){
+ S.ended=true;clearInterval(S.watch);clearInterval(S.hb);
+ try{if(S.link){await send({t:'bye',b:S.boot},true);await new Promise(function(r){setTimeout(r,250)});S.link.close();S.link=null}}catch(e){}
+ if(S.cat){try{await S.cat.flush()}catch(e){}S.cat.close();S.cat=null}
+ S.phones.clear();S.jobs=[];
+ if(!silent){view('v-start');loadLast()}
+}
+
+/* ---------- wire up ---------- */
+var drop=$('#drop');
+['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(){drop.classList.remove('over')})});
+drop.addEventListener('drop',async function(e){
+ e.preventDefault();
+ var items=Array.from(e.dataTransfer.items||[]).filter(function(i){return i.kind==='file'});
+ if(!items.length)return;
+ if(!items[0].getAsFileSystemHandle){showErr('This browser can\u2019t open folders directly. Please use Google Chrome or Microsoft Edge on your laptop.');return}
+ var h=await items[0].getAsFileSystemHandle();openHandle(h);
+});
+document.addEventListener('dragover',function(e){e.preventDefault()});document.addEventListener('drop',function(e){e.preventDefault()});
+$('#pick').onclick=async function(){
+ if(!window.showDirectoryPicker){showErr('This browser can\u2019t open folders directly. Please use Google Chrome or Microsoft Edge on your laptop.');return}
+ try{var h=await window.showDirectoryPicker({mode:'readwrite',id:'jp-culling'});openHandle(h)}catch(e){if(e&&e.name!=='AbortError')showErr(friendly(e))}
+};
+$('#reopen').onclick=function(){if(S.last)openHandle(S.last)};
+async function loadLast(){
+ var h=await LR.IDB.get('last');
+ if(h&&h.kind==='directory'){S.last=h;var b=$('#reopen');b.textContent='Reopen \u201c'+h.name+'\u201d';b.style.display=''}
+}
+$('#chg').onclick=function(){endSession(false)};
+$('#end').onclick=async function(){await endSession(false);toast('Session ended \u2014 catalog saved')};
+$('#copy').onclick=async function(){try{await navigator.clipboard.writeText(S.here);toast('Link copied \u2014 paste it on your phone')}catch(e){$('#link').select();document.execCommand('copy');toast('Link copied')}};
+$('#savenow').onclick=async function(){if(!S.cat)return;if(!S.cat.pending.size){toast('Nothing waiting \u2014 all saved');return}var r=await S.cat.flush();toast(r==='blocked'?'Lightroom has the catalog open \u2014 will save when it closes':'Saved')};
+$('#force').onclick=function(){if(S.cat){S.cat.ignoreLock=true;tick()}};
+$('#nobk').onchange=function(){if(S.cat)S.cat.noBackup=this.checked};
+$('#flip').onchange=function(){
+ if(!S.cat)return;S.cat.flipRot=this.checked;localStorage.setItem('cm_flip',this.checked?'1':'0');S.cat.cache.clear();S.cat.unrot=undefined;
+ S.thumbs.forEach(function(u){if(u)URL.revokeObjectURL(u)});S.thumbs.clear();S.jobs=[];renderFeed();send({t:'flush'},true);toast('Turned the other way \u2014 your phone is refreshing');
+};
+$('#newlink').onclick=async function(){
+ S.token=CullLink.rid(16);localStorage.setItem('cm_token',S.token);
+ await send({t:'bye',b:S.boot},true);S.phones.clear();
+ var url=new URL('../cull.html',location.href);url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);await openLink();renderState();toast('New link ready \u2014 old links no longer work');
+};
+$('#diag').onclick=async function(){
+ var c=S.cat,o={ua:navigator.userAgent,catalog:c&&c.name,sizeMB:c&&Math.round(c.size/1048576),journalBytes:c&&c.hdr,diag:c&&c.diag,counts:c&&c.counts(),previewFolder:c&&c.pvDirName,previewFiles:c&&c.pv.size,status:S.status,link:S.linkState,pending:c&&c.pending.size,backup:c&&c.backupName};
+ try{await navigator.clipboard.writeText(JSON.stringify(o,null,1));toast('Diagnostics copied')}catch(e){toast('Could not copy')}
+};
+window.addEventListener('beforeunload',function(e){if(S.cat&&S.cat.pending.size){e.preventDefault();e.returnValue='Some ratings are still being saved to your catalog.';try{S.cat.flush()}catch(x){}}});
+if(!window.showDirectoryPicker){$('#unsupported').style.display='block';$('#pick').disabled=true}
+loadLast();
+window.CM={openHandle:openHandle,S:S,tick:tick,startCatalog:startCatalog};
+})();
+</script>
+</body>
+</html>
