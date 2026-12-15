@@ -68,7 +68,7 @@ Deno.serve(async (req) => {
         u.hostname === "googleusercontent.com" || u.hostname.endsWith(".googleusercontent.com") ||
         u.hostname === "googleapis.com" || u.hostname.endsWith(".googleapis.com") ||
         u.hostname === "drive.google.com" || u.hostname === "drive.usercontent.google.com" ||
-        u.hostname === "storage.googleapis.com" || u.hostname === "sakkhi.co.in" ||
+        u.hostname === "storage.googleapis.com" || u.hostname === "sakkhi.co.in" || u.hostname.endsWith(".sakkhi.co.in") ||
         u.hostname.endsWith(".supabase.co")
       );
       if (!allowed(target)) return J({ error: "This photo host is not allowed for secure download: " + target.hostname }, 400);
