@@ -160,6 +160,7 @@ label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.
    <span>Link server</span><span id="d-link"></span>
    <span>Phones</span><span id="d-phones">None connected</span>
   </div>
+  <label class="chk"><input type="checkbox" id="flip"> Portrait photos look sideways or upside-down? Tick this to turn them the other way</label>
   <label class="chk"><input type="checkbox" id="nobk"> Skip the safety copy (faster for very large catalogs — not recommended)</label>
   <div class="actions"><button class="btn sm" id="newlink">New link (disconnects phones)</button><button class="btn sm" id="diag">Copy diagnostics</button></div>
  </details>
@@ -169,7 +170,7 @@ label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.
 <div class="modal" id="modal"><div class="box"><h3 id="m-t"></h3><p id="m-p"></p><div id="m-o"></div></div></div>
 
 <script src="../assets/cull-link.js?v=20261215-cm2"></script>
-<script src="../assets/cull-lr.js?v=20261215-cm10"></script>
+<script src="../assets/cull-lr.js?v=20261215-cm11"></script>
 <script>
 (function(){
 'use strict';
@@ -231,7 +232,7 @@ async function startCatalog(dir,fh){
  if(S.cat){await endSession(true)}
  S.ended=false;view('v-load');
  var order=['Reading catalog','Opening catalog','Reading photos','Finding previews'];
- var cat=new Catalog(dir,fh);cat.noBackup=$('#nobk').checked;
+ var cat=new Catalog(dir,fh);cat.noBackup=$('#nobk').checked;cat.flipRot=localStorage.getItem('cm_flip')==='1';$('#flip').checked=cat.flipRot;
  var step=function(name,sub){
   $('#lt').textContent=name==='Finding previews'?'Finding your previews…':'Opening your catalog…';$('#ls').textContent=sub||'';
   document.querySelectorAll('#lsteps span').forEach(function(s){var i=order.indexOf(s.dataset.s),c=order.indexOf(name);s.className=i<c?'done':(i===c?'on':'')});
@@ -459,6 +460,10 @@ $('#copy').onclick=async function(){try{await navigator.clipboard.writeText(S.he
 $('#savenow').onclick=async function(){if(!S.cat)return;if(!S.cat.pending.size){toast('Nothing waiting \u2014 all saved');return}var r=await S.cat.flush();toast(r==='blocked'?'Lightroom has the catalog open \u2014 will save when it closes':'Saved')};
 $('#force').onclick=function(){if(S.cat){S.cat.ignoreLock=true;tick()}};
 $('#nobk').onchange=function(){if(S.cat)S.cat.noBackup=this.checked};
+$('#flip').onchange=function(){
+ if(!S.cat)return;S.cat.flipRot=this.checked;localStorage.setItem('cm_flip',this.checked?'1':'0');S.cat.cache.clear();S.cat.unrot=undefined;
+ S.thumbs.forEach(function(u){if(u)URL.revokeObjectURL(u)});S.thumbs.clear();S.jobs=[];renderFeed();send({t:'flush'},true);toast('Turned the other way \u2014 your phone is refreshing');
+};
 $('#newlink').onclick=async function(){
  S.token=CullLink.rid(16);localStorage.setItem('cm_token',S.token);
  await send({t:'bye',b:S.boot},true);S.phones.clear();
