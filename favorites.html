@@ -26,7 +26,7 @@ body.cg{background:var(--bg);color:var(--fg);min-height:100vh}
 #grid.mas{display:flex;gap:var(--g,14px);align-items:flex-start;padding:0 4px}
 #grid.mas .mc{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--g,14px)}
 #grid.mas .t{position:relative;overflow:hidden;background:#1a1512;margin:0;cursor:zoom-in;min-width:0;display:block}
-#grid.mas .t img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;filter:none;transition:transform .7s}
+#grid.mas .t{background:#1a1512;animation:none}#grid.mas .t img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;filter:none;opacity:1!important;transition:transform .7s}
 #grid.mas .t:hover img{transform:scale(1.012)}
 #grid.mas .t figcaption{position:static;display:block;padding:7px 4px 1px;font:400 10px/1.45 Inter,system-ui,sans-serif;letter-spacing:.04em;color:#9d9387;opacity:1;transform:none;text-shadow:none;overflow-wrap:anywhere}
 #grid.mas.gridl{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));align-items:start}
