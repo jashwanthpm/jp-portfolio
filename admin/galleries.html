@@ -851,7 +851,7 @@ async function act(a,el){
   else if(a==='favshare'||a==='favopen'){
     const r=favRows[+el.dataset.i];if(!r)return;
     try{
-      const response=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json','x-gh-token':token},body:JSON.stringify({action:'sharefav',slug:CUR().slug,name:CUR().name,gallery_name:CUR().name,list:r.name,visitor_id:r.visitor_id||null,email:r.email||null,visitor_name:r.visitorName||'',names:Object.fromEntries(r.items.map(x=>[x.file,fname(x.file)]))})});
+      const response=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json','x-gh-token':token},body:JSON.stringify({action:'sharefav',slug:CUR().slug,name:CUR().name,gallery_name:CUR().name,list:r.name,visitor_id:r.visitor_id||null,email:r.email||null,visitor_name:r.visitorName||'',cover:CUR().cover||(CUR().photos||[])[0]||'',names:Object.fromEntries(r.items.map(x=>[x.file,fname(x.file)]))})});
       const result=await response.json().catch(()=>({}));
       if(!response.ok||!result.ok)throw Error(result.error||'Could not create the favorites link.');
       const url=location.origin+'/favorites.html?token='+encodeURIComponent(result.token);
