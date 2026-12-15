@@ -175,9 +175,17 @@
    var subs=[];
    for await(var e of d.entries()){
     if(e[1].kind==='directory')subs.push(e[1]);
-    else if(/\.lrprev$/i.test(e[0])){
-     var stem=e[0].replace(/\.lrprev$/i,''),cut=stem.lastIndexOf('-'),uuid=(cut>0?stem.slice(0,cut):stem).toUpperCase();
-     self.pv.set(uuid,{dir:d,name:e[0]});
+    else {
+     /* Lightroom Classic 13.3+ stores previews as extensionless files ending in
+        _90, _180, _320, _720, _1440, _2880, _4096, etc. Older catalogs use .lrprev. */
+     var oldPreview=/\.lrprev$/i.test(e[0]),sizeMatch=!oldPreview&&e[0].match(/_(\d+)$/);
+     if(oldPreview||sizeMatch){
+      var stem=oldPreview?e[0].replace(/\.lrprev$/i,''):e[0].replace(/_\d+$/,'');
+      var cut=stem.lastIndexOf('-'),uuid=(cut>0?stem.slice(0,cut):stem).toUpperCase();
+      var rank=sizeMatch?Number(sizeMatch[1]):0,prior=self.pv.get(uuid);
+      /* Keep the largest available size for each photo. */
+      if(!prior||rank>(prior.rank||0))self.pv.set(uuid,{dir:d,name:e[0],rank:rank});
+     }
     }
    }
    dirs++;if(step&&dirs%25===0)step('Finding previews',self.pv.size+' preview files found');
