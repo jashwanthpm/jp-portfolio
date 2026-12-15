@@ -78,17 +78,21 @@
   for(var i=0;i<s.length;i++)if(Math.max(s[i].w,s[i].h)>=target)return s[i];
   return s[s.length-1];
  }
- async function resize(blob,w,h,maxEdge,q,force){
-  /* Normalize EXIF orientation before sending the preview to phones. Lightroom
-     can embed portrait pixels in a landscape-sized JPEG with an orientation tag;
-     passing the original JPEG through leaves browsers to interpret that tag
-     differently. Decode with orientation applied, then re-encode without EXIF. */
+ async function resize(blob,w,h,maxEdge,q,force,expectedW,expectedH){
+  /* Apply browser EXIF decoding, then verify the resulting orientation against
+     Lightroom's catalog dimensions. Some Lightroom preview JPEGs retain the
+     un-oriented pixel dimensions even when their source photo is portrait. */
   var bmp=await createImageBitmap(blob,{imageOrientation:'from-image'}),
-      sc=Math.min(1,maxEdge/Math.max(bmp.width,bmp.height)),
-      W=Math.max(1,Math.round(bmp.width*sc)),
-      H=Math.max(1,Math.round(bmp.height*sc)),cv,out;
+      rotate=!!(expectedW&&expectedH&&((expectedW<expectedH)!==(bmp.width<bmp.height))),
+      srcW=bmp.width,srcH=bmp.height,
+      sc=Math.min(1,maxEdge/Math.max(srcW,srcH)),
+      sw=Math.max(1,Math.round(srcW*sc)),sh=Math.max(1,Math.round(srcH*sc)),
+      W=rotate?sh:sw,H=rotate?sw:sh,cv,out;
   if(typeof OffscreenCanvas!=='undefined')cv=new OffscreenCanvas(W,H);else{cv=document.createElement('canvas');cv.width=W;cv.height=H}
-  var g=cv.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(bmp,0,0,W,H);if(bmp.close)bmp.close();
+  var g=cv.getContext('2d');g.imageSmoothingQuality='high';
+  if(rotate){g.translate(W,0);g.rotate(Math.PI/2);g.drawImage(bmp,0,0,sw,sh)}
+  else g.drawImage(bmp,0,0,sw,sh);
+  if(bmp.close)bmp.close();
   out=cv.convertToBlob?await cv.convertToBlob({type:'image/jpeg',quality:q}):await new Promise(function(r){cv.toBlob(r,'image/jpeg',q)});
   return out;
  }
@@ -317,7 +321,7 @@
   var thumb=variant==='t',target=thumb?320:3840,lv=pickLevel(rawEntry.levels,target);
   if(!lv)return null;
   var raw=new Blob([rawEntry.u8.subarray(lv.start,lv.end)],{type:'image/jpeg'});
-  var out=await resize(raw,lv.w,lv.h,target,thumb?0.68:0.98,thumb||!lv.w);
+  var out=await resize(raw,lv.w,lv.h,target,thumb?0.68:0.98,thumb||!lv.w,p.w,p.h);
   out.cmw=lv.w;out.cmh=lv.h;
   this.cache.set(key,out);
   if(this.cache.size>160)this.cache.delete(this.cache.keys().next().value);
