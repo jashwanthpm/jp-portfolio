@@ -211,6 +211,9 @@
  };
  /* The previews database is the authoritative link between catalog image IDs and .lrprev UUIDs.
     Do this before heuristics: pyramidIDCache is not populated consistently across Lightroom versions. */
+ /* Lightroom stores the photo-to-preview relationship across two tables:
+    ImageCacheEntry.imageId -> catalog Adobe_images.id_local
+    ImageCacheEntry.uuid -> Pyramid.uuid -> the .lrprev filename UUID. */
  Catalog.prototype._viaPreviewsDb=async function(byG){
   var fh;
   try{fh=await this.pvRoot.getFileHandle('previews.db')}catch(e){this.diag.previewsDb={available:false,reason:'previews.db not found'};return}
@@ -219,25 +222,27 @@
   var SQL=await getSQL(),db=new SQL.Database(new Uint8Array(await f.arrayBuffer())),self=this;
   try{
    var tabs=db.exec("SELECT name FROM sqlite_master WHERE type='table'"),names=tabs.length?tabs[0].values.map(function(r){return r[0]}):[];
-   var table=names.filter(function(n){return n.toLowerCase()==='imagecacheentry'})[0];
-   if(!table){this.diag.previewsDb={available:true,tables:names,reason:'ImageCacheEntry table not found'};return}
-   var cols=db.exec('PRAGMA table_info("'+table.replace(/"/g,'""')+'")')[0].values.map(function(r){return r[1]}),lower={};
-   cols.forEach(function(c){lower[c.toLowerCase()]=c});
-   var imageCol=lower.imageid,uuidCol=lower.uuid;
-   if(!imageCol||!uuidCol){this.diag.previewsDb={available:true,columns:cols,reason:'imageId or uuid column not found'};return}
-   var sql='SELECT "'+imageCol.replace(/"/g,'""')+'","'+uuidCol.replace(/"/g,'""')+'" FROM "'+table.replace(/"/g,'""')+'" WHERE "'+uuidCol.replace(/"/g,'""')+'" IS NOT NULL';
-   var res=db.exec(sql),rows=res.length?res[0].values:[],matched=0,seen=0;
+   function tableName(want){return names.filter(function(n){return n.toLowerCase()===want.toLowerCase()})[0]||''}
+   var ice=tableName('ImageCacheEntry'),pyr=tableName('Pyramid');
+   if(!ice||!pyr){this.diag.previewsDb={available:true,tables:names,reason:'ImageCacheEntry or Pyramid table not found'};return}
+   function columns(t){return db.exec('PRAGMA table_info("'+t.replace(/"/g,'""')+'")')[0].values.map(function(r){return r[1]})}
+   var ic=columns(ice),pc=columns(pyr),il={},pl={};
+   ic.forEach(function(c){il[c.toLowerCase()]=c});pc.forEach(function(c){pl[c.toLowerCase()]=c});
+   var imageCol=il.imageid,entryUuid=il.uuid,pyramidUuid=pl.uuid;
+   if(!imageCol||!entryUuid||!pyramidUuid){this.diag.previewsDb={available:true,imageCacheEntryColumns:ic,pyramidColumns:pc,reason:'Expected imageId/uuid columns are missing'};return}
+   var q=function(x){return '"'+x.replace(/"/g,'""')+'"'},
+    sql='SELECT e.'+q(imageCol)+',p.'+q(pyramidUuid)+' FROM '+q(ice)+' e JOIN '+q(pyr)+' p ON UPPER(e.'+q(entryUuid)+')=UPPER(p.'+q(pyramidUuid)+')';
+   var res=db.exec(sql),rows=res.length?res[0].values:[],matched=0,usable=0,missingFile=0;
    rows.forEach(function(r){
     var rawId=r[0],uuid=String(r[1]||'').toUpperCase();
-    if(!uuid||!self.pv.has(uuid))return;
-    var p=null;
-    if(rawId!==null&&rawId!==undefined){
-     p=self.byId.get(Number(rawId))||byG.get(String(rawId).toUpperCase())||null;
-    }
-    if(p&&!p.p){p.p=1;p.key=uuid;matched++}
-    seen++;
+    if(rawId===null||rawId===undefined||!uuid)return;
+    var p=self.byId.get(Number(rawId))||byG.get(String(rawId).toUpperCase())||null;
+    if(!p)return;
+    if(!self.pv.has(uuid)){missingFile++;return}
+    usable++;
+    if(!p.p){p.p=1;p.key=uuid;matched++}
    });
-   this.diag.previewsDb={available:true,table:table,columns:cols,rows:rows.length,rowsWithPreviewFile:seen,matched:matched};
+   this.diag.previewsDb={available:true,imageCacheEntryColumns:ic,pyramidColumns:pc,rows:rows.length,matched:matched,rowsForCatalog:usable,missingPreviewFiles:missingFile};
   }finally{db.close()}
  };
  Catalog.prototype._viaRootPixels=async function(byG){
