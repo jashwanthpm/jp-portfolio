@@ -176,6 +176,45 @@ Deno.serve(async (req) => {
       const unique = new Map(rows.map((r) => [r.list_name + "|" + r.file, { file: r.file, list: r.list_name }]));
       return J({ items: [...unique.values()] });
     }
+    case "sharefav": {
+      const ghToken = req.headers.get("x-gh-token") || "";
+      if (!ghToken) return J({ error: "Owner authorization is required." }, 403);
+      const gh = await fetch("https://api.github.com/repos/jashwanthpm/jp-portfolio", {
+        headers: { Authorization: "Bearer " + ghToken, "User-Agent": "gallery-favorites-share" },
+      });
+      const repoInfo = gh.ok ? await gh.json() : null;
+      if (!repoInfo?.permissions?.push) return J({ error: "Not allowed" }, 403);
+      const listName = txt(b.list, 80) || "My Favorites";
+      if (!visitorId && !email) return J({ error: "Missing client identity." }, 400);
+      let query = db.from("gallery_favorites").select("file,created_at").eq("gallery_slug", slug).eq("list_name", listName);
+      query = visitorId ? query.eq("visitor_id", visitorId) : query.eq("email", email);
+      const { data: rows, error: rowsError } = await query.order("created_at", { ascending: true }).limit(5000);
+      if (rowsError) { console.error("favorite share lookup failed", rowsError); return J({ error: "Could not load this favorite list." }, 500); }
+      if (!rows?.length) return J({ error: "This favorite list is empty or no longer available." }, 404);
+      const bytes = new Uint8Array(24);
+      crypto.getRandomValues(bytes);
+      const shareToken = Array.from(bytes, (x) => x.toString(16).padStart(2, "0")).join("");
+      const suppliedNames = b.names && typeof b.names === "object" ? b.names as Record<string, unknown> : {};
+      const { error: insertError } = await db.from("gallery_favorite_shares").insert({
+        share_token: shareToken,
+        gallery_slug: slug,
+        gallery_name: txt(b.gallery_name, 200) || txt(b.name, 200) || slug,
+        list_name: listName,
+        visitor_name: txt(b.visitor_name, 100) || "",
+        email,
+        items: rows.map((r) => ({ file: r.file, name: txt(suppliedNames[r.file], 250) || r.file.split("/").pop() || "photo", created_at: r.created_at })),
+      });
+      if (insertError) { console.error("favorite share create failed", insertError); return J({ error: "Could not create the share link." }, 500); }
+      return J({ ok: true, token: shareToken, count: rows.length });
+    }
+    case "getfavshare": {
+      const shareToken = typeof b.token === "string" && /^[a-f0-9]{48}$/.test(b.token) ? b.token : "";
+      if (!shareToken) return J({ error: "This favorites link is invalid." }, 400);
+      const { data, error } = await db.from("gallery_favorite_shares").select("gallery_slug,gallery_name,list_name,visitor_name,items,created_at").eq("share_token", shareToken).eq("revoked", false).maybeSingle();
+      if (error) { console.error("favorite share read failed", error); return J({ error: "Could not open this favorite list." }, 500); }
+      if (!data) return J({ error: "This favorites link is unavailable." }, 404);
+      return J({ ok: true, gallery: data.gallery_name, list: data.list_name, selectedBy: data.visitor_name, items: data.items || [], createdAt: data.created_at });
+    }
     default:
       return J({ error: "Unknown action" }, 400);
   }
