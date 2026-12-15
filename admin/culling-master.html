@@ -125,6 +125,7 @@ label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.
     <h2>Paused — catalog is open in Lightroom</h2>
     <p class="lead">To keep your catalog safe, nothing is written while Lightroom is using it. Your phone is paused too.</p>
     <ol class="steps2"><li>Finish what you're doing in Lightroom</li><li>Close the catalog (quit Lightroom, or open a different catalog)</li><li>Culling Master resumes by itself and picks up your Lightroom changes</li></ol>
+    <p class="lead" id="pwhy" style="margin-top:12px"></p>
     <div class="actions"><button class="btn" id="force">Lightroom is already closed — resume</button></div>
    </div>
    <div class="only r"><h2>Lightroom closed</h2><p class="lead">Reading your latest changes from the catalog…</p></div>
@@ -167,8 +168,8 @@ label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="box"><h3 id="m-t"></h3><p id="m-p"></p><div id="m-o"></div></div></div>
 
-<script src="../assets/cull-link.js?v=20261214-cm1"></script>
-<script src="../assets/cull-lr.js?v=20261214-cm1"></script>
+<script src="../assets/cull-link.js?v=20261215-cm2"></script>
+<script src="../assets/cull-lr.js?v=20261215-cm2"></script>
 <script>
 (function(){
 'use strict';
@@ -245,13 +246,18 @@ async function startCatalog(dir,fh){
 async function goLive(){
  var c=S.cat;
  $('#catname').textContent=c.base;$('#d-cat').textContent=c.name;$('#d-size').textContent=(c.size/1048576).toFixed(0)+' MB';
- var n=c.photos.filter(function(p){return p.p}).length;
- $('#d-prev').textContent=n+' of '+c.photos.length+' photos have previews'+(c.pvDirName?' (\u201c'+c.pvDirName+'\u201d)':' \u2014 no previews folder found');
+ var n=c.photos.filter(function(p){return p.p}).length,mt=c.diag.match||{},by=mt.by||{},how=Object.keys(by).filter(function(k){return by[k]>0}).join(' + ');
+ $('#d-prev').textContent=n+' of '+c.photos.length+' photos matched to previews \u2014 '+(mt.files||0)+' preview files found'+(c.pvDirName?' in \u201c'+c.pvDirName+'\u201d':'')+(how?' (matched by '+how+')':'');
  view('v-live');renderStats();renderState();renderFeed();onSave('saved');
  var url=new URL('../cull.html',location.href);url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);
  await openLink();
  clearInterval(S.watch);S.watch=setInterval(tick,2500);clearInterval(S.hb);S.hb=setInterval(heartbeat,4000);
- if(n<c.photos.length*0.6)setTimeout(function(){toast('Some photos have no preview \u2014 in Lightroom: Library \u2192 Previews \u2192 Build Standard-Sized Previews')},1200);
+ if(n<c.photos.length*0.6)setTimeout(function(){
+  if(!c.pvDirName)toast('No \u201cPreviews.lrdata\u201d folder found next to the catalog \u2014 drop the whole folder, not just the .lrcat');
+  else if(!(mt.files))toast('The previews folder is empty \u2014 in Lightroom: Library \u2192 Previews \u2192 Build Standard-Sized Previews');
+  else if(!n)toast('Found '+mt.files+' preview files but couldn\u2019t match them to your photos \u2014 open Details and tap \u201cCopy diagnostics\u201d');
+  else toast('Some photos have no preview \u2014 in Lightroom: Library \u2192 Previews \u2192 Build Standard-Sized Previews');
+ },1200);
  tick();
 }
 async function openLink(){
@@ -272,6 +278,7 @@ function renderState(){
  var names=Array.from(S.phones.values()).map(function(p){return p.name});
  $('#pilltxt').textContent={waiting:'Waiting for your phone',connected:'Connected to mobile',paused:'Paused \u00b7 Lightroom is open',reading:'Reading changes\u2026',offline:'Link offline'}[m];
  if(m==='connected')$('#conn-h').textContent='Connected to '+(names.length===1?names[0]:names.length+' devices');
+ if(m==='paused'){var hard=!!S.hard;$('#force').style.display=hard?'none':'';$('#pwhy').textContent=hard?'Lightroom left unsaved changes next to the catalog (a \u201c-wal\u201d file). Open the catalog in Lightroom once and quit Lightroom normally to clear it \u2014 this then resumes by itself.':''}
  if(m==='offline')$('#offp').textContent=S.linkErr||'Check this laptop\u2019s internet connection. Your catalog is untouched and safe.';
  $('#d-link').textContent={connecting:'Connecting\u2026',online:'Connected',offline:'Offline',error:'Problem'}[S.linkState]||S.linkState;
  $('#d-phones').textContent=names.length?names.join(', '):'None connected';
@@ -390,8 +397,9 @@ async function tick(){
  try{
   var pr=await c.probe();
   if(pr.missing){toast('The catalog file can\u2019t be found any more');return}
-  if(pr.lock&&!c.ignoreLock){
-   if(S.status!=='paused'){S.status='paused';renderState();heartbeat();if(c.pending.size)onSave('blocked')}
+  if(pr.lock&&(!c.ignoreLock||pr.hard)){
+   S.why=pr.why;S.hard=!!pr.hard;
+   if(S.status!=='paused'){S.status='paused';renderState();heartbeat();if(c.pending.size)onSave('blocked')}else renderState();
   }else{
    if(!pr.lock)c.ignoreLock=false;
    if(pr.external||S.status==='paused'){
@@ -455,7 +463,7 @@ $('#newlink').onclick=async function(){
  var url=new URL('../cull.html',location.href);url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);await openLink();renderState();toast('New link ready \u2014 old links no longer work');
 };
 $('#diag').onclick=async function(){
- var c=S.cat,o={ua:navigator.userAgent,catalog:c&&c.name,sizeMB:c&&Math.round(c.size/1048576),diag:c&&c.diag,counts:c&&c.counts(),previewFolder:c&&c.pvDirName,previewFiles:c&&c.pv.size,status:S.status,link:S.linkState,pending:c&&c.pending.size,backup:c&&c.backupName};
+ var c=S.cat,o={ua:navigator.userAgent,catalog:c&&c.name,sizeMB:c&&Math.round(c.size/1048576),journalBytes:c&&c.hdr,diag:c&&c.diag,counts:c&&c.counts(),previewFolder:c&&c.pvDirName,previewFiles:c&&c.pv.size,status:S.status,link:S.linkState,pending:c&&c.pending.size,backup:c&&c.backupName};
  try{await navigator.clipboard.writeText(JSON.stringify(o,null,1));toast('Diagnostics copied')}catch(e){toast('Could not copy')}
 };
 window.addEventListener('beforeunload',function(e){if(S.cat&&S.cat.pending.size){e.preventDefault();e.returnValue='Some ratings are still being saved to your catalog.';try{S.cat.flush()}catch(x){}}});
