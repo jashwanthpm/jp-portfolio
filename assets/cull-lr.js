@@ -79,8 +79,14 @@
   return s[s.length-1];
  }
  async function resize(blob,w,h,maxEdge,q,force){
-  if(!force&&Math.max(w,h)<=maxEdge*1.05)return blob;
-  var bmp=await createImageBitmap(blob),sc=Math.min(1,maxEdge/Math.max(bmp.width,bmp.height)),W=Math.max(1,Math.round(bmp.width*sc)),H=Math.max(1,Math.round(bmp.height*sc)),cv,out;
+  /* Normalize EXIF orientation before sending the preview to phones. Lightroom
+     can embed portrait pixels in a landscape-sized JPEG with an orientation tag;
+     passing the original JPEG through leaves browsers to interpret that tag
+     differently. Decode with orientation applied, then re-encode without EXIF. */
+  var bmp=await createImageBitmap(blob,{imageOrientation:'from-image'}),
+      sc=Math.min(1,maxEdge/Math.max(bmp.width,bmp.height)),
+      W=Math.max(1,Math.round(bmp.width*sc)),
+      H=Math.max(1,Math.round(bmp.height*sc)),cv,out;
   if(typeof OffscreenCanvas!=='undefined')cv=new OffscreenCanvas(W,H);else{cv=document.createElement('canvas');cv.width=W;cv.height=H}
   var g=cv.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(bmp,0,0,W,H);if(bmp.close)bmp.close();
   out=cv.convertToBlob?await cv.convertToBlob({type:'image/jpeg',quality:q}):await new Promise(function(r){cv.toBlob(r,'image/jpeg',q)});
