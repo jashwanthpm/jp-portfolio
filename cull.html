@@ -63,10 +63,9 @@ select{background:var(--s2);color:var(--tx);border:1px solid var(--line2);border
 
 /* ===== laptop / desktop ===== */
 kbd{display:inline-block;min-width:22px;padding:1px 7px;border-radius:6px;border:1px solid var(--line2);border-bottom-width:2px;background:var(--s2);color:var(--tx);font:600 11px/1.5 Inter,system-ui,sans-serif;text-align:center}
-.dsk,.navb,.kbtip{display:none}
+.dsk,.navb{display:none}
 #flash{position:absolute;left:50%;top:46%;z-index:9;transform:translate(-50%,-50%);padding:10px 24px;border-radius:16px;background:#000d;border:1px solid var(--gold);font:600 34px/1.1 "Cormorant Garamond",serif;color:var(--gold2);opacity:0;pointer-events:none;white-space:nowrap}
 #flash.show{animation:flashPop .6s ease forwards}@keyframes flashPop{0%{opacity:0;transform:translate(-50%,-46%) scale(.88)}18%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
-#kbOv .in{max-width:640px;width:100%}.kbtab{display:grid;grid-template-columns:minmax(170px,auto) 1fr;gap:10px 22px;text-align:left;margin:20px 0 4px;align-items:center;font-size:14px;color:var(--mu)}.kbtab .kk{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.kbtab span:nth-child(even){color:var(--tx)}
 @media (hover:hover) and (pointer:fine){
  #card{left:76px;right:76px;width:auto}
  .navb{display:grid;position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:50px;height:50px;border-radius:50%;place-items:center;background:var(--s2);border:1px solid var(--line2);color:var(--tx);opacity:.9;transition:.15s}
@@ -82,11 +81,43 @@ kbd{display:inline-block;min-width:22px;padding:1px 7px;border-radius:6px;border
  .dstars kbd{position:absolute;top:5px;right:6px;min-width:0;padding:0 5px;font-size:10px;background:#0007}
  .row2{display:none}.dstars button.rejb b{color:var(--red)}.dstars button.rejb.on{background:var(--redbg);border-color:var(--redbg)}.dstars button.rejb.on b,.dstars button.rejb.on small{color:#fff}.dstars button.undob b{color:var(--mu)}
  .keys{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:8px;color:var(--mu);font-size:11.5px}.keys span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.keys button{color:var(--gold2);font-size:11.5px;display:inline-flex;align-items:center;gap:6px}.keys button:hover{text-decoration:underline}
- .hint{display:none}
- .badge{left:88px}#fname{right:88px}
+  .badge{left:88px}#fname{right:88px}
  .bar{padding-left:20px;padding-right:20px}
- .kbtip{display:block;margin:2px 0 14px;font-size:12px;line-height:2;color:var(--mu)}
 }
+
+/* ===== guide v2: animated demo, live labels, always reachable ===== */
+.helpl{margin-left:10px;padding:3px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--gold2);font-size:10.5px;letter-spacing:.05em;text-transform:none;transition:.15s}.helpl:hover{border-color:var(--gold);background:var(--s2)}
+#guide{position:fixed;inset:0;z-index:35;padding:14px;overflow:auto}
+#guide .panel{width:min(100%,460px);max-height:calc(100dvh - 28px);overflow:auto;padding:22px 18px 18px;-webkit-overflow-scrolling:touch}
+#guide p{font-size:12.5px;margin-bottom:14px}
+.demo{position:relative;height:164px;margin:0 0 12px;border-radius:15px;border:1px solid var(--line);background:radial-gradient(120% 120% at 50% 0%,#c9a46a22,transparent 62%),#0c0b0a;overflow:hidden}
+.dcard{position:absolute;left:50%;top:47%;width:86px;height:108px;margin:-54px 0 0 -43px;border-radius:11px;background:linear-gradient(160deg,#3a4a5e,#6d5a70 55%,#c98f6a);box-shadow:0 10px 24px #000b;animation:dcard 9s infinite ease-in-out}
+.dcard i{position:absolute;display:block}.dcard .sun{width:17px;height:17px;border-radius:50%;background:#ffe6b0;top:14px;right:14px}.dcard .hill{left:0;right:0;bottom:0;height:46px;border-radius:0 0 11px 11px;background:linear-gradient(#1d2733,#10161d);clip-path:polygon(0 62%,26% 22%,50% 58%,76% 12%,100% 52%,100% 100%,0 100%)}
+.dcard::after{content:"";position:absolute;left:50%;bottom:-12px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#c9a46a66;border:2px solid var(--gold2);box-shadow:0 0 0 7px #c9a46a22}
+.dstamp{position:absolute;top:14px;padding:3px 11px;border:2px solid;border-radius:9px;font:700 16px/1.2 'Cormorant Garamond',serif;letter-spacing:.06em;opacity:0;white-space:nowrap}
+.ds1{left:14px;color:var(--red);border-color:var(--red);transform:rotate(-8deg);animation:ds1 9s infinite}
+.ds2{left:50%;margin-left:-44px;top:8px;color:var(--gold2);border-color:var(--gold2);animation:ds2 9s infinite}
+.ds3{right:14px;color:var(--green);border-color:var(--green);transform:rotate(8deg);animation:ds3 9s infinite}
+.dcap{position:absolute;left:0;right:0;bottom:9px;height:18px;text-align:center;font-size:12px;color:var(--tx)}.dcap span{position:absolute;left:0;right:0;opacity:0}.dcap b{color:var(--gold2);font-weight:600}
+.dc1{animation:dc1 9s infinite}.dc2{animation:dc2 9s infinite}.dc3{animation:dc3 9s infinite}
+@keyframes dcard{0%,4%{transform:none;opacity:1}15%{transform:translate(-80px,2px) rotate(-9deg);opacity:1}21%{transform:translate(-250px,8px) rotate(-18deg);opacity:0}21.1%,28%{transform:none;opacity:0}31%,37.3%{transform:none;opacity:1}48.3%{transform:translate(0,-38px);opacity:1}54.3%{transform:translate(0,-170px);opacity:0}54.4%,61%{transform:none;opacity:0}64.5%,70.7%{transform:none;opacity:1}81.7%{transform:translate(80px,2px) rotate(9deg);opacity:1}87.7%{transform:translate(250px,8px) rotate(18deg);opacity:0}87.8%,95%{transform:none;opacity:0}98%,100%{transform:none;opacity:1}}
+@keyframes ds1{0%,9%{opacity:0}13%,19%{opacity:1}22%,100%{opacity:0}}
+@keyframes ds2{0%,42%{opacity:0}46%,52%{opacity:1}55%,100%{opacity:0}}
+@keyframes ds3{0%,75%{opacity:0}79%,85%{opacity:1}88%,100%{opacity:0}}
+@keyframes dc1{0%{opacity:0}3%,29%{opacity:1}32%,100%{opacity:0}}
+@keyframes dc2{0%,33%{opacity:0}36%,62%{opacity:1}65%,100%{opacity:0}}
+@keyframes dc3{0%,66%{opacity:0}69%,95%{opacity:1}98%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.demo{display:none}}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px;text-align:left}
+.extras div{display:flex;gap:9px;align-items:flex-start;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:9px 10px;font-size:11px;line-height:1.35;color:var(--mu)}.extras b{display:block;color:var(--tx);font-size:11.5px;font-weight:600}.extras em{font-style:normal;flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:#c9a46a1f;color:var(--gold2);font-size:13px}
+.keysec{margin-top:12px;text-align:left}.keysec summary{cursor:pointer;color:var(--gold2);font-size:11.5px;padding:6px 2px}
+.kgrid{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:7px 14px;align-items:center;font-size:11.5px;color:var(--tx);padding:10px 12px;background:var(--s1);border:1px solid var(--line);border-radius:12px}.kgrid .kk{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.kgrid span:nth-child(even){color:var(--mu)}
+.keyh{font:600 10px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 7px}
+@media (hover:hover) and (pointer:fine){#guide .panel{width:min(100%,540px)}.hint{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 200px);bottom:14px}}
+@media (max-width:380px){.extras{grid-template-columns:1fr}}
+.gfoot{position:sticky;bottom:-18px;margin:14px -18px -18px;padding:16px 18px 18px;background:linear-gradient(#15131100,#151311f2 16px);border-radius:0 0 20px 20px}#guide .gfoot .start{margin-top:0}
+@media (max-height:760px){.demo{height:132px}.dcard{width:72px;height:90px;margin:-45px 0 0 -36px}}
+@media (hover:hover) and (pointer:fine){#guide .panel{width:min(100%,660px)}.kgrid{grid-template-columns:minmax(90px,auto) 1fr minmax(90px,auto) 1fr;gap:7px 12px}.hint{max-width:calc(100% - 200px)}}
 </style>
 </head>
 <body>
@@ -96,14 +127,14 @@ kbd{display:inline-block;min-width:22px;padding:1px 7px;border-radius:6px;border
   <div class="ctr"><b id="count">–</b><small id="fl">To do</small></div>
   <button class="ib" id="bMenu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  </div>
- <div class="conn"><span class="cd" id="cd"></span><span id="ctext">Connecting</span></div>
+ <div class="conn"><span class="cd" id="cd"></span><span id="ctext">Connecting</span><button class="helpl" id="bHelp" type="button">? How to use</button></div>
  <div id="stage">
   <div id="card"><img id="photo" alt="" draggable="false"><div id="spin"></div><div id="nopv">This photo’s preview could not be read from the catalog.<br>Check the preview status on the laptop.</div></div>
   <div class="stamp" id="stR"></div><div class="stamp" id="stL"></div><div class="stamp" id="stU"></div>
   <div class="badge" id="badge"></div><div id="fname"></div>
   <button class="navb" id="nvL" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="navb" id="nvR" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><div id="flash" aria-hidden="true"></div>
   <div class="hint" id="hint">Left · 0★ seen &nbsp;·&nbsp; Up · 5★ hero favourite &nbsp;·&nbsp; Right · 1★ liked</div>
-  <div id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="panel"><div class="eyebrow">Quick guide</div><h2 id="guideTitle">Three simple swipes.</h2><p>Use these gestures to sort the photos as you go.</p><div class="moves"><div class="move"><span class="arrow">←</span><b>0★ · Seen</b><small>Not selected for now</small></div><div class="move"><span class="arrow">↑</span><b>5★ · Hero / Favourite</b><small>Your standout shot</small></div><div class="move"><span class="arrow">→</span><b>1★ · Liked</b><small>Keep this good shot</small></div></div><div class="kbtip">On a laptop: <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> make the same moves, <kbd>↓</kbd> undoes, <kbd>1</kbd>–<kbd>5</kbd> set stars, <kbd>Space</kbd> skips to the next photo.</div><button class="start" id="guideStart">Got it — start culling</button><div class="foot">You can change swipe actions anytime in the menu.</div></div></div>
+  
  </div>
  <div class="dock">
   <div class="dsk"><div class="dstars" id="dstars"></div></div>
@@ -126,7 +157,15 @@ kbd{display:inline-block;min-width:22px;padding:1px 7px;border-radius:6px;border
 <div class="ov red" id="ovBye"><div class="in"><div class="ico">✕</div><h2>Session ended</h2><p>Your laptop closed this culling session. Everything was saved to the catalog. Open the new link if you start another one.</p></div></div>
 <div class="ov gold" id="ovNone"><div class="in"><div class="ico">⌁</div><h2>Open the link from your laptop</h2><p>Open Culling Master on your laptop, drop your catalog, then scan the code or send the link to this phone.</p></div></div>
 
-<div class="ov gold" id="kbOv" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="in"><h2>Keyboard shortcuts</h2><p>Arrow keys do the same three moves as swiping. Everything else is one key.</p><div class="kbtab" id="kbtab"></div><button class="btn" id="kbClose" style="margin-top:20px">Close</button></div></div>
+<div id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="panel">
+ <div class="eyebrow">Quick guide</div><h2 id="guideTitle">Three simple swipes.</h2><p id="guideSub">Use these gestures to sort the photos as you go.</p>
+ <div class="demo" aria-hidden="true"><div class="dcard"><i class="sun"></i><i class="hill"></i></div><span class="dstamp ds1" id="ds1"></span><span class="dstamp ds2" id="ds2"></span><span class="dstamp ds3" id="ds3"></span><div class="dcap"><span class="dc1" id="dc1"></span><span class="dc2" id="dc2"></span><span class="dc3" id="dc3"></span></div></div>
+ <div class="moves" id="gMoves"></div>
+ <div class="extras" id="gExtras"></div>
+ <div class="keysec" id="gKeys"></div>
+ <div class="gfoot"><button class="start" id="guideStart">Got it — start culling</button>
+ <div class="foot">You can change swipe actions anytime in the menu — and reopen this guide with “? How to use”.</div></div>
+</div></div>
 <div class="sheetbg" id="sbg"></div>
 <div class="sheet" id="sheet">
  <h3>Culling</h3><div class="sub" id="msub"></div>
@@ -136,6 +175,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 7px;border-radius:6px;border
  <div class="fld"><label>Swipe up</label><select id="mU"></select></div>
  <div class="fld"><label>Vibrate on swipe<small>Android only</small></label><input type="checkbox" id="mHap" style="width:22px;height:22px"></div>
  <div class="fld"><label>Double-tap photo<small>Zoom in to check sharpness</small></label><span style="color:var(--mu);font-size:13px">on</span></div>
+ <button class="btn ghost" id="mGuide" style="width:100%;margin-bottom:10px">? How to use — swipe guide</button>
  <button class="btn ghost" id="mClose" style="width:100%">Done</button>
 </div>
 <div class="toast" id="toast"></div>
@@ -224,7 +264,7 @@ function onMsg(m){
  }else if(m.t==='listend'&&m.b===boot){
   var first=!ready;ready=true;$('#ovLoad').classList.remove('on');
   rebuild(first?null:curId);if(first){pos=0;curId=view.length?view[0]:null}
-  show();if(!localStorage.getItem('cull_guide_seen'))openGuide();setTimeout(function(){var h=$('#hint');if(h&&!$('#guide').classList.contains('on'))h.style.opacity=0},9000);
+  show();if(!localStorage.getItem('cull_guide_seen'))openGuide();window.__hintT=setTimeout(function(){var h=$('#hint');if(h&&!$('#guide').classList.contains('on'))h.style.opacity=0},9000);
  }else if(m.t==='hb'){
   if(m.b!==boot){join()}
   hostSeen=Date.now();hostSt=m.st;hostSave=m.sv==='saving'?'saving':(m.dirty?'dirty':'saved');setConn();
@@ -239,9 +279,33 @@ function onMsg(m){
  else if(m.t==='flush'){imgs.forEach(function(u){URL.revokeObjectURL(u)});thumbs.forEach(function(u){URL.revokeObjectURL(u)});imgs.clear();thumbs.clear();asm.clear();wantT.clear();noimg.clear();var ph0=$('#photo');ph0.dataset.k='';if(ready){show(true);if(gridOn)openGrid()}}
  else if(m.t==='bye'){bye=true;ready=false;$('#ovBye').classList.add('on');setConn()}
 }
-function openGuide(){var g=$('#guide');if(g){if(DESK){var t=$('#guideTitle'),pp=g.querySelector('p');if(t)t.textContent='Three simple moves.';if(pp)pp.textContent='Use the arrow keys on your keyboard, or drag the photo with your mouse.'}g.classList.add('on')}}
-function closeGuide(){var g=$('#guide');if(g)g.classList.remove('on');try{localStorage.setItem('cull_guide_seen','1')}catch(e){}var h=$('#hint');if(h)h.style.opacity=1;setTimeout(function(){if(h)h.style.opacity=0},9000)}
+function guideNote(a){return a==='star0'?'Seen \u2014 not selected for now':a==='star1'?'Liked \u2014 keep this good shot':a==='star5'?'Hero \u2014 your standout shot':a==='rej'?'Reject \u2014 can\u2019t use it':a==='flag'?'Flag it for later':a==='none'?'Does nothing':a&&a.indexOf('star')===0?(+a.slice(4))+(+a.slice(4)===1?' star':' stars'):''}
+function guideLabel(a){if(a&&a.indexOf('star')===0){var n=+a.slice(4),w=n===0?'Seen':n===1?'Liked':n===5?'Hero / Favourite':'';return n+'\u2605'+(w?' \u00b7 '+w:'')}return a==='rej'?'Reject':a==='flag'?'Flag':'Nothing'}
+function guideShort(a){return a&&a.indexOf('star')===0?(+a.slice(4))+'\u2605 '+(a==='star0'?'Seen':a==='star1'?'Liked':a==='star5'?'Hero':''):a==='rej'?'Reject':a==='flag'?'Flag':'\u2014'}
+function renderGuide(){
+ var order=[['L','\u2190','left'],['U','\u2191','up'],['R','\u2192','right']];
+ $('#gMoves').innerHTML=order.map(function(o){var a=cfg[o[0]];return'<div class="move"><span class="arrow">'+o[1]+'</span><b>'+guideLabel(a)+'</b><small>'+guideNote(a)+'</small></div>'}).join('');
+ var st={L:'ds1',U:'ds2',R:'ds3'},cp={L:'dc1',U:'dc2',R:'dc3'};
+ order.forEach(function(o){var a=cfg[o[0]],t=stampText(a)||guideShort(a);$('#'+st[o[0]]).textContent=t;$('#'+cp[o[0]]).innerHTML=(DESK?'Press <b>'+o[1]+'</b>':'Swipe <b>'+o[2]+'</b>')+' \u2014 '+guideShort(a)});
+ $('#gExtras').innerHTML=[
+  ['\u2715','Reject',DESK?'Press X for photos you can\u2019t use':'Tap Reject for photos you can\u2019t use'],
+  ['\u2922','Zoom',DESK?'Press Z or double-click to check sharpness':'Double-tap or pinch to check sharpness'],
+  ['\u2039\u203a','Move around',DESK?'Space for next, Shift+Space for previous':'Use Previous / Next to look without rating'],
+  ['\u25a6','Grid',DESK?'Press G to see every photo at once':'Tap the grid icon to see every photo']
+ ].map(function(x){return'<div><em>'+x[0]+'</em><span><b>'+x[1]+'</b>'+x[2]+'</span></div>'}).join('');
+ var rows=[[ARW.L,guideShort(cfg.L)],[ARW.R,guideShort(cfg.R)],[ARW.U,guideShort(cfg.U)],['\u2193','Undo the last rating'],['0\u20135','Set 0 to 5 stars directly'],['X|Del','Reject (press again to undo)'],['F','Flag'],['Space|Enter','Next photo, no rating'],['Shift+Space|PageUp','Previous photo'],['Home|End','First / last photo'],['Z','Zoom in / out'],['G','Open the grid'],['Ctrl+Z|\u2318Z','Undo'],['?','Open this guide'],['Esc','Close, or zoom out']];
+ var grid='<div class="kgrid">'+rows.map(function(r){return'<span class="kk">'+r[0].split('|').map(kb).join(' ')+'</span><span>'+r[1]+'</span>'}).join('')+'</div>';
+ $('#gKeys').innerHTML=DESK?'<div class="keyh">On your keyboard</div>'+grid:'<details><summary>Using a keyboard? (iPad or laptop)</summary>'+grid+'</details>';
+ var first=true;try{first=!localStorage.getItem('cull_guide_seen')}catch(e){}
+ $('#guideStart').textContent=first?'Got it \u2014 start culling':'Back to culling';
+ $('#guideTitle').textContent=DESK?'Three simple moves.':'Three simple swipes.';
+ $('#guideSub').textContent=DESK?'Use the arrow keys \u2014 or drag the photo with your mouse \u2014 to sort the photos as you go.':'Use these gestures to sort the photos as you go.';
+}
+function openGuide(){var g=$('#guide');if(!g)return;toggleSheet(false);renderGuide();var pn=g.querySelector('.panel');if(pn)pn.scrollTop=0;g.classList.add('on');var d=g.querySelector('.demo');if(d){d.style.display='none';void d.offsetWidth;d.style.display=''}}
+function closeGuide(){var g=$('#guide');if(g)g.classList.remove('on');try{localStorage.setItem('cull_guide_seen','1')}catch(e){}var h=$('#hint');if(h)h.style.opacity=1;clearTimeout(window.__hintT);window.__hintT=setTimeout(function(){if(h)h.style.opacity=0},9000)}
 $('#guideStart').onclick=closeGuide;
+$('#bHelp').onclick=function(){openGuide()};
+$('#mGuide').onclick=function(){openGuide()};
 $('#guide').addEventListener('pointerdown',function(e){e.stopPropagation()});
 $('#guide').addEventListener('pointerup',function(e){e.stopPropagation()});
 $('#guide').addEventListener('pointermove',function(e){e.stopPropagation()});
@@ -439,21 +503,13 @@ function zoomKey(){
  if(zoom.on)zoomOff();else{zoom={on:true,s:2.4,x:0,y:0};zoomApply()}
  setTimeout(function(){ph.style.transition=''},200);
 }
-function toggleKeys(on){
- if(on){
-  var rows=[[ARW.L,actShort(cfg.L)+' (like swiping left)'],[ARW.R,actShort(cfg.R)+' (like swiping right)'],[ARW.U,actShort(cfg.U)+' (like swiping up)'],['\u2193','Undo the last rating'],['0 \u2013 5','Set 0 to 5 stars directly'],['X|Del','Reject (press again to undo)'],['F','Flag'],['Space|Enter','Next photo, no rating'],['Shift+Space|PageUp','Previous photo'],['Home|End','First / last photo'],['Z','Zoom in / out (or double-click)'],['G','Open the grid'],['Ctrl+Z|\u2318Z','Undo'],['?','Show this list'],['Esc','Close, or zoom out']];
-  $('#kbtab').innerHTML=rows.map(function(r){return'<span class="kk">'+r[0].split('|').map(kb).join(' ')+'</span><span>'+r[1]+'</span>'}).join('');
- }
- $('#kbOv').classList.toggle('on',!!on);
-}
-$('#kbClose').onclick=function(){toggleKeys(false)};
+function toggleKeys(on){if(on)openGuide();else closeGuide()}
 $('#dstars').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.s!==undefined&&curId){hap(8);applyKey('star'+b.dataset.s)}else if(b.dataset.x==='rej'&&curId)applyKey('rej',false);else if(b.dataset.x==='undo')undoLast()});
 $('#nvL').onclick=function(){stepPhoto(-1)};$('#nvR').onclick=function(){stepPhoto(1)};
 document.addEventListener('keydown',function(e){
  var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
  var k=e.key;
- if($('#kbOv').classList.contains('on')){if(k==='Escape'||k==='Enter'||k==='?'||k==='h'||k==='H'){e.preventDefault();toggleKeys(false)}return}
- if($('#guide').classList.contains('on')){if(k==='Enter'||k===' '||k==='Escape'){e.preventDefault();closeGuide()}return}
+ if($('#guide').classList.contains('on')){if(k==='Enter'||k===' '||k==='Escape'||k==='?'||k==='h'||k==='H'||(k==='/'&&e.shiftKey)){e.preventDefault();closeGuide()}return}
  if($('#sheet').classList.contains('on')){if(k==='Escape'){e.preventDefault();toggleSheet(false)}return}
  if(gridOn){if(k==='Escape'||k==='g'||k==='G'){e.preventDefault();closeGrid()}return}
  if(!ready||bye)return;
