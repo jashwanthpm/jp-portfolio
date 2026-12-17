@@ -168,7 +168,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST=[['new','New','#c9a46a'],['contacted','Contacted','#6aa8d6'],['quoted','Quotation sent','#b58be0'],['follow_up','Follow-up','#e5a24a'],['booked','Booked','#7fc29b'],['lost','Lost','#8d8479'],['blocked','Blocked','#d86b5b']];
 const SM=Object.fromEntries(ST.map(s=>[s[0],s])),BOARD=['new','contacted','quoted','follow_up','booked'],DONE=['booked','lost','blocked'];
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>iso(new Date()),plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),v=Object.fromEntries(p.map(x=>[x.type,x.value]));return v.year+'-'+v.month+'-'+v.day},plus=n=>{const d=new Date(today()+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const inr=n=>'₹'+new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(+n||0);
 const ago=t=>{const s=(Date.now()-new Date(t))/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';const d=Math.floor(s/86400);return d<7?d+(d==1?' day ago':' days ago'):new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
 const fdt=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
@@ -329,7 +329,7 @@ async function setStatus(r,s,extra){const body=Object.assign({status:s},extra||{
 const openDr=id=>{const r=rows.find(x=>x.id===id);if(!r)return;cur=id;drawer(r);$('#dr').classList.add('on');$('#ov').classList.add('on')};
 function closeDr(){cur=null;$('#dr').classList.remove('on');$('#ov').classList.remove('on')}
 $('#ov').onclick=closeDr;
-async function quoteLink(r){const code=await QCODEC.enc({o:r.occasion||'',w:String(r.looking_for||'').split(',').map(x=>x.trim()).filter(Boolean),d:r.event_date||'',y:r.days||'',v:r.venue||'',n:r.name||'',p:r.phone||'',e:r.email||'',i:r.instagram||'',b:r.budget||'',br:r.brand||'',f:r.found_via||'',m:r.message||'',k:isCollab(r)?'collab':undefined});return location.origin+'/admin/quote.html?enq='+encodeURIComponent(code)+'&id='+encodeURIComponent(r.id)+'&fresh='+Date.now()}
+async function quoteLink(r){const code=await QCODEC.enc({o:r.occasion||'',w:String(r.looking_for||'').split(',').map(x=>x.trim()).filter(Boolean),d:r.event_date||'',y:r.days||'',v:r.venue||'',n:r.name||'',p:r.phone||'',e:r.email||'',i:r.instagram||'',b:r.budget||'',br:r.brand||'',f:r.found_via||'',m:r.message||'',k:isCollab(r)?'collab':undefined});return location.origin+'/admin/quote.html?enq='+encodeURIComponent(code)+'&id='+encodeURIComponent(r.id)+'&ref='+encodeURIComponent(r.quote_ref||'')+'&fresh='+Date.now()}
 function drawer(r){const ci=collabInfo(r),s=SM[r.status]||SM.new,p=phone(r.phone),first=(r.name||'').trim().split(' ')[0]||'there',ig=String(r.instagram||'').replace(/^@/,'').replace(/[^\w.]/g,'');
  const occasion=String(r.occasion||'').trim().toLowerCase();const shootType=occasion?(occasion==='portraits'?'portrait':occasion==='weddings'?'wedding':occasion.replace(/\s+shoot$/,'') )+' shoot':'';
  const eventBits=[r.occasion,r.event_date?fday(r.event_date):'',r.venue].filter(Boolean);
