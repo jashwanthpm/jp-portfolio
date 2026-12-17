@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Quotation Studio</title>
+<!doctype html><html lang="en"><head><script src="/assets/admin-guard.js?v=20261217-auth"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Quotation Studio</title>
 <link rel="icon" type="image/png" sizes="256x256" href="/images/favicon-1791284648615.png"><link rel="apple-touch-icon" href="/images/favicon-1791284648615.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -214,7 +214,7 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}},J=(k,d)=>{try{return JSON.parse(LS.get(k))||d}catch{return d}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>iso(new Date()),addD=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),v=Object.fromEntries(p.map(x=>[x.type,x.value]));return v.year+'-'+v.month+'-'+v.day},addD=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const num=v=>{v=+v;return isFinite(v)&&v>0?v:0},inr=n=>'₹'+new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(Math.round(n*100)/100);
 let QC={};const quickList=()=>{const a=(QC.qRates||[]).map(x=>String(x&&x.t||'').trim()).filter(Boolean);return a.length?a:QUICK},rateFor=n=>{const e=(QC.qRates||[]).find(x=>x&&String(x.t).trim()===n),er=e?+String(e.r).replace(/[^\d.]/g,''):0;return er>0?er:(rates&&rates[n])||0};
 const QUICK=['Wedding day coverage','Pre-wedding shoot','Engagement shoot','Candid photography','Traditional photography','Album','Reels / teaser','Edited photos','Travel & stay'];
@@ -228,7 +228,7 @@ const PK_SEED=[{id:'p1',name:'Essential',price:25000,tag:'',kind:'both',desc:'A 
 let PKS=J('q_pkgs',null)||JSON.parse(JSON.stringify(PK_SEED));const savePks=()=>{LS.set('q_pkgs',JSON.stringify(PKS));LS.set('q_pkgs_ts',String(Date.now()));if(typeof libPush==='function')libPush()},lns=x=>String(x||'').split(/\n+/).map(y=>y.trim()).filter(Boolean);
 let rates=J('q_rates',{}),st,tmr,cur='',shareUrl='';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-const newNo=()=>{const d=new Date(),p=(String((QC.quote||{}).prefix||'JP').trim()||'JP')+'-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+'-',mx=J('q_lib',[]).reduce((m,x)=>{const s=String(x.n||'');return s.startsWith(p)?Math.max(m,+s.slice(p.length)||0):m},0);return p+String(mx+1).padStart(2,'0')};
+const newNo=()=>{const d=today(),p=(String((QC.quote||{}).prefix||'JP').trim()||'JP')+'-'+d.slice(2,4)+d.slice(5,7)+'-',mx=J('q_lib',[]).reduce((m,x)=>{const s=String(x.n||'');return s.startsWith(p)?Math.max(m,+s.slice(p.length)||0):m},0);return p+String(mx+1).padStart(2,'0')};
 const blank=()=>({id:uid(),sent:false,rev:0,hist:[],link:'',enq:null,enqId:null,pk:[],pkr:'',items:[['','',1,0]],f:(()=>{const Q=QC.quote||{},pick=(a,b,c)=>String(a||'').trim()?a:(b||c);return{c:'',ph:'',t:'',e:'',l:'',n:newNo(),d:today(),vd:num(Q.validDays)||7,ds:0,g:String(Q.gst||'0'),a:Q.advance!==undefined&&String(Q.advance).trim()!==''?num(Q.advance):50,nt:String(Q.included||''),upi:pick(Q.upi,LS.get('q_upi',''),''),pb:pick(Q.payment,LS.get('q_pb'),''),tm:pick(Q.terms,LS.get('q_tm'),DT),th:'',kd:'quote',cbt:'Barter',cbr:'',cbh:'',cbd:'Forever',cbg:LS.get('q_cbg')||CB_DEF.g,cbu:pick(Q.colUse,LS.get('q_cbu'),CB_DEF.u),cba:pick(Q.colAsk,LS.get('q_cba'),CB_DEF.a),cbc:pick(Q.colTerms,LS.get('q_cbc'),CB_DEF.c),cbtl:'',cbv:''}})()});
 const phone=v=>{v=String(v||'').replace(/\D/g,'');return v.length==10?'91'+v:v};
 const fdate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):(s||'');
@@ -248,7 +248,29 @@ let previewUpdate=0;async function upd(){const version=++previewUpdate,c=calc();
  const fr=$('#fr');try{if(fr.dataset.on){if(fr.contentWindow.location.hash!==('#'+cur))fr.contentWindow.location.hash=cur}else{fr.dataset.on=1;fr.src='/q.html#'+cur}}catch{fr.src='/q.html#'+cur}
  LS.set('q_cur',JSON.stringify(st));LS.set('q_upi',st.f.upi||'');LS.set('q_pb',st.f.pb);LS.set('q_tm',st.f.tm);LS.set('q_cbg',st.f.cbg||'');LS.set('q_cbu',st.f.cbu||'');LS.set('q_cba',st.f.cba||'');LS.set('q_cbc',st.f.cbc||'');clearTimeout(upd._og);upd._og=setTimeout(()=>drawOg($('#ogc')),350);upsert();scheduleEnquirySync();$('#svt').textContent='Saved'}
 const sched=()=>{shareUrl='';st.link='';$('#svt').textContent='Saving…';clearTimeout(tmr);tmr=setTimeout(upd,300)};
-function upsert(){if(!String(st.f.c).trim()&&!st.items.some(x=>String(x[0]).trim()))return;const eid=String(st.enqId||''),lib=J('q_lib',[]).filter(x=>x.id!=st.id&&x.n!=st.f.n&&!(eid&&x.st&&String(x.st.enqId||'')===eid));lib.unshift({id:st.id,n:st.f.n,c:st.f.c,t:st.f.t,total:calc().tot,rev:st.rev||0,was:(st.hist&&st.hist.length)?st.hist[st.hist.length-1].total:0,at:today(),sent:st.sent,st:JSON.parse(JSON.stringify(st))});LS.set('q_lib',JSON.stringify(lib.slice(0,60)));$('#lc').textContent=Math.min(lib.length+1,60)}
+function upsert(){if(!String(st.f.c).trim()&&!st.items.some(x=>String(x[0]).trim()))return;st.updatedAt=new Date().toISOString();const eid=String(st.enqId||''),lib=J('q_lib',[]).filter(x=>x.id!=st.id&&x.n!=st.f.n&&!(eid&&x.st&&String(x.st.enqId||'')===eid));const item={id:st.id,n:st.f.n,c:st.f.c,t:st.f.t,total:calc().tot,rev:st.rev||0,was:(st.hist&&st.hist.length)?st.hist[st.hist.length-1].total:0,at:today(),sent:st.sent,updatedAt:st.updatedAt,st:JSON.parse(JSON.stringify(st))};lib.unshift(item);LS.set('q_lib',JSON.stringify(lib.slice(0,200)));$('#lc').textContent=Math.min(lib.length+1,200);scheduleQuoteCloud(item)}
+let qCloudTimer=null,qCloudBusy=false;
+async function saveQuoteCloud(item){if(!window.ENQDB||!ENQDB.session()||!item||!item.st)return;await ENQDB.quoteSave({id:item.id,client_name:item.c||'',quote_no:item.n||'',status:item.sent?'sent':'draft',payload:item.st})}
+function scheduleQuoteCloud(item){clearTimeout(qCloudTimer);qCloudTimer=setTimeout(async()=>{if(qCloudBusy){scheduleQuoteCloud(item);return}qCloudBusy=true;try{await saveQuoteCloud(item)}catch(e){console.warn('Quotation cloud sync failed:',e);$('#svt').textContent='Saved on this device · cloud sync failed'}finally{qCloudBusy=false}},850)}
+async function pullQuoteCloud(){
+ if(!window.ENQDB||!ENQDB.session())return;
+ try{
+  const cloud=await ENQDB.quoteList(),local=J('q_lib',[]),map=new Map(local.map(x=>[String(x.id),x])),push=[];
+  for(const row of Array.isArray(cloud)?cloud:[]){
+   const state=row&&row.payload;if(!state||!state.f||!Array.isArray(state.items))continue;
+   const id=String(row.id),old=map.get(id),rt=Date.parse(row.updated_at||state.updatedAt||0)||0,lt=old?Date.parse(old.st?.updatedAt||old.updatedAt||0)||0:0;
+   if(old&&lt>rt){push.push(old);continue}
+   const sub=(state.items||[]).reduce((n,x)=>n+(Number(x[2])||0)*(Number(x[3])||0),0),discount=Math.min(Number(state.f.ds)||0,sub),base=sub-discount,total=base+base*(Number(state.f.g)||0)/100;
+   map.set(id,{id,n:row.quote_no||state.f.n||'',c:row.client_name||state.f.c||'',t:state.f.t||'',total,rev:Number(state.rev)||0,was:(state.hist||[]).length?state.hist[state.hist.length-1].total:0,at:(row.updated_at||'').slice(0,10)||today(),sent:row.status==='sent',updatedAt:row.updated_at,st:state})
+  }
+  for(const [id,item] of map)if(!cloud.some(x=>String(x.id)===id))push.push(item);
+  const merged=[...map.values()].sort((a,b)=>String(b.updatedAt||b.st?.updatedAt||'').localeCompare(String(a.updatedAt||a.st?.updatedAt||''))).slice(0,200);
+  LS.set('q_lib',JSON.stringify(merged));$('#lc').textContent=merged.length;
+  const current=J('q_cur',null),remoteCurrent=current&&map.get(String(current.id));
+  if(remoteCurrent&&Date.parse(remoteCurrent.updatedAt||remoteCurrent.st?.updatedAt||0)>Date.parse(current.updatedAt||0))LS.set('q_cur',JSON.stringify(remoteCurrent.st));
+  for(const item of push)await saveQuoteCloud(item)
+ }catch(e){console.warn('Could not pull quotation library:',e)}
+}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('on'),1600)}
 async function markSent(){await syncEnquiry();if(!st.sent){st.sent=true;pill();upd()}}
 function refText(){const r=st.rev||0,n=String(st.f.n||'');if(r<1)return n;const h=st.hist||[],prev=h.length?h[h.length-1].total:0,first=h.length?h[0].total:0;return (n+' · R'+r+' · was '+inr(prev)+(h.length>1?' · first '+inr(first):'')).slice(0,60)}
@@ -462,7 +484,7 @@ function drawLib(){const q=$('#sq').value.toLowerCase(),lib=J('q_lib',[]).filter
 $('#ll').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const lib=J('q_lib',[]);
  if(b.dataset.o){const x=lib.find(y=>y.id==b.dataset.o);if(x){st=JSON.parse(JSON.stringify(x.st));load();upd();open(false)}}
  else if(b.dataset.dup){const x=lib.find(y=>y.id==b.dataset.dup);if(x){st=JSON.parse(JSON.stringify(x.st));st.id=uid();st.sent=false;st.rev=1;st.hist=[];st.link='';st.f.n=newNo();st.f.d=today();load();upd();open(false);toast('Duplicated')}}
- else if(b.dataset.rm){const x=lib.find(y=>y.id==b.dataset.rm);if(!x)return;const draft=!x.sent;if(await JPDialog.confirm(draft?'Delete this draft quotation permanently?':'Delete this sent quotation from your library? This will not revoke links already shared.',{title:draft?'Delete draft?':'Remove quotation?',confirmText:'Delete',danger:true})){const next=lib.filter(y=>y.id!=b.dataset.rm);LS.set('q_lib',JSON.stringify(next));if(st&&st.id==b.dataset.rm&&draft){LS.set('q_cur','');st=blank();load();upd();toast('Draft deleted')}else{const saved=J('q_cur',null);if(saved&&saved.id==b.dataset.rm&&draft)LS.set('q_cur','');toast(draft?'Draft deleted':'Quotation removed from library')}$('#lc').textContent=next.length;drawLib()}}};
+ else if(b.dataset.rm){const x=lib.find(y=>y.id==b.dataset.rm);if(!x)return;const draft=!x.sent;if(await JPDialog.confirm(draft?'Delete this draft quotation permanently?':'Delete this sent quotation from your library? This will not revoke links already shared.',{title:draft?'Delete draft?':'Remove quotation?',confirmText:'Delete',danger:true})){const next=lib.filter(y=>y.id!=b.dataset.rm);LS.set('q_lib',JSON.stringify(next));if(window.ENQDB&&ENQDB.session())try{await ENQDB.quoteDelete(b.dataset.rm)}catch(e){toast('Could not remove cloud copy: '+e.message);return}if(st&&st.id==b.dataset.rm&&draft){LS.set('q_cur','');st=blank();load();upd();toast('Draft deleted')}else{const saved=J('q_cur',null);if(saved&&saved.id==b.dataset.rm&&draft)LS.set('q_cur','');toast(draft?'Draft deleted':'Quotation removed from library')}$('#lc').textContent=next.length;drawLib()}}};
 
 
 /* ---------- revisions ---------- */
@@ -497,7 +519,9 @@ $('#rv').onclick=async()=>{const r=st.rev||0,c=calc();
 
 (async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),2500);const r=await fetch('/content.json?t='+Date.now(),{cache:'no-store',signal:c.signal});if(r.ok){const d=await r.json();QC={quote:d.quote||{},qRates:Array.isArray(d.qRates)?d.qRates:[]};drawQuick()}}catch(e){}
  $('#lc').textContent=J('q_lib',[]).length;
- const sv=J('q_cur',null);let incoming=null,fromEnquiry=false,hasEnquiryLink=false;
+ await pullQuoteCloud();
+  $('#lc').textContent=J('q_lib',[]).length;
+  const sv=J('q_cur',null);let incoming=null,fromEnquiry=false,hasEnquiryLink=false;
  const params=new URLSearchParams(location.search);
  const enquiryCode=params.get('enq');
  if(enquiryCode){
@@ -505,9 +529,9 @@ $('#rv').onclick=async()=>{const r=st.rev||0,c=calc();
   try{
    const e=await QCODEC.dec(enquiryCode),enquiryId=params.get('id')||null;
    if(e&&typeof e==='object'){
-    const existing=J('q_lib',[]).find(x=>enquiryId&&x.st&&String(x.st.enqId||'')===String(enquiryId));
+    const quoteRef=String(params.get('ref')||'').split(' · ')[0].trim(),existing=J('q_lib',[]).find(x=>(enquiryId&&x.st&&String(x.st.enqId||'')===String(enquiryId))||(quoteRef&&String(x.n||'')===quoteRef));
     if(existing&&existing.st&&existing.st.f){
-     incoming=JSON.parse(JSON.stringify(existing.st));fromEnquiry=true;
+     incoming=JSON.parse(JSON.stringify(existing.st));incoming.enqId=enquiryId||incoming.enqId;incoming.enq=e;fromEnquiry=true;
     }else{
      incoming=blank();fromEnquiry=true;
      incoming.enq=e;incoming.enqId=enquiryId;
