@@ -16,9 +16,11 @@
     const token=githubToken();
     if(!publicMode&&!token){const e=new Error('Open Studio Admin first so this page can use your existing GitHub access.');e.auth=true;throw e}
     const u=new URL(SB.endpoint);
-    const m=String(path||'').match(/[?&]id=eq\.([^&]+)/);
+    const action=String(path||'').match(/[?&]action=([^&]+)/);
+    if(action)u.searchParams.set('action',decodeURIComponent(action[1]));
+    const m=String(path||'').match(/[?&]id=eq\\.([^&]+)/)||String(path||'').match(/[?&]id=([^&]+)/);
     if(m)u.searchParams.set('id',decodeURIComponent(m[1]));
-    const st=String(path||'').match(/[?&]status=in\.\(([^)]+)\)/);
+    const st=String(path||'').match(/[?&]status=in\\.\\(([^)]+)\\)/);
     if(st)u.searchParams.set('status','in.('+st[1]+')');
     if(publicMode)u.searchParams.set('action','public_insert');
     const headers={apikey:SB.key,'Content-Type':'application/json'};
@@ -51,6 +53,9 @@
         if(!o.name||!o.phone)return;
         request('POST','',o,true).catch(()=>{});
       }catch(e){}
-    }
+    },
+    quoteList:()=>request('GET','?action=quote_list',undefined,false),
+    quoteSave:row=>request('POST','?action=quote_save',row,false),
+    quoteDelete:id=>request('DELETE','?action=quote_delete&id='+encodeURIComponent(id),undefined,false)
   };
 })();
