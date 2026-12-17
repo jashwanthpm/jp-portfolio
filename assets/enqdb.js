@@ -18,9 +18,9 @@
     const u=new URL(SB.endpoint);
     const action=String(path||'').match(/[?&]action=([^&]+)/);
     if(action)u.searchParams.set('action',decodeURIComponent(action[1]));
-    const m=String(path||'').match(/[?&]id=eq\\.([^&]+)/)||String(path||'').match(/[?&]id=([^&]+)/);
+    const m=String(path||'').match(/[?&]id=eq[.]([^&]+)/)||String(path||'').match(/[?&]id=([^&]+)/);
     if(m)u.searchParams.set('id',decodeURIComponent(m[1]));
-    const st=String(path||'').match(/[?&]status=in\\.\\(([^)]+)\\)/);
+    const st=String(path||'').match(/[?&]status=in[.][(]([^)]+)[)]/);
     if(st)u.searchParams.set('status','in.('+st[1]+')');
     if(publicMode)u.searchParams.set('action','public_insert');
     const headers={apikey:SB.key,'Content-Type':'application/json'};
