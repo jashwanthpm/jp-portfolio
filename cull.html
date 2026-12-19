@@ -347,7 +347,11 @@ $('#guide').addEventListener('pointermove',function(e){e.stopPropagation()});
 /* ---------- pictures ---------- */
 function b64blob(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function onChunk(m){
- var key=m.id+m.v,a=asm.get(key);if(!a||a.n!==m.n){a={n:m.n,parts:new Array(m.n),got:0};asm.set(key,a)}
+ var key=m.id+m.v;
+ /* Count arriving chunks as progress. A busy Realtime queue can take longer than the retry window;
+    resetting the timer prevents the phone from requesting the same preview again mid-transfer. */
+ if(wantT.has(key))wantT.set(key,Date.now());
+ var a=asm.get(key);if(!a||a.n!==m.n){a={n:m.n,parts:new Array(m.n),got:0};asm.set(key,a)}
  if(!a.parts[m.i]){a.parts[m.i]=b64blob(m.d);a.got++}
  if(a.got===a.n){
   asm.delete(key);var url=URL.createObjectURL(new Blob(a.parts,{type:'image/jpeg'})),store=m.v==='t'?thumbs:imgs,old=store.get(m.id);
