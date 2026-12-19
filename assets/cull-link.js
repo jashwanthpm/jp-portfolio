@@ -4,7 +4,7 @@
  var DEFAULT={url:'https://kcihpkcpmklzytbsekhy.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtjaWhwa2NwbWtsenl0YnNla2h5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwNTExMTQsImV4cCI6MjEwOTYyNzExNH0.oX69EkAPERg8MijQi2DTshrzXK3wqByMD8CX-gMQtpU',lib:['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js','https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js']};
  var cfg=function(){return Object.assign({},DEFAULT,window.CULL_CFG||{})};
  var libP=null;
- function loadScript(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){no(new Error('load '+src))};document.head.appendChild(s)})}
+ function loadScript(src){return new Promise(function(ok,no){var s=document.createElement('script'),done=false,t=setTimeout(function(){finish(new Error('timeout '+src))},8000);function finish(err){if(done)return;done=true;clearTimeout(t);if(err){s.remove();no(err)}else ok()}s.src=src;s.onload=function(){finish()};s.onerror=function(){finish(new Error('load '+src))};document.head.appendChild(s)})}
  function loadLib(){
   if(window.supabase&&window.supabase.createClient)return Promise.resolve();
   if(libP)return libP;
