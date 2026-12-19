@@ -287,6 +287,13 @@ function onMsg(m){
    var p={id:r[0],name:r[1],rating:q&&q.r!==undefined?q.r:r[2],pick:q&&q.p!==undefined?q.p:r[3],hp:!!r[4],w:r[5],h:r[6]};P.push(p);byId.set(p.id,p);
   });
   $('#prog').style.width=Math.round(P.length/Math.max(1,m.n)*100)+'%';
+  /* Show the first batch immediately instead of making the phone wait for the entire catalog list. */
+  if(!ready&&P.length){
+   ready=true;$('#ovLoad').classList.remove('on');
+   rebuild(null);pos=0;curId=view.length?view[0]:null;show();
+  }else if(ready){
+   rebuild(curId);show(true);
+  }
  }else if(m.t==='listend'&&m.b===boot){
   var first=!ready;ready=true;$('#ovLoad').classList.remove('on');
   rebuild(first?null:curId);if(first){pos=0;curId=view.length?view[0]:null}
