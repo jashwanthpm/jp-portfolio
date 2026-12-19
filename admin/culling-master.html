@@ -169,14 +169,14 @@ label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="box"><h3 id="m-t"></h3><p id="m-p"></p><div id="m-o"></div></div></div>
 
-<script src="../assets/cull-link.js?v=20261215-cm2"></script>
-<script src="../assets/cull-lr.js?v=20261215-cm11"></script>
+<script src="../assets/cull-link.js?v=20261219-fast1"></script>
+<script src="../assets/cull-lr.js?v=20261219-fast1"></script>
 <script>
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var LR=window.CullLR,Catalog=LR.Catalog;
-var S={cat:null,link:null,token:localStorage.getItem('cm_token')||'',phones:new Map(),status:'live',linkState:'connecting',boot:CullLink.rid(6),activity:[],thumbs:new Map(),jobs:[],active:0,busy:false,here:'',saveState:'saved',watch:0,hb:0,ended:false,running:new Set(),listing:false};
+var S={cat:null,link:null,token:localStorage.getItem('cm_token')||'',phones:new Map(),status:'live',linkState:'connecting',boot:CullLink.rid(6),activity:[],thumbs:new Map(),jobs:[],active:0,busy:false,here:'',saveState:'saved',watch:0,hb:0,ended:false,running:new Set(),listing:false,listingTo:'',listQueue:new Set()};
 if(!S.token){S.token=CullLink.rid(16);localStorage.setItem('cm_token',S.token)}
 
 function view(id){document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id===id)});$('#chg').style.display=(id==='v-live')?'':'none';$('#catchip').style.display=(id==='v-live')?'':'none'}
@@ -250,7 +250,7 @@ async function goLive(){
  var n=c.photos.filter(function(p){return p.p}).length,mt=c.diag.match||{},by=mt.by||{},how=Object.keys(by).filter(function(k){return by[k]>0}).join(' + ');
  $('#d-prev').textContent=n+' of '+c.photos.length+' photos matched to previews \u2014 '+(mt.files||0)+' preview files found'+(c.pvDirName?' in \u201c'+c.pvDirName+'\u201d':'')+(how?' (matched by '+how+')':'');
  view('v-live');renderStats();renderState();renderFeed();onSave('saved');
- var url=new URL('../cull.html',location.href);url.searchParams.set('v','20261215-cm12');url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);
+ var url=new URL('../cull.html',location.href);url.searchParams.set('v','20261219-fast1');url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);
  await openLink();
  clearInterval(S.watch);S.watch=setInterval(tick,2500);clearInterval(S.hb);S.hb=setInterval(heartbeat,4000);
  if(n<c.photos.length*0.6)setTimeout(function(){
@@ -336,16 +336,21 @@ function heartbeat(){
  if(S.link&&S.link.status()==='online')send(statusMsg(),true);
 }
 async function sendList(to){
- if(S.listing)return;S.listing=true;
+ if(S.listing){if(S.listingTo!==to)S.listQueue.add(to);return}
+ S.listing=true;S.listingTo=to;
  try{
- var ph=S.cat.photos,B=250;
+ var ph=S.cat.photos,B=120;
  await send({t:'hello',to:to,b:S.boot,name:S.cat.base,n:ph.length,st:S.status},true);
  for(var o=0;o<ph.length;o+=B){
   var rows=ph.slice(o,o+B).map(function(p){return[p.id,p.name,p.rating,p.pick,p.p,p.w,p.h]});
   await send({t:'list',to:to,b:S.boot,o:o,n:ph.length,rows:rows});
  }
  await send({t:'listend',to:to,b:S.boot,n:ph.length});
- }finally{S.listing=false}
+ }finally{
+  S.listing=false;S.listingTo='';
+  var next=S.listQueue.values().next();
+  if(!next.done){S.listQueue.delete(next.value);setTimeout(function(){sendList(next.value)},0)}
+ }
 }
 function onMsg(m){
  if(!S.cat||S.ended)return;
@@ -376,7 +381,7 @@ function onRate(m){
 function queueWant(m){
  var v=m.v==='t'?'t':'m';
  S.jobs=S.jobs.filter(function(j){return!(j.d===m.d&&j.v===v)});
- (m.ids||[]).forEach(function(id,i){S.jobs.push({d:m.d,id:id,v:v,pri:(v==='t'?0:1000)+i})});
+ (m.ids||[]).forEach(function(id,i){S.jobs.push({d:m.d,id:id,v:v,pri:(v==='m'?0:1000)+i})});
  S.jobs.sort(function(a,b){return a.pri-b.pri});
  pump();
 }
@@ -468,7 +473,7 @@ $('#flip').onchange=function(){
 $('#newlink').onclick=async function(){
  S.token=CullLink.rid(16);localStorage.setItem('cm_token',S.token);
  await send({t:'bye',b:S.boot},true);S.phones.clear();
- var url=new URL('../cull.html',location.href);url.searchParams.set('v','20261215-cm12');url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);await openLink();renderState();toast('New link ready \u2014 old links no longer work');
+ var url=new URL('../cull.html',location.href);url.searchParams.set('v','20261219-fast1');url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);await openLink();renderState();toast('New link ready \u2014 old links no longer work');
 };
 $('#diag').onclick=async function(){
  var c=S.cat,o={ua:navigator.userAgent,catalog:c&&c.name,sizeMB:c&&Math.round(c.size/1048576),journalBytes:c&&c.hdr,diag:c&&c.diag,counts:c&&c.counts(),previewFolder:c&&c.pvDirName,previewFiles:c&&c.pv.size,status:S.status,link:S.linkState,pending:c&&c.pending.size,backup:c&&c.backupName};
