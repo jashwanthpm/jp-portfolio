@@ -169,8 +169,8 @@ label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="box"><h3 id="m-t"></h3><p id="m-p"></p><div id="m-o"></div></div></div>
 
-<script src="../assets/cull-link.js?v=20261219-fast1"></script>
-<script src="../assets/cull-lr.js?v=20261219-fast1"></script>
+<script src="../assets/cull-link.js?v=20261219-fast2"></script>
+<script src="../assets/cull-lr.js?v=20261219-fast2"></script>
 <script>
 (function(){
 'use strict';
@@ -250,7 +250,7 @@ async function goLive(){
  var n=c.photos.filter(function(p){return p.p}).length,mt=c.diag.match||{},by=mt.by||{},how=Object.keys(by).filter(function(k){return by[k]>0}).join(' + ');
  $('#d-prev').textContent=n+' of '+c.photos.length+' photos matched to previews \u2014 '+(mt.files||0)+' preview files found'+(c.pvDirName?' in \u201c'+c.pvDirName+'\u201d':'')+(how?' (matched by '+how+')':'');
  view('v-live');renderStats();renderState();renderFeed();onSave('saved');
- var url=new URL('../cull.html',location.href);url.searchParams.set('v','20261219-fast1');url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);
+ var url=new URL('../cull.html',location.href);url.searchParams.set('v','20261219-fast2');url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);
  await openLink();
  clearInterval(S.watch);S.watch=setInterval(tick,2500);clearInterval(S.hb);S.hb=setInterval(heartbeat,4000);
  if(n<c.photos.length*0.6)setTimeout(function(){
@@ -473,7 +473,7 @@ $('#flip').onchange=function(){
 $('#newlink').onclick=async function(){
  S.token=CullLink.rid(16);localStorage.setItem('cm_token',S.token);
  await send({t:'bye',b:S.boot},true);S.phones.clear();
- var url=new URL('../cull.html',location.href);url.searchParams.set('v','20261219-fast1');url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);await openLink();renderState();toast('New link ready \u2014 old links no longer work');
+ var url=new URL('../cull.html',location.href);url.searchParams.set('v','20261219-fast2');url.hash=S.token;S.here=url.href;$('#link').value=S.here;drawQR(S.here);await openLink();renderState();toast('New link ready \u2014 old links no longer work');
 };
 $('#diag').onclick=async function(){
  var c=S.cat,o={ua:navigator.userAgent,catalog:c&&c.name,sizeMB:c&&Math.round(c.size/1048576),journalBytes:c&&c.hdr,diag:c&&c.diag,counts:c&&c.counts(),previewFolder:c&&c.pvDirName,previewFiles:c&&c.pv.size,status:S.status,link:S.linkState,pending:c&&c.pending.size,backup:c&&c.backupName};
