@@ -326,10 +326,10 @@
    rawEntry={u8:u8,levels:levels};this.rawCache.set(p.key,rawEntry);
    while(this.rawCache.size>10)this.rawCache.delete(this.rawCache.keys().next().value);
   }
-  var thumb=variant==='t',target=thumb?320:3840,lv=pickLevel(rawEntry.levels,target);
+  var thumb=variant==='t',target=thumb?320:1920,lv=pickLevel(rawEntry.levels,target);
   if(!lv)return null;
   var raw=new Blob([rawEntry.u8.subarray(lv.start,lv.end)],{type:'image/jpeg'});
-  var self=this,out=await resize(raw,lv.w,lv.h,target,thumb?0.68:0.98,thumb||!lv.w,{orient:p.orient,asp:p.asp,rawW:p.w,rawH:p.h,flip:this.flipRot,unrot:this.unrot,learn:function(v){self.unrot=v}});
+  var self=this,out=await resize(raw,lv.w,lv.h,target,thumb?0.68:0.86,thumb||!lv.w,{orient:p.orient,asp:p.asp,rawW:p.w,rawH:p.h,flip:this.flipRot,unrot:this.unrot,learn:function(v){self.unrot=v}});
   out.cmw=lv.w;out.cmh=lv.h;
   this.cache.set(key,out);
   if(this.cache.size>160)this.cache.delete(this.cache.keys().next().value);
