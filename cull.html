@@ -31,8 +31,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #nopv{position:absolute;inset:0;display:none;place-items:center;text-align:center;color:var(--mu);padding:30px;font-size:14px}
 .stamp{position:absolute;top:22px;padding:6px 16px;border:3px solid;border-radius:12px;font:700 24px "Cormorant Garamond",serif;letter-spacing:.06em;opacity:0;transform:rotate(-8deg);pointer-events:none}
 #stR{left:18px;color:var(--green);border-color:var(--green)}#stL{right:18px;transform:rotate(8deg);color:var(--red);border-color:var(--red)}#stU{left:50%;margin-left:-60px;top:auto;bottom:24px;color:var(--gold2);border-color:var(--gold2);min-width:120px;text-align:center}
-.badge{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;align-items:center;background:#000a;backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;font-size:13px;pointer-events:none}.badge .s{color:var(--gold);letter-spacing:.08em}.badge .r{color:var(--red);font-weight:600}
-#fname{position:absolute;right:10px;bottom:10px;background:#000a;backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;font-size:12px;color:var(--mu);pointer-events:none;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock{flex:0 0 auto;padding:4px 10px calc(4px + var(--sb));display:block}
 .row2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .row2 button{height:32px;min-height:32px;border-radius:9px;background:var(--s1);border:1px solid var(--line);font-size:11px;color:var(--mu);display:flex;align-items:center;justify-content:center;gap:4px;padding:0 3px;white-space:nowrap}.row2 button:active{background:var(--s3)}.row2 svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.row2 .rej{color:var(--red)}.row2 .rej.on{background:var(--redbg);border-color:var(--redbg);color:#fff}
@@ -118,6 +116,25 @@ kbd{display:inline-block;min-width:22px;padding:1px 7px;border-radius:6px;border
 .gfoot{position:sticky;bottom:-18px;margin:14px -18px -18px;padding:16px 18px 18px;background:linear-gradient(#15131100,#151311f2 16px);border-radius:0 0 20px 20px}#guide .gfoot .start{margin-top:0}
 @media (max-height:760px){.demo{height:132px}.dcard{width:72px;height:90px;margin:-45px 0 0 -36px}}
 @media (hover:hover) and (pointer:fine){#guide .panel{width:min(100%,660px)}.kgrid{grid-template-columns:minmax(90px,auto) 1fr minmax(90px,auto) 1fr;gap:7px 12px}.hint{max-width:calc(100% - 200px)}}
+
+/* ===== v3: clean photo, info strip + swipe track below it ===== */
+.stamp,.badge,#fname,.hint{display:none!important}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 0 2px var(--gc,transparent),inset 0 0 46px -8px var(--gc,transparent);opacity:var(--go,0);transition:opacity .1s}
+.dock{padding:0 10px calc(8px + var(--sb))}
+.meta{display:flex;align-items:center;gap:10px;padding:10px 2px 9px}
+.minfo{flex:1;min-width:0}.mname{font-weight:600;font-size:14px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msub{display:flex;align-items:center;gap:8px;margin-top:3px;min-height:18px}.mstars{letter-spacing:.12em;font-size:13px;line-height:1}.mstars i{font-style:normal;color:#ffffff2e}.mstars i.f{color:var(--gold)}
+.mchip{white-space:nowrap;font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--mu);line-height:1.5}.mchip[hidden]{display:none}.mchip.rej{color:var(--red);border-color:#e5584a77;background:#e5584a1f}.mchip.flag{color:var(--gold2);border-color:#c9a46a77}
+.mpos{font:600 12px Inter,sans-serif;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 2px}
+.mact{display:flex;gap:6px}.mact button{width:34px;height:34px;border-radius:11px;background:var(--s1);border:1px solid var(--line);display:grid;place-items:center;color:var(--mu);transition:.12s}.mact button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mact button:active{background:var(--s3);transform:scale(.94)}.mact .rej{color:var(--red)}.mact .rej.on{background:var(--redbg);border-color:var(--redbg);color:#fff}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.zone{--zc:var(--gold);--p:0;position:relative;overflow:hidden;display:flex;align-items:center;gap:7px;padding:9px 8px;border-radius:15px;background:var(--s1);border:1px solid var(--line);text-align:left;color:var(--tx);transition:border-color .12s,transform .12s,box-shadow .12s}
+.zone::before{content:"";position:absolute;inset:0;background:var(--zc);opacity:calc(var(--p)*.28);pointer-events:none}
+.zone .ar{position:relative;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ffffff0d;background:color-mix(in srgb,var(--zc) calc(14% + var(--p)*70%),transparent);color:var(--zc);border:1px solid #ffffff24;border:1px solid color-mix(in srgb,var(--zc) 55%,transparent);font-size:15px;line-height:1;transition:transform .1s}
+.zone .zt{position:relative;min-width:0}.zone b{display:block;font-size:12.5px;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zone small{display:block;font-size:9px;letter-spacing:.04em;color:var(--mu);text-transform:uppercase;white-space:nowrap}
+.zl{--zc:var(--red)}.zu{--zc:var(--gold)}.zr{--zc:var(--green)}
+.zone.hot{border-color:var(--zc);box-shadow:0 0 0 3px #ffffff14;box-shadow:0 0 0 3px color-mix(in srgb,var(--zc) 24%,transparent)}.zone.hot .ar{transform:scale(1.18)}.zone:active{transform:scale(.98)}.zone:disabled{opacity:.4}
+@media (hover:hover) and (pointer:fine){.track,.mact{display:none}.meta{padding:8px 4px 6px;order:1}.dock{display:flex;flex-direction:column}.dock>.dsk:first-child{order:2}.dock>.dsk:last-child{order:3}}
 </style>
 </head>
 <body>
@@ -131,18 +148,25 @@ kbd{display:inline-block;min-width:22px;padding:1px 7px;border-radius:6px;border
  <div id="stage">
   <div id="card"><img id="photo" alt="" draggable="false"><div id="spin"></div><div id="nopv">This photo’s preview could not be read from the catalog.<br>Check the preview status on the laptop.</div></div>
   <div class="stamp" id="stR"></div><div class="stamp" id="stL"></div><div class="stamp" id="stU"></div>
-  <div class="badge" id="badge"></div><div id="fname"></div>
   <button class="navb" id="nvL" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="navb" id="nvR" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><div id="flash" aria-hidden="true"></div>
-  <div class="hint" id="hint">Left · 0★ seen &nbsp;·&nbsp; Up · 5★ hero favourite &nbsp;·&nbsp; Right · 1★ liked</div>
   
  </div>
  <div class="dock">
   <div class="dsk"><div class="dstars" id="dstars"></div></div>
-  <div class="row2">
-   <button id="bPrev" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>Previous</button>
-   <button id="bRej" class="rej"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>Reject</button>
-   <button id="bZero">0 ★</button>
-   <button id="bNext" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>Next</button>
+  <section class="meta" id="meta">
+   <div class="minfo"><div class="mname" id="mName">—</div><div class="msub"><span class="mstars" id="mStars"></span><span class="mchip" id="mChip" hidden></span></div></div>
+   <div class="mpos" id="mPos"></div>
+   <div class="mact">
+    <button id="bPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button id="bUndo" aria-label="Undo last rating"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button id="bRej" class="rej" aria-label="Reject photo"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button id="bNext" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+   </div>
+  </section>
+  <div class="track" id="track" role="group" aria-label="Swipe actions">
+   <button class="zone zl" data-d="L" type="button"><span class="ar">←</span><span class="zt"><b></b><small></small></span></button>
+   <button class="zone zu" data-d="U" type="button"><span class="ar">↑</span><span class="zt"><b></b><small></small></span></button>
+   <button class="zone zr" data-d="R" type="button"><span class="ar">→</span><span class="zt"><b></b><small></small></span></button>
   </div>
   <div class="dsk"><div class="keys" id="keysLegend"></div></div>
  </div>
@@ -151,7 +175,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 7px;border-radius:6px;border
 <div id="grid"><div class="bar"><button class="ib" id="gBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ctr"><b id="gcount"></b><small id="gfl"></small></div><button class="ib" id="gMenu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div id="gridbody"></div></div>
 
 <div class="ov gold on" id="ovLoad"><div class="in"><div class="ico">⌁</div><h2 id="ovLoadT">Connecting to your laptop…</h2><p id="ovLoadP">Make sure Culling Master is open in Chrome on your laptop.</p><div class="prog"><i id="prog"></i></div></div></div>
-<div class="ov amber" id="ovPause"><div class="in"><div class="ico">⏸</div><h2>Paused</h2><p>Lightroom has this catalog open on your laptop. Close the catalog there — this resumes by itself.</p></div></div>
+<div class="ov amber" id="ovPause"><div class="in"><div class="ico">⏸</div><h2 id="ovPauseT">Paused</h2><p id="ovPauseP">Lightroom has this catalog open on your laptop. Close the catalog there — this resumes by itself.</p></div></div>
 <div class="ov red" id="ovLost"><div class="in"><div class="ico">!</div><h2>Can't reach your laptop</h2><p>Keep <b>Culling Master</b> open in Chrome on your laptop, with this phone and the laptop online. Reconnecting…</p></div></div>
 <div class="ov gold" id="ovDone"><div class="in"><div class="ico">✓</div><h2 id="doneT">All done</h2><p id="doneP">You've been through every photo in this view.</p><button class="btn" id="doneAll">Show all photos</button><br><button class="btn ghost" id="doneRej">Review rejected</button></div></div>
 <div class="ov red" id="ovBye"><div class="in"><div class="ico">✕</div><h2>Session ended</h2><p>Your laptop closed this culling session. Everything was saved to the catalog. Open the new link if you start another one.</p></div></div>
@@ -198,7 +222,7 @@ function saveCfg(){try{localStorage.setItem('cull_cfg',JSON.stringify(cfg))}catc
 var seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('cull_seen_'+token)||'[]'))}catch(e){}
 var seenT=0;function saveSeen(){clearTimeout(seenT);seenT=setTimeout(function(){try{localStorage.setItem('cull_seen_'+token,JSON.stringify(Array.from(seen)))}catch(e){}},600)}
 
-var P=[],byId=new Map(),view=[],pos=0,curId=null,boot='',catName='',expect=0,ready=false,hostSt='live',hostSeen=0,hostSave='saved',link=null,linkSt='connecting',bye=false;
+var hostWhy='lock',P=[],byId=new Map(),view=[],pos=0,curId=null,boot='',catName='',expect=0,ready=false,hostSt='live',hostSeen=0,hostSave='saved',link=null,linkSt='connecting',bye=false;
 var imgs=new Map(),thumbs=new Map(),asm=new Map(),wantT=new Map(),noimg=new Set();
 var outbox=[],seq=1,undo=[];
 
@@ -232,12 +256,14 @@ function setConn(){
  if(bye){c='cd bad';t='Ended'}
  else if(linkSt!=='online'){c='cd warn';t='Connecting'}
  else if(!hostSeen||Date.now()-hostSeen>15000){c='cd bad';t='Laptop offline'}
- else if(hostSt!=='live'){c='cd warn';t='Paused'}
+ else if(hostSt!=='live'){c='cd warn';t=hostWhy==='admin'?'Paused by laptop':hostWhy==='wal'?'Needs attention':'Lightroom is open'}
  else if(hostSave==='saving'){c='cd ok';t='Saving…'}
  else if(hostSave==='dirty'){c='cd ok';t='Saving soon'}
  else{c='cd ok';t='Saved to catalog'}
  dot.className=c;tx.textContent=t;
  $('#ovPause').classList.toggle('on',ready&&hostSt!=='live'&&!bye&&c!=='cd bad');
+ var PW={lock:['Paused','Lightroom has this catalog open on your laptop. Close the catalog there \u2014 this resumes by itself.'],admin:['Paused by your laptop','The catalog is open in Lightroom for editing. Culling resumes when it\u2019s handed back to Culling Master.'],wal:['Paused','Lightroom left unsaved changes next to the catalog. Open and quit Lightroom once on your laptop to clear it.']}[hostWhy]||['Paused',''];
+ $('#ovPauseT').textContent=PW[0];$('#ovPauseP').textContent=PW[1];
  var lost=ready&&!bye&&linkSt==='online'&&hostSeen&&Date.now()-hostSeen>15000||ready&&!bye&&linkSt!=='online'&&Date.now()-hostSeen>15000;
  $('#ovLost').classList.toggle('on',!!lost);
 }
@@ -252,7 +278,7 @@ function onMsg(m){
  if(bye&&m.t!=='hello')return;
  if(m.t==='hello'){
   if(m.b!==boot){boot=m.b;P=[];byId=new Map();ready=false;asm.clear()}
-  catName=m.name;expect=m.n;hostSt=m.st||'live';hostSeen=Date.now();bye=false;$('#ovBye').classList.remove('on');
+  catName=m.name;expect=m.n;hostSt=m.st||'live';hostWhy=m.why||'lock';hostSeen=Date.now();bye=false;$('#ovBye').classList.remove('on');
   $('#ovLoadT').textContent='Loading '+m.n+' photos…';$('#ovLoad').classList.add('on');setConn();
  }else if(m.t==='list'&&m.b===boot){
   if(m.o===0){P=[];byId=new Map()}
@@ -267,7 +293,7 @@ function onMsg(m){
   show();if(!localStorage.getItem('cull_guide_seen'))openGuide();window.__hintT=setTimeout(function(){var h=$('#hint');if(h&&!$('#guide').classList.contains('on'))h.style.opacity=0},9000);
  }else if(m.t==='hb'){
   if(m.b!==boot){join()}
-  hostSeen=Date.now();hostSt=m.st;hostSave=m.sv==='saving'?'saving':(m.dirty?'dirty':'saved');setConn();
+  hostSeen=Date.now();hostSt=m.st;hostWhy=m.why||'lock';hostSave=m.sv==='saving'?'saving':(m.dirty?'dirty':'saved');setConn();
  }else if(m.t==='upd'){
   if(m.from===dev)return;
   var ch=false;m.rows.forEach(function(r){var p=byId.get(r[0]);if(p&&(p.rating!==r[1]||p.pick!==r[2])){p.rating=r[1];p.pick=r[2];ch=true}});
@@ -362,13 +388,37 @@ function show(soft){
  $('#count').textContent=cfg.filter==='todo'?(view.length+' left'):(view.length?(pos+1)+' / '+view.length:'0');
  $('#fl').textContent=(FILTERS.filter(function(f){return f[0]===cfg.filter})[0]||[0,''])[1]+(cfg.filter==='todo'?'':'')+' \u00b7 '+catName;
  var rb=$('#bRej');rb.classList.toggle('on',!!p&&p.pick<0);
- $('#badge').innerHTML=p?('<span class="s">'+stars(p.rating)+'</span>'+(p.pick<0?'<span class="r">REJECTED</span>':'')+(p.pick>0?'<span class="s">\u2691</span>':'')):'';
- $('#badge').style.display=p?'flex':'none';$('#fname').textContent=p?p.name:'';$('#fname').style.display=p?'':'none';
+ renderMeta(p);renderTrack();
  var done=!view.length;$('#ovDone').classList.toggle('on',done&&!bye);
  if(done){$('#doneT').textContent=cfg.filter==='todo'?'Nothing left to do':'Nothing here';$('#doneP').textContent=cfg.filter==='todo'?'Every photo has been rated, rejected or swiped.':'No photos match this view.'}
  paintPhoto();if(!soft)resetCard();preload();if(DESK)renderDesk();
 }
-function resetCard(){var c=$('#card');c.className='';c.style.transition='';c.style.transform='';c.style.opacity=1;['stR','stL','stU'].forEach(function(i){$('#'+i).style.opacity=0});zoomOff()}
+function resetCard(){var c=$('#card');c.className='';c.style.transition='';c.style.transform='';c.style.opacity=1;['stR','stL','stU'].forEach(function(i){$('#'+i).style.opacity=0});clearTrack();zoomOff()}
+
+
+/* ---------- info strip + swipe track ---------- */
+function renderMeta(p){
+ var n=p?p.rating:0,st='',i;
+ for(i=1;i<=5;i++)st+='<i class="'+(i<=n?'f':'')+'">\u2605</i>';
+ $('#mName').textContent=p?p.name:'\u2014';$('#mStars').innerHTML=p?st:'';
+ var t='',c='';
+ if(p){if(p.pick<0){t='Rejected';c='rej'}else if(p.pick>0){t='\u2691 Flagged';c='flag'}else if(n===0&&seen.has(p.id)){t='Seen'}}
+ var chip=$('#mChip');chip.textContent=t;chip.className='mchip '+c;chip.hidden=!t;
+ $('#mPos').textContent=view.length?(pos+1)+' / '+view.length:'';
+}
+function renderTrack(){
+ var words={L:'swipe left',U:'swipe up',R:'swipe right'};
+ ['L','U','R'].forEach(function(d){
+  var el=document.querySelector('.zone[data-d="'+d+'"]');if(!el)return;var a=cfg[d],on=a&&a!=='none';
+  el.querySelector('b').textContent=on?guideShort(a):'\u2014';el.querySelector('small').textContent=on?words[d]:'off';el.disabled=!on;
+ });
+}
+var ZCOL={L:'#ff8f80',U:'#e2c590',R:'#7bc47f'};
+function clearTrack(){document.querySelectorAll('.zone').forEach(function(z){z.style.setProperty('--p',0);z.classList.remove('hot')});var sg=$('#stage');if(sg)sg.style.setProperty('--go',0)}
+function trackFeel(){
+ var best=0,dir='';document.querySelectorAll('.zone').forEach(function(z){var v=+z.style.getPropertyValue('--p')||0;if(v>best){best=v;dir=z.dataset.d}});
+ var sg=$('#stage');sg.style.setProperty('--go',best?Math.min(1,.25+best*.75):0);if(dir)sg.style.setProperty('--gc',ZCOL[dir]);
+}
 
 /* ---------- rating ---------- */
 function actPatch(a,p,force){
@@ -431,7 +481,7 @@ stage.addEventListener('pointermove',function(e){
  var R=ax>ay?(g.dx>0?Math.min(1,g.dx/thr):0):0,L=ax>ay?(g.dx<0?Math.min(1,-g.dx/thr):0):0,U=ay>ax?Math.min(1,ay/thr):0;
  setStamp('stR',cfg.R,R);setStamp('stL',cfg.L,L);setStamp('stU',cfg.U,U);
 });
-function setStamp(id,a,o){var e=$('#'+id);e.textContent=stampText(a);e.style.opacity=stampText(a)?o:0}
+function setStamp(id,a,o){var e=$('#'+id);e.textContent=stampText(a);e.style.opacity=0;var d={stL:'L',stU:'U',stR:'R'}[id],z=document.querySelector('.zone[data-d="'+d+'"]'),v=stampText(a)?o:0;if(z){z.style.setProperty('--p',v);z.classList.toggle('hot',v>=1)}trackFeel()}
 function endDrag(e){
  if(e){pointers.delete(e.pointerId)}
  if(pinch){if(pointers.size<2)pinch=null;if(pointers.size===1&&zoom.on){var q=Array.from(pointers.entries())[0];g={id:q[0],x:q[1].x,y:q[1].y,dx:0,dy:0,zx:zoom.x,zy:zoom.y,t:Date.now(),pan:true}}return}
@@ -440,7 +490,7 @@ function endDrag(e){
  var thr=90,dir=null;
  if(Math.abs(d.dx)>thr&&Math.abs(d.dx)>-d.dy)dir=d.dx>0?'R':'L';else if(-d.dy>thr&&-d.dy>Math.abs(d.dx))dir='U';
  var dt=Date.now()-d.t;if(!dir&&dt<220){if(d.dx>45&&Math.abs(d.dx)>Math.abs(d.dy))dir='R';else if(d.dx<-45&&Math.abs(d.dx)>Math.abs(d.dy))dir='L'}
- if(!dir||cfg[dir]==='none'){card.className='snap';card.style.transform='';['stR','stL','stU'].forEach(function(i){$('#'+i).style.opacity=0});return}
+ if(!dir||cfg[dir]==='none'){card.className='snap';card.style.transform='';['stR','stL','stU'].forEach(function(i){$('#'+i).style.opacity=0});clearTrack();return}
  var a=cfg[dir],id=curId;hap(10);
  card.className='fly';
  card.style.transform=dir==='R'?'translate(130vw,0) rotate(24deg)':dir==='L'?'translate(-130vw,0) rotate(-24deg)':'translate(0,-120vh)';card.style.opacity=0;
@@ -458,7 +508,8 @@ function stepPhoto(delta){
 }
 $('#bPrev').onclick=function(){stepPhoto(-1)};
 $('#bNext').onclick=function(){stepPhoto(1)};
-$('#bZero').onclick=function(){if(curId){hap(8);apply('star0',curId,true)}};
+$('#bUndo').onclick=function(){undoLast()};
+$('#track').addEventListener('click',function(e){var z=e.target.closest('.zone');if(z&&!z.disabled){hap(10);fling(z.dataset.d)}});
 $('#bRej').onclick=function(){if(curId){hap(12);apply('rej',curId,false)}};
 $('#doneAll').onclick=function(){cfg.filter='all';saveCfg();rebuild(null);pos=0;curId=view[0];show();syncFilters()};
 $('#doneRej').onclick=function(){cfg.filter='rej';saveCfg();rebuild(null);pos=0;curId=view[0];show();syncFilters()};
@@ -568,7 +619,7 @@ $('#bGrid').onclick=openGrid;$('#gBack').onclick=closeGrid;
 function syncFilters(){
  var f=$('#filters');f.innerHTML='';FILTERS.forEach(function(x){var c=document.createElement('button');c.className='chip'+(cfg.filter===x[0]?' on':'');c.textContent=x[1];c.onclick=function(){cfg.filter=x[0];saveCfg();rebuild(null);pos=0;curId=view[0]||null;show();syncFilters();if(gridOn)openGrid();toggleSheet(false)};f.appendChild(c)});
 }
-['mR','mL','mU'].forEach(function(id){var s=$('#'+id);ACT.forEach(function(a){var o=document.createElement('option');o.value=a[0];o.textContent=a[1];s.appendChild(o)});s.value=cfg[id.slice(1)];s.onchange=function(){cfg[id.slice(1)]=s.value;saveCfg();if(DESK)renderDesk(true)}});
+['mR','mL','mU'].forEach(function(id){var s=$('#'+id);ACT.forEach(function(a){var o=document.createElement('option');o.value=a[0];o.textContent=a[1];s.appendChild(o)});s.value=cfg[id.slice(1)];s.onchange=function(){cfg[id.slice(1)]=s.value;saveCfg();renderTrack();if(DESK)renderDesk(true)}});
 $('#mHap').checked=cfg.hap;$('#mHap').onchange=function(){cfg.hap=this.checked;saveCfg()};
 function toggleSheet(on){$('#sheet').classList.toggle('on',on);$('#sbg').classList.toggle('on',on);if(on){syncFilters();$('#msub').textContent=catName?(catName+' \u00b7 '+P.length+' photos'):''}}
 $('#bMenu').onclick=function(){toggleSheet(true)};$('#gMenu').onclick=function(){toggleSheet(true)};$('#sbg').onclick=function(){toggleSheet(false)};$('#mClose').onclick=function(){toggleSheet(false)};
