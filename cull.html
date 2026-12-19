@@ -204,7 +204,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 7px;border-radius:6px;border
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/cull-link.js?v=20261215-cm2"></script>
+<script src="assets/cull-link.js?v=20261219-fast1"></script>
 <script>
 (function(){
 'use strict';
@@ -255,7 +255,7 @@ function setConn(){
  var dot=$('#cd'),tx=$('#ctext'),c='cd',t;
  if(bye){c='cd bad';t='Ended'}
  else if(linkSt!=='online'){c='cd warn';t='Connecting'}
- else if(!hostSeen||Date.now()-hostSeen>15000){c='cd bad';t='Laptop offline'}
+ else if(!hostSeen||Date.now()-hostSeen>15000){c='cd warn';t='Syncing…'}
  else if(hostSt!=='live'){c='cd warn';t=hostWhy==='admin'?'Paused by laptop':hostWhy==='wal'?'Needs attention':'Lightroom is open'}
  else if(hostSave==='saving'){c='cd ok';t='Saving…'}
  else if(hostSave==='dirty'){c='cd ok';t='Saving soon'}
@@ -264,8 +264,8 @@ function setConn(){
  $('#ovPause').classList.toggle('on',ready&&hostSt!=='live'&&!bye&&c!=='cd bad');
  var PW={lock:['Paused','Lightroom has this catalog open on your laptop. Close the catalog there \u2014 this resumes by itself.'],admin:['Paused by your laptop','The catalog is open in Lightroom for editing. Culling resumes when it\u2019s handed back to Culling Master.'],wal:['Paused','Lightroom left unsaved changes next to the catalog. Open and quit Lightroom once on your laptop to clear it.']}[hostWhy]||['Paused',''];
  $('#ovPauseT').textContent=PW[0];$('#ovPauseP').textContent=PW[1];
- var lost=ready&&!bye&&linkSt==='online'&&hostSeen&&Date.now()-hostSeen>15000||ready&&!bye&&linkSt!=='online'&&Date.now()-hostSeen>15000;
- $('#ovLost').classList.toggle('on',!!lost);
+ var lost=false;
+ $('#ovLost').classList.remove('on');
 }
 var lastJoinAt=0;function join(){if(link&&linkSt==='online'&&Date.now()-lastJoinAt>2200){lastJoinAt=Date.now();link.send({t:'join',d:dev,n:devName},true)}}
 async function connect(){
@@ -368,9 +368,11 @@ function want(v,ids){
 }
 function preload(){
  if(!ready||!view.length)return;
- var ids=[],i;for(i=0;i<=5;i++)if(view[pos+i]!==undefined)ids.push(view[pos+i]);if(view[pos-1]!==undefined)ids.push(view[pos-1]);
- want('m',ids.filter(function(id){var p=byId.get(id);return p&&p.hp}));
- want('t',ids.filter(function(id){var p=byId.get(id);return p&&p.hp}));
+ var main=[],small=[],i;
+ for(i=0;i<2;i++)if(view[pos+i]!==undefined)main.push(view[pos+i]);
+ for(i=1;i<=8;i++)if(view[pos+i]!==undefined)small.push(view[pos+i]);
+ want('m',main.filter(function(id){var p=byId.get(id);return p&&p.hp}));
+ want('t',small.filter(function(id){var p=byId.get(id);return p&&p.hp}));
 }
 setInterval(function(){ // re-ask for anything that never arrived
  if(!ready||!link)return;var now=Date.now(),re={m:[],t:[]};
