@@ -78,12 +78,24 @@ details{margin-top:20px;background:var(--s1);border:1px solid var(--line);border
 label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.5px;color:var(--tx)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--s3);border:1px solid var(--line2);padding:11px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
 .modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:60;padding:20px}.modal.on{display:grid}.modal .box{background:var(--s1);border:1px solid var(--line2);border-radius:20px;padding:26px;max-width:460px;width:100%}.modal h3{font:500 26px "Cormorant Garamond",serif;letter-spacing:0;text-transform:none;color:var(--tx);margin-bottom:6px}.modal p{color:var(--mu);font-size:14px;margin-bottom:14px}.modal .opt{display:flex;justify-content:space-between;width:100%;text-align:left;margin-top:8px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.modal .opt:hover{border-color:var(--gold)}
+
+.lrchip{display:inline-flex}.lrchip[data-k=closed] .dot{background:var(--green)}.lrchip[data-k=open] .dot{background:var(--amber)}.lrchip[data-k=hold] .dot{background:var(--gold)}.lrchip[data-k=busy] .dot{background:var(--gold);animation:pulse .8s infinite}.lrchip[data-k=bad] .dot{background:var(--redbg)}
+.lrchip[data-k=open]{color:var(--amber);border-color:#e3ad4f66}.lrchip[data-k=hold]{color:var(--gold2);border-color:#c9a46a66}.lrchip[data-k=bad]{color:var(--red);border-color:#e5584a66}
+.lrcard h3{margin-bottom:0}.lrh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.lrs{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}.lrs i{width:9px;height:9px;border-radius:50%;background:var(--mu)}
+.lrcard[data-k=closed] .lrs{color:var(--green)}.lrcard[data-k=closed] .lrs i{background:var(--green)}
+.lrcard[data-k=open] .lrs{color:var(--amber)}.lrcard[data-k=open] .lrs i{background:var(--amber)}
+.lrcard[data-k=hold]{border-color:#c9a46a66;background:linear-gradient(160deg,#1d1810,var(--s1))}.lrcard[data-k=hold] .lrs{color:var(--gold2)}.lrcard[data-k=hold] .lrs i{background:var(--gold)}
+.lrcard[data-k=bad] .lrs{color:var(--red)}.lrcard[data-k=bad] .lrs i{background:var(--redbg)}
+.lrcard[data-k=busy] .lrs i{background:var(--gold);animation:pulse .8s infinite}
+.lrcard p{color:var(--mu);font-size:13.5px;line-height:1.6}
+a.btn{color:var(--tx)}a.btn:hover{color:var(--gold2)}
 </style>
 </head>
 <body>
 <header class="top">
  <div class="brand"><b>JP<i>.</i></b><span>Culling Master</span></div>
- <div class="top-r"><a class="btn sm" href="all/" style="text-decoration:none">← All tools</a><span id="catchip" class="pill" style="display:none"><span class="dot"></span><span id="catname"></span></span><button class="btn" id="chg" style="display:none">Change catalog</button></div>
+ <div class="top-r"><a class="btn sm" href="all/" style="text-decoration:none">← All tools</a><span id="lrchip" class="pill lrchip" data-k="closed" style="display:none"><span class="dot"></span><span id="lrchiptxt">Lightroom closed</span></span><span id="catchip" class="pill" style="display:none"><span class="dot"></span><span id="catname"></span></span><button class="btn" id="chg" style="display:none">Change catalog</button></div>
 </header>
 <main>
 
@@ -122,11 +134,11 @@ label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.
     <div class="nowv"><img id="nowimg" alt=""><div><small>Now viewing</small><b id="nowname">—</b><div style="color:var(--mu);font-size:12.5px" id="nowpos"></div></div></div>
    </div>
    <div class="only p">
-    <h2>Paused — catalog is open in Lightroom</h2>
-    <p class="lead">To keep your catalog safe, nothing is written while Lightroom is using it. Your phone is paused too.</p>
-    <ol class="steps2"><li>Finish what you're doing in Lightroom</li><li>Close the catalog (quit Lightroom, or open a different catalog)</li><li>Culling Master resumes by itself and picks up your Lightroom changes</li></ol>
+    <h2 id="pH">Paused — catalog is open in Lightroom</h2>
+    <p class="lead" id="pLead">To keep your catalog safe, nothing is written while Lightroom is using it. Your phone is paused too.</p>
+    <ol class="steps2" id="pSteps"><li>Finish what you're doing in Lightroom</li><li>Close the catalog (quit Lightroom, or open a different catalog)</li><li>Culling Master resumes by itself and picks up your Lightroom changes</li></ol>
     <p class="lead" id="pwhy" style="margin-top:12px"></p>
-    <div class="actions"><button class="btn" id="force">Lightroom is already closed — resume</button></div>
+    <div class="actions"><button class="btn gold" id="takeback" style="display:none">Take the catalog back</button><button class="btn" id="force">Lightroom is already closed — resume</button></div>
    </div>
    <div class="only r"><h2>Lightroom closed</h2><p class="lead">Reading your latest changes from the catalog…</p></div>
    <div class="only o"><h2>Can't reach the link server</h2><p class="lead" id="offp">Check this laptop's internet connection. Your catalog is untouched and safe.</p></div>
@@ -136,6 +148,11 @@ label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.
   </div>
 
   <div style="display:grid;gap:20px;align-content:start">
+   <div class="card lrcard" id="lrcard" data-k="closed">
+    <div class="lrh"><h3>Lightroom</h3><span class="lrs"><i></i><b id="lrst">Closed</b></span></div>
+    <p id="lrtxt"></p>
+    <div class="actions" style="margin-top:14px"><button class="btn" id="lrbtn">Open catalog in Lightroom…</button></div>
+   </div>
    <div class="card">
     <h3>Your shoot</h3>
     <div class="tiles">
@@ -176,10 +193,10 @@ label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.
 'use strict';
 var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var LR=window.CullLR,Catalog=LR.Catalog;
-var S={cat:null,link:null,token:localStorage.getItem('cm_token')||'',phones:new Map(),status:'live',linkState:'connecting',boot:CullLink.rid(6),activity:[],thumbs:new Map(),jobs:[],active:0,busy:false,here:'',saveState:'saved',watch:0,hb:0,ended:false,running:new Set(),listing:false};
+var S={cat:null,link:null,token:localStorage.getItem('cm_token')||'',phones:new Map(),status:'live',linkState:'connecting',boot:CullLink.rid(6),activity:[],thumbs:new Map(),jobs:[],active:0,busy:false,here:'',saveState:'saved',watch:0,hb:0,ended:false,running:new Set(),listing:false,hold:false,lrOpen:false};
 if(!S.token){S.token=CullLink.rid(16);localStorage.setItem('cm_token',S.token)}
 
-function view(id){document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id===id)});$('#chg').style.display=(id==='v-live')?'':'none';$('#catchip').style.display=(id==='v-live')?'':'none'}
+function view(id){document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id===id)});$('#chg').style.display=(id==='v-live')?'':'none';$('#catchip').style.display=(id==='v-live')?'':'none';$('#lrchip').style.display=(id==='v-live')?'':'none'}
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2800)}
 function showErr(m){var e=$('#starterr');e.textContent=m;e.classList.add('on')}
 function ask(title,text,opts){return new Promise(function(ok){
@@ -279,9 +296,18 @@ function mode(){
 function renderState(){
  var m=mode(),el=$('#state');el.dataset.st=m;
  var names=Array.from(S.phones.values()).map(function(p){return p.name});
- $('#pilltxt').textContent={waiting:'Waiting for your phone',connected:'Connected to mobile',paused:'Paused \u00b7 Lightroom is open',reading:'Reading changes\u2026',offline:'Link offline'}[m];
+ $('#pilltxt').textContent={waiting:'Waiting for your phone',connected:'Connected to mobile',paused:(S.hold?'Paused \u00b7 Handed to Lightroom':(S.hard?'Paused \u00b7 Needs attention':'Paused \u00b7 Lightroom is open')),reading:'Reading changes\u2026',offline:'Link offline'}[m];
  if(m==='connected')$('#conn-h').textContent='Connected to '+(names.length===1?names[0]:names.length+' devices');
- if(m==='paused'){var hard=!!S.hard;$('#force').style.display=hard?'none':'';$('#pwhy').textContent=hard?'Lightroom left unsaved changes next to the catalog (a \u201c-wal\u201d file). Open the catalog in Lightroom once and quit Lightroom normally to clear it \u2014 this then resumes by itself.':''}
+ if(m==='paused'){
+  var hard=!!S.hard,hold=S.hold;
+  $('#pH').textContent=hold?'Handed over to Lightroom':(hard?'Paused \u2014 Lightroom left unsaved data':'Paused \u2014 catalog is open in Lightroom');
+  $('#pLead').textContent=hold?'Your ratings are saved and your phone is paused. Open the catalog in Lightroom, cull as you like, then take it back here.':(hard?'Lightroom left a \u201c-wal\u201d file next to the catalog, so Culling Master won\u2019t write to it.':'To keep your catalog safe, nothing is written while Lightroom is using it. Your phone is paused too.');
+  $('#pSteps').style.display=(hold||hard)?'none':'';
+  $('#takeback').style.display=hold?'':'none';
+  $('#force').style.display=(hold||hard)?'none':'';
+  $('#pwhy').textContent=hard?'Open the catalog in Lightroom once and quit Lightroom normally to clear it \u2014 this then resumes by itself.':'';
+ }
+ renderLR();
  if(m==='offline')$('#offp').textContent=S.linkErr||'Check this laptop\u2019s internet connection. Your catalog is untouched and safe.';
  $('#d-link').textContent={connecting:'Connecting\u2026',online:'Connected',offline:'Offline',error:'Problem'}[S.linkState]||S.linkState;
  $('#d-phones').textContent=names.length?names.join(', '):'None connected';
@@ -328,7 +354,7 @@ function drawQR(text){
 
 /* ---------- talking to phones ---------- */
 function send(m,urgent){return S.link?S.link.send(m,urgent):Promise.resolve()}
-function statusMsg(){var c=S.cat?S.cat.counts():{};return{t:'hb',b:S.boot,st:S.status,dirty:S.cat?S.cat.pending.size:0,sv:S.saveState,tot:c.total,un:c.unrated}}
+function statusMsg(){var c=S.cat?S.cat.counts():{};return{t:'hb',b:S.boot,st:S.status,why:S.hold?'admin':(S.hard?'wal':'lock'),dirty:S.cat?S.cat.pending.size:0,sv:S.saveState,tot:c.total,un:c.unrated}}
 function heartbeat(){
  if(!S.cat)return;
  var now=Date.now(),drop=[];S.phones.forEach(function(p,id){if(now-p.seen>16000)drop.push(id)});
@@ -339,7 +365,7 @@ async function sendList(to){
  if(S.listing)return;S.listing=true;
  try{
  var ph=S.cat.photos,B=250;
- await send({t:'hello',to:to,b:S.boot,name:S.cat.base,n:ph.length,st:S.status},true);
+ await send({t:'hello',to:to,b:S.boot,name:S.cat.base,n:ph.length,st:S.status,why:S.hold?'admin':(S.hard?'wal':'lock')},true);
  for(var o=0;o<ph.length;o+=B){
   var rows=ph.slice(o,o+B).map(function(p){return[p.id,p.name,p.rating,p.pick,p.p,p.w,p.h]});
   await send({t:'list',to:to,b:S.boot,o:o,n:ph.length,rows:rows});
@@ -394,18 +420,55 @@ async function doJob(j){
  for(var i=0;i<n;i++)await send({t:'img',to:j.d,id:j.id,v:j.v,i:i,n:n,w:b.cmw,h:b.cmh,d:u8b64(u8.subarray(i*CH,(i+1)*CH))});
 }
 
+
+/* ---------- Lightroom access: always visible, and yours to hand over ---------- */
+function lrInfo(){
+ if(S.hold)return{k:'hold',chip:'Handed to Lightroom',st:'Yours',txt:S.lrOpen?'You have the catalog and Lightroom is using it right now. Your phone is paused. When you close it in Lightroom, take the catalog back here.':'You have the catalog. Open it in Lightroom, cull as you like, and close it when you\u2019re done. Your phone is paused until you take it back.',btn:'Take the catalog back',act:'back'};
+ if(S.status==='reading')return{k:'busy',chip:'Reading changes\u2026',st:'Reading',txt:'Reading what changed in Lightroom\u2026',btn:null};
+ if(S.status==='paused'&&S.hard)return{k:'bad',chip:'Lightroom left unsaved data',st:'Needs attention',txt:'Lightroom left a \u201c-wal\u201d file next to the catalog. Open the catalog in Lightroom once and quit Lightroom normally to clear it.',btn:null};
+ if(S.status==='paused')return{k:'open',chip:'Lightroom is open',st:'Open',txt:'Lightroom is using the catalog, so culling is paused. It resumes by itself when you close it \u2014 your Lightroom changes are picked up.',btn:null};
+ return{k:'closed',chip:'Lightroom closed',st:'Closed',txt:'Culling Master has the catalog. Want to work in Lightroom for a while? Hand it over: your ratings are saved, your phone pauses, and you take it back when you\u2019re done.',btn:'Open catalog in Lightroom\u2026',act:'over'};
+}
+function renderLR(){
+ if(!S.cat)return;var i=lrInfo(),c=$('#lrcard'),b=$('#lrbtn');
+ c.dataset.k=i.k;$('#lrst').textContent=i.st;$('#lrtxt').textContent=i.txt;
+ b.style.display=i.btn?'':'none';if(i.btn){b.textContent=i.btn;b.dataset.act=i.act;b.className='btn'+(i.act==='back'?' gold':'')}
+ var ch=$('#lrchip');ch.dataset.k=i.k;$('#lrchiptxt').textContent=i.chip;
+}
+async function handOver(){
+ var c=S.cat;if(!c||S.hold)return;
+ var ok=await ask('Hand the catalog to Lightroom?','Your ratings are saved first and your phone is paused. Open the catalog in Lightroom, then come back and take it back when you\u2019re done.',[{label:'Yes \u2014 save and pause',value:true}]);if(!ok)return;
+ for(var n=0;n<40&&c.saving;n++)await LR.sleep(150);
+ var r=await c.flush();
+ if(c.pending.size&&r!=='blocked'){toast('Couldn\u2019t save everything yet \u2014 try again in a moment');return}
+ S.hold=true;S.status='paused';renderState();heartbeat();
+ toast(c.pending.size?'Handed over \u2014 a few ratings will be saved when Lightroom closes':'Saved \u2014 open the catalog in Lightroom now');
+}
+async function takeBack(){
+ var c=S.cat;if(!c||!S.hold)return;
+ var pr=await c.probe();
+ if(pr.lock){
+  if(pr.hard){toast('Lightroom left unsaved changes next to the catalog \u2014 open it in Lightroom once and quit normally');return}
+  var ok=await ask('Lightroom still has the catalog open','Take it back only if Lightroom is really closed (a stale lock file can stay behind after a crash).',[{label:'Lightroom is closed \u2014 take it back',value:true}]);
+  if(!ok)return;c.ignoreLock=true;
+ }
+ S.hold=false;S.status='reading';renderState();heartbeat();tick();
+}
+
 /* ---------- Lightroom watcher ---------- */
 async function tick(){
  var c=S.cat;if(!c||S.busy||c.saving||S.ended)return;S.busy=true;
  try{
   var pr=await c.probe();
   if(pr.missing){toast('The catalog file can\u2019t be found any more');return}
+  S.lrOpen=!!pr.lock;S.why=pr.why;S.hard=!!pr.hard;
+  if(S.hold){if(S.status!=='paused'){S.status='paused';heartbeat()}renderState();return}
   if(pr.lock&&(!c.ignoreLock||pr.hard)){
    S.why=pr.why;S.hard=!!pr.hard;
    if(S.status!=='paused'){S.status='paused';renderState();heartbeat();if(c.pending.size)onSave('blocked')}else renderState();
   }else{
    if(!pr.lock)c.ignoreLock=false;
-   if(pr.external||S.status==='paused'){
+   if(pr.external||S.status!=='live'){
     S.status='reading';renderState();heartbeat();
     if(pr.external){
      var diff=await c.refresh();
@@ -426,7 +489,7 @@ async function tick(){
 
 /* ---------- ending ---------- */
 async function endSession(silent){
- S.ended=true;clearInterval(S.watch);clearInterval(S.hb);
+ S.ended=true;S.hold=false;clearInterval(S.watch);clearInterval(S.hb);
  try{if(S.link){await send({t:'bye',b:S.boot},true);await new Promise(function(r){setTimeout(r,250)});S.link.close();S.link=null}}catch(e){}
  if(S.cat){try{await S.cat.flush()}catch(e){}S.cat.close();S.cat=null}
  S.phones.clear();S.jobs=[];
@@ -460,6 +523,8 @@ $('#copy').onclick=async function(){try{await navigator.clipboard.writeText(S.he
  $('#share').onclick=async function(){var msg='Culling Master'+(S.cat?' — '+S.cat.base:'')+'\n\nSwipe right: 5★ — Liked\nSwipe left: 0★ — Seen, not selected\nSwipe up: Flag — Hero / Favourite shot\n\nOpen the culling link:\n'+S.here;try{if(navigator.share){await navigator.share({title:'Culling Master',text:msg})}else{await navigator.clipboard.writeText(msg);toast('Link and swipe guide copied — paste it in your chat')}}catch(e){if(e&&e.name!=='AbortError'){try{await navigator.clipboard.writeText(msg);toast('Link and swipe guide copied')}catch(x){toast('Could not share — use Copy link')}}}};
 $('#savenow').onclick=async function(){if(!S.cat)return;if(!S.cat.pending.size){toast('Nothing waiting \u2014 all saved');return}var r=await S.cat.flush();toast(r==='blocked'?'Lightroom has the catalog open \u2014 will save when it closes':'Saved')};
 $('#force').onclick=function(){if(S.cat){S.cat.ignoreLock=true;tick()}};
+$('#lrbtn').onclick=function(){var a=this.dataset.act;if(a==='over')handOver();else if(a==='back')takeBack()};
+$('#takeback').onclick=takeBack;
 $('#nobk').onchange=function(){if(S.cat)S.cat.noBackup=this.checked};
 $('#flip').onchange=function(){
  if(!S.cat)return;S.cat.flipRot=this.checked;localStorage.setItem('cm_flip',this.checked?'1':'0');S.cat.cache.clear();S.cat.unrot=undefined;
