@@ -174,7 +174,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 7px;border-radius:6px;border
 
 <div id="grid"><div class="bar"><button class="ib" id="gBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ctr"><b id="gcount"></b><small id="gfl"></small></div><button class="ib" id="gMenu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div id="gridbody"></div></div>
 
-<div class="ov gold on" id="ovLoad"><div class="in"><div class="ico">⌁</div><h2 id="ovLoadT">Connecting to your laptop…</h2><p id="ovLoadP">Make sure Culling Master is open in Chrome on your laptop.</p><div class="prog"><i id="prog"></i></div></div></div>
+<div class="ov gold on" id="ovLoad"><div class="in"><div class="ico">⌁</div><h2 id="ovLoadT">Connecting to your laptop…</h2><p id="ovLoadP">Keep Culling Master open in Chrome on your laptop. If the catalog is still opening, this page will keep trying automatically.</p><div class="prog"><i id="prog"></i></div></div></div>
 <div class="ov amber" id="ovPause"><div class="in"><div class="ico">⏸</div><h2 id="ovPauseT">Paused</h2><p id="ovPauseP">Lightroom has this catalog open on your laptop. Close the catalog there — this resumes by itself.</p></div></div>
 <div class="ov red" id="ovLost"><div class="in"><div class="ico">!</div><h2>Can't reach your laptop</h2><p>Keep <b>Culling Master</b> open in Chrome on your laptop, with this phone and the laptop online. Reconnecting…</p></div></div>
 <div class="ov gold" id="ovDone"><div class="in"><div class="ico">✓</div><h2 id="doneT">All done</h2><p id="doneP">You've been through every photo in this view.</p><button class="btn" id="doneAll">Show all photos</button><br><button class="btn ghost" id="doneRej">Review rejected</button></div></div>
@@ -267,12 +267,14 @@ function setConn(){
  var lost=ready&&!bye&&linkSt==='online'&&hostSeen&&Date.now()-hostSeen>15000||ready&&!bye&&linkSt!=='online'&&Date.now()-hostSeen>15000;
  $('#ovLost').classList.toggle('on',!!lost);
 }
-function join(){if(link&&linkSt==='online')link.send({t:'join',d:dev,n:devName},true)}
+var lastJoinAt=0;function join(){if(link&&linkSt==='online'&&Date.now()-lastJoinAt>2200){lastJoinAt=Date.now();link.send({t:'join',d:dev,n:devName},true)}}
 async function connect(){
  try{
   link=await CullLink.open(token,{onmsg:onMsg,onstatus:function(s){linkSt=s;setConn();if(s==='online')join()}});
  }catch(e){$('#ovLoadT').textContent='No connection';$('#ovLoadP').textContent=e.message||'Check your internet connection.'}
 }
+/* Keep requesting the host until it answers. A first join can arrive while Culling Master is still opening the catalog, in which case the laptop cannot answer yet. */
+setInterval(function(){if(!hostSeen||Date.now()-hostSeen>10000)join()},3000);
 function onMsg(m){
  if(m.to&&m.to!==dev)return;
  if(bye&&m.t!=='hello')return;
