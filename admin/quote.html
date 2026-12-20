@@ -352,8 +352,7 @@ $('#scroll').addEventListener('click',e=>{const b=e.target.closest('button');if(
  else if(b.dataset.del!=null){st.items.splice(+b.dataset.del,1);if(!st.items.length)st.items=[['','',1,0]];drawItems();sched()}
  else if(b.dataset.q){const last=st.items[st.items.length-1],r=rateFor(b.dataset.q),ent=qrEntry(b.dataset.q),note=String(ent&&ent.d||'').trim();if(last&&!String(last[0]).trim()){last[0]=b.dataset.q;if(note)last[1]=note;last[3]=r;drawItems();sched()}else addRow(b.dataset.q,r,note);if(ent&&String(ent.i||'').trim())addIncludedLines(lns(ent.i))}});
 const drawQuick=()=>{$('#quick').innerHTML=quickList().map(q=>`<button type="button" data-q="${esc(q)}">+ ${esc(q)}</button>`).join('')};drawQuick();
-const cbQuickList=(key,fallback)=>{const a=String((QC.quote&&QC.quote[key])||'').split(/\r?\n+/).map(x=>x.trim()).filter(Boolean);return a.length?a:fallback};
-const drawCbQuick=()=>[['cbg',cbQuickList('cbgQuick',CBG_Q)],['cbu',cbQuickList('cbuQuick',CBU_Q)],['cba',cbQuickList('cbaQuick',CBA_Q)]].forEach(([k,a])=>{$('#'+k+'Q').innerHTML=a.map(q=>`<button type="button" data-cbq="${k}|${esc(q)}">+ ${esc(q)}</button>`).join('')});drawCbQuick();
+const drawCbQuick=()=>{[['cbg',CBG_Q],['cbu',CBU_Q],['cba',CBA_Q]].forEach(([k,a])=>{$('#'+k+'Q').innerHTML=a.map(q=>`<button type="button" data-cbq="${k}|${esc(q)}">+ ${esc(q)}</button>`).join('')})};drawCbQuick();
 const includedList=()=>{const a=String((QC.quote&&QC.quote.incQuick)||'').split(/\r?\n+/).map(x=>x.trim()).filter(Boolean);return a.length?a:INCLUDED_QUICK};
 const drawIncludedQuick=()=>{$('#includedQuick').innerHTML=includedList().map(q=>`<button type="button" data-inc="${esc(q)}">+ ${esc(q)}</button>`).join('')};drawIncludedQuick();
 $('#add').onclick=()=>addRow();
@@ -571,7 +570,7 @@ $('#rv').onclick=async()=>{const r=st.rev||0,c=calc();
  setTimeout(()=>{const f=$('#f_ag');f.scrollIntoView({behavior:'smooth',block:'center'});f.focus({preventScroll:true})},200)};
 /* boot */
 
-(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),2500);const r=await fetch('/content.json?t='+Date.now(),{cache:'no-store',signal:c.signal});if(r.ok){const d=await r.json();QC={quote:d.quote||{},qRates:Array.isArray(d.qRates)?d.qRates:[]};drawQuick();drawCbQuick();drawIncludedQuick()}}catch(e){}
+(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),2500);const r=await fetch('/content.json?t='+Date.now(),{cache:'no-store',signal:c.signal});if(r.ok){const d=await r.json();QC={quote:d.quote||{},qRates:Array.isArray(d.qRates)?d.qRates:[]};drawQuick();drawIncludedQuick()}}catch(e){}
  $('#lc').textContent=J('q_lib',[]).length;
  await pullQuoteCloud();
   $('#lc').textContent=J('q_lib',[]).length;
