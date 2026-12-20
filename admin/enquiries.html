@@ -283,7 +283,7 @@ function render(){if($('#app').hidden)return;syncNewBadge();const c=counts();
  document.title=(c.new?`(${c.new}) `:'')+'Enquiries';
  const a=visible(),body=$('#body');
  $$('#vw button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
- if(view==='board'&&innerWidth>=900){const q=$('#q').value.trim().toLowerCase(),src=rows.filter(r=>(flt!=='nocollab'||(r.status!=='blocked'&&!isCollab(r)))&&(!q||[r.name,r.phone,r.email,r.venue,r.occasion,r.message,r.notes].join(' ').toLowerCase().includes(q)));
+ if(view==='board'&&innerWidth>=900){const q=$('#q').value.trim().toLowerCase(),src=rows.filter(r=>(flt!=='all'||!excludeCollabs||!isCollab(r))&&(!q||[r.name,r.phone,r.email,r.venue,r.occasion,r.message,r.notes].join(' ').toLowerCase().includes(q)));
   body.innerHTML=`<div class="board">${BOARD.map(k=>{const s=SM[k],l=src.filter(r=>r.status===k);return `<div class="col" data-s="${k}"><h3><i style="background:${s[2]}"></i>${s[1]}<em>${l.length}</em></h3>${l.map(cardHtml).join('')||'<div class="empty" style="padding:24px 8px;font-size:12.5px">Nothing here</div>'}</div>`}).join('')}</div>`;return}
  body.innerHTML=a.length?`<div class="list">${a.map(cardHtml).join('')}</div>`:`<div class="empty"><b>${rows.length?'No matches':'No enquiries yet'}</b>${rows.length?'Try a different filter or search.':'New enquiries from your form will appear here automatically.'}</div>`}
 /* events */
