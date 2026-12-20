@@ -134,6 +134,17 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 .pkbtns{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:0 20px 8px}.pkbtns .btn{height:42px}
 @media(max-width:900px){.pkw-in{padding:18px 14px calc(120px + env(safe-area-inset-bottom))}.pkw-tabs{display:flex}.pkw-grid{grid-template-columns:1fr}.pkw-grid[data-pt="lib"] #pkLinks,.pkw-grid[data-pt="links"] #pkLib{display:none}.pkcol{padding:14px;border-radius:16px}.pkcards{grid-template-columns:1fr}.pkw-act{width:100%}.pkw-act .btn{flex:1}.brand>div{display:none}.modes button{padding:0 10px}.pksel-i small{max-width:38vw}
  .pkm{align-items:flex-end;padding:0}.pkmb{width:100%;border-radius:22px 22px 0 0;max-height:94dvh}.pkbtns{grid-template-columns:1fr 1fr}.pkbtns .btn:last-child{grid-column:1/-1}.plk-a{grid-template-columns:1fr 1fr}}
+
+/* start from a package */
+.pkp{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin:2px -2px 0;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.pkpc{flex:0 0 auto;width:196px;text-align:left;border:1px solid var(--l2);border-radius:14px;background:var(--p2);padding:12px 13px;cursor:pointer;scroll-snap-align:start;color:var(--fg);transition:border-color .15s,background .15s,transform .12s;position:relative}
+.pkpc:hover{border-color:var(--a)}.pkpc:active{transform:scale(.985)}
+.pkpc.on{border-color:var(--a);background:var(--a2);box-shadow:0 0 0 3px rgba(201,164,106,.1)}
+.pkpc.on::after{content:"\2713";position:absolute;right:10px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--a);color:#17120a;font-size:12px;font-weight:700;display:grid;place-items:center}
+.pkpc b{display:block;font-size:14px;padding-right:24px}.pkpc .pr{margin-top:3px;color:var(--a);font-weight:600;font-size:15px}
+.pkpc .tg{display:inline-block;margin-top:5px;padding:1px 8px;border-radius:99px;border:1px solid var(--l2);color:var(--m);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.pkpc small{display:block;margin-top:7px;color:var(--m);font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pkpc .n{display:block;margin-top:6px;color:var(--m);font-size:11px}
 </style></head><body>
 <header class="top">
  <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Quotation Studio</b><small>Create &amp; send quotes</small></div></div><a class="btn ghost" href="all/" title="All tools dashboard">All tools</a>
@@ -150,6 +161,8 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 <div class="work" id="work">
  <section class="ed"><div class="scroll" id="scroll">
   <div id="enqc"></div>
+  <div class="card" id="pkpickcard"><div class="ch"><span class="num">+</span><h3>Start from a package</h3><small>Optional — fills the items and what's included</small></div>
+   <div class="pkp" id="pkpick"></div><p class="hint" id="pkpickhint"></p></div>
   <div class="card"><div class="ch"><span class="num">1</span><h3 id="ch1">Client</h3></div>
    <div class="g2"><div><label for="f_c" id="lc1">Client name</label><input id="f_c" data-k="c" placeholder="Priya &amp; Rahul" autocomplete="off"></div><div><label for="f_ph">WhatsApp number</label><input id="f_ph" data-k="ph" placeholder="98xxxxxxxx" inputmode="tel"></div></div></div>
   <div class="card"><div class="ch"><span class="num">2</span><h3 id="sh3">Shoot</h3></div>
@@ -216,7 +229,8 @@ const LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),v=Object.fromEntries(p.map(x=>[x.type,x.value]));return v.year+'-'+v.month+'-'+v.day},addD=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const num=v=>{v=+v;return isFinite(v)&&v>0?v:0},inr=n=>'₹'+new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(Math.round(n*100)/100);
-let QC={};const quickList=()=>{const a=(QC.qRates||[]).map(x=>String(x&&x.t||'').trim()).filter(Boolean);return a.length?a:QUICK},rateFor=n=>{const e=(QC.qRates||[]).find(x=>x&&String(x.t).trim()===n),er=e?+String(e.r).replace(/[^\d.]/g,''):0;return er>0?er:(rates&&rates[n])||0};
+let QC={};const qrEntry=n=>(QC.qRates||[]).find(x=>x&&String(x.t).trim()===n);
+const quickList=()=>{const a=(QC.qRates||[]).map(x=>String(x&&x.t||'').trim()).filter(Boolean);return a.length?a:QUICK},rateFor=n=>{const e=(QC.qRates||[]).find(x=>x&&String(x.t).trim()===n),er=e?+String(e.r).replace(/[^\d.]/g,''):0;return er>0?er:(rates&&rates[n])||0};
 const QUICK=['Wedding day coverage','Pre-wedding shoot','Engagement shoot','Candid photography','Traditional photography','Album','Reels / teaser','Edited photos','Travel & stay'];
 const INCLUDED_QUICK=['Raw videos','Raw images','150–200 professionally edited pictures','Instagram reels','Instagram-ready pictures','Wedding film','Cloud gallery','Album','Teaser','Trailer'];
 const OCC={'Wedding':'Wedding day coverage','Pre-wedding':'Pre-wedding shoot','Engagement':'Engagement shoot','Haldi / Mehendi / Sangeet':'Haldi / Mehendi / Sangeet coverage','Collab / brand shoot':'Collab / brand shoot','Portraits':'Portrait session'};
@@ -236,7 +250,8 @@ const dn=()=>String(st.f.n||'')+((st.rev||0)>0?' \u00b7 R'+st.rev:'');
 function load(){st.hist=Array.isArray(st.hist)?st.hist:[];st.hist.forEach((h,i)=>{h.kind=i===0?'original':'revision';h.r=i;});st.rev=st.hist.length;shareUrl=st.link||'';FK.forEach(k=>{const e=$('#f_'+k);if(e)e.value=st.f[k]??''});$('#f_ag').value='';st.pk=Array.isArray(st.pk)?st.pk:[];applyKind();drawItems();drawEnq();$('#dn').textContent=dn();pill();drawRev()}
 function pill(){const p=$('#ds2'),r=st.rev||0;p.textContent=(r>0?'R'+r+' \u00b7 ':'')+(st.sent?'Sent':'Draft');p.className='pill'+(st.sent?' sent':'')}
 function applyKind(){const c=st.f.kd==='collab',barter=c&&st.f.cbt==='Barter';$('#cbcard').hidden=!c;$('#incbox').hidden=c;$('#ch1').textContent=c?'Collaborator':'Client';$('#lc1').textContent=c?'Name or brand':'Client name';$('#sh3').textContent=c?'Project':'Shoot';$('#ih3').textContent=c?'Paid items (optional)':'Items';$('#f_kd').value=st.f.kd||'quote';$$('#kd button').forEach(b=>b.classList.toggle('on',b.dataset.kd===(st.f.kd||'quote')));$('#pricecard').hidden=barter;$('#rvcard').hidden=barter;$('#cp').title=c?'Copy collaboration link':'Copy link'}
-function drawItems(){$('#items').innerHTML=st.items.map((x,i)=>`<div class="ir"><div><input data-i="${i}" data-k="0" value="${esc(x[0])}" placeholder="Item" aria-label="Item"><input class="dn" data-i="${i}" data-k="1" value="${esc(x[1])}" placeholder="Add a note (optional)" aria-label="Note"></div><input class="q" data-i="${i}" data-k="2" type="number" min="1" value="${esc(x[2])}" placeholder="Qty" aria-label="Quantity"><input class="r" data-i="${i}" data-k="3" type="number" min="0" value="${x[3]||''}" placeholder="0" aria-label="Rate"><div class="am">${inr(num(x[2])*num(x[3]))}</div><button class="x" data-del="${i}" aria-label="Remove item"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}
+function drawItems(){try{drawPkPick()}catch(e){}
+$('#items').innerHTML=st.items.map((x,i)=>`<div class="ir"><div><input data-i="${i}" data-k="0" value="${esc(x[0])}" placeholder="Item" aria-label="Item"><input class="dn" data-i="${i}" data-k="1" value="${esc(x[1])}" placeholder="Add a note (optional)" aria-label="Note"></div><input class="q" data-i="${i}" data-k="2" type="number" min="1" value="${esc(x[2])}" placeholder="Qty" aria-label="Quantity"><input class="r" data-i="${i}" data-k="3" type="number" min="0" value="${x[3]||''}" placeholder="0" aria-label="Rate"><div class="am">${inr(num(x[2])*num(x[3]))}</div><button class="x" data-del="${i}" aria-label="Remove item"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}
 function drawEnq(){const e=st.enq,box=$('#enqc');if(!e){box.innerHTML='';$('#bud').innerHTML='';return}
  const rows=[['Occasion',e.o],['Looking for',(e.w||[]).join(', ')],['Date',fdate(e.d)],['Days',e.y],['Venue',e.v],['Brand',e.br],['Budget',e.b?`<span class="bud">${esc(e.b)}</span>`:''],['Found via',e.f],['Instagram',e.i],['Email',e.e],['Message',e.m]].filter(r=>r[1]).map(([a,b])=>`<dt>${a}</dt><dd>${a=='Budget'?b:esc(b)}</dd>`).join(''),p=phone(e.p);
  box.innerHTML=`<div class="card enq"><div class="ch"><svg class="i" viewBox="0 0 24 24" style="color:var(--a)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><h3>Enquiry</h3><small>${esc(e.n||'')}</small></div><dl>${rows}</dl><div class="acts">${p?`<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${esc(p)}">WhatsApp</a><a class="btn sm" href="tel:+${esc(p)}">Call</a>`:''}${e.e?`<a class="btn sm" href="mailto:${esc(e.e)}">Email</a>`:''}</div></div>`;
@@ -312,16 +327,18 @@ $('#scroll').addEventListener('input',e=>{const t=e.target;
  else if(t.dataset.k)st.f[t.dataset.k]=t.value;
  sched()});
 $('#scroll').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset.i!=null&&+e.target.dataset.k==3&&+e.target.dataset.i==st.items.length-1){e.preventDefault();addRow()}});
-function addRow(v,r){st.items.push([v||'','',1,r||0]);drawItems();const n=$(`[data-i="${st.items.length-1}"][data-k="${v?3:0}"]`);n&&n.focus();sched()}
+function addRow(v,r,note){st.items.push([v||'',note||'',1,r||0]);drawItems();const n=$(`[data-i="${st.items.length-1}"][data-k="${v?3:0}"]`);n&&n.focus();sched()}
 $('#scroll').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pkp){applyPackage(b.dataset.pkp);return}
  if(b.dataset.kd){st.f.kd=b.dataset.kd;applyKind();sched();return}
  if(b.dataset.cbq){const [k,v]=b.dataset.cbq.split('|'),ta=$('#f_'+k),L=lns(ta.value);if(!L.some(x=>x.toLowerCase()===v.toLowerCase())){ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+v;st.f[k]=ta.value;sched()}return}
  if(b.dataset.inc){const ta=$('#f_nt'),value=b.dataset.inc,lines=ta.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.some(x=>x.toLowerCase()===value.toLowerCase())){ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+value;st.f.nt=ta.value;sched()}}
  else if(b.dataset.del!=null){st.items.splice(+b.dataset.del,1);if(!st.items.length)st.items=[['','',1,0]];drawItems();sched()}
- else if(b.dataset.q){const last=st.items[st.items.length-1],r=rateFor(b.dataset.q);if(last&&!String(last[0]).trim()){last[0]=b.dataset.q;last[3]=r;drawItems();sched()}else addRow(b.dataset.q,r)}});
+ else if(b.dataset.q){const last=st.items[st.items.length-1],r=rateFor(b.dataset.q),ent=qrEntry(b.dataset.q),note=String(ent&&ent.d||'').trim();if(last&&!String(last[0]).trim()){last[0]=b.dataset.q;if(note)last[1]=note;last[3]=r;drawItems();sched()}else addRow(b.dataset.q,r,note);if(ent&&String(ent.i||'').trim())addIncludedLines(lns(ent.i))}});
 const drawQuick=()=>{$('#quick').innerHTML=quickList().map(q=>`<button type="button" data-q="${esc(q)}">+ ${esc(q)}</button>`).join('')};drawQuick();
 const drawCbQuick=()=>{[['cbg',CBG_Q],['cbu',CBU_Q],['cba',CBA_Q]].forEach(([k,a])=>{$('#'+k+'Q').innerHTML=a.map(q=>`<button type="button" data-cbq="${k}|${esc(q)}">+ ${esc(q)}</button>`).join('')})};drawCbQuick();
-const drawIncludedQuick=()=>{$('#includedQuick').innerHTML=INCLUDED_QUICK.map(q=>`<button type="button" data-inc="${esc(q)}">+ ${esc(q)}</button>`).join('')};drawIncludedQuick();
+const includedList=()=>{const a=String((QC.quote&&QC.quote.incQuick)||'').split(/\r?\n+/).map(x=>x.trim()).filter(Boolean);return a.length?a:INCLUDED_QUICK};
+const drawIncludedQuick=()=>{$('#includedQuick').innerHTML=includedList().map(q=>`<button type="button" data-inc="${esc(q)}">+ ${esc(q)}</button>`).join('')};drawIncludedQuick();
 $('#add').onclick=()=>addRow();
 /* actions */
 const msg=url=>{const r=st.rev||0,nm=String(st.f.c).trim()||'there',t=String(st.f.t).trim()||'your shoot';if(st.f.kd==='collab')return `Hi ${nm}, here is the collaboration proposal for ${t}:\n${url}`;return r>0?`Hi ${nm}, here is your revised quotation (R${r}) for ${t}:\n${url}`:`Hi ${nm}, here is your quotation for ${t}:\n${url}`};
@@ -374,6 +391,25 @@ const hexA=(h,a)=>{h=h.replace('#','');const n=parseInt(h,16);return `rgba(${n>>
 let logoP=null;const getLogo=()=>logoP||(logoP=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='/images/favicon-1791284648615.png'}));
 async function drawOg(cv,o){o=o||{};if(!cv)return null;const Q=QC.quote||{},kind=(!o.label&&st.f.kd==='collab')?'collab':'quote',name=String(o.name!==undefined?o.name:(st.f.c||'')).trim()||'Your name',raw=String((kind==='collab'?Q.cardCImg:Q.cardQImg)||'').trim(),img=(!o.label&&raw&&!/^(blob:|data:)/.test(raw))?(/^(https?:)?\//.test(raw)?raw:'/'+raw):'';
  return JPCard.draw(cv,Q,{kind,name,th:o.th!==undefined?o.th:st.f.th,label:o.label,img})}
+
+/* ---------- start from a package ---------- */
+const money=n=>'\u20b9'+Number(n||0).toLocaleString('en-IN');
+function addIncludedLines(arr){const ta=$('#f_nt');if(!ta||!arr||!arr.length)return;const have=lns(ta.value),add=arr.filter(v=>!have.some(h=>h.toLowerCase()===String(v).toLowerCase()));if(!add.length)return;ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+add.join('\n');st.f.nt=ta.value;sched()}
+function drawPkPick(){
+ const el=$('#pkpick');if(!el||typeof PKS==='undefined')return;
+ el.innerHTML=PKS.length?PKS.map(p=>`<button type="button" class="pkpc${st.pkFrom===p.id?' on':''}" data-pkp="${esc(p.id)}" aria-pressed="${st.pkFrom===p.id}"><b>${esc(p.name)}</b>${p.tag?`<span class="tg">${esc(p.tag)}</span>`:''}<div class="pr">${money(p.price)}</div>${p.desc?`<small>${esc(p.desc)}</small>`:''}<span class="n">${(p.inc||[]).length?(p.inc||[]).length+' included':'No inclusions listed'}</span></button>`).join(''):'<p class="hint" style="margin:6px 0 0">No packages yet. Add them in <b>Package links</b> or in the Studio Editor, and they will show up here.</p>';
+ const cur=PKS.find(p=>p.id===st.pkFrom);
+ $('#pkpickhint').textContent=cur?'Using \u201c'+cur.name+'\u201d \u2014 you can still edit every line below.':(PKS.length?'Pick one, add the client\u2019s name, and your quote is ready.':'');
+}
+async function applyPackage(id){
+ const p=PKS.find(x=>x.id===id);if(!p)return;
+ const hasWork=st.items.some(x=>String(x[0]).trim()||+x[3])||String(st.f.nt||'').trim();
+ if(hasWork&&st.pkFrom!==id&&!await JPDialog.confirm('Replace the items and \u201cWhat\u2019s included\u201d in this quote with the \u201c'+p.name+'\u201d package? Your client details stay as they are.',{title:'Use this package?',confirmText:'Use package'}))return;
+ st.items=[[p.name,p.desc||'',1,p.price||0]];
+ st.f.nt=(p.inc||[]).join('\n');const ta=$('#f_nt');if(ta)ta.value=st.f.nt;
+ st.pkFrom=p.id;drawItems();drawPkPick();sched();toast('\u201c'+p.name+'\u201d added');
+}
+
 /* ================= Package links (separate from quotations) ================= */
 const PSEL=new Set(),SHORT_API='https://q.sakkhi.co.in';
 const normPk=p=>({id:String(p.id||uid()),name:String(p.name||'').slice(0,80),price:Math.max(0,Math.round(+p.price||0)),tag:String(p.tag||''),desc:String(p.desc||''),inc:Array.isArray(p.inc)?p.inc.map(String).filter(Boolean):[]});
@@ -385,6 +421,7 @@ async function pkApi(path,o){o=o||{};const t=String(LS.get('jp_tok')||'').trim()
 /* library sync: the same packages on every device you sign in on */
 let libT=null;function libPush(){clearTimeout(libT);libT=setTimeout(async()=>{try{const r=await pkApi('/pkg/library',{method:'POST',body:{packages:PKS}});LS.set('q_pkgs_ts',String(r.updated))}catch(e){}},900)}
 async function libPull(){try{const d=await pkApi('/pkg/library'),local=+LS.get('q_pkgs_ts')||0;if(Array.isArray(d.packages)&&d.packages.length&&d.updated>local){PKS=d.packages.map(normPk);LS.set('q_pkgs',JSON.stringify(PKS));LS.set('q_pkgs_ts',String(d.updated));drawCards()}else if(!d.packages&&local){libPush()}}catch(e){}}
+setTimeout(libPull,400);document.addEventListener('visibilitychange',()=>{if(!document.hidden)libPull()});
 /* modal */
 const PM=$('#pkm'),PMB=$('#pkmb');
 function modal(h){PMB.innerHTML=h;PM.classList.add('on');setTimeout(()=>{const f=PMB.querySelector('[data-focus]');f&&f.focus()},60)}
@@ -393,7 +430,7 @@ PM.addEventListener('click',e=>{if(e.target===PM||e.target.closest('[data-mc]'))
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PM.classList.contains('on'))closeModal()});
 /* package cards */
 function updSel(){const n=PSEL.size,ids=selIds(),names=ids.map(id=>PKS.find(p=>p.id===id).name);$('#pksel').classList.toggle('on',n>0);$('#pkseln').textContent=n+' selected';$('#pkselt').textContent=names.join(' · ')}
-function drawCards(){[...PSEL].forEach(id=>{if(!PKS.some(p=>p.id===id))PSEL.delete(id)});
+function drawCards(){try{drawPkPick()}catch(e){}[...PSEL].forEach(id=>{if(!PKS.some(p=>p.id===id))PSEL.delete(id)});
  $('#pkcards').innerHTML=PKS.length?PKS.map(p=>{const on=PSEL.has(p.id),inc=p.inc||[];return `<article class="pkcard${on?' sel':''}" data-id="${esc(p.id)}" tabindex="0" role="checkbox" aria-checked="${on}" aria-label="${esc(p.name)}"><div class="pkcard-top"><span class="pkchk" aria-hidden="true"></span><div class="pkcard-n"><h3>${esc(p.name||'Untitled')}</h3>${p.tag?`<span class="pill">${esc(p.tag)}</span>`:''}</div><div class="pkcard-p">${p.price>0?inr(p.price):'On request'}</div></div>${p.desc?`<p class="pkcard-d">${esc(p.desc)}</p>`:''}${inc.length?`<ul class="pkcard-l">${inc.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}${inc.length>4?`<li class="more">+ ${inc.length-4} more</li>`:''}</ul>`:''}<div class="pkcard-a"><button type="button" class="btn sm" data-pedit="${esc(p.id)}">Edit</button><button type="button" class="btn sm ghost" data-pdup="${esc(p.id)}">Duplicate</button><button type="button" class="btn sm ghost" data-pdel="${esc(p.id)}" style="color:#e59080">Delete</button></div></article>`}).join(''):'<div class="pkempty"><b>No packages yet</b>Select New package to create your first one.</div>';
  $('#pkcnt').textContent=PKS.length;updSel()}
 function togglePk(id){PSEL.has(id)?PSEL.delete(id):PSEL.add(id);const c=$('#pkcards [data-id="'+id+'"]');if(c){c.classList.toggle('sel',PSEL.has(id));c.setAttribute('aria-checked',PSEL.has(id))}updSel()}
@@ -517,7 +554,7 @@ $('#rv').onclick=async()=>{const r=st.rev||0,c=calc();
  setTimeout(()=>{const f=$('#f_ag');f.scrollIntoView({behavior:'smooth',block:'center'});f.focus({preventScroll:true})},200)};
 /* boot */
 
-(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),2500);const r=await fetch('/content.json?t='+Date.now(),{cache:'no-store',signal:c.signal});if(r.ok){const d=await r.json();QC={quote:d.quote||{},qRates:Array.isArray(d.qRates)?d.qRates:[]};drawQuick()}}catch(e){}
+(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),2500);const r=await fetch('/content.json?t='+Date.now(),{cache:'no-store',signal:c.signal});if(r.ok){const d=await r.json();QC={quote:d.quote||{},qRates:Array.isArray(d.qRates)?d.qRates:[]};drawQuick();drawIncludedQuick()}}catch(e){}
  $('#lc').textContent=J('q_lib',[]).length;
  await pullQuoteCloud();
   $('#lc').textContent=J('q_lib',[]).length;
