@@ -443,3 +443,8 @@ body[data-p="gallery"] #grid{width:100%;min-width:0;margin-left:auto;margin-righ
 .mas .t:hover .photo-stage>img{transform:none!important}
 .mas .t .photo-stage .wmk{position:absolute!important;z-index:2!important;left:auto;top:auto;width:auto;height:auto;max-width:none;object-fit:contain;transform:translate(-50%,-50%)!important;pointer-events:none;display:block}
 @media(hover:none){.mas .t .photo-stage{transition:none}}
+
+/* Portfolio showcase: highlighted pictures span more columns */
+.mas.spanl{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));column-gap:var(--g,14px);row-gap:0;grid-auto-rows:1px;align-items:start}
+.mas.spanl .t{width:100%;margin:0;align-self:start}
+.mas.spanl .t img{object-fit:cover}
