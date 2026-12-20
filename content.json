@@ -283,7 +283,8 @@
       "ogs": "",
       "dz": {},
       "wmOn": true,
-      "wmDl": false
+      "wmDl": false,
+      "stubSig": "[\"Chandana\",\"\",true,false,true,\"https://lh3.googleusercontent.com/d/1rXw9vi3k1fsyfcAIMce0E8d_QB9VVlpf=w2000\",\"47% 25%\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]"
     },
     {
       "name": "Snehal & Sthaireya",
@@ -380,7 +381,7 @@
         }
       ],
       "ogs": "",
-      "stubSig": "[\"Snehal & Sthaireya\",\"\",false,false,true,\"https://lh3.googleusercontent.com/d/1BkkocKpEthERh8IPK--dpjopzM2r-4m-=w2000\",\"53% 72%\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]",
+      "stubSig": "[\"Snehal & Sthaireya\",\"\",false,false,true,\"https://lh3.googleusercontent.com/d/1BkkocKpEthERh8IPK--dpjopzM2r-4m-=w2000\",\"51% 70%\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]",
       "dz": {}
     },
     {
@@ -2696,6 +2697,7 @@
     "/images/1791286868984-34fq.jpg",
     "/images/1791286869542-enne.jpg",
     "/images/1791286870386-q2lc.jpg",
+    "/images/1791286882960-7ffe.jpg",
     "/images/1791286871208-oofr.jpg",
     "/images/1791286872286-h9nd.jpg",
     "/images/1791286872843-ic78.jpg",
@@ -2710,7 +2712,6 @@
     "/images/1791286880348-psah.jpg",
     "/images/1791286878324-wj6o.jpg",
     "/images/1791286881051-7z88.jpg",
-    "/images/1791286882960-7ffe.jpg",
     "/images/1791286877650-81f3.jpg",
     "/images/1791286882142-6q21.jpg",
     "/images/1791286883779-rofe.jpg",
@@ -2719,6 +2720,7 @@
     "/images/1791286886061-9fcq.jpg",
     "/images/1791286887486-jjdv.jpg",
     "/images/1791286887006-yomk.jpg",
+    "/images/1791286893250-itng.jpg",
     "/images/1791286888060-teh3.jpg",
     "/images/1791286888792-715c.jpg",
     "/images/1791286889174-t640.jpg",
@@ -2726,17 +2728,16 @@
     "/images/1791286891473-1u8o.jpg",
     "/images/1791286891981-hjx5.jpg",
     "/images/1791286892509-pfqj.jpg",
-    "/images/1791286893250-itng.jpg",
     "/images/1791286893962-zbgd.jpg",
+    "/images/1791286898441-ef3t.jpg",
     "/images/1791286876867-mtge.jpg",
     "/images/1791286894547-cguu.jpg",
     "/images/1791286895014-uzyb.jpg",
     "/images/1791286895415-0aoo.jpg",
-    "/images/1791286895950-6jx3.jpg",
     "/images/1791286896548-9azt.jpg",
     "/images/1791286897530-2cr0.jpg",
     "/images/1791286898304-ex0c.jpg",
-    "/images/1791286898441-ef3t.jpg",
+    "/images/1791286895950-6jx3.jpg",
     "/images/1791286874722-22y4.jpg"
   ],
   "aboutPics": [
@@ -11456,5 +11457,19 @@
     "companyName": "Off beat by JP",
     "link": "https://www.instagram.com/offbeat_by_jp/"
   },
-  "driveOriginals": {}
+  "driveOriginals": {},
+  "pfSize": {
+    "/images/1796748802207-7u7x.jpg": 2,
+    "/images/1791286879051-lk91.jpg": 2,
+    "/images/1791286882960-7ffe.jpg": 2,
+    "/images/1791363703831-3qrb.jpg": 2,
+    "/images/1791286868984-34fq.jpg": 2,
+    "/images/1791286886061-9fcq.jpg": 2,
+    "/images/1791286892509-pfqj.jpg": 2,
+    "/images/1791286895415-0aoo.jpg": 3,
+    "/images/1791286896548-9azt.jpg": 2,
+    "/images/1791286898304-ex0c.jpg": 3,
+    "/images/1791286893962-zbgd.jpg": 2,
+    "/images/1791286893250-itng.jpg": 2
+  }
 }
