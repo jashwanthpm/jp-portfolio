@@ -448,3 +448,11 @@ body[data-p="gallery"] #grid{width:100%;min-width:0;margin-left:auto;margin-righ
 .mas.spanl{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));column-gap:var(--g,14px);row-gap:0;grid-auto-rows:1px;align-items:start}
 .mas.spanl .t{width:100%;margin:0;align-self:start}
 .mas.spanl .t img{object-fit:cover}
+
+/* JP portfolio — consistent charcoal and champagne-gold scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#8f7044 #171512}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#171512;border-radius:10px}
+*::-webkit-scrollbar-thumb{background:#80643e;border:2px solid #171512;border-radius:10px}
+*::-webkit-scrollbar-thumb:hover{background:#c9a46a}
+*::-webkit-scrollbar-corner{background:#171512}
