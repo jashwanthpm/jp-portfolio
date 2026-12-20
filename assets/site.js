@@ -23,12 +23,16 @@ function lprog(el){let bar=$('#lp');if(!bar){document.body.insertAdjacentHTML('b
  const imgs=$$('img',el),t=Math.min(12,imgs.length);let n=0;const upd=()=>{bar.firstChild.style.width=(t?n/t*100:100)+'%';bar.lastChild.textContent='';bar.classList.toggle('done',n>=t)};
  imgs.forEach((im,k)=>{const d=()=>{im.classList.add('l');if(im._c)return;im._c=1;if(k<12){n++;upd()}};im.complete&&im.naturalWidth?d():(im.addEventListener('load',d),im.addEventListener('error',d))});upd()}
 const LAY=l=>{l=l||{};return{s:l.style||'masonry',g:(l.gap===undefined||l.gap==='')?14:+l.gap,c:+l.cols||3,m:+l.mcols||2,r:+l.round||0}};
+const spanOf=(z,n)=>z>=3?n:(z==2?Math.min(n,Math.max(2,Math.round(n*2/3))):1);
+function packSpan(items,n,W,g,sq){const cw=(W-(n-1)*g)/n,placed=[];return items.map(p=>{const s=Math.min(n,spanOf(p.sz||1,n)),w=s*cw+(s-1)*g,h=w/(sq?1:(p.r||.8))+g,ys=[0,...placed.map(r=>r.y+r.h)].sort((a,b)=>a-b);let best=null;for(const y of ys){for(let k=0;k<=n-s;k++){if(!placed.some(r=>r.k<k+s&&r.k+r.s>k&&r.y<y+h-.5&&r.y+r.h>y+.5)){best={k,y};break}}if(best)break}placed.push({k:best.k,s,y:best.y,h});return{k:best.k,s,y:Math.round(best.y),h:Math.ceil(h)}})}
+const thimgBig=(s,x)=>thimg(s,x).replace(/src="[^"]*"/,'src="'+hx(s)+'"');
 async function mason(el,all,lay){const gen=el._g=(el._g||0)+1;el._items=all;el._lay=lay;const L=LAY(lay);let items=all;
  await Promise.all(items.map(async p=>{if(p.r==null)p.r=p.src?await getR(p.src):.8}));if(el._g!=gen)return;
  if(L.s=='portrait'){const f=items.filter(p=>p.r<=.92);if(f.length)items=f}
- const n=L.s=='pair'?2:(innerWidth<700?L.m:L.c);el.className='mas '+({grid:'gridl',rows:'rowsl',pair:'rowsl',stack:'stackl',strip:'stripl',story:'storyl',portrait:'portl'}[L.s]||'');el.style.setProperty('--g',L.g+'px');el.style.setProperty('--rd',L.r+'px');el.style.setProperty('--n',n);
- const tile=(p,i,sq)=>`<figure class="t" ${p.src?`data-s="${p.src}"`:''} style="aspect-ratio:${sq||p.r};--d:${Math.min(i,10)}">${p.src?`<span class="photo-stage">${thimg(p.src,i<8?'':' loading="lazy"')}${wmTag(p.r)}</span>`:`<span class="ph"></span>`}${window.__fav&&p.src?`<button class="fv${FAV.has(p.src)?' on':''}" data-fv="${p.src}" aria-label="Favorite">${HRT}</button>`:''}${window.__dlon&&p.src?`<a class="dli" href="${dlSrc(p.src)}" download="${dlName(p.src)}" title="Download" aria-label="Download">${DLI}</a>`:''}</figure>`;let html;
- if(L.s=='grid')html=items.map((p,i)=>tile(p,i,1)).join('');
+ const n=L.s=='pair'?2:(innerWidth<700?L.m:L.c),showcase=(L.s=='masonry'||L.s=='grid')&&items.some(p=>(p.sz||1)>1);el.className=showcase?'mas spanl':'mas '+({grid:'gridl',rows:'rowsl',pair:'rowsl',stack:'stackl',strip:'stripl',story:'storyl',portrait:'portl'}[L.s]||'');el.style.setProperty('--g',L.g+'px');el.style.setProperty('--rd',L.r+'px');el.style.setProperty('--n',n);
+ const tile=(p,i,sq,pl)=>`<figure class="t" ${p.src?`data-s="${p.src}"`:''} style="aspect-ratio:${sq||p.r};--d:${Math.min(i,10)}${pl?`;grid-column:${pl.k+1}/span ${pl.s};grid-row:${pl.y+1}/span ${pl.h}`:''}">${p.src?`<span class="photo-stage">${(pl&&pl.s>1?thimgBig:thimg)(p.src,i<8?'':' loading="lazy"')}${wmTag(p.r)}</span>`:`<span class="ph"></span>`}${window.__fav&&p.src?`<button class="fv${FAV.has(p.src)?' on':''}" data-fv="${p.src}" aria-label="Favorite">${HRT}</button>`:''}${window.__dlon&&p.src?`<a class="dli" href="${dlSrc(p.src)}" download="${dlName(p.src)}" title="Download" aria-label="Download">${DLI}</a>`:''}</figure>`;let html;
+ if(showcase){const W=el.clientWidth||1000,P=packSpan(items,n,W,L.g,L.s=='grid');html=items.map((p,i)=>tile(p,i,L.s=='grid'?1:0,P[i])).join('')}
+ else if(L.s=='grid')html=items.map((p,i)=>tile(p,i,1)).join('');
  else if(L.s=='portrait')html=items.map((p,i)=>tile(p,i,'2/3')).join('');
  else if(L.s=='story'){const m=innerWidth<700;html=items.map((p,i)=>tile(p,i).replace('style="','style="--w:'+(p.r>1?(m?92:68):(m?68:42))+'%;')).join('')}
  else if(L.s=='stack')html=items.map((p,i)=>tile(p,i)).join('');
@@ -37,8 +41,8 @@ async function mason(el,all,lay){const gen=el._g=(el._g||0)+1;el._items=all;el._
   items.forEach((p,i)=>{cur.push([p,i]);sum+=p.r;if(sum*th+L.g*(cur.length-1)>=W){rows.push({a:cur,s:sum,last:0});cur=[];sum=0}});if(cur.length)rows.push({a:cur,s:sum,last:1});
   html=rows.map(r=>{const w=Math.round(r.s*th+L.g*(r.a.length-1)),full=!r.last||w>=W*.7;return `<div class="fr2"${full?'':` style="max-width:${w}px"`}>${r.a.map(([p,i])=>tile(p,i).replace('style="','style="flex:'+p.r+' 1 0;')).join('')}</div>`}).join('')}
  else{const H=Array(n).fill(0),cols=Array.from({length:n},()=>[]);items.forEach((p,i)=>{const k=H.indexOf(Math.min(...H));cols[k].push([p,i]);H[k]+=1/p.r});html=cols.map(c=>`<div class="mc">${c.map(([p,i])=>tile(p,i)).join('')}</div>`).join('')}
- el.innerHTML=html;el._n=n;bind(el,items);lprog(el);
- if(!window.__mr){window.__mr=1;let tt;addEventListener('resize',()=>{clearTimeout(tt);tt=setTimeout(()=>{const m=$('.mas');if(m&&m._items){const l=LAY(m._lay),k=innerWidth<700?l.m:l.c;if(l.s=='rows'||l.s=='pair'||l.s=='story'||k!=m._n)mason(m,m._items,m._lay)}},150)})}}
+ el.innerHTML=html;el._n=n;el._sp=showcase;bind(el,items);lprog(el);
+ if(!window.__mr){window.__mr=1;let tt;addEventListener('resize',()=>{clearTimeout(tt);tt=setTimeout(()=>{const m=$('.mas');if(m&&m._items){const l=LAY(m._lay),k=innerWidth<700?l.m:l.c;if(l.s=='rows'||l.s=='pair'||l.s=='story'||m._sp||k!=m._n)mason(m,m._items,m._lay)}},150)})}}
 const DLI='<svg class="dlsv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
 const LOCK='<svg class="lk" viewBox="0 0 24 24" role="img" aria-label="PIN protected"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const dlSrc=p=>{const u=(C.hi||{})[p]||p;return /lh3\.googleusercontent\.com\/d\//.test(u)?u.replace(/=w\d+$/,'=s0'):u};
@@ -47,11 +51,8 @@ const gid=u=>(String(u).match(/[?&]id=([\w-]+)/)||String(u).match(/\/d\/([\w-]+)
 const dlFetch=u=>/drive\.google\.com\/uc/.test(u)&&(C.cloudSettings||{}).driveKey?`https://www.googleapis.com/drive/v3/files/${gid(u)}?alt=media&key=${C.cloudSettings.driveKey}`:u;
 const FN=SBURL+'/functions/v1/gallery',FAV=new Set();
 const visitorId=()=>{const c=window.__dlc||{};if(!c.slug)return null;try{let id=localStorage.getItem('vid_'+c.slug);if(!id){id=crypto.randomUUID();localStorage.setItem('vid_'+c.slug,id)}return id}catch{return crypto.randomUUID()}};
-const gcall=async(action,x={})=>{const c=window.__dlc||{};if(c.type!=='client')return {ok:false,error:'Gallery is not ready'};let em='',nm='',ph='';try{em=localStorage.getItem('em_'+c.slug)||'';nm=localStorage.getItem('nm_'+c.slug)||'';ph=localStorage.getItem('ph_'+c.slug)||''}catch{}
- const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,slug:c.slug,name:c.name,email:em||null,visitor_id:visitorId(),visitor_name:nm,phone:ph,...x})});
- const j=await r.json().catch(()=>({error:'The server returned an unreadable response'}));
- if(!r.ok||j.error||j.ok===false)return {ok:false,error:j.error||('Could not save your selection (HTTP '+r.status+')')};
- return j};
+const gcall=(action,x={})=>{const c=window.__dlc||{};if(c.type!=='client')return Promise.resolve({});let em='',nm='',ph='';try{em=localStorage.getItem('em_'+c.slug)||'';nm=localStorage.getItem('nm_'+c.slug)||'';ph=localStorage.getItem('ph_'+c.slug)||''}catch{}
+ return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,slug:c.slug,name:c.name,email:em||null,visitor_id:visitorId(),visitor_name:nm,phone:ph,...x}),keepalive:true}).then(r=>r.json()).catch(()=>({}))};
 const FL={active:'My Favorites',lists:{'My Favorites':[]}},hx=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const thumb=f=>/googleusercontent\.com\/d\//.test(f)?f.replace(/=w\d+$/,'=w400'):(typeof th==='function'?th(f):f);
 function loadLocalFL(slug){try{const j=JSON.parse(localStorage.getItem('fl2_'+slug)||'null');if(j&&j.lists){FL.active=j.active;FL.lists=j.lists}}catch{}if(!FL.lists[FL.active])FL.lists[FL.active]=[];favSync(false)}
@@ -63,26 +64,9 @@ function favSync(ui=true){FAV.clear();(FL.lists[FL.active]||[]).forEach(f=>FAV.a
 async function loadFavs(){const r=await gcall('myfavs');if(r.items&&r.items.length){r.items.forEach(({file,list})=>{const L=FL.lists[list]=FL.lists[list]||[];if(!L.includes(file))L.push(file)});saveFL();favSync()}}
 function sModal(html,mount){const g=document.createElement('div');g.className='sm';g.innerHTML='<div class="sb">'+html+'</div>';document.body.appendChild(g);g.onclick=e=>{if(e.target===g||e.target.closest('[data-x]'))g.remove()};if(mount)mount(g);return g}
 function sAsk(title,val,ok){sModal(`<h3>${title}</h3><input value="${hx(val)}" maxlength="60" aria-label="${title}"><div class="sa"><button data-x>Cancel</button><button class="btn f" data-ok>Save</button></div>`,g=>{const i=g.querySelector('input');i.focus();i.select();const go=()=>{const v=i.value.trim();if(v){g.remove();ok(v)}};g.querySelector('[data-ok]').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}})}
-const favPending=new Set();
-async function toggleFav(f){
- const c=window.__dlc||{};if(!f||favPending.has(f))return;
- const list=FL.active,L=FL.lists[list]=FL.lists[list]||[],i=L.indexOf(f),adding=i<0;
- if(adding&&c.favLimit>0&&favTotal()>=c.favLimit){sModal(`<h3>Favorite limit reached</h3><p>You can choose up to ${c.favLimit} favorites. Remove one to pick another.</p><div class="sa"><button class="btn f" data-x>OK</button></div>`);return}
- // Update the heart immediately, before any async gate or network request.
- favPending.add(f);
- if(adding)L.push(f);else L.splice(i,1);
- saveFL();favSync();if(document.getElementById('fdr'))favDrawer(true);
- try{
-   if(!(await needEmail(true)))throw Error('__cancelled__');
-   const saved=await gcall(adding?'fav':'unfav',{file:f,list,name:dlName(f)});
-   if(!saved.ok)throw Error(saved.error||'Please try again.');
- }catch(e){
-   const current=FL.lists[list]=FL.lists[list]||[],at=current.indexOf(f);
-   if(adding&&at>=0)current.splice(at,1);else if(!adding&&at<0)current.push(f);
-   saveFL();favSync();if(document.getElementById('fdr'))favDrawer(true);
-   if(e.message!=='__cancelled__')sModal(`<h3>Could not save favorite</h3><p>${hx(e.message||'Please check your connection and try again.')}</p><div class="sa"><button class="btn f" data-x>OK</button></div>`);
- }finally{favPending.delete(f)}
-}
+async function toggleFav(f){const c=window.__dlc||{};if(!f||!(await needEmail(true)))return;const L=FL.lists[FL.active]=FL.lists[FL.active]||[],i=L.indexOf(f);
+ if(i<0){if(c.favLimit>0&&favTotal()>=c.favLimit){sModal(`<h3>Favorite limit reached</h3><p>You can choose up to ${c.favLimit} favorites. Remove one to pick another.</p><div class="sa"><button class="btn f" data-x>OK</button></div>`);return}L.push(f);gcall('fav',{file:f,list:FL.active})}
+ else{L.splice(i,1);gcall('unfav',{file:f,list:FL.active})}saveFL();favSync();if(document.getElementById('fdr'))favDrawer(true)}
 function favDrawer(re){let d=document.getElementById('fdr');if(d&&!re){d.remove();return}if(!d){d=document.createElement('aside');d.id='fdr';document.body.appendChild(d);
  d.onclick=async e=>{const c=window.__dlc,t=e.target.closest('button');if(!t)return;
   if(t.classList.contains('fx'))d.remove();
@@ -91,29 +75,23 @@ function favDrawer(re){let d=document.getElementById('fdr');if(d&&!re){d.remove(
   else if(t.dataset.a==='ren')sAsk('Rename list',FL.active,n=>{if(n===FL.active||FL.lists[n])return;const o=FL.active;FL.lists[n]=FL.lists[o];delete FL.lists[o];FL.active=n;saveFL();gcall('rename',{old:o,list:n});favSync();favDrawer(true)});
   else if(t.dataset.a==='del')sModal(`<h3>Delete “${hx(FL.active)}”?</h3><p>The photos stay in the gallery.</p><div class="sa"><button data-x>Cancel</button><button class="btn f" data-ok>Delete</button></div>`,g=>g.querySelector('[data-ok]').onclick=()=>{g.remove();const o=FL.active;delete FL.lists[o];gcall('dellist',{list:o});FL.active=Object.keys(FL.lists)[0]||'My Favorites';FL.lists[FL.active]=FL.lists[FL.active]||[];saveFL();favSync();favDrawer(true)});
   else if(t.dataset.a==='dl'){window.__zset=FL.active;zipAll(c,t,FL.lists[FL.active],c.slug+'-'+FL.active.toLowerCase().replace(/[^a-z0-9]+/g,'-'),'original')}
-  else if(t.dataset.r){const file=t.dataset.r,list=FL.active,L=FL.lists[list],i=L.indexOf(file);if(i>=0&&!favPending.has(file)){favPending.add(file);try{const saved=await gcall('unfav',{file,list});if(!saved.ok)throw Error(saved.error||'Please try again.');L.splice(i,1);saveFL();favSync();favDrawer(true)}catch(err){sModal(`<h3>Could not remove favorite</h3><p>${hx(err.message||'Please try again.')}</p><div class="sa"><button class="btn f" data-x>OK</button></div>`)}finally{favPending.delete(file)}}}}}
+  else if(t.dataset.r){const L=FL.lists[FL.active],i=L.indexOf(t.dataset.r);if(i>=0){L.splice(i,1);gcall('unfav',{file:t.dataset.r,list:FL.active});saveFL();favSync();favDrawer(true)}}}}
  const L=FL.lists,names=Object.keys(L),files=L[FL.active]||[];
  d.innerHTML=`<div class="fh"><b>Favorites</b><button class="fx" aria-label="Close">✕</button></div><div class="fl">${names.map(n=>`<button data-l="${hx(n)}" class="${n===FL.active?'on':''}">${hx(n)} <i>${L[n].length}</i></button>`).join('')}<button data-a="new">＋ New list</button></div><div class="fb"><button data-a="ren">Rename</button><button data-a="del">Delete</button><button data-a="dl" ${window.__dlon&&files.length?'':'disabled'}>Download list</button></div><div class="fg">${files.map(f=>`<div class="fi"><img src="${hx(thumb(f))}" onerror="this.onerror=null;this.src='${hx(f)}'" alt=""><button data-r="${hx(f)}" aria-label="Remove">✕</button></div>`).join('')||'<p>Tap the heart on any photo to add it to this list.</p>'}</div>`}
 async function singleDl(){
  const c=window.__dlc||{},p=LB[LI];if(!p)return;
  sModal('<div class="dl-head"><h3>Download photo</h3><p>Choose the image quality you need.</p></div><div class="dl-section"><label class="rd"><input type="radio" name="single-res" value="original" checked><span><b>Full resolution</b><small>Original file · best quality</small></span></label><label class="rd"><input type="radio" name="single-res" value="web"><span><b>Web size</b><small>Smaller file · quicker to share</small></span></label></div><div class="sa"><button data-x>Cancel</button><button class="btn f" data-go>Download photo</button></div>',g=>{
   g.querySelector('[data-go]').onclick=async()=>{
-   const res=g.querySelector('[name="single-res"]:checked').value,btn=g.querySelector('[data-go]'),name=dlName(p);
-   const saveHandlePromise=null;
-   btn.disabled=true;btn.textContent='Preparing…';
+   const res=g.querySelector('[name="single-res"]:checked').value,btn=g.querySelector('[data-go]');btn.disabled=true;btn.textContent='Preparing…';
    if(!(await needEmail())||!(await needDlPin())){g.remove();return}
    try{
-    const url=dlFetch(res==='web'?p:dlSrc(p));let blob;
-    if(wmDl()){blob=await downloadSourceBlob(url,c.slug);blob=await wmBake(blob)}
-    else{let response=null;for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,400*(attempt+1)))}
-     if(!response||!response.ok)throw new Error('Photo could not be fetched'+(response?' (HTTP '+response.status+')':''));
-     blob=await response.blob()}
-    await saveDownloadedBlob(blob,name,saveHandlePromise);g.remove();sToast('Download started');
-   }catch(err){
-    if(err&&err.name==='AbortError'){g.remove();return}
-    if(!wmDl()){nativePhotoDownload(url);g.remove();sToast('Starting original photo download…');return}
-    btn.disabled=false;btn.textContent='Try again';let note=g.querySelector('.dl-error');if(!note){note=document.createElement('p');note.className='dl-error';g.querySelector('.dl-head').after(note)}note.textContent=(err&&err.message)?err.message:'Could not prepare this photo. Please try again.'
-   }
+    const url=dlFetch(res==='web'?p:dlSrc(p));let response=null;
+    for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}
+    if(!response||!response.ok)throw new Error('Photo could not be fetched');
+    let blob=await response.blob(),name=dlName(p);
+    if(wmDl()){blob=await wmBake(blob);name=name.replace(/\.\w+$/,'')+'.jpg'}
+    const a=document.createElement('a'),href=URL.createObjectURL(blob);a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);g.remove();
+   }catch(err){btn.disabled=false;btn.textContent='Try again';let note=g.querySelector('.dl-error');if(!note){note=document.createElement('p');note.className='dl-error';g.querySelector('.dl-head').after(note)}note.textContent='Could not prepare this photo. Please try again.'}
   };
  });
 }
@@ -158,7 +136,7 @@ if(!document.getElementById('cgcss5'))document.head.insertAdjacentHTML('beforeen
  cgBar(c);
  const lb=document.getElementById('lb');if(lb&&!lb.querySelector('#lbtools'))lb.insertAdjacentHTML('beforeend',`<div id="lbtools">${window.__fav?`<button class="lbh" aria-label="Favorite">${HRT}</button>`:''}${window.__dlon?`<a class="dl lbd" aria-label="Download original" title="Download" href="#">${CGI.dl}</a>`:''}</div>`);
  favHeader();lbFav();let em='';try{em=localStorage.getItem('em_'+c.slug)||''}catch{}if(window.__fav)loadFavs()}
-function needEmail(force){const c=window.__dlc||{},slug=c.slug||'gallery',askName=!!force||(c.askName??!!c.emailGate),askEmail=!!force||(c.askEmail??!!c.emailGate),askPhone=!!c.askPhone;
+function needEmail(force){const c=window.__dlc||{},slug=c.slug||'gallery',askName=c.askName??!!c.emailGate,askEmail=c.askEmail??!!c.emailGate,askPhone=!!c.askPhone;
  const cv0=c.cover||(c.photos||[])[0],bgs=cv0?'linear-gradient(#0e0d0cdb,#0e0d0cdb),url('+cv0+') center/cover':'#0e0d0ccc';
  if(!askName&&!askEmail&&!askPhone)return Promise.resolve(true);
  const stored=k=>{try{return localStorage.getItem(k+'_'+slug)||''}catch{return ''}};
@@ -193,66 +171,10 @@ function wmLb(){const l=document.getElementById('lb'),w=WMC();let o=document.get
  im.onload=place;place()}
 addEventListener('resize',()=>{if(document.getElementById('lbwm'))wmLb()});
 const loadImgEl=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
-const isIOSBrowser=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-async function downloadSourceBlob(source,slug){
- const response=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'photo',slug,source})});
- if(!response.ok){let message='Photo server could not retrieve the original image (HTTP '+response.status+').';try{const j=await response.json();if(j.error)message=j.error}catch{}throw Error(message)}
- const blob=await response.blob();if(!blob.size)throw Error('The original photo download was empty.');return blob;
-}
-const WMLOGOS=new Map();
-async function wmLogoBlob(src){
- if(!WMLOGOS.has(src))WMLOGOS.set(src,fetch(src).then(r=>{if(!r.ok)throw Error('Watermark image could not be loaded (HTTP '+r.status+').');return r.blob()}).then(b=>{if(!b.size)throw Error('The watermark image is empty.');return b}).catch(e=>{WMLOGOS.delete(src);throw e}));
- return WMLOGOS.get(src);
-}
-async function wmBake(blob){
- const w=WMC();if(!w)return blob;
- if(!blob||!blob.size)throw Error('The original photo download was empty.');
- let bm=null,source=null,sourceUrl='',logoUrl='';
- try{
-  // Decode the downloaded photo from a local blob URL for consistent browser support.
-  sourceUrl=URL.createObjectURL(blob);
-  source=await loadImgEl(sourceUrl);
-  const iw=source.naturalWidth,ih=source.naturalHeight;
-  if(!iw||!ih)throw Error('The downloaded photo could not be decoded.');
-  // Fetch the logo as a blob too, avoiding image/CORS caching edge cases.
-  const logoBlob=await wmLogoBlob(w.src);
-  logoUrl=URL.createObjectURL(logoBlob);
-  const mk=await loadImgEl(logoUrl);
-  if(!mk.naturalWidth||!mk.naturalHeight)throw Error('The watermark image could not be decoded.');
-  const k=wmFor(w,iw/ih);
-  if(!k)throw Error('Watermark position settings are missing.');
-  const max=isIOSBrowser()?2048:4096;
-  const mime=['image/jpeg','image/png','image/webp'].includes(blob.type)?blob.type:'image/jpeg';
-  let lastError=null;
-  // Retry with smaller canvases if the browser cannot allocate/export the first one.
-  for(const limit of [max,2048,1280,960]){
-   const sc=Math.min(1,limit/Math.max(iw,ih)),W=Math.max(1,Math.round(iw*sc)),H=Math.max(1,Math.round(ih*sc));
-   const cv=document.createElement('canvas');cv.width=W;cv.height=H;
-   const g=cv.getContext('2d',{alpha:false});
-   if(!g){lastError=Error('This browser could not create the watermark canvas.');continue}
-   g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(source,0,0,W,H);
-   const ww=W*k.size/100,wh=ww*mk.naturalHeight/mk.naturalWidth;
-   g.globalAlpha=Math.max(0,Math.min(1,(w.opacity??80)/100));
-   g.drawImage(mk,W*k.x/100-ww/2,H*k.y/100-wh/2,ww,wh);g.globalAlpha=1;
-   try{
-    let out=null;
-    if(typeof cv.toBlob==='function')out=await new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(Error('Canvas export returned no image.')),mime,.92)}catch(e){no(e)}});
-    if(!out&&typeof cv.toDataURL==='function'){
-     const data=cv.toDataURL(mime,.9),parts=data.split(','),raw=atob(parts[1]),bytes=new Uint8Array(raw.length);
-     for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
-     out=new Blob([bytes],{type:mime});
-    }
-    if(out&&out.size)return out;
-    throw Error('The watermarked photo could not be exported.');
-   }catch(e){lastError=e;cv.width=1;cv.height=1}
-  }
-  throw Error((lastError&&lastError.message)||'The browser could not prepare this photo with the watermark.');
- }finally{
-  if(sourceUrl)URL.revokeObjectURL(sourceUrl);
-  if(logoUrl)URL.revokeObjectURL(logoUrl);
-  if(bm&&typeof bm.close==='function')bm.close();
- }
-}
+async function wmBake(blob){const w=WMC();if(!w)return blob;const [bm,mk]=await Promise.all([createImageBitmap(blob),loadImgEl(w.src)]);
+ const sc=Math.min(1,6000/Math.max(bm.width,bm.height)),W=Math.round(bm.width*sc),H=Math.round(bm.height*sc),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.drawImage(bm,0,0,W,H);
+ const k=wmFor(w,bm.width/bm.height),ww=W*k.size/100,wh=ww*mk.naturalHeight/mk.naturalWidth;g.globalAlpha=(w.opacity??80)/100;g.drawImage(mk,W*k.x/100-ww/2,H*k.y/100-wh/2,ww,wh);
+ return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(),'image/jpeg',.92))}
 function lbName(){let n=document.getElementById('lbname');const c=window.__dlc;if(!c||!c.showFileNames){if(n)n.remove();return}
  if(!n){document.getElementById('lb').insertAdjacentHTML('beforeend','<div id="lbname"></div>');n=document.getElementById('lbname')}
  const p=LB[LI];let f=(C.names||{})[p];if(!f){f=String(p||'').split('?')[0].split('/').pop();try{f=decodeURIComponent(f)}catch{}}n.textContent=f}
@@ -276,136 +198,35 @@ function applyDesign(c){coverCss();const d=c.dz||{},f=FONTS[d.font];
   css+=`body.cg{background:${bg}!important;color:${fg}!important}body.cg #cgbar{background:${bg}f2!important;border-color:${fg}22!important}body.cg #cgbar .cgn small,body.cg #cgbar .cgcompanyname,body.cg #cgt button{color:${fg}99!important}body.cg #cgbar .cgclientname,body.cg #cgt button:hover,body.cg #cgt .on{color:${fg}!important}body.cg #cgt .on{border-color:${acc}!important}body.cg .cgi button{color:${fg}!important}body.cg .cgi button:hover{color:${acc}!important;background:${fg}14!important}body.cg .cgi span{background:${acc}!important;color:${on}!important}body.cg #cgnext b{color:${fg}!important}body.cg #cgnext small{color:${fg}99!important}body.cg #cgnext svg{stroke:${fg}!important}body.cg .t{background:${fg}12!important}body.cg #fdr,body.cg .sb{background:${bg}!important;color:${fg}!important;border-color:${fg}22!important}body.cg .btn.f,body.cg .sa .btn.f{background:${acc}!important;border-color:${acc}!important;color:${on}!important}body.cg #cgclosing{color:${fg}99!important}`}
  let st=document.getElementById('dzcss');if(!st){st=document.createElement('style');st.id='dzcss';document.head.appendChild(st)}st.textContent=css}
 
-async function saveDownloadedBlob(blob,name,saveHandlePromise){
- if(saveHandlePromise){
-  const handle=await saveHandlePromise,writer=await handle.createWritable();
-  await writer.write(blob);await writer.close();return;
- }
- const href=URL.createObjectURL(blob),t=document.createElement('a');
- t.href=href;t.download=name;t.style.display='none';document.body.appendChild(t);
- t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);
-}
-function nativePhotoDownload(url){
- let frame=document.getElementById('jp-gallery-download-frame');
- if(!frame){frame=document.createElement('iframe');frame.id='jp-gallery-download-frame';frame.title='Photo download';frame.setAttribute('aria-hidden','true');frame.style.cssText='position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none;border:0';document.body.appendChild(frame)}
- frame.src='about:blank';
- setTimeout(()=>{frame.src=url},40);
-}
-async function dlBlob(a,saveHandlePromise){
- a.classList.add('busy');const wm=wmDl(),name=a.getAttribute('download')||'photo.jpg';
- try{
-  let b;
-  if(wm){b=await downloadSourceBlob(dlFetch(a.href),(window.__dlc||{}).slug);b=await wmBake(b)}
-  else{const r=await fetch(dlFetch(a.href));if(!r.ok)throw Error('Photo could not be fetched (HTTP '+r.status+').');b=await r.blob()}
-  await saveDownloadedBlob(b,name,saveHandlePromise);sToast('Download started');
- }catch(err){
-  console.error('Gallery photo download failed:',err);
-  if(err&&err.name==='AbortError')return;
-  // When watermarking is OFF, preserve the original direct-file download path.
-  // Cross-origin hosts often reject fetch(), but the browser can still download the URL itself.
-  if(!wm){nativePhotoDownload(a.href);sToast('Starting original photo download…');}
-  else{sModal('<h3>Download unavailable</h3><p>'+hx(err&&err.message?err.message:'The photo could not be prepared with the watermark. Please try again.')+'</p><div class="sa"><button class="btn f" data-x>OK</button></div>')}
- }finally{a.classList.remove('busy')}
-}
-document.addEventListener('click',e=>{
- const a=e.target.closest&&e.target.closest('a.dl,a.dli');if(!a||!a.href||PV)return;
- e.preventDefault();e.stopPropagation();if(a.dataset.busy==='1')return;a.dataset.busy='1';
- // Use the browser's native download handling without opening a competing Save dialog.
- let saveHandlePromise=null;
- (async()=>{
-  try{
-   if(!(await needEmail())||!(await needDlPin()))return;
-   const f=(a.closest&&a.closest('.t')&&a.closest('.t').dataset.s)||(typeof LB!=='undefined'?LB[LI]:'');
-   gcall('download',{file:f,res:'original',set:window.__set||''});
-   sToast(saveHandlePromise?'Choose where to save the photo':'Preparing download…');
-   await dlBlob(a,saveHandlePromise);
-  }finally{a.dataset.busy='0'}
- })().catch(err=>{a.dataset.busy='0';if(err&&err.name!=='AbortError')sModal('<h3>Download unavailable</h3><p>'+hx(err.message||'Please try again.')+'</p><div class="sa"><button class="btn f" data-x>OK</button></div>')});
-},true);
+async function dlBlob(a){a.classList.add('busy');const wm=wmDl();let name=a.getAttribute('download')||'photo.jpg';
+ try{const r=await fetch(dlFetch(a.href));if(!r.ok)throw 0;let b=await r.blob();if(wm){b=await wmBake(b);name=name.replace(/\.\w+$/,'')+'.jpg'}const u=URL.createObjectURL(b),t=document.createElement('a');t.href=u;t.download=name;document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+ catch{if(wm)sModal('<h3>Download unavailable</h3><p>This photo could not be prepared with the watermark. Please try again.</p><div class="sa"><button class="btn f" data-x>OK</button></div>');
+  else{let frame=document.getElementById('jp-gallery-download-frame');if(!frame){frame=document.createElement('iframe');frame.id='jp-gallery-download-frame';frame.title='Photo download';frame.style.cssText='position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none;border:0';document.body.appendChild(frame)}frame.src='about:blank';setTimeout(()=>{frame.src=a.href},40)}}
+ a.classList.remove('busy')}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.dl,a.dli');if(a&&a.href&&!PV){e.preventDefault();e.stopPropagation();needEmail().then(async k=>{if(k&&await needDlPin()){const f=(a.closest&&a.closest('.t')&&a.closest('.t').dataset.s)||(typeof LB!=='undefined'?LB[LI]:'');gcall('download',{file:f,res:'original',set:window.__set||''});dlBlob(a)}})}},true);
 async function gcover(c){const old=$('#gcov');if(old)old.remove();const pg=$('.pg');if(pg)pg.classList.remove('has-cover');
  const im=c.cover||(c.photos||[])[0];if(!im||c.showCover===false||!pg)return;pg.classList.add('has-cover');
  pg.insertAdjacentHTML('beforebegin',`<section id="gcov" class="gc-${c.coverSize||'full'} cv-${(c.dz||{}).cover||'center'}"><i class="gcb"></i><div class="gct">${c.date?`<span class="eb">${c.date}</span>`:''}<h1>${c.type==='client'?cgLetters(c.name):c.name}</h1><button class="gdn" aria-label="View pictures"><span></span></button>${c.type==='client'?'<button class="gvg" type="button">View gallery</button>':''}</div></section>`);
  const gb=document.createElement('div'),brand=C.galleryBrand||{},brandHref=brand.link&&/^https?:\/\//i.test(brand.link)?brand.link:'';gb.id='gbrand';gb.className='gbrand';if(c.type==='client'){const wrap=document.createElement(brandHref?'a':'div');wrap.className='gbrandlink';if(brandHref){wrap.href=brandHref;wrap.target='_blank';wrap.rel='noopener noreferrer'}if(brand.logo){const im=document.createElement('img');im.className='gbrandlogo';im.src=brand.logo;im.alt=brand.companyName||'';wrap.append(im)}if(brand.companyName){const sp=document.createElement('span');sp.className='gbrandname';sp.textContent=brand.companyName;wrap.append(sp)}if(brand.companyName||brand.logo){gb.append(wrap);document.getElementById('gcov').append(gb)}}
  const b=$('#gcov .gcb'),t=new Image();t.onload=()=>b.classList.add('on');t.src=im;b.style.backgroundImage=`url('${im}')`;b.style.backgroundPosition=pos(im);
  const scrollGallery=()=>pg.scrollIntoView({behavior:'smooth'}),down=$('#gcov .gdn'),view=$('#gcov .gvg');if(down)down.onclick=scrollGallery;if(view)view.onclick=scrollGallery}
-function zipProgress(total){
- let root=document.getElementById('jp-zip-progress');
- if(!root){
-  root=document.createElement('div');root.id='jp-zip-progress';
-  root.style.cssText='position:fixed;right:18px;bottom:18px;z-index:9999;width:min(340px,calc(100vw - 28px));pointer-events:none';
-  root.innerHTML='<section role="status" aria-live="polite" style="pointer-events:auto;box-sizing:border-box;background:#171513;color:#efe9df;border:1px solid #ffffff20;border-radius:14px;padding:16px 17px;box-shadow:0 12px 42px #0008;font:13px/1.45 Inter,system-ui,sans-serif"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px"><span style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#c9a46a">OFFBEAT BY JP</span><span id="jp-zip-pct" style="font-size:11px;color:#d8c6a6">0%</span></div><div id="jp-zip-status" style="font-size:14px;color:#efe9df;margin-bottom:10px">Preparing your gallery…</div><div style="height:4px;border-radius:10px;background:#39332c;overflow:hidden"><div id="jp-zip-bar" style="height:100%;width:0;background:#c9a46a;border-radius:10px;transition:width .2s"></div></div><div style="display:flex;justify-content:space-between;gap:12px;margin-top:8px;color:#aaa196;font-size:11px"><span id="jp-zip-count">0 of '+total+' photos</span><span>Keep browsing</span></div></section>';
-  document.body.appendChild(root);
- }
- const status=root.querySelector('#jp-zip-status'),count=root.querySelector('#jp-zip-count'),bar=root.querySelector('#jp-zip-bar'),pct=root.querySelector('#jp-zip-pct');
- return {update(done,message){const n=Math.max(0,Math.min(total,done)),p=Math.round(n/Math.max(1,total)*100);count.textContent=n+' of '+total+' photos';bar.style.width=p+'%';pct.textContent=p+'%';if(message)status.textContent=message},phase(message,p){status.textContent=message;bar.style.width=Math.max(0,Math.min(100,p||0))+'%';pct.textContent=Math.max(0,Math.min(100,p||0))+'%'},close(){root.remove()}};
-}
-async function zipAll(c,btn,list,zn,res){
- if(!(await needEmail(true))||!(await needDlPin()))return;
- const ps=[...new Set(list||c.photos||[])];if(!ps.length)return;
- const watermarked=wmDl(),failed=[],progress=zipProgress(ps.length);
- gcall('zip',{n:ps.length,file:zn||c.slug,res:res||'original',set:window.__zset||''});
- btn.disabled=true;
- const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
- async function directPhoto(url){
-  const response=await fetch(url,{cache:'force-cache'});
-  if(!response.ok)throw Error('Original photo returned HTTP '+response.status+'.');
-  const blob=await response.blob();if(!blob.size)throw Error('Original photo was empty.');return blob;
- }
- async function getPhoto(p){
-  const url=dlFetch(res==='web'?p:dlSrc(p));let last=null;
-  // A direct fetch commonly fails immediately for cross-origin sources.
-  // Try the proxy once, then retry only the proxy for a transient network failure.
-  try{
-   let blob=await directPhoto(url);
-   if(watermarked)blob=await wmBake(blob);
-   return blob;
-  }catch(err){last=err}
-  for(let attempt=0;attempt<2;attempt++){
-   try{
-    let blob=await downloadSourceBlob(url,c.slug);
-    if(watermarked)blob=await wmBake(blob);
-    return blob;
-   }catch(err){last=err}
-   if(attempt===0)await pause(180);
-  }
-  throw last||Error('Photo could not be retrieved.');
- }
- try{
-  progress.phase('Loading the ZIP engine…',0);
-  if(!window.JSZip)await new Promise((ok,no)=>{
-   const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
-   sc.onload=ok;sc.onerror=()=>no(Error('ZIP library could not be loaded. Please check your connection and retry.'));
-   document.head.appendChild(sc);
-  });
-  const z=new JSZip();let cursor=0,done=0;
-  progress.phase('Preparing photos in the background…',0);
-  const workers=Array.from({length:Math.min(watermarked?4:10,ps.length)},async()=>{
-   while(true){
-    const i=cursor++;if(i>=ps.length)return;
-    const p=ps[i],name=dlName(p);
-    try{const blob=await getPhoto(p);z.file(name,blob)}
-    catch(err){failed.push({name,error:err&&err.message?err.message:String(err)});console.warn('ZIP photo could not be retrieved:',name,err)}
-    done++;progress.update(done,'Preparing photos in the background…');
+async function zipAll(c,btn,list,zn,res){if(!(await needEmail()))return;if(!(await needDlPin()))return;const ps=[...new Set(list||c.photos||[])];if(!ps.length)return;gcall('zip',{n:ps.length,file:zn||c.slug,res:res||'original',set:window.__zset||''});const sp=$('#dlp')||{};btn.disabled=true;
+ try{if(!window.JSZip)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+  const chunkSize=80,total=Math.ceil(ps.length/chunkSize);
+  for(let part=0;part<total;part++){
+   const z=new JSZip(),batch=ps.slice(part*chunkSize,(part+1)*chunkSize);
+   for(let i=0;i<batch.length;i++){
+    const p=batch[i],url=dlFetch(res==='web'?p:dlSrc(p));let response=null;
+    for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}
+    if(!response||!response.ok)throw new Error('Could not fetch '+dlName(p));
+    let blob=await response.blob(),name=dlName(p);if(wmDl()){blob=await wmBake(blob);name=name.replace(/\.\w+$/,'')+'.jpg'}
+    z.file(name,blob);sp.textContent=`Preparing part ${part+1}/${total} · ${i+1}/${batch.length} photos`;
    }
-  });
-  await Promise.all(workers);
-  if(failed.length){
-   const names=failed.slice(0,8).map(x=>x.name+' ('+x.error+')').join('; ')+(failed.length>8?' and '+(failed.length-8)+' more':'');
-   throw Error('Could not retrieve '+failed.length+' photo(s): '+names+'. Please retry; no incomplete ZIP was downloaded.');
+   const blob=await z.generateAsync({type:'blob',compression:'STORE'},m=>sp.textContent=`Creating part ${part+1}/${total} · ${Math.round(m.percent)}%`);
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(zn||c.slug)+(total>1?'-part-'+String(part+1).padStart(2,'0'):'')+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+   if(part<total-1)await new Promise(ok=>setTimeout(ok,1100));
   }
-  if(!Object.keys(z.files).length)throw Error('No photos could be added to the ZIP. Please retry.');
-  progress.phase('Combining photos into one ZIP…',0);
-  const blob=await z.generateAsync({type:'blob',compression:'STORE',streamFiles:true},m=>progress.phase('Creating your ZIP file…',Math.round(m.percent)));
-  if(!blob.size)throw Error('The ZIP file was empty. Please retry.');
-  progress.phase('Your ZIP is ready — starting download…',100);
-  const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=(zn||c.slug)+'.zip';
-  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),180000);
-  progress.phase('Your ZIP is ready.',100);sToast('Gallery ZIP download started');await pause(900);
- }catch(err){
-  console.error('Gallery ZIP download failed:',err);progress.close();await jpDialogReady;
-  if(window.JPDialog)await JPDialog.alert(err&&err.message?err.message:'The ZIP could not be prepared. Please retry.');
- }finally{progress.close();btn.disabled=false}
-}
+ }catch(err){await jpDialogReady;if(window.JPDialog)await JPDialog.alert('The download stopped because one or more photos could not be fetched. Please retry; any ZIP parts already created are safe to keep.');else console.error(err)}sp.textContent='';btn.disabled=false}
 const at=(l,i,x)=>PV?` data-item="${l}:${i}"${x.hide?' data-hid="1"':''}`:'';
 const shown=a=>(a||[]).map((x,i)=>[x,i]).filter(([x])=>PV||!x.hide);
 const em=s=>String(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
@@ -506,7 +327,7 @@ const hp=(C.heroPics||[]).filter(Boolean);
  igInit();
 },
 portfolio(){
- const s=(C.portfolio||[]).length?C.portfolio.map(src=>({src})):demo(9);mason($('#grid'),s,C.pfLay);
+ const s=(C.portfolio||[]).length?C.portfolio.map(src=>({src,sz:Math.min(3,Math.max(1,Math.round(+(C.pfSize||{})[src])||1))})):demo(9);mason($('#grid'),s,C.pfLay);
 },
 clients(){$('#gal').innerHTML=cards((C.clients||[]).filter(c=>!c.private))},
 gallery(){
