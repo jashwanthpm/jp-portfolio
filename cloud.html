@@ -31,6 +31,14 @@ button,input{font:inherit;color:inherit}
 .gate input{width:100%;background:#100e0d;border:1px solid var(--line);border-radius:30px;padding:12px 18px;margin:10px 0;text-align:center}
 .gate small{display:block;color:#ff8f80;min-height:18px}
 footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
+
+/* JP portfolio — consistent charcoal and champagne-gold scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#8f7044 #171512}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#171512;border-radius:10px}
+*::-webkit-scrollbar-thumb{background:#80643e;border:2px solid #171512;border-radius:10px}
+*::-webkit-scrollbar-thumb:hover{background:#c9a46a}
+*::-webkit-scrollbar-corner{background:#171512}
 </style></head><body>
 <main id="app"></main>
 <div class="lb" id="lb"><span class="c" id="lc"></span><div class="x"><a class="btn" id="ld" style="text-decoration:none;display:none">Download</a><button class="btn" id="lx" aria-label="Close">✕</button></div><button class="n l" id="lp" aria-label="Previous">‹</button><img id="li" alt=""><button class="n r" id="ln" aria-label="Next">›</button></div>
