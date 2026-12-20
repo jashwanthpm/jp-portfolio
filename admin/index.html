@@ -149,6 +149,14 @@ body{overflow:hidden}
 .qrc{border:1px solid var(--l);border-radius:12px;padding:8px;margin-bottom:10px;background:var(--p2)}.qrc .orow{margin-bottom:6px}.qrc textarea{margin-bottom:6px}.qrc textarea:last-child{margin-bottom:0}
 .pkc{border:1px solid var(--l);border-radius:14px;padding:10px;margin-bottom:12px;background:var(--p2)}.pkc .orow input.tg{flex:1 1 auto;min-width:0}.pkc textarea{margin-top:6px}
 .pkst{font-size:12px;color:var(--m);min-height:18px;margin:2px 0 10px}.pkst.bad{color:#e59080}
+
+/* JP portfolio — consistent charcoal and champagne-gold scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#8f7044 #171512}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#171512;border-radius:10px}
+*::-webkit-scrollbar-thumb{background:#80643e;border:2px solid #171512;border-radius:10px}
+*::-webkit-scrollbar-thumb:hover{background:#c9a46a}
+*::-webkit-scrollbar-corner{background:#171512}
 </style></head><body>
 <div id="login" hidden><div><h1>Site Editor</h1><p>Paste your GitHub token to sign in. It stays only in this browser.</p><input type="password" id="tk" autocomplete="current-password" placeholder="GitHub access token" style="margin-bottom:12px"><button class="pri" id="go" style="width:100%">Connect</button><p id="le" style="color:#ff8f80;margin-top:12px"></p></div></div>
 <div class="top"><div class="brand"><b>Studio</b><span>Site editor</span></div><a class="ghost" href="all/" style="text-decoration:none;border:1px solid var(--l);border-radius:9px;padding:7px 11px;white-space:nowrap">All tools ↗</a><div id="chip"><i></i><span>All changes saved</span></div><div id="storage" title="Estimated repository usage; GitHub Pages has a separate published-site size guideline" style="font-size:11px;color:var(--m);white-space:nowrap;min-width:120px">Storage: checking…</div><div class="sp"></div><div class="seg"><button id="dk" class="on">Desktop</button><button id="mb">Phone</button></div><button class="ghost" id="help">How it works</button><a href="galleries.html" target="_blank" rel="noopener">Gallery manager ↗</a><a href="culling-master.html" target="_blank" rel="noopener">Culling Master ↗</a><a href="enquiries.html" target="_blank" rel="noopener">Enquiries ↗</a><a href="quote.html" target="_blank" rel="noopener">Quotes ↗</a><a href=".." target="_blank" rel="noopener">View site ↗</a><button class="ghost" id="mm" aria-label="More options" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button><button class="pri" id="save" disabled>Publish changes</button></div>
