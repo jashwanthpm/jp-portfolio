@@ -161,9 +161,29 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 *::-webkit-scrollbar-thumb{background:#80643e;border:2px solid #171512;border-radius:10px}
 *::-webkit-scrollbar-thumb:hover{background:#c9a46a}
 *::-webkit-scrollbar-corner{background:#171512}
+
+/* Mobile layout guard: prevent the editor/header from widening the phone viewport. */
+@media(max-width:900px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden}
+ .top{width:100%;max-width:100%;min-width:0;gap:5px;padding-left:9px;padding-right:9px;overflow:hidden}
+ .top .brand{flex:0 0 30px;width:30px;min-width:30px;overflow:hidden}
+ .top .brand>div,#allToolsLink,.top #nw,.top #cp,.top .hm{display:none!important}
+ .top .modes{flex:1 1 auto;min-width:0;margin:0;justify-content:center}
+ .top .modes button{padding-left:8px;padding-right:8px;font-size:11px}
+ .top #lib{flex:0 0 38px;width:38px;min-width:38px;padding:0 4px;gap:3px}
+ .top #wa{flex:0 0 auto;min-width:54px;padding:0 9px}
+ .work,.ed,.scroll{min-width:0;max-width:100%;width:100%}
+ .scroll{overflow-x:hidden;padding-left:12px;padding-right:12px}
+ .card{min-width:0;max-width:100%}
+ .enq dl{grid-template-columns:72px minmax(0,1fr);gap:7px 9px}
+ .enq dd{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+ .pkp{max-width:100%;overscroll-behavior-x:contain}
+ .stage{width:100%;max-width:100%;min-width:0}
+ .dev.m{width:min(390px,100%);max-width:100%;min-width:0}
+}
 </style></head><body>
 <header class="top">
- <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Quotation Studio</b><small>Create &amp; send quotes</small></div></div><a class="btn ghost" href="all/" title="All tools dashboard">All tools</a>
+ <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Quotation Studio</b><small>Create &amp; send quotes</small></div></div><a class="btn ghost" id="allToolsLink" href="all/" title="All tools dashboard">All tools</a>
  <div class="modes" id="modes" role="tablist" aria-label="Studio section"><button type="button" data-m="q" class="on" role="tab">Quotes</button><button type="button" data-m="p" role="tab">Package links</button></div>
  <div class="doc"><span id="dn">JP-0000-01</span><span class="pill" id="ds2">Draft</span><span class="sv"><i></i><span id="svt">Saved</span></span></div>
  <div class="sp"></div>
