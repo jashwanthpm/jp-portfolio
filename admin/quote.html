@@ -181,6 +181,27 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
  .stage{width:100%;max-width:100%;min-width:0}
  .dev.m{width:min(390px,100%);max-width:100%;min-width:0}
 }
+
+/* Mobile header: balanced controls with a clear Library action and no clipped labels. */
+@media(max-width:900px){
+ .top{display:flex;align-items:center;gap:6px;padding-left:10px;padding-right:10px;overflow:hidden}
+ .top .brand{flex:0 0 30px;width:30px;min-width:30px}
+ .top .brand>div{display:none!important}
+ .top .modes{flex:1 1 0;min-width:0;width:auto;margin:0 1px;padding:2px;gap:1px}
+ .top .modes button{flex:1 1 50%;min-width:0;height:32px;padding:0 5px;font-size:10.5px;white-space:nowrap}
+ .top #lib{display:inline-flex!important;flex:0 0 auto;width:auto;min-width:0;height:34px;padding:0 8px;gap:5px;border-radius:9px;background:var(--p2);border:1px solid var(--l2);font-size:11px}
+ .top #lib .t{display:inline!important;font-size:11px}
+ .top #lib .bd2{margin-left:0;padding:1px 5px;font-size:10px;line-height:1.5}
+ .top #wa{display:inline-flex;flex:0 0 auto;height:34px;min-width:64px;padding:0 10px;gap:5px;border-radius:9px;font-size:11px}
+ .top #wa .t{display:none!important}
+}
+@media(max-width:380px){
+ .top{gap:4px;padding-left:7px;padding-right:7px}
+ .top .modes button{font-size:10px;padding:0 3px}
+ .top #lib{padding:0 6px;gap:4px}
+ .top #lib .t{font-size:10px}
+ .top #wa{min-width:58px;padding:0 7px}
+}
 </style></head><body>
 <header class="top">
  <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Quotation Studio</b><small>Create &amp; send quotes</small></div></div><a class="btn ghost" id="allToolsLink" href="all/" title="All tools dashboard">All tools</a>
