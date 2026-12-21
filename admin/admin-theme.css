@@ -1,0 +1,83 @@
+/* JP Studio — shared charcoal & champagne-gold admin design system */
+:root{
+  color-scheme:dark;
+  --jp-bg:#0d0c0b;
+  --jp-surface:#151311;
+  --jp-panel:#1b1815;
+  --jp-panel-raised:#221e19;
+  --jp-line:rgba(226,205,174,.12);
+  --jp-line-strong:rgba(226,205,174,.2);
+  --jp-text:#f1ece4;
+  --jp-muted:#a79b8d;
+  --jp-gold:#d0ad76;
+  --jp-gold-bright:#e6c994;
+  --jp-gold-soft:rgba(208,173,118,.12);
+  --jp-shadow:0 18px 48px rgba(0,0,0,.28);
+}
+html{scrollbar-color:var(--jp-gold) var(--jp-surface);scrollbar-width:thin}
+*{scrollbar-width:thin;scrollbar-color:var(--jp-gold) var(--jp-surface)}
+*::-webkit-scrollbar{width:9px;height:9px}
+*::-webkit-scrollbar-track{background:var(--jp-surface);border-radius:20px}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#e0c18d,#a98755);border:2px solid var(--jp-surface);border-radius:20px}
+*::-webkit-scrollbar-thumb:hover{background:#efd6a6}
+body{background-color:var(--jp-bg);color:var(--jp-text);-webkit-font-smoothing:antialiased}
+::selection{background:rgba(208,173,118,.28);color:#fff8ed}
+:focus-visible{outline:2px solid var(--jp-gold-bright)!important;outline-offset:3px!important}
+a{transition:color .18s ease}
+button,input,select,textarea{font-family:inherit}
+button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:active:not(:disabled){transform:translateY(1px)}
+input,select,textarea{accent-color:var(--jp-gold)}
+input:focus,select:focus,textarea:focus{border-color:var(--jp-gold)!important;box-shadow:0 0 0 3px rgba(208,173,118,.1)}
+button:disabled{cursor:not-allowed}
+img{max-width:100%}
+
+/* shared navigation and headers */
+.top,.topbar,.header,.mtop{background:rgba(21,19,17,.96)!important;border-color:var(--jp-line)!important;backdrop-filter:blur(18px)}
+.brand b,.brand,.brand strong{letter-spacing:.015em}
+.top a:hover,.tlink:hover,.sidefoot a:hover{color:var(--jp-gold-bright)!important}
+.btn,.button,.ib,.rb,.nav button,.appnav button{border-color:var(--jp-line-strong)}
+.btn:hover,.button:hover,.ib:hover,.rb:hover{border-color:var(--jp-gold)!important}
+.btn.pri,.btn.primary,.primary,.pri,.gold,.newbtn{background:linear-gradient(135deg,#d9ba85,#c29b61)!important;color:#1b150d!important;border-color:#d9ba85!important;box-shadow:0 5px 18px rgba(177,137,76,.13)}
+.btn.pri:hover,.btn.primary:hover,.primary:hover,.pri:hover,.gold:hover,.newbtn:hover{background:linear-gradient(135deg,#ebd19f,#d0aa70)!important}
+.pill,.chip,.badge{border-color:var(--jp-line-strong)}
+
+/* surfaces */
+.card,.panel,.modal .box,.pop,.dialog,.dlgbox,.deploypanel,.progbox,.login .lc{
+  border-color:var(--jp-line)!important;
+  box-shadow:var(--jp-shadow);
+}
+.card,.panel{background:linear-gradient(160deg,rgba(35,30,25,.94),rgba(24,21,18,.98))}
+details.card{border-color:var(--jp-line)!important}
+details.card>summary:hover,.item .ih:hover,.grow:hover{background:rgba(208,173,118,.045)}
+hr,.divider{border-color:var(--jp-line)!important}
+
+/* form controls */
+input:not([type=checkbox]):not([type=radio]),select,textarea{
+  border-color:var(--jp-line-strong);
+  background-color:#100e0c;
+  color:var(--jp-text);
+}
+input::placeholder,textarea::placeholder{color:#786e62}
+label{color:#d7cdbf}
+:where(button,a,input,select,textarea,summary){-webkit-tap-highlight-color:transparent}
+
+/* tables and data */
+table{border-color:var(--jp-line)}
+th{color:var(--jp-muted)}
+td,th{border-color:var(--jp-line)!important}
+tr:hover td{background:rgba(208,173,118,.035)}
+.empty,.muted,.hint,small{}
+
+/* overlays */
+.modal,.overlay,.scrim{backdrop-filter:blur(8px)}
+.pop,.menu .pop{background:var(--jp-panel)!important;border-color:var(--jp-line-strong)!important}
+.toast,.notice{border-color:var(--jp-line-strong)}
+@media(max-width:760px){
+  button,.btn,.primary,.pri{touch-action:manipulation}
+  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}
+  .top{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
