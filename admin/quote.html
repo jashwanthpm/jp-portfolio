@@ -202,6 +202,60 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
  .top #lib .t{font-size:10px}
  .top #wa{min-width:58px;padding:0 7px}
 }
+
+/* Mobile-only: give the Quotes / Package links switch its own clean row. */
+@media(max-width:900px){
+ .top{
+  display:grid;
+  grid-template-columns:30px minmax(0,1fr) auto auto;
+  grid-template-areas:"brand spacer lib send" "modes modes modes modes";
+  align-content:center;
+  column-gap:8px;
+  row-gap:8px;
+  height:auto;
+  min-height:96px;
+  padding:9px 12px 10px;
+  overflow:visible;
+ }
+ .top .brand{grid-area:brand;width:30px;min-width:30px}
+ .top .sp{grid-area:spacer;display:block;min-width:0}
+ .top #lib{grid-area:lib;justify-self:end;height:36px;padding:0 11px;gap:6px;font-size:12px}
+ .top #lib .t{font-size:12px}
+ .top #lib .bd2{font-size:10.5px;padding:1px 6px}
+ .top #wa{grid-area:send;height:36px;min-width:68px;padding:0 12px;font-size:12px}
+ .top .modes{
+  grid-area:modes;
+  width:100%;
+  min-width:0;
+  height:38px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3px;
+  margin:0;
+  padding:3px;
+  border-radius:10px;
+ }
+ .top .modes button{
+  width:100%;
+  min-width:0;
+  height:30px;
+  padding:0 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:7px;
+  font-size:12px;
+  line-height:1.2;
+  white-space:nowrap;
+ }
+}
+@media(max-width:380px){
+ .top{column-gap:6px;padding-left:9px;padding-right:9px}
+ .top #lib{padding:0 8px}
+ .top #wa{min-width:62px;padding:0 9px}
+ .top .modes button{font-size:11.5px;padding:0 5px}
+}
+
 </style></head><body>
 <header class="top">
  <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Quotation Studio</b><small>Create &amp; send quotes</small></div></div><a class="btn ghost" id="allToolsLink" href="all/" title="All tools dashboard">All tools</a>
