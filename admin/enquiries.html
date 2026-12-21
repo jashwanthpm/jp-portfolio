@@ -139,6 +139,14 @@ select option{background:#1a1714}
 *::-webkit-scrollbar-thumb{background:#80643e;border:2px solid #171512;border-radius:10px}
 *::-webkit-scrollbar-thumb:hover{background:#c9a46a}
 *::-webkit-scrollbar-corner{background:#171512}
+
+/* Mobile filter rail: keep every status in one compact horizontal row. */
+@media(max-width:800px){
+ #chips.chips{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:100%;max-width:100%;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;flex-wrap:nowrap!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;padding:0 12px 10px!important}
+ #chips.chips::-webkit-scrollbar{display:none!important}
+ #chips.chips>.chip{display:inline-flex!important;flex:0 0 auto!important;width:auto!important;white-space:nowrap!important}
+ #chips.chips>.nocollab-toggle{display:inline-flex!important;flex:0 0 auto!important;margin:0 4px 0 2px!important;white-space:nowrap!important}
+}
 </style></head><body>
 <header class="top">
  <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Enquiries</b><small>Track every lead to a booking</small></div></div>
