@@ -147,6 +147,20 @@ select option{background:#1a1714}
  #chips.chips>.chip{display:inline-flex!important;flex:0 0 auto!important;width:auto!important;white-space:nowrap!important}
  #chips.chips>.nocollab-toggle{display:inline-flex!important;flex:0 0 auto!important;margin:0 4px 0 2px!important;white-space:nowrap!important}
 }
+
+/* Phone-only: enquiry cards must stay exactly inside the viewport. */
+@media(max-width:800px){
+ html,body,.app{width:100%;max-width:100%;min-width:0;overflow-x:clip!important}
+ .app{flex:1 1 auto}
+ .body{width:100%;max-width:100%;min-width:0;overflow-x:clip!important;overscroll-behavior-x:none;padding-left:12px;padding-right:12px}
+ .list{display:grid;grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:100%;min-width:0;overflow-x:clip;gap:10px}
+ .list>.card,.card{width:100%;max-width:100%;min-width:0;transform:none!important}
+ .card .r1{min-width:0;max-width:100%;flex-wrap:wrap}
+ .card .nm{flex:1 1 130px;min-width:0;max-width:100%}
+ .card .sb{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ .card .ln,.card .ft{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+ .card .ft>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+}
 </style></head><body>
 <header class="top">
  <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Enquiries</b><small>Track every lead to a booking</small></div></div>
