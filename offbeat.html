@@ -146,6 +146,12 @@ body[data-p="offbeat"]{background:#0c0b0a;color:#f4f0e9}
 .ob-grid:after{content:"";flex:10 1 0}
 @media(max-width:700px){.ob-grid{gap:7px;--h:170px}.ob-grid .ob-shot.ob-shot{margin:0}}
 .ob-logo{display:block;margin:0 auto;width:min(300px,56vw);height:auto}.ob-hero .ob-hero-in{padding-top:124px;padding-bottom:72px}
+/* cover: site dark with a soft hint of the logo red */
+section.ob-hero{background:radial-gradient(ellipse 55% 45% at 50% 48%,rgba(170,0,0,.26),transparent 100%),#0c0b0a!important}
+.ob-light,.ob-finder{display:none}
+.ob-hero .ob-logo{width:250px;max-width:60%}
+.ob-hero .ob-kicker,.ob-hero .ob-sub{color:#f4eee3;opacity:1}
+@media(max-width:700px){.ob-hero .ob-logo{width:190px}}
 </style>
 </head>
 <body data-p="offbeat">
