@@ -23,11 +23,17 @@ nav a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;bo
 nav a.on{background:#241f19;color:#fff}
 nav svg{width:19px;height:19px;flex:none;fill:none;stroke:#c9a46a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 nav .n,nav .ext{margin-left:auto;color:#6f665b;font-size:11px}
+#load{height:2px;background:#c9a46a;flex:none;visibility:hidden}.busy #load{visibility:visible;animation:p 1s ease-in-out infinite alternate}@keyframes p{from{opacity:.2}}
+#set{position:fixed;inset:auto 0 0 0;z-index:3;background:#161310;border-top:1px solid #3a3228;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+#set button{display:block;width:100%;font-size:15px;margin-top:10px}#set p{color:#a1978a;margin-top:8px}
 </style></head>
 <body>
 <header><button id="menu" aria-label="Open menu" aria-expanded="false">&#9776;</button><b id="title">All tools</b></header>
+<div id="load"></div>
 <iframe id="view" name="view" src="/admin/all/" title="Selected tool" allow="clipboard-write; web-share"></iframe>
 <div id="scrim"></div>
+<div id="set" hidden><b>Settings</b><p id="help"></p>
+<button id="install">Install as app</button><button id="reload">Reload this page</button><button id="out">Sign out</button><button id="close">Close</button></div>
 <nav id="nav" aria-label="Tools"><a href="/admin/all/">All tools</a></nav>
 <script>
 (function(){
@@ -43,11 +49,27 @@ nav .n,nav .ext{margin-left:auto;color:#6f665b;font-size:11px}
     });
     return name;
   }
+  function addSettings(){
+    var b=document.createElement('a');b.href='#';b.textContent='\u2699  Settings';
+    b.onclick=function(e){e.preventDefault();e.stopPropagation();open(false);$('set').hidden=false};
+    nav.appendChild(b);
+  }
+  var ask=null;
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e});
+  $('install').onclick=function(){
+    if(ask){ask.prompt();ask=null}
+    else $('help').textContent='In Chrome, tap the \u22ee menu, then "Add to Home screen" or "Install app". If it is already installed, open it from your app list.';
+  };
+  $('reload').onclick=function(){$('set').hidden=true;document.body.classList.add('busy');view.contentWindow.location.reload()};
+  $('out').onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Tap again to sign out';return}localStorage.removeItem('jp_tok');location.reload()};
+  $('close').onclick=function(){$('set').hidden=true};
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('/admin/app-sw.js').catch(function(){});
   /* The menu is copied from All tools, so new tools show up here automatically. */
   function build(doc){
     var src=doc.getElementById('nav');
     if(!src||!src.querySelector('a'))return false;
     nav.innerHTML=src.innerHTML;
+    addSettings();
     nav.querySelectorAll('a').forEach(function(a){
       a.href=new URL(a.getAttribute('href'),view.contentWindow.location.href).href;
       if(new URL(a.href).origin===location.origin){a.target='view';a.removeAttribute('rel')}
@@ -55,8 +77,9 @@ nav .n,nav .ext{margin-left:auto;color:#6f665b;font-size:11px}
     });
     return true;
   }
-  nav.addEventListener('click',function(e){if(e.target.closest('a'))open(false)});
+  nav.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;open(false);if(a.target==='view'&&a.href!==view.contentWindow.location.href)document.body.classList.add('busy')});
   view.addEventListener('load',function(){
+    document.body.classList.remove('busy');
     var doc;try{doc=view.contentDocument;if(!doc||!doc.body)return}catch(e){return}
     var path=view.contentWindow.location.pathname;
     if(path==='/admin/all/'){
