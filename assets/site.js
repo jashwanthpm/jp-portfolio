@@ -2,7 +2,7 @@
 const jpDialogReady=window.JPDialog?Promise.resolve():new Promise(resolve=>{const s=document.createElement('script');s.src='/assets/dialog.js';s.onload=resolve;s.onerror=resolve;document.head.appendChild(s)});
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const NAV=[['/','Home','home'],['/portfolio','Portfolio','portfolio'],['/clients','Galleries','clients'],['/about','About','about'],['/contact','Contact','contact']];
+const NAV=[['/','Home','home'],['/portfolio','Portfolio','portfolio'],['/offbeat','Offbeat','offbeat'],['/clients','Galleries','clients'],['/about','About','about'],['/contact','Contact','contact']];
 const NV=()=>NAV.filter(n=>n[2]=='home'||!((C.vis||{})['nav_'+n[2]]===false));
 const P=document.body.dataset.p;let C={},LB=[],LI=0;
 const waNumber=()=>String(C.phone||'').replace(/\D/g,'');
