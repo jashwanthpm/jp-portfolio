@@ -162,6 +162,44 @@ select option{background:#1a1714}
  .card .ft>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
 }
 
+
+/* Android/iOS mobile: open enquiry details as a true full-screen sheet.
+   Use fixed top/bottom edges instead of a 92dvh height so browser chrome
+   resizing cannot push the drawer content below the visible screen. */
+@media(max-width:800px){
+ html,body{max-width:100%;overflow-x:hidden}
+ .dr{
+  position:fixed!important;
+  top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:100%!important;height:auto!important;max-height:none!important;
+  min-width:0!important;box-sizing:border-box;
+  border:0!important;border-radius:0!important;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;
+  transform:translate3d(0,100%,0)!important;
+  transition:transform .24s ease!important;
+ }
+ .dr.on{transform:translate3d(0,0,0)!important}
+ .dr .dh{
+  position:relative;z-index:2;flex:0 0 auto;
+  min-height:56px;box-sizing:border-box;
+  padding-top:10px;padding-bottom:10px;
+ }
+ .dr .db{
+  flex:1 1 auto;min-height:0;max-height:none;
+  width:100%;box-sizing:border-box;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding:14px 14px calc(22px + env(safe-area-inset-bottom,0px));
+ }
+ .dr .dl{grid-template-columns:minmax(78px,30%) minmax(0,1fr);gap:8px 10px}
+ .dr .sec,.dr .msg,.dr .acts,.dr .stg,.dr .fu{min-width:0;max-width:100%}
+ .dr input,.dr textarea,.dr select{max-width:100%;box-sizing:border-box}
+}
+
 </style></head><body>
 <header class="top">
  <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Enquiries</b><small>Track every lead to a booking</small></div></div>
