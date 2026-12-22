@@ -134,11 +134,23 @@ body[data-p="offbeat"]{background:#0c0b0a;color:#f4f0e9}
  .ob-gallery-head{flex-direction:column;align-items:flex-start;gap:14px}
  .ob-gallery-head p{text-align:left;max-width:300px}
 }
+/* cover: warm light and a camera viewfinder */
+.ob-hero{background:radial-gradient(120% 80% at 50% 110%,#2a1d0d,transparent 60%),#0c0b0a}
+.ob-light{position:absolute;inset:-25%;background:radial-gradient(38% 30% at 25% 30%,rgba(214,162,82,.34),transparent 70%),radial-gradient(34% 28% at 78% 66%,rgba(176,88,42,.3),transparent 70%),radial-gradient(22% 18% at 70% 24%,rgba(240,214,160,.16),transparent 70%);animation:ob-drift 14s ease-in-out infinite alternate}
+@keyframes ob-drift{to{transform:translate3d(7%,5%,0) scale(1.12)}}
+.ob-finder{position:absolute;inset:84px 22px 22px;pointer-events:none;--c:rgba(212,177,124,.75);background:linear-gradient(var(--c),var(--c)) 0 0/30px 1px,linear-gradient(var(--c),var(--c)) 0 0/1px 30px,linear-gradient(var(--c),var(--c)) 100% 0/30px 1px,linear-gradient(var(--c),var(--c)) 100% 0/1px 30px,linear-gradient(var(--c),var(--c)) 0 100%/30px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 30px,linear-gradient(var(--c),var(--c)) 100% 100%/30px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 30px;background-repeat:no-repeat}
+@media(prefers-reduced-motion:reduce){.ob-light{animation:none}}
+/* pictures: rows read left to right, in the admin order, uncropped */
+.ob-grid{display:flex;flex-wrap:wrap;columns:auto;gap:10px;--h:300px}
+.ob-grid .ob-shot.ob-shot{margin:0;flex:1 1 var(--h);height:auto}
+.ob-grid:after{content:"";flex:10 1 0}
+@media(max-width:700px){.ob-grid{gap:7px;--h:170px}.ob-grid .ob-shot.ob-shot{margin:0}}
 </style>
 </head>
 <body data-p="offbeat">
 <main>
 <section class="ob-hero">
+ <div class="ob-light" aria-hidden="true"></div><div class="ob-finder" aria-hidden="true"></div>
  <div class="ob-hero-in">
   <div class="ob-kicker">Visual journey by Jashwanth JP</div>
   <h1 class="ob-word">Offbeat <em>by JP</em></h1>
@@ -175,6 +187,7 @@ body[data-p="offbeat"]{background:#0c0b0a;color:#f4f0e9}
   const url=p=>/^(https?:|data:|blob:|\/)/.test(p)?p:'/'+p;
   const items=pool.map(src=>({src:url(src)}));
   root.innerHTML=items.map(p=>'<figure class="ob-shot t" data-s="'+esc(p.src)+'"><img src="'+esc(p.src)+'" alt="Offbeat photograph by Jashwanth JP" loading="lazy"></figure>').join('');
+  root.querySelectorAll('img').forEach(img=>{const fit=()=>{const r=img.naturalWidth/img.naturalHeight;if(r)img.parentNode.style.flex=r+' 1 calc(var(--h) * '+r+')'};img.complete?fit():img.addEventListener('load',fit)});
   if(typeof bind==='function')bind(root,items);
   const reveal=[...document.querySelectorAll('.ob-intro,.ob-gallery-head,.ob-shot,.ob-note')];
   reveal.forEach((el,i)=>{el.classList.add('ob-reveal');el.style.setProperty('--ob-delay',(Math.min(i%6,5)*70)+'ms')});
