@@ -162,45 +162,6 @@ select option{background:#1a1714}
  .card .ft>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
 }
 
-/* iOS/mobile Safari: anchor the notification prompt to the fixed screen edges.
-   Avoid dynamic viewport-height sizing, which can shift the dialog when Safari's
-   address/tab bars collapse shortly after page load. */
-@media(max-width:800px){
- #notifyModal.npo{
-  position:fixed!important;
-  top:0!important;right:0!important;bottom:0!important;left:0!important;
-  width:auto!important;height:auto!important;min-height:0!important;
-  box-sizing:border-box;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  overflow-x:hidden!important;
-  overflow-y:auto!important;
-  overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;
-  padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));
- }
- #notifyModal .npb{
-  flex:0 1 390px;
-  width:100%;max-width:390px;min-width:0;
-  max-height:calc(100% - 2px);
-  overflow-y:auto;
-  box-sizing:border-box;
-  padding:clamp(18px,5vw,25px);
-  border-radius:18px;
-  margin:auto;
- }
- #notifyModal .npb h3{font-size:clamp(25px,7vw,29px);overflow-wrap:anywhere}
- #notifyModal .npb p{overflow-wrap:anywhere}
- #notifyModal .npacts{display:flex;gap:8px;flex-wrap:wrap}
- #notifyModal .npacts button{flex:1 1 120px;min-width:0;white-space:normal;padding:8px 10px;line-height:1.25}
-}
-@media(max-width:360px){
- #notifyModal.npo{padding-left:10px;padding-right:10px}
- #notifyModal .npacts{display:grid;grid-template-columns:1fr}
- #notifyModal .npacts button{width:100%}
-}
-
 </style></head><body>
 <header class="top">
  <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Enquiries</b><small>Track every lead to a booking</small></div></div>
@@ -234,7 +195,7 @@ select option{background:#1a1714}
 
 <div class="ov" id="ov"></div><aside class="dr" id="dr" aria-label="Enquiry details"></aside>
 <div class="md" id="md" hidden><div class="mb" id="mb"></div></div>
-<div class="npo" id="notifyModal" hidden><div class="npb"><div class="npicon"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></div><h3 id="notifyTitle">Never miss a new enquiry</h3><p id="notifyCopy">Allow desktop notifications and get a gentle alert when a new client enquiry arrives.</p><div class="npacts"><button class="btn ghost" id="notifyLater" type="button">Not now</button><button class="btn pri" id="notifyEnable" type="button">Enable notifications</button></div></div></div><div id="toast" role="status"></div>
+<div id="toast" role="status"></div>
 <script src="/assets/quote.js"></script><script src="/assets/enqdb.js?v=20261107-sharedsession3"></script>
 <script src="../assets/dialog.js"></script>
 <script>
@@ -309,22 +270,7 @@ function notifyIncoming(items){
  const n=items.length, names=items.slice(0,3).map(x=>x.name||'New client').join(', ');
  try{const note=new Notification(n===1?'New enquiry received':'New enquiries received',{body:n===1?names:n+' new enquiries: '+names+(n>3?'…':''),icon:'/images/favicon-1791284648615.png',tag:'jp-enquiries-new'});note.onclick=()=>{window.focus();note.close()}}catch(e){}
 }
-function showNotifyPrompt(){
- if(!('Notification'in window)||Notification.permission==='granted')return;
- try{if(sessionStorage.getItem('jp_enq_notify_prompt_dismissed')==='1')return}catch(e){}
- const denied=Notification.permission==='denied';
- $('#notifyTitle').textContent=denied?'Notifications are blocked':'Never miss a new enquiry';
- $('#notifyCopy').textContent=denied?'Notifications are currently blocked by your browser or Mac. You can allow them in your browser’s site settings, then reload this page.':'Allow desktop notifications and get a gentle alert when a new client enquiry arrives.';
- $('#notifyEnable').textContent=denied?'Got it':'Enable notifications';
- $('#notifyEnable').onclick=async()=>{
-  if(denied){$('#notifyModal').hidden=true;return}
-  const p=await Notification.requestPermission();syncNewBadge();
-  if(p==='granted'){$('#notifyModal').hidden=true;toast('Notifications enabled')}
-  else{$('#notifyTitle').textContent='Notifications not enabled';$('#notifyCopy').textContent='You can enable notifications later in your browser’s site settings for this website.';$('#notifyEnable').textContent='Got it';$('#notifyEnable').onclick=()=>{$('#notifyModal').hidden=true}}
- };
- $('#notifyLater').onclick=()=>{$('#notifyModal').hidden=true;try{sessionStorage.setItem('jp_enq_notify_prompt_dismissed','1')}catch(e){}};
- $('#notifyModal').hidden=false;
-}
+
 async function load(manual){if(busy)return;busy=true;
  try{const data=await ENQDB.rest('GET','?select=*&order=created_at.desc&limit=1000');
   const newest=data.length?data[0].created_at:'';
@@ -478,7 +424,7 @@ $('#workspaceBody').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='
 $('#workspaceBody').addEventListener('change',async e=>{const i=e.target.closest('[data-wscustom]');if(!i||!i.value)return;const r=rows.find(x=>String(x.id)===i.dataset.wscustom);if(r){await setStatus(r,'follow_up',{follow_up_on:i.value});wsFollowups()}});
 
 /* ---------- boot ---------- */
-function start(){$('#login').hidden=true;$('#app').hidden=false;setTop(true);first=true;load();showNotifyPrompt()}
+function start(){$('#login').hidden=true;$('#app').hidden=false;setTop(true);first=true;load()}
 /* Keep checking while the dashboard is open, even in a background tab. */
 setInterval(()=>{if(!$('#app').hidden)load()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('#app').hidden)load()});
