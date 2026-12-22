@@ -8874,6 +8874,78 @@
     "https://lh3.googleusercontent.com/d/1BmQ1K6-AM9D58fIDrZGKTpOZF9N-dhyz=w2000": [
       4672,
       5840
+    ],
+    "/images/1797953630236-240q.jpg": [
+      2000,
+      1333
+    ],
+    "/images/1797953785399-rokk.jpg": [
+      1600,
+      2000
+    ],
+    "/images/1797953843951-8m0i.jpg": [
+      1333,
+      2000
+    ],
+    "/images/1797953854546-bxac.jpg": [
+      1333,
+      2000
+    ],
+    "/images/1797953897622-a9ft.jpg": [
+      1333,
+      2000
+    ],
+    "/images/1797953945590-oypw.jpg": [
+      1333,
+      2000
+    ],
+    "/images/1797953994124-ziba.jpg": [
+      1333,
+      2000
+    ],
+    "/images/1797953995013-yd8b.jpg": [
+      1333,
+      2000
+    ],
+    "/images/1797953995920-guwl.jpg": [
+      1333,
+      2000
+    ],
+    "/images/1797954015675-g0sk.jpg": [
+      1600,
+      2000
+    ],
+    "/images/1797954066869-mdug.jpg": [
+      1333,
+      2000
+    ],
+    "/images/1797954116323-cacm.jpg": [
+      1333,
+      2000
+    ],
+    "/images/1797954152852-j3ky.jpg": [
+      1333,
+      2000
+    ],
+    "/images/1797954153891-6x4z.jpg": [
+      1333,
+      2000
+    ],
+    "/images/1797954181881-2q2w.jpg": [
+      1125,
+      2000
+    ],
+    "/images/1797954209204-zj7j.jpg": [
+      1600,
+      2000
+    ],
+    "/images/1797954245153-2miz.jpg": [
+      1600,
+      2000
+    ],
+    "/images/1797954245291-odxf.jpg": [
+      1600,
+      2000
     ]
   },
   "hi": {
@@ -10092,6 +10164,7 @@
     }
   ],
   "quote": {
+    "incQuick": "Raw videos\nRaw images\n150–200 professionally edited pictures\nInstagram reels\nInstagram-ready pictures\nWedding film\nCloud gallery\nAlbum\nTeaser\nTrailer",
     "theme": "noir",
     "cover": "",
     "eyebrow": "Photography quotation",
@@ -10100,6 +10173,24 @@
     "signRole": "Photographer",
     "closing": "Thank you for considering me. I would love to be part of your story.",
     "acceptLabel": "Accept & confirm",
+    "colEyebrow": "Collaboration proposal",
+    "colIntro": "I would love to create something beautiful with you. Here is exactly how this collaboration works: what you will get, how the content will be used, and what I would love from you.",
+    "colAccept": "Let’s collaborate",
+    "colClosing": "Thank you for considering me. I would love to be part of your story.",
+    "colUse": "Portfolio and website\nInstagram posts and stories",
+    "colAsk": "Tag @offbeatbyjp on every post you share\nCredit “Photography: Offbeat by JP”",
+    "colTerms": "Content created in this collaboration may be shared by both sides.\nPhotos must not be sold or used for paid advertising without written approval.\nEither side may reschedule once with 48 hours notice.",
+    "cardTheme": "",
+    "cardBrand": "Offbeat by JP",
+    "cardFoot": "JP.SAKKHI.CO.IN",
+    "cardQLabel": "PHOTOGRAPHY QUOTATION",
+    "cardQTitle": "Quotation for {name} | Offbeat by JP",
+    "cardQDesc": "A personalised photography quotation, thoughtfully crafted by Jashwanth JP.",
+    "cardQImg": "",
+    "cardCLabel": "COLLABORATION PROPOSAL",
+    "cardCTitle": "Collaboration proposal for {name} | Offbeat by JP",
+    "cardCDesc": "A personalised collaboration proposal from Offbeat by JP: what you get, what I would love, and how we work together.",
+    "cardCImg": "",
     "revTitle": "Revised quotation",
     "revNote": "This replaces my earlier quotation.",
     "showSign": true,
@@ -11471,5 +11562,37 @@
     "/images/1791286898304-ex0c.jpg": 3,
     "/images/1791286893962-zbgd.jpg": 2,
     "/images/1791286893250-itng.jpg": 2
-  }
+  },
+  "offbeatPics": [
+    "/images/1797953843951-8m0i.jpg",
+    "/images/1797953854546-bxac.jpg",
+    "/images/1797953897622-a9ft.jpg",
+    "/images/1797954209204-zj7j.jpg",
+    "/images/1797953945590-oypw.jpg",
+    "/images/1797953994124-ziba.jpg",
+    "/images/1797953995920-guwl.jpg",
+    "/images/1797953995013-yd8b.jpg",
+    "/images/1797954015675-g0sk.jpg",
+    "/images/1797954066869-mdug.jpg",
+    "/images/1797954116323-cacm.jpg",
+    "/images/1797954152852-j3ky.jpg",
+    "/images/1797954153891-6x4z.jpg",
+    "/images/1797954181881-2q2w.jpg",
+    "/images/1797954245153-2miz.jpg",
+    "/images/1797954245291-odxf.jpg"
+  ],
+  "obKicker": "A visual journal by Jashwanth JP",
+  "obTitle": "Offbeat *by JP*",
+  "obSub": "A little outside the frame. A space for faces, feelings, experiments and the frames that stay with me.",
+  "obMark": "NOT JUST THE USUAL",
+  "obIntroLabel": "Beyond the brief",
+  "obHeading": "Not every story\nfits in a *frame.*",
+  "obText": "Offbeat by JP is where I let curiosity lead. Personal portraits, creative collaborations and the occasional frame from a wedding day that deserves a life of its own. Less about following a brief, more about finding a point of view. Made slowly, honestly and with feeling.",
+  "obGalLabel": "Selected frames",
+  "obGalHeading": "Somewhere between\n*planned & spontaneous.*",
+  "obGalDesc": "A rotating collection of portraits and moments. Every frame has its own little story.",
+  "obNoteLabel": "Have an idea?",
+  "obNoteHeading": "Let's make something\n*unordinary.*",
+  "obNoteText": "Open to thoughtful creative collaborations, expressive portraits and ideas that feel a little different. If it speaks to both of us, let's make it happen.",
+  "obIgLabel": "Explore Offbeat on Instagram ↗"
 }
