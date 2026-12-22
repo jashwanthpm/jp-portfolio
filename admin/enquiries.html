@@ -161,6 +161,46 @@ select option{background:#1a1714}
  .card .ln,.card .ft{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
  .card .ft>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
 }
+
+/* Mobile notification prompt: keep the complete dialog inside the visible phone viewport. */
+@media(max-width:800px){
+ #notifyModal.npo{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:100dvh;
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:max(16px,env(safe-area-inset-top,0px)) 14px max(16px,env(safe-area-inset-bottom,0px));
+ }
+ #notifyModal .npb{
+  width:100%;
+  max-width:390px;
+  min-width:0;
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 32px);
+  overflow-y:auto;
+  box-sizing:border-box;
+  padding:clamp(18px,5vw,25px);
+  border-radius:18px;
+ }
+ #notifyModal .npb h3{
+  font-size:clamp(25px,7vw,29px);
+  overflow-wrap:anywhere;
+ }
+ #notifyModal .npb p{overflow-wrap:anywhere}
+ #notifyModal .npacts{display:flex;gap:8px;flex-wrap:wrap}
+ #notifyModal .npacts button{flex:1 1 120px;min-width:0;white-space:normal;padding:8px 10px;line-height:1.25}
+}
+@media(max-width:360px){
+ #notifyModal.npo{padding-left:10px;padding-right:10px}
+ #notifyModal .npacts{display:grid;grid-template-columns:1fr}
+ #notifyModal .npacts button{width:100%}
+}
+
 </style></head><body>
 <header class="top">
  <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Enquiries</b><small>Track every lead to a booking</small></div></div>
