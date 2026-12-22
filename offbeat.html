@@ -90,17 +90,36 @@ body[data-p="offbeat"]{background:#0c0b0a;color:#f4f0e9}
 .ob-grid .ob-shot img{position:static;display:block;width:100%;height:auto;opacity:1}
 .ob-grid .ob-shot:after{display:none}
 @media(max-width:700px){.ob-word{font-size:clamp(3.2rem,15vw,4.6rem)}.ob-grid{columns:2;column-gap:10px}.ob-grid .ob-shot.ob-shot{margin-bottom:10px;border-radius:10px}}
+
+/* clean, fully centred Offbeat presentation */
+.ob-hero,.ob-hero::before,.ob-hero::after{background-image:none!important}
+.ob-hero::before,.ob-hero::after{content:none!important;display:none!important}
+.ob-hero-in,.ob-hero-in *{text-align:center}
+.ob-hero-in{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ob-mark{display:none!important}
+.ob-intro{text-align:center}
+.ob-intro-grid{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.ob-intro-grid>div,.ob-intro h2,.ob-copy{width:100%;max-width:760px;margin-left:auto;margin-right:auto;text-align:center}
+.ob-gallery-head{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.ob-gallery-head>div,.ob-gallery-head h2,.ob-gallery-head p{text-align:center;margin-left:auto;margin-right:auto}
+.ob-gallery-head p{max-width:560px}
+.ob-note,.ob-note .wrap{text-align:center}
+@media(max-width:700px){
+ .ob-hero-in{align-items:center}
+ .ob-intro-grid{gap:20px}
+ .ob-gallery-head{align-items:center}
+ .ob-gallery-head p{text-align:center}
+}
 </style>
 </head>
 <body data-p="offbeat">
 <main>
 <section class="ob-hero">
  <div class="ob-hero-in">
-  <div class="ob-kicker">A visual journal by Jashwanth JP</div>
+  <div class="ob-kicker">Visual journey by Jashwanth JP</div>
   <h1 class="ob-word">Offbeat <em>by JP</em></h1>
   <p class="ob-sub">A little outside the frame. A space for faces, feelings, experiments and the frames that stay with me.</p>
  </div>
- <div class="ob-mark">NOT JUST THE USUAL</div>
 </section>
 <section class="ob-intro">
  <div class="wrap ob-intro-grid">
