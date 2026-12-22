@@ -162,35 +162,35 @@ select option{background:#1a1714}
  .card .ft>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
 }
 
-/* Mobile notification prompt: keep the complete dialog inside the visible phone viewport. */
+/* iOS/mobile Safari: anchor the notification prompt to the fixed screen edges.
+   Avoid dynamic viewport-height sizing, which can shift the dialog when Safari's
+   address/tab bars collapse shortly after page load. */
 @media(max-width:800px){
  #notifyModal.npo{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  min-height:100dvh;
+  position:fixed!important;
+  top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:auto!important;height:auto!important;min-height:0!important;
   box-sizing:border-box;
-  display:grid;
-  place-items:center;
-  overflow-y:auto;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
   overscroll-behavior:contain;
-  padding:max(16px,env(safe-area-inset-top,0px)) 14px max(16px,env(safe-area-inset-bottom,0px));
+  -webkit-overflow-scrolling:touch;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));
  }
  #notifyModal .npb{
-  width:100%;
-  max-width:390px;
-  min-width:0;
-  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 32px);
+  flex:0 1 390px;
+  width:100%;max-width:390px;min-width:0;
+  max-height:calc(100% - 2px);
   overflow-y:auto;
   box-sizing:border-box;
   padding:clamp(18px,5vw,25px);
   border-radius:18px;
+  margin:auto;
  }
- #notifyModal .npb h3{
-  font-size:clamp(25px,7vw,29px);
-  overflow-wrap:anywhere;
- }
+ #notifyModal .npb h3{font-size:clamp(25px,7vw,29px);overflow-wrap:anywhere}
  #notifyModal .npb p{overflow-wrap:anywhere}
  #notifyModal .npacts{display:flex;gap:8px;flex-wrap:wrap}
  #notifyModal .npacts button{flex:1 1 120px;min-width:0;white-space:normal;padding:8px 10px;line-height:1.25}
