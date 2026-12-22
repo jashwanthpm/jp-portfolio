@@ -21,9 +21,13 @@
 <link rel="icon" type="image/png" sizes="256x256" href="/images/favicon-1791284648615.png">
 <style>
 body[data-p="offbeat"]{background:#0c0b0a;color:#f4f0e9}
-.ob-hero{min-height:min(850px,calc(100svh - 72px));position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#171411}
-.ob-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,6,.84),rgba(8,7,6,.26) 65%,rgba(8,7,6,.12)),linear-gradient(0deg,rgba(8,7,6,.8),transparent 65%),var(--cover,url('/images/IMG_5172.JPG')) center 34%/cover no-repeat;transform:scale(1.01)}
-.ob-hero-in{position:relative;z-index:1;width:min(1180px,calc(100% - 48px));margin:0 auto;padding:110px 0 90px}
+.ob-hero{min-height:min(850px,calc(100svh - 72px));position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0c0b0a}
+.ob-hero:before{content:none}
+.ob-hero-in{position:relative;z-index:1;width:min(1180px,calc(100% - 48px));margin:0 auto;padding:110px 0 90px;text-align:center}
+.ob-hero-in .ob-sub{margin:0 auto;max-width:560px}
+.ob-hero-in .ob-word{font-size:clamp(5rem,15vw,12rem);line-height:.82;letter-spacing:-.055em;margin:34px 0 30px}
+.ob-hero-in .ob-kicker{opacity:.8}
+.ob-mark{right:5vw;top:auto;bottom:12%;font-size:12px;opacity:.45}
 .ob-kicker{font:500 10px/1.5 Inter,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#d6b783}
 .ob-word{font:400 clamp(4.2rem,13vw,11.5rem)/.78 'Cormorant Garamond',serif;letter-spacing:-.065em;margin:30px 0 26px;color:#f5f0e8}
 .ob-word em{font-weight:400;color:#d4b17c}
@@ -58,7 +62,7 @@ body[data-p="offbeat"]{background:#0c0b0a;color:#f4f0e9}
 .ob-ig:hover{background:#c9a46a;color:#100e0b}
 @media(max-width:700px){
  .ob-hero{min-height:78svh}
- .ob-hero:before{background-position:58% center}
+ .ob-hero:before{content:none}
  .ob-hero-in{width:calc(100% - 38px);padding:100px 0 64px}
  .ob-word{font-size:clamp(4.2rem,20vw,7rem)}
  .ob-mark{right:17px;top:12%;font-size:13px}
@@ -73,6 +77,12 @@ body[data-p="offbeat"]{background:#0c0b0a;color:#f4f0e9}
  .ob-shot:nth-child(6n){grid-column:span 12;aspect-ratio:1.45}
 }
 @media(prefers-reduced-motion:reduce){.ob-shot img{transition:none}}
+/* typography-led hero and gradual scroll reveal */
+.ob-reveal{opacity:0;transform:translateY(24px);transition:opacity .85s ease var(--ob-delay,0ms),transform .85s cubic-bezier(.2,.7,.2,1) var(--ob-delay,0ms)}
+.ob-reveal.ob-in{opacity:1;transform:none}
+.ob-hero-in{animation:ob-hero-in 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ob-hero-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ob-reveal,.ob-hero-in{opacity:1;transform:none;animation:none;transition:none}}
 /* title and pictures */
 .ob-word{font-size:clamp(3.2rem,8vw,6.5rem);line-height:1;letter-spacing:-.02em;margin:18px 0}
 .ob-grid{display:block;columns:3;column-gap:16px}
@@ -120,10 +130,12 @@ body[data-p="offbeat"]{background:#0c0b0a;color:#f4f0e9}
   const own=(d.offbeatPics||[]).filter(Boolean);
   const pool=own.length?own:[...new Set([d.portrait,...(d.aboutPics||[]),...(d.heroPics||[])].filter(x=>typeof x==='string'&&x))];
   const url=p=>/^(https?:|data:|blob:|\/)/.test(p)?p:'/'+p;
-  if(own.length)$q('.ob-hero').style.setProperty('--cover','url("'+url(own[0]).replace(/"/g,'%22')+'")');
   const items=pool.map(src=>({src:url(src)}));
   root.innerHTML=items.map(p=>'<figure class="ob-shot t" data-s="'+esc(p.src)+'"><img src="'+esc(p.src)+'" alt="Offbeat photograph by Jashwanth JP" loading="lazy"></figure>').join('');
   if(typeof bind==='function')bind(root,items);
+  const reveal=[...document.querySelectorAll('.ob-intro,.ob-gallery-head,.ob-shot,.ob-note')];
+  reveal.forEach((el,i)=>{el.classList.add('ob-reveal');el.style.setProperty('--ob-delay',(Math.min(i%6,5)*70)+'ms')});
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('ob-in');io.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});reveal.forEach(el=>io.observe(el))}else reveal.forEach(el=>el.classList.add('ob-in'));
  }
  addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='content')draw(e.data.data)});
  fetch('/content.json',{cache:'no-store'}).then(r=>r.json()).then(draw).catch(()=>{root.textContent='Please refresh in a little while.'});
