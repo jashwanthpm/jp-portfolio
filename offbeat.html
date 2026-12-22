@@ -22,7 +22,7 @@
 <style>
 body[data-p="offbeat"]{background:#0c0b0a;color:#f4f0e9}
 .ob-hero{min-height:min(850px,calc(100svh - 72px));position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#171411}
-.ob-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,6,.84),rgba(8,7,6,.26) 65%,rgba(8,7,6,.12)),linear-gradient(0deg,rgba(8,7,6,.8),transparent 65%),url('/images/IMG_5172.JPG') center 34%/cover no-repeat;transform:scale(1.01)}
+.ob-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,6,.84),rgba(8,7,6,.26) 65%,rgba(8,7,6,.12)),linear-gradient(0deg,rgba(8,7,6,.8),transparent 65%),var(--cover,url('/images/IMG_5172.JPG')) center 34%/cover no-repeat;transform:scale(1.01)}
 .ob-hero-in{position:relative;z-index:1;width:min(1180px,calc(100% - 48px));margin:0 auto;padding:110px 0 90px}
 .ob-kicker{font:500 10px/1.5 Inter,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#d6b783}
 .ob-word{font:400 clamp(4.2rem,13vw,11.5rem)/.78 'Cormorant Garamond',serif;letter-spacing:-.065em;margin:30px 0 26px;color:#f5f0e8}
@@ -73,6 +73,13 @@ body[data-p="offbeat"]{background:#0c0b0a;color:#f4f0e9}
  .ob-shot:nth-child(6n){grid-column:span 12;aspect-ratio:1.45}
 }
 @media(prefers-reduced-motion:reduce){.ob-shot img{transition:none}}
+/* title and pictures */
+.ob-word{font-size:clamp(3.2rem,8vw,6.5rem);line-height:1;letter-spacing:-.02em;margin:18px 0}
+.ob-grid{display:block;columns:3;column-gap:16px}
+.ob-grid .ob-shot.ob-shot{break-inside:avoid;margin:0 0 16px;aspect-ratio:auto;min-height:0;border-radius:14px;cursor:pointer}
+.ob-grid .ob-shot img{position:static;display:block;width:100%;height:auto;opacity:1}
+.ob-grid .ob-shot:after{display:none}
+@media(max-width:700px){.ob-word{font-size:clamp(3.2rem,15vw,4.6rem)}.ob-grid{columns:2;column-gap:10px}.ob-grid .ob-shot.ob-shot{margin-bottom:10px;border-radius:10px}}
 </style>
 </head>
 <body data-p="offbeat">
@@ -80,7 +87,7 @@ body[data-p="offbeat"]{background:#0c0b0a;color:#f4f0e9}
 <section class="ob-hero">
  <div class="ob-hero-in">
   <div class="ob-kicker">A visual journal by Jashwanth JP</div>
-  <h1 class="ob-word">Offbeat<br><em>by JP.</em></h1>
+  <h1 class="ob-word">Offbeat <em>by JP</em></h1>
   <p class="ob-sub">A little outside the frame. A space for faces, feelings, experiments and the frames that stay with me.</p>
  </div>
  <div class="ob-mark">NOT JUST THE USUAL</div>
@@ -102,16 +109,24 @@ body[data-p="offbeat"]{background:#0c0b0a;color:#f4f0e9}
 <script src="/assets/site.js?v=20261222-offbeat"></script>
 <script src="/assets/interface.js?v=20261124-studio"></script>
 <script>
-(async()=>{
- const root=document.getElementById('ob-grid');
- try{
-  const r=await fetch('/content.json',{cache:'no-store'});if(!r.ok)throw new Error('content');
-  const d=await r.json();
-  const pool=[d.portrait,...(d.aboutPics||[]),...(d.heroPics||[])].filter((s,i,a)=>typeof s==='string'&&a.indexOf(s)===i);
-  const items=pool.map(src=>({src}));
-  root.innerHTML=items.map((p,i)=>'<figure class="ob-shot t" data-s="'+p.src.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"><img src="'+p.src.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="Selected portrait and personal photography by Jashwanth JP" loading="lazy"></figure>').join('');
+(()=>{
+ const root=document.getElementById('ob-grid'),$q=s=>document.querySelector(s);
+ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+ function draw(d){
+  const set=(sel,v)=>{if(v&&$q(sel))$q(sel).innerHTML=esc(v).replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\n/g,'<br>')};
+  set('.ob-kicker',d.obKicker);set('.ob-sub',d.obSub);set('.ob-intro h2',d.obHeading);set('.ob-copy',d.obText);
+  set('.ob-gallery-head h2',d.obGalHeading);set('.ob-note h2',d.obNoteHeading);set('.ob-note p',d.obNoteText);
+  if(/^https:\/\//.test(d.obIg||''))$q('.ob-ig').href=d.obIg;
+  const own=(d.offbeatPics||[]).filter(Boolean);
+  const pool=own.length?own:[...new Set([d.portrait,...(d.aboutPics||[]),...(d.heroPics||[])].filter(x=>typeof x==='string'&&x))];
+  const url=p=>/^(https?:|data:|blob:|\/)/.test(p)?p:'/'+p;
+  if(own.length)$q('.ob-hero').style.setProperty('--cover','url("'+url(own[0]).replace(/"/g,'%22')+'")');
+  const items=pool.map(src=>({src:url(src)}));
+  root.innerHTML=items.map(p=>'<figure class="ob-shot t" data-s="'+esc(p.src)+'"><img src="'+esc(p.src)+'" alt="Offbeat photograph by Jashwanth JP" loading="lazy"></figure>').join('');
   if(typeof bind==='function')bind(root,items);
- }catch(e){root.innerHTML='<p style="grid-column:1/-1;color:#bdb5aa;font:300 13px Inter,sans-serif">The selected frames are taking a moment to load. Please refresh in a little while.</p>'}
+ }
+ addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='content')draw(e.data.data)});
+ fetch('/content.json',{cache:'no-store'}).then(r=>r.json()).then(draw).catch(()=>{root.textContent='Please refresh in a little while.'});
 })();
 </script>
 </body>
