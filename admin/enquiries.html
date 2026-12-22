@@ -200,6 +200,16 @@ select option{background:#1a1714}
  .dr input,.dr textarea,.dr select{max-width:100%;box-sizing:border-box}
 }
 
+
+/* Phones: the hidden "exclude collabs" checkbox must stay inside its label,
+   otherwise it stretches the whole page far wider than the screen. */
+.nocollab-toggle{position:relative}
+@media(max-width:800px){
+ .kpis{display:none!important}          /* same counts are on the filter chips */
+ .bar{padding-top:10px;padding-bottom:8px}
+ .bar select{flex:0 0 128px;width:128px}
+ .card .ft .chip,.acts .btn{min-height:40px}
+}
 </style></head><body>
 <header class="top">
  <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Enquiries</b><small>Track every lead to a booking</small></div></div>
