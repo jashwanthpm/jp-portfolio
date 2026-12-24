@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script src="/assets/team.js?v=20261224c"></script>
+<html lang="en"><head><script src="/assets/team.js?v=20261224d"></script>
 <script src="/assets/admin-guard.js?v=20261224c"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>Payments | JP Studio</title>
@@ -41,6 +41,8 @@ h3{font:500 25px 'Cormorant Garamond',serif}
 .pill{flex:none;font-size:11.5px;background:var(--p2);border-radius:99px;padding:3px 10px;display:inline-flex;align-items:center;gap:6px}.pill i{width:7px;height:7px;border-radius:50%;background:var(--d)}
 .ln{color:var(--m);font-size:12.5px}
 .track{height:7px;border-radius:9px;background:var(--l);overflow:hidden}.track i{display:block;height:100%;background:var(--ok)}
+.month{grid-column:1/-1;display:flex;align-items:baseline;gap:9px;font:500 21px 'Cormorant Garamond',serif;margin-top:8px;border-bottom:1px solid var(--l);padding-bottom:5px}.month span{font:12px Inter,sans-serif;color:var(--m)}
+.sent b{font:600 22px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums}
 .acts{display:flex;gap:8px;margin-top:auto}.acts .btn{flex:1;min-height:42px}
 .empty{grid-column:1/-1;text-align:center;color:var(--m);padding:34px 16px;border:1px dashed var(--l2);border-radius:var(--r)}
 .earn{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;padding:14px 16px}
@@ -67,12 +69,14 @@ const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const nice=d=>{const x=new Date(d+'T00:00:00');return isNaN(x)?'':x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
-let quotes=[],enqs=[],filter='booked',find='',sort='due',tab='clients';
+let quotes=[],enqs=[],filter='booked',find='',sort='new',tab='clients';
 
 function total(s){const sub=(s.items||[]).reduce((n,x)=>n+num(x[2])*num(x[3]),0),base=sub-Math.min(num(s.f.ds),sub);return Math.round(base+base*num(s.f.g)/100)}
-const linked=r=>{const s=r.payload;return enqs.find(e=>(s.enqId&&String(e.id)===String(s.enqId))||(s.f.n&&String(e.quote_ref||'').split(' ')[0]===s.f.n))};
+/* quote numbers can repeat, so the saved enquiry id wins */
+const linked=r=>{const s=r.payload;return s.enqId?enqs.find(e=>String(e.id)===String(s.enqId)):enqs.find(e=>s.f.n&&String(e.quote_ref||'').split(' ')[0]===s.f.n)};
 function info(r){const s=r.payload,list=s.pays||[],paid=list.reduce((n,p)=>n+num(p.a),0),t=total(s),e=linked(r);
- return{r,list,paid,t,due:Math.max(0,t-paid),e,name:r.client_name||s.f.c||'(no name)',booked:paid>0||(e&&e.status==='booked')}}
+ return{r,list,paid,t,due:Math.max(0,t-paid),e,name:r.client_name||s.f.c||'(no name)',date:String(s.f.d||r.created_at||'').slice(0,10),
+  gone:!!s.enqId&&!e&&enqs.length>0,booked:paid>0||(e&&e.status==='booked')}}
 
 async function load(){
  try{
@@ -82,31 +86,53 @@ async function load(){
 }
 
 const phone=j=>{let n=String(j.r.payload.f.ph||(j.e&&j.e.phone)||'').replace(/\D/g,'');return n.length===10?'91'+n:n};
+const head=(j,label,dot)=>`<div class="row"><span class="nm"><span class="av">${esc(j.name.trim().charAt(0).toUpperCase())}</span><span>${esc(j.name)}</span></span><span class="pill"><i style="--d:${dot}"></i>${label}</span></div>
+ <div class="ln">${esc([j.r.payload.f.t||'Quotation',j.r.quote_no,j.e&&j.e.event_date?'Event '+nice(j.e.event_date):''].filter(Boolean).join(' · '))}</div>`;
 function card(j){
- const [label,dot]=!j.booked?['Not booked','var(--m)']:j.t&&!j.due?['Fully paid','var(--ok)']:j.paid?['Part paid','var(--a)']:['No advance yet','#e0964f'];
- const ev=j.e&&j.e.event_date?'Event '+nice(j.e.event_date):'',ph=phone(j);
+ /* a quotation that isn't booked has nothing "due" yet: show when it went out and for how much */
+ if(!j.booked)return `<article class="card">${head(j,'Not booked','var(--m)')}
+ <div class="row sent"><span class="ln">${j.r.status==='draft'?'Draft':'Sent'} ${nice(j.date)}</span><b>${j.t?inr(j.t):'No amount'}</b></div>
+ <div class="acts"><button class="btn" type="button" data-open="${esc(j.r.id)}">Record advance</button></div></article>`;
+ const [label,dot]=j.t&&!j.due?['Fully paid','var(--ok)']:j.paid?['Part paid','var(--a)']:['No advance yet','#e0964f'];
+ const ph=phone(j);
  const msg='Hi '+j.name+', a gentle reminder: the balance for quotation '+j.r.quote_no+' is '+inr(j.due)+'. Thank you!';
- return `<article class="card"><div class="row"><span class="nm"><span class="av">${esc(j.name.trim().charAt(0).toUpperCase())}</span><span>${esc(j.name)}</span></span><span class="pill"><i style="--d:${dot}"></i>${label}</span></div>
- <div class="ln">${esc([j.r.payload.f.t||'Quotation',j.r.quote_no,ev].filter(Boolean).join(' · '))}</div>
+ return `<article class="card">${head(j,label,dot)}
+ <div class="ln">Quotation dated ${nice(j.date)}</div>
  <div class="row"><span class="ln">Total ${inr(j.t)}</span><span class="ln">Paid ${inr(j.paid)}</span><b style="color:${j.due?'var(--a)':'var(--ok)'}">${j.due?'Due '+inr(j.due):'✓ Cleared'}</b></div>
  <div class="track"><i style="width:${j.t?Math.min(100,j.paid/j.t*100):0}%"></i></div>
- <div class="acts"><button class="btn gold" type="button" data-open="${esc(j.r.id)}">${j.due?'+ Add payment':'View payments'}</button>${ph&&j.booked&&j.due?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(msg)}">Remind</a>`:''}</div></article>`;
+ <div class="acts"><button class="btn gold" type="button" data-open="${esc(j.r.id)}">${j.due?'+ Add payment':'View payments'}</button>${ph&&j.due?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(msg)}">Remind</a>`:''}</div></article>`;
+}
+function byMonth(list){
+ if(sort!=='new'&&sort!=='old')return list.map(card).join('');
+ let last;return list.map(j=>{const k=j.date.slice(0,7);let h='';
+  if(k!==last){last=k;const d=new Date(k+'-01T00:00:00'),n=list.filter(x=>x.date.slice(0,7)===k).length;
+   h=`<h2 class="month">${isNaN(d)?'No date':d.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}<span>${n}</span></h2>`}
+  return h+card(j)}).join('');
+}
+function infos(){
+ const all=quotes.map(info).sort((a,b)=>b.date.localeCompare(a.date)||String(b.r.quote_no).localeCompare(String(a.r.quote_no)));
+ const taken=new Set(all.filter(j=>j.e&&j.paid).map(j=>j.e.id));
+ const ref=j=>String(j.e.quote_ref||'').split(' ')[0]===j.r.quote_no?0:1;
+ [...all].sort((a,b)=>(a.e&&b.e?ref(a)-ref(b):0)).forEach(j=>{if(j.paid||!j.booked)return;if(taken.has(j.e.id))j.booked=false;else taken.add(j.e.id)});
+ return all;
 }
 function draw(){
- const all=quotes.map(info),jobs=all.filter(j=>j.booked);
+ const all=infos(),jobs=all.filter(j=>j.booked);
+ /* what was sent: no drafts, and nothing whose enquiry has since been deleted */
+ const sent=all.filter(j=>j.booked||(j.r.status!=='draft'&&!j.gone));
  const noQuote=enqs.filter(e=>e.status==='booked'&&!jobs.some(j=>j.e&&j.e.id===e.id));
  const pays=jobs.flatMap(j=>j.list.map(p=>({...p,who:j.name,id:j.r.id}))),got=pays.reduce((n,p)=>n+num(p.a),0),month=iso(new Date()).slice(0,7);
  const sum=l=>l.reduce((n,p)=>n+num(p.a),0);
  const kpis=[['Total received',inr(got),'var(--a)'],['This month',inr(sum(pays.filter(p=>String(p.d).startsWith(month)))),'#6fa8d8'],['Still to collect',inr(jobs.reduce((n,j)=>n+j.due,0)),'#e0964f'],['Booked value',inr(jobs.reduce((n,j)=>n+j.t,0)),'#b69ae0'],['Booked clients',jobs.length+noQuote.length,'var(--ok)']];
  let html='<div class="kpis">'+kpis.map(([l,v,d])=>`<div class="kpi"><small><i style="--d:${d}"></i>${l}</small><b>${v}</b></div>`).join('')+'</div>';
  if(tab==='clients'){
-  const sets={booked:jobs,due:jobs.filter(j=>j.due>0),done:jobs.filter(j=>j.t&&!j.due),quoted:all.filter(j=>!j.booked),all};
+  const sets={booked:jobs,due:jobs.filter(j=>j.due>0),done:jobs.filter(j=>j.t&&!j.due),quoted:sent.filter(j=>!j.booked),all:sent};
   const shown=sets[filter].filter(j=>(j.name+' '+j.r.quote_no+' '+(j.r.payload.f.t||'')).toLowerCase().includes(find))
-   .sort((a,b)=>sort==='due'?b.due-a.due:sort==='name'?a.name.localeCompare(b.name):String(b.r.updated_at||b.r.payload.updatedAt||'').localeCompare(String(a.r.updated_at||a.r.payload.updatedAt||'')));
+   .sort((a,b)=>sort==='due'?b.due-a.due:sort==='name'?a.name.localeCompare(b.name):sort==='old'?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
   const extra=['booked','all'].includes(filter)?noQuote.filter(e=>e.name.toLowerCase().includes(find)):[];
-  html+=`<div class="bar"><input id="q" type="search" placeholder="Search name, quote number…" value="${esc(find)}"><select id="srt" aria-label="Sort">${[['due','Highest due'],['new','Newest'],['name','Name']].map(([v,l])=>`<option value="${v}"${sort===v?' selected':''}>${l}</option>`).join('')}</select></div>
-  <div class="chips">${[['booked','Booked'],['due','Balance pending'],['done','Fully paid'],['quoted','Quoted, not booked'],['all','All quotations']].map(([k,l])=>`<button type="button" class="chip${filter===k?' on':''}" data-f="${k}">${l}<span>${sets[k].length+(k==='booked'||k==='all'?noQuote.length:0)}</span></button>`).join('')}</div>
-  <div class="list">${shown.map(card).join('')}${extra.map(e=>`<article class="card"><div class="row"><span class="nm"><span class="av">${esc(e.name.charAt(0).toUpperCase())}</span><span>${esc(e.name)}</span></span><span class="pill"><i style="--d:var(--ok)"></i>Booked</span></div><div class="ln">No quotation yet. Create one to record payments.</div><div class="acts"><a class="btn" href="/admin/quote.html">Create quotation</a></div></article>`).join('')}${shown.length||extra.length?'':'<p class="empty">Nothing here yet.</p>'}</div>`;
+  html+=`<div class="bar"><input id="q" type="search" placeholder="Search name, quote number…" value="${esc(find)}"><select id="srt" aria-label="Sort">${[['new','Newest first'],['old','Oldest first'],['due','Highest due'],['name','Name A–Z']].map(([v,l])=>`<option value="${v}"${sort===v?' selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="chips">${[['booked','Booked'],['due','Balance pending'],['done','Fully paid'],['quoted','Not booked yet'],['all','All quotations']].map(([k,l])=>`<button type="button" class="chip${filter===k?' on':''}" data-f="${k}">${l}<span>${sets[k].length+(k==='booked'||k==='all'?noQuote.length:0)}</span></button>`).join('')}</div>
+  <div class="list">${byMonth(shown)}${extra.map(e=>`<article class="card"><div class="row"><span class="nm"><span class="av">${esc(e.name.charAt(0).toUpperCase())}</span><span>${esc(e.name)}</span></span><span class="pill"><i style="--d:var(--ok)"></i>Booked</span></div><div class="ln">No quotation yet. Create one to record payments.</div><div class="acts"><a class="btn" href="/admin/quote.html">Create quotation</a></div></article>`).join('')}${shown.length||extra.length?'':'<p class="empty">Nothing here yet.</p>'}</div>`;
  }else{
   const months=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);const k=iso(d).slice(0,7);return{l:d.toLocaleDateString('en-IN',{month:'short'}),v:sum(pays.filter(p=>String(p.d).startsWith(k)))}});
   const max=Math.max(1,...months.map(m=>m.v)),recent=[...pays].sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,30);
@@ -118,7 +144,7 @@ function draw(){
 }
 
 function pick(){
- const all=quotes.map(info);
+ const all=infos();
  const d=PaySheet.shell('Who paid you?','Choose a client',`<input class="find" type="search" placeholder="Search name or quote number" aria-label="Search clients"><div id="pl"></div>`);
  const find=d.querySelector('.find');
  const list=()=>{const f=find.value.toLowerCase();d.querySelector('#pl').innerHTML=all.filter(j=>(j.name+' '+j.r.quote_no).toLowerCase().includes(f)).sort((a,b)=>b.booked-a.booked).map(j=>`<button type="button" class="p-who" data-open="${esc(j.r.id)}"><span>${esc(j.name)}<small>${esc(j.r.quote_no)} · ${j.paid?'Paid '+inr(j.paid):'Nothing paid yet'}</small></span><b>${inr(j.t)}</b></button>`).join('')||'<p class="sub">No quotation found. Create one first.</p>'};

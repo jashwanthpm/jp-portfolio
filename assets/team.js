@@ -3,6 +3,15 @@
    "team" function, which enforces permissions on the server. */
 (function(){
  'use strict';
+ /* Inside the one-screen studio the menu already shows the logo, so tool headers keep only their title. */
+ if(window.self!==window.top){
+  document.documentElement.classList.add('framed');
+  var f=document.createElement('style');
+  f.textContent='html.framed .brand>img{display:none!important}html.framed #allToolsLink,html.framed .top a.btn[href$="all/"]{display:none!important}'
+   /* the menu takes some width, so tighten the Quotation Studio bar */
+   +'html.framed .top a.btn.hm[href="enquiries.html"]{display:none!important}@media(max-width:1350px){html.framed .top .doc{display:none}html.framed .top .brand small{display:none}html.framed .top .brand b{font-size:19px}}';
+  document.documentElement.appendChild(f);
+ }
  var FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/team';
  var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
  var tok=String(LS.get('jp_tok')||'').trim();
