@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return J({ error: "Bad request" }, 400); }
   const slug = b.slug;
-  if (b.action !== "getfavshare" && !okSlug(slug)) return J({ error: "Bad gallery" }, 400);
+  if (b.action !== "getfavshare" && b.action !== "photo" && !okSlug(slug)) return J({ error: "Bad gallery" }, 400);
   const email = okEmail(b.email) ? (b.email as string).toLowerCase() : null;
   const visitorId = okVisitor(b.visitor_id) ? String(b.visitor_id).toLowerCase() : null;
   const visitorName = txt(b.visitor_name, 100);
@@ -133,12 +133,12 @@ Deno.serve(async (req) => {
         const { data: byEmail, error: lookupError } = await db.from("gallery_favorites").select("id").eq("gallery_slug", slug).eq("email", email).eq("list_name", list).eq("file", file).limit(1);
         if (lookupError) { console.error("favorite lookup failed", lookupError); return J({ error: "Could not verify this favorite. Please try again." }, 500); }
         if (byEmail?.length) {
-          const { error } = await db.from("gallery_favorites").update({ visitor_id: visitorId }).eq("id", byEmail[0].id);
+          const { error } = await db.from("gallery_favorites").update({ visitor_id: visitorId, file_name: txt(b.name, 250) || file.split("/").pop() || "photo" }).eq("id", byEmail[0].id);
           if (error) { console.error("favorite identity update failed", error); return J({ error: "Could not save this favorite. Please try again." }, 500); }
           return J({ ok: true });
         }
       }
-      const { error } = await db.from("gallery_favorites").upsert({ gallery_slug: slug, email, visitor_id: visitorId, file, list_name: list }, { onConflict: "gallery_slug,visitor_id,list_name,file" });
+      const { error } = await db.from("gallery_favorites").upsert({ gallery_slug: slug, email, visitor_id: visitorId, file, file_name: txt(b.name, 250) || file.split("/").pop() || "photo", list_name: list }, { onConflict: "gallery_slug,visitor_id,list_name,file" });
       if (error) { console.error("favorite upsert failed", error); return J({ error: "Could not save this favorite. Please try again." }, 500); }
       return J({ ok: true });
     }
@@ -186,36 +186,63 @@ Deno.serve(async (req) => {
       if (!repoInfo?.permissions?.push) return J({ error: "Not allowed" }, 403);
       const listName = txt(b.list, 80) || "My Favorites";
       if (!visitorId && !email) return J({ error: "Missing client identity." }, 400);
-      let query = db.from("gallery_favorites").select("file,created_at").eq("gallery_slug", slug).eq("list_name", listName);
+      let query = db.from("gallery_favorites").select("file,created_at,file_name").eq("gallery_slug", slug).eq("list_name", listName);
       query = visitorId ? query.eq("visitor_id", visitorId) : query.eq("email", email);
       const { data: rows, error: rowsError } = await query.order("created_at", { ascending: true }).limit(5000);
       if (rowsError) { console.error("favorite share lookup failed", rowsError); return J({ error: "Could not load this favorite list." }, 500); }
       if (!rows?.length) return J({ error: "This favorite list is empty or no longer available." }, 404);
-      const bytes = new Uint8Array(24);
-      crypto.getRandomValues(bytes);
-      const shareToken = Array.from(bytes, (x) => x.toString(16).padStart(2, "0")).join("");
       const suppliedNames = b.names && typeof b.names === "object" ? b.names as Record<string, unknown> : {};
-      const { error: insertError } = await db.from("gallery_favorite_shares").insert({
-        share_token: shareToken,
+      const items = rows.map((r) => ({ file: r.file, name: txt(suppliedNames[r.file], 250) || txt(r.file_name, 250) || r.file.split("/").pop() || "photo", created_at: r.created_at }));
+      const identity = visitorId ? db.from("gallery_favorite_shares").select("id,share_token").eq("gallery_slug", slug).eq("list_name", listName).eq("visitor_id", visitorId).eq("revoked", false).order("created_at", { ascending: false }).limit(1).maybeSingle() : db.from("gallery_favorite_shares").select("id,share_token").eq("gallery_slug", slug).eq("list_name", listName).eq("email", email).eq("revoked", false).order("created_at", { ascending: false }).limit(1).maybeSingle();
+      let { data: existing, error: identityError } = await identity;
+      if (identityError) { console.error("favorite share identity lookup failed", identityError); return J({ error: "Could not update this favorites link." }, 500); }
+      if (!existing && visitorId && email) {
+        const fallback = await db.from("gallery_favorite_shares").select("id,share_token").eq("gallery_slug", slug).eq("list_name", listName).eq("email", email).eq("revoked", false).maybeSingle();
+        existing = fallback.data;
+      }
+      const values = {
         gallery_slug: slug,
         gallery_name: txt(b.gallery_name, 200) || txt(b.name, 200) || slug,
+        cover_url: txt(b.cover, 2000) || items[0]?.file || "",
+        cover_position: txt(b.cover_position, 40) || "50% 35%",
+        logo_url: txt(b.logo, 1000) || "",
+        company_name: txt(b.company_name, 100) || "Off beat by JP",
+        gallery_layout: b.gallery_layout && typeof b.gallery_layout === "object" ? b.gallery_layout : {},
+        visitor_id: visitorId,
         list_name: listName,
         visitor_name: txt(b.visitor_name, 100) || "",
         email,
-        items: rows.map((r) => ({ file: r.file, name: txt(suppliedNames[r.file], 250) || r.file.split("/").pop() || "photo", created_at: r.created_at })),
-      });
+        items,
+        revoked: false,
+      };
+      if (existing?.id) {
+        const { error } = await db.from("gallery_favorite_shares").update(values).eq("id", existing.id);
+        if (error) { console.error("favorite share update failed", error); return J({ error: "Could not update this favorites link." }, 500); }
+        return J({ ok: true, token: existing.share_token, count: items.length, updated: true });
+      }
+      const bytes = new Uint8Array(24);
+      crypto.getRandomValues(bytes);
+      const shareToken = Array.from(bytes, (x) => x.toString(16).padStart(2, "0")).join("");
+      const { error: insertError } = await db.from("gallery_favorite_shares").insert({ ...values, share_token: shareToken });
       if (insertError) { console.error("favorite share create failed", insertError); return J({ error: "Could not create the share link." }, 500); }
-      return J({ ok: true, token: shareToken, count: rows.length });
+      return J({ ok: true, token: shareToken, count: items.length, updated: false });
     }
     case "getfavshare": {
       const shareToken = typeof b.token === "string" && /^[a-f0-9]{48}$/.test(b.token) ? b.token : "";
       if (!shareToken) return J({ error: "This favorites link is invalid." }, 400);
-      const { data, error } = await db.from("gallery_favorite_shares").select("gallery_slug,gallery_name,list_name,visitor_name,items,created_at").eq("share_token", shareToken).eq("revoked", false).maybeSingle();
+      const { data, error } = await db.from("gallery_favorite_shares").select("id,gallery_slug,gallery_name,cover_url,cover_position,logo_url,company_name,gallery_layout,list_name,visitor_name,visitor_id,email,items,created_at").eq("share_token", shareToken).eq("revoked", false).maybeSingle();
       if (error) { console.error("favorite share read failed", error); return J({ error: "Could not open this favorite list." }, 500); }
       if (!data) return J({ error: "This favorites link is unavailable." }, 404);
-      return J({ ok: true, gallery: data.gallery_name, list: data.list_name, selectedBy: data.visitor_name, items: data.items || [], createdAt: data.created_at });
+      let query = db.from("gallery_favorites").select("file,created_at,file_name").eq("gallery_slug", data.gallery_slug).eq("list_name", data.list_name);
+      query = data.visitor_id ? query.eq("visitor_id", data.visitor_id) : query.eq("email", data.email || "");
+      const { data: liveRows, error: liveError } = await query.order("created_at", { ascending: true }).limit(5000);
+      if (liveError) { console.error("favorite share refresh failed", liveError); return J({ error: "Could not refresh this favorite list." }, 500); }
+      const savedNames = new Map((Array.isArray(data.items) ? data.items : []).filter((x) => x && typeof x.file === "string").map((x) => [x.file, typeof x.name === "string" ? x.name : ""]));
+      const currentItems = (liveRows || []).map((r) => ({ file: r.file, name: txt(r.file_name, 250) || savedNames.get(r.file) || r.file.split("/").pop() || "photo", created_at: r.created_at }));
+      return J({ ok: true, gallery: data.gallery_name, cover: data.cover_url || currentItems[0]?.file || "", coverPosition: data.cover_position || "50% 35%", logo: data.logo_url || "", companyName: data.company_name || "Off beat by JP", layout: data.gallery_layout || {}, list: data.list_name, selectedBy: data.visitor_name, items: currentItems, createdAt: data.created_at });
     }
     default:
       return J({ error: "Unknown action" }, 400);
   }
 });
+
