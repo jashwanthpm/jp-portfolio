@@ -287,6 +287,7 @@ async function enquiries(req: Request, m: Member, q: URLSearchParams, key: strin
     return await r.json() as { id: string; client_name: string; quote_no: string; status: string; payload: Record<string, unknown> }[];
   };
   if (action === "auth_check") return J({ ok: true });
+  if (action === "version") { need(m, "enquiries", "quotes", "payments"); return relay(await call(new URLSearchParams({ action }), "GET")); }
   if (action === "quote_list") {
     need(m, "quotes", "payments");
     const rows = await quotes();

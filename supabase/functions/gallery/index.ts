@@ -64,14 +64,18 @@ Deno.serve(async (req) => {
       const raw = typeof b.source === "string" ? b.source : "";
       let target: URL;
       try { target = new URL(raw); } catch { return J({ error: "Invalid photo URL" }, 400); }
-      const allowed = (u: URL) => u.protocol === "https:" && (
-        u.hostname === "googleusercontent.com" || u.hostname.endsWith(".googleusercontent.com") ||
-        u.hostname === "googleapis.com" || u.hostname.endsWith(".googleapis.com") ||
-        u.hostname === "drive.google.com" || u.hostname === "drive.usercontent.google.com" ||
-        u.hostname === "storage.googleapis.com" || u.hostname === "sakkhi.co.in" || u.hostname.endsWith(".sakkhi.co.in") ||
-        u.hostname.endsWith(".supabase.co")
-      );
+      // Only Google's image host is needed here. Everything else already downloads directly.
+      const allowed = (u: URL) => u.protocol === "https:" && u.hostname.endsWith(".googleusercontent.com");
       if (!allowed(target)) return J({ error: "This photo host is not allowed for secure download: " + target.hostname }, 400);
+      // Only photos in a live favourites link, so this can't be used to pull other files through your allowance.
+      const share = typeof b.token === "string" && /^[a-f0-9]{48}$/.test(b.token) ? b.token : "";
+      if (!share) return J({ error: "Open the favourites link again to download." }, 403);
+      const { data: list_ } = await db.from("gallery_favorite_shares").select("gallery_slug,list_name,visitor_id,email").eq("share_token", share).eq("revoked", false).maybeSingle();
+      if (!list_) return J({ error: "This favorites link is unavailable." }, 404);
+      let own = db.from("gallery_favorites").select("id").eq("gallery_slug", list_.gallery_slug).eq("list_name", list_.list_name).eq("file", raw);
+      own = list_.visitor_id ? own.eq("visitor_id", list_.visitor_id) : own.eq("email", list_.email || "");
+      const { data: hit } = await own.limit(1);
+      if (!hit?.length) return J({ error: "That photo is not in this list." }, 403);
       let upstream: Response | null = null;
       for (let redirects = 0; redirects < 4; redirects++) {
         try { upstream = await fetch(target, { redirect: "manual" }); }

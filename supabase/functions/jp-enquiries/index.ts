@@ -129,6 +129,13 @@ Deno.serve(async (req: Request) => {
     if (!(await isOwner(req))) return response({ error: "Open Studio Admin and use your existing GitHub access first." }, 401);
     const action = url.searchParams.get("action") || "";
     if (action === "auth_check" && req.method === "GET") return response({ ok: true });
+    // A few bytes that change whenever an enquiry is added, edited or removed.
+    if (action === "version" && req.method === "GET") {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=updated_at&order=updated_at.desc&limit=1`, { headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}`, Prefer: "count=exact" } });
+      if (!r.ok) throw new Error(`Database request failed (${r.status})`);
+      const rows = await r.json();
+      return response({ v: `${(r.headers.get("content-range") || "").split("/")[1] || 0}:${rows[0]?.updated_at || ""}` });
+    }
     if (action === "quote_list" && req.method === "GET") return response(await quoteDb("?select=id,client_name,quote_no,status,payload,created_at,updated_at&order=updated_at.desc&limit=200") || []);
     if (action === "quote_save" && req.method === "POST") {
       const raw = await req.json(), id = String(raw.id || "").trim().slice(0,100), payload = raw.payload && typeof raw.payload === "object" ? raw.payload : null;

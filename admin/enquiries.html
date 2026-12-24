@@ -319,8 +319,13 @@ function notifyIncoming(items){
  try{const note=new Notification(n===1?'New enquiry received':'New enquiries received',{body:n===1?names:n+' new enquiries: '+names+(n>3?'…':''),icon:'/images/favicon-1791284648615.png',tag:'jp-enquiries-new'});note.onclick=()=>{window.focus();note.close()}}catch(e){}
 }
 
-async function load(manual){if(busy)return;busy=true;
- try{const data=await ENQDB.rest('GET','?select=*&order=created_at.desc&limit=1000');
+/* A background check first asks for a tiny version stamp, and downloads the full list only when something changed. */
+let listVer='',verOff=false;
+async function load(manual,auto){if(busy)return;busy=true;
+ try{let data=null,ver='';
+  if(!verOff){try{const v=await ENQDB.rest('GET','?action=version');if(Array.isArray(v)){verOff=true;data=v}else ver=String(v&&v.v||'')}catch(e){if(e.auth)throw e;verOff=true}}
+  if(auto&&ver&&ver===listVer&&!first){$('#upd').textContent='Updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});render();busy=false;return}
+  if(!data)data=await ENQDB.rest('GET','?select=*&order=created_at.desc&limit=1000');listVer=ver;
   const newest=data.length?data[0].created_at:'';
   const incoming=maxSeen?data.filter(r=>r.created_at>maxSeen&&r.status==='new'):[];if(incoming.length){toast(incoming.length+(incoming.length===1?' new enquiry':' new enquiries'));notifyIncoming(incoming)}
   maxSeen=newest||maxSeen;try{if(maxSeen)localStorage.setItem('jp_enq_last_seen',maxSeen)}catch(e){}first=false;rows=data.map(norm);if(!localStorage.getItem('jp_enq_shared_dismissals_migrated')){for(const id of legacyDismissedNotifIds){const old=rows.find(x=>String(x.id)===String(id));if(old&&!old.notification_dismissed)try{await patch(old.id,{notification_dismissed:true})}catch(e){throw e}}try{localStorage.setItem('jp_enq_shared_dismissals_migrated','1');localStorage.removeItem('jp_enq_dismissed_notifications')}catch(e){}}syncNewBadge();$('#upd').textContent='Updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});render();if(cur){const r=rows.find(x=>x.id===cur);if(r&&$('#dr').classList.contains('on')&&!document.activeElement.closest('#dr'))drawer(r)}
@@ -477,8 +482,8 @@ let wantNew=new URLSearchParams(location.search).get('new')==='1';
 if(wantNew){const u=new URL(location.href);u.searchParams.delete('new');history.replaceState(null,'',u.pathname+u.search+u.hash)}
 function start(){$('#login').hidden=true;$('#app').hidden=false;setTop(true);first=true;load();if(wantNew){wantNew=false;$('#add').click()}}
 /* Keep checking while the dashboard is open, even in a background tab. */
-setInterval(()=>{if(!$('#app').hidden)load()},60000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('#app').hidden)load()});
+setInterval(()=>{if(!$('#app').hidden)load(false,true)},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('#app').hidden)load(false,true)});
 (async()=>{try{const r=await fetch('/content.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const c=await r.json();ownerName=String(c.name||'').split(' ')[0]}}catch(e){}
  if(ENQDB.session())start();else showLogin('Open Studio Admin first. This dashboard reuses its GitHub access.')})();
 </script></body></html>
