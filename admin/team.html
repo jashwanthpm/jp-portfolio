@@ -8,106 +8,87 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* JP studio: charcoal, champagne gold, Cormorant headings, the same chips as the enquiry form */
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-:root{color-scheme:dark;--bg:#0c0b0a;--side:#100e0c;--panel:#161310;--panel2:#1c1814;--panel3:#241f19;--line:#2a251f;--line2:#3a3228;--fg:#f1ece4;--m:#a1978a;--faint:#776d61;--gold:#c9a46a;--gold2:#e4c791;--ok:#8bc5a0;--bad:#ff9d8a;--serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,-apple-system,system-ui,sans-serif}
-body{background:var(--bg);color:var(--fg);font:14px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}[hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;background:var(--side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:2px}
-.logo{display:flex;align-items:center;gap:12px;padding:0 8px 26px}
-.mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#2a2218,#17130e);border:1px solid var(--line2);font:600 19px var(--serif);color:var(--gold2)}
-.logo b{display:block;font:600 12px/1.2 var(--sans);letter-spacing:.17em;text-transform:uppercase}.logo small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-.side nav a{display:block;padding:9px 12px;border-radius:10px;color:#d4cabc;font-size:13.5px}.side nav a:hover{background:var(--panel2)}.side nav a.on{background:var(--panel3);color:var(--fg)}
-.mtop{display:none}
-main{width:min(880px,calc(100% - 64px));margin:0 auto;padding:56px 0 calc(72px + env(safe-area-inset-bottom,0px))}
-.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-h1{font:500 clamp(46px,8vw,76px)/1 var(--serif);letter-spacing:-.015em;margin:12px 0 14px}
-h1 em,h2 em{font-style:italic;font-weight:400;color:var(--gold)}
-.lede{color:var(--m);max-width:50ch;font-size:15px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:1px solid var(--line2);font:600 11px var(--sans);letter-spacing:.17em;text-transform:uppercase;white-space:nowrap;transition:border-color .18s,background .18s}
-.btn:hover{border-color:var(--gold);color:var(--gold2)}.btn:disabled{opacity:.5}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#17120b}.btn.gold:hover{background:var(--gold2);color:#17120b}
-.link{min-height:44px;padding:0 2px;font-size:13px;color:var(--m);border-bottom:1px solid transparent}.link:hover{color:var(--gold2)}.link.red{color:var(--bad)}
-h2{display:flex;align-items:baseline;gap:12px;font:500 32px/1.1 var(--serif);margin:56px 0 4px;padding-bottom:14px;border-bottom:1px solid var(--line2)}
-h2 span{margin-left:auto;font:400 24px var(--serif);color:var(--faint)}
-.setup{margin-top:36px;background:var(--panel);border:1px solid var(--line2);border-top:2px solid var(--gold);padding:26px}
-.setup h3{font:500 30px/1.15 var(--serif);margin-bottom:8px}.setup p{color:var(--m);max-width:58ch}
-.setup .cta{margin-top:18px}
-.setup details{margin-top:16px;color:var(--m);font-size:13px}.setup summary{cursor:pointer;min-height:32px}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.row .in{flex:1;min-width:200px;width:auto}
-.in{width:100%;height:48px;background:none;border:0;border-bottom:1px solid var(--line2);border-radius:0;font-size:16px;outline:0}.in:focus{border-color:var(--gold)}
-.person{padding:24px 0 14px;border-bottom:1px solid var(--line)}
-.who{display:flex;gap:16px;align-items:center;min-width:0}
-.av{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);font:500 27px var(--serif);color:var(--gold2)}
-.wait .av{border-color:var(--gold)}
-.who div{min-width:0;flex:1}.who b{display:block;font:500 27px/1.15 var(--serif)}.who b,.who small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who small{display:block;color:var(--m);font-size:12.5px}
-.state{flex:none;align-self:flex-start;display:flex;align-items:center;gap:7px;margin-top:6px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--d)}.state i{width:6px;height:6px;border-radius:50%;background:var(--d)}
-.meta{margin-top:10px;font-size:12px;color:var(--faint)}
-.ask{margin:16px 0 10px;font-size:12.5px;color:var(--m)}
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chip{position:relative;display:inline-flex}
-.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border:1px solid var(--line2);font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--m);pointer-events:none;transition:.16s}
-.chip span::before{content:'+';font-size:15px;letter-spacing:0;width:10px;text-align:center}
-.chip input:hover+span{border-color:var(--gold)}
-.chip input:checked+span{border-color:var(--gold);background:#c9a46a1f;color:var(--gold2)}.chip input:checked+span::before{content:'✓';font-size:12px}
-.chip input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
-.chip input:disabled+span{opacity:.5}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:10px}
-.wait .acts{gap:10px;margin-top:18px}
-.off .who{opacity:.55}
-.empty{padding:34px 0;color:var(--m);border-bottom:1px solid var(--line);max-width:52ch}
-.empty b{display:block;font:italic 400 26px var(--serif);color:var(--fg);margin-bottom:4px}
-.guide{margin-top:14px;font-size:12.5px;color:var(--faint)}
-.guide summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--m)}
-.guide dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;padding:4px 0 6px}.guide dt{color:var(--fg)}.guide dd{color:var(--m)}
-.log div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
-.log span{min-width:0;overflow-wrap:anywhere}.log b{font-weight:500}.log small{flex:none;text-align:right;color:var(--faint);font-size:11.5px}.log .bad{color:var(--bad)}
-.end{margin-top:34px}
-dialog{width:min(520px,100vw);max-height:92dvh;margin:auto;padding:28px;overflow:auto;background:var(--panel);color:var(--fg);border:1px solid var(--line2);border-top:2px solid var(--gold)}
-dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
-dialog h3{font:500 34px/1.1 var(--serif);margin:0 44px 14px 0}
-dialog .x{position:absolute;right:14px;top:14px;width:44px;height:44px;font-size:24px;line-height:1;color:var(--m)}
-dialog .l{display:block;margin-top:18px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-dialog .chips{margin-top:10px}
-dialog .send{width:100%;margin-top:24px}
-#derr{color:var(--bad);font-size:13px;margin-top:12px}#derr:empty{display:none}
-#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:#16110b;padding:12px 20px;font-size:13px;font-weight:500;z-index:30;width:max-content;max-width:92vw;text-align:center}
-@media(max-width:860px){
- .app{display:block}.side{display:none}
- .mtop{display:flex;position:sticky;top:0;z-index:5;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:#0c0b0aee;border-bottom:1px solid var(--line)}
- .mtop a{width:40px;height:40px;border:1px solid var(--line);border-radius:11px;display:grid;place-items:center;font-size:18px}
- .mtop span{font:600 11px var(--sans);letter-spacing:.17em;text-transform:uppercase}
- main{width:calc(100% - 36px);padding-top:30px}
-}
-@media(max-width:560px){
- .cta .btn{flex:1}.setup{padding:20px}.who{gap:12px}.av{width:46px;height:46px;font-size:23px}.who b{font-size:24px}
- .state{font-size:0;margin-top:10px}.state i{width:9px;height:9px}
- .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chip span{width:100%;padding:0 10px;letter-spacing:.1em;font-size:10.5px}
- dialog{margin:auto 0 0;max-width:100vw;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px))}
-}
-.framed .side,.framed .mtop{display:none}.framed .app{display:block}
-@media(prefers-reduced-motion:no-preference){main>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
+/* same look as the Enquiries workspace */
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:dark;--bg:#0c0b0a;--p:#141210;--p2:#1a1714;--p3:#221e1a;--l:#2a2521;--l2:#38312b;--fg:#f0eae0;--m:#9a8f82;--a:#c9a46a;--ok:#7fc29b;--r:14px;--sa:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(24px + var(--sa))}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
+h3{font:500 25px 'Cormorant Garamond',serif}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;min-height:58px;padding:env(safe-area-inset-top,0px) 16px 0;background:var(--p);border-bottom:1px solid var(--l)}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;min-width:0}
+.brand img{width:32px;height:32px;border-radius:9px}
+.brand b{display:block;font:500 22px/1.1 'Cormorant Garamond',serif}.brand small{display:block;font-size:11px;color:var(--m)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--l2);background:var(--p2);cursor:pointer;font-weight:500;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:var(--a)}.gold{background:var(--a);border-color:var(--a);color:#17120b;font-weight:600}
+.appnav{display:flex;gap:3px;padding:7px 14px 0;background:var(--p);border-bottom:1px solid var(--l)}
+.appnav button{border:0;border-bottom:2px solid transparent;background:none;color:var(--m);padding:10px 13px 11px;font-size:12.5px;cursor:pointer}
+.appnav button.on{color:var(--fg);border-bottom-color:var(--a)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px 16px 4px}
+.kpi{background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:11px 14px;min-width:0}
+.kpi small{display:flex;align-items:center;gap:7px;color:var(--m);font-size:11.5px}.kpi small i{width:7px;height:7px;border-radius:50%;background:var(--d)}
+.kpi b{display:block;font:600 27px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{display:flex;gap:10px;padding:10px 16px}
+.bar input{flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--l2);background:var(--p);font-size:16px}
+.bar select{min-height:44px;padding:0 10px;border-radius:11px;border:1px solid var(--l2);background:var(--p);font-size:13px}
+.chips{display:flex;gap:7px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;min-height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--l);background:none;color:var(--m);cursor:pointer;font-size:12.5px}
+.chip.on{background:var(--fg);color:#16110b;border-color:var(--fg)}.chip span{opacity:.6;margin-left:4px}
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));padding:0 16px}
+.card{background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:14px;min-width:0;display:flex;flex-direction:column;gap:9px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;min-width:0}
+.nm{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;min-width:0}.nm span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;background:var(--p3);flex:none}
+.pill{flex:none;font-size:11.5px;background:var(--p2);border-radius:99px;padding:3px 10px;display:inline-flex;align-items:center;gap:6px}.pill i{width:7px;height:7px;border-radius:50%;background:var(--d)}
+.ln{color:var(--m);font-size:12.5px}
+.track{height:7px;border-radius:9px;background:var(--l);overflow:hidden}.track i{display:block;height:100%;background:var(--ok)}
+.acts{display:flex;gap:8px;margin-top:auto}.acts .btn{flex:1;min-height:42px}
+.empty{grid-column:1/-1;text-align:center;color:var(--m);padding:34px 16px;border:1px dashed var(--l2);border-radius:var(--r)}
+
+/* team cards */
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{text-align:left}
+.list{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));align-items:start}
+.card{gap:11px}.card.wait{border-color:#6d5a3a}.card.off .who{opacity:.6}
+.who{display:flex;align-items:center;gap:11px;min-width:0}
+.who .av{width:40px;height:40px;font:600 18px 'Cormorant Garamond',serif}
+.who div{flex:1;min-width:0}.who b{display:block;font-size:15px}.who b,.who small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who small{display:block;color:var(--m);font-size:12px}
+.meta,.ask{color:var(--m);font-size:12px}.ask{border-top:1px solid var(--l);padding-top:10px}
+.perms{display:flex;flex-wrap:wrap;gap:7px}
+.perm{position:relative;display:inline-flex}.perm input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.perm span{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border:1px solid var(--l2);border-radius:99px;color:var(--m);font-size:12.5px;pointer-events:none}
+.perm span::before{content:'+';width:10px;text-align:center}
+.perm input:hover+span{border-color:var(--a)}
+.perm input:checked+span{background:var(--fg);border-color:var(--fg);color:#16110b;font-weight:500}.perm input:checked+span::before{content:'✓'}
+.perm input:focus-visible+span{outline:2px solid var(--a);outline-offset:2px}.perm input:disabled+span{opacity:.5}
+.btn.red{color:#ff9d8a}.acts{flex-wrap:wrap}.acts .btn{flex:1 1 auto}
+.panel{margin:0 16px 12px;background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:16px}
+.panel.setup{border-color:#6d5a3a}.panel p{color:var(--m);font-size:13px;margin:4px 0 12px;max-width:62ch}
+.panel details{margin-top:12px;color:var(--m);font-size:13px}.panel summary{cursor:pointer;min-height:32px}
+.inline{display:flex;gap:8px;flex-wrap:wrap}.inline .in{flex:1;min-width:200px}
+.in{width:100%;min-height:46px;padding:0 13px;border-radius:11px;border:1px solid var(--l2);background:var(--p2);font-size:16px}
+.log{margin:0 16px;background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:0 14px}
+.log div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--l);font-size:13px}.log div:first-child{border-top:0}
+.log span{min-width:0;overflow-wrap:anywhere}.log small{color:var(--m);flex:none;text-align:right;font-size:11.5px}.log .bad{color:#ff9d8a}
+.guide{padding:4px 16px 0;color:var(--m);font-size:12.5px}.guide summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.guide dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}.guide dt{color:var(--fg)}
+dialog{width:min(480px,100vw);max-height:92dvh;margin:auto;padding:20px;overflow:auto;background:var(--p);color:var(--fg);border:1px solid var(--l2);border-radius:20px}
+dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+dialog h3{margin:0 44px 8px 0}
+dialog .x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--l2);background:none;font-size:20px;line-height:1;cursor:pointer}
+dialog .l{display:block;margin:14px 0 6px;font-size:12px;color:var(--m)}
+dialog .ask{border:0;padding-top:8px}
+dialog .send{width:100%;margin-top:20px;min-height:48px}
+#derr{color:#ff9d8a;font-size:13px;margin-top:10px}#derr:empty{display:none}
+#toast{position:fixed;left:50%;bottom:calc(18px + var(--sa));transform:translateX(-50%);background:var(--fg);color:#16110b;border-radius:99px;padding:10px 18px;font-size:13px;font-weight:500;z-index:30;width:max-content;max-width:92vw;text-align:center}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:first-child{grid-column:auto}}
+@media(max-width:620px){.top,.appnav{padding-left:12px;padding-right:12px}.brand small,.hm{display:none}.brand b{white-space:nowrap}.kpis,.bar{padding-left:12px;padding-right:12px}.chips{padding-left:12px;padding-right:12px}.list{padding-left:12px;padding-right:12px;grid-template-columns:minmax(0,1fr)}.panel,.log{margin-left:12px;margin-right:12px}.guide{padding-left:12px}.top .btn{padding:0 11px}dialog{margin:auto 0 0;max-width:100vw;border-radius:20px 20px 0 0}}
 </style></head><body>
-<script>if(window.self!==window.top)document.documentElement.className+=' framed'</script>
-<div class="app">
-<aside class="side">
- <a class="logo" href="/admin/all/"><span class="mark">JP</span><span><b>Jashwanth JP</b><small>Private studio</small></span></a>
- <nav><a href="/admin/all/">All tools</a><a href="/admin/enquiries.html">Enquiries</a><a href="/admin/quote.html">Quotations &amp; packages</a><a href="/admin/payments.html">Payments &amp; earnings</a><a href="/admin/galleries.html">Gallery manager</a><a href="/admin/">Studio site editor</a><a class="on" href="/admin/team.html">Team access</a></nav>
-</aside>
-<div>
-<header class="mtop"><a href="/admin/all/" aria-label="All tools">←</a><span>Team access</span></header>
-<main>
- <p class="eyebrow">Private studio</p>
- <h1>Your <em>crew</em></h1>
- <p class="lede">Approve who can sign in, and tap the sections each person may open. Changes save straight away.</p>
- <div class="cta" id="cta" hidden><button class="btn gold" id="add" type="button">Add member</button><button class="btn" id="invite" type="button">Copy sign-in link</button></div>
- <div id="out"><p class="empty">Loading your team…</p></div>
-</main>
-</div></div>
+<header class="top">
+ <a class="brand" href="/admin/all/"><img src="/images/favicon-1791284648615.png" alt=""><span><b>Team access</b><small>Members and what they can open</small></span></a>
+ <button class="btn hm" id="invite" type="button" hidden>Copy sign-in link</button><button class="btn gold" id="add" type="button" hidden>+ Add member</button>
+</header>
+<nav class="appnav" id="tabs"><button type="button" class="on" data-tab="team">Members</button><button type="button" data-tab="log">Sign-in activity</button></nav>
+<main id="out"><p class="empty" style="margin:16px">Loading your team…</p></main>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -128,32 +109,47 @@ dialog .send{width:100%;margin-top:24px}
   if(!r.ok)throw new Error(d.error||'Request failed. Try again.');return d;
  }
  function when(t){if(!t)return'never';var m=Math.round((Date.now()-new Date(t))/60000);if(m<1)return'just now';if(m<60)return m+' min ago';if(m<1440)return Math.round(m/60)+' hr ago';return new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
- function chips(on,attr){return'<div class="chips">'+PERMS.map(function(p){return'<label class="chip" title="'+esc(p[2])+'"><input type="checkbox" '+attr+' value="'+p[0]+'"'+(on.indexOf(p[0])>=0?' checked':'')+'><span>'+p[1]+'</span></label>'}).join('')+'</div>'}
+ function chips(on,attr){return'<div class="perms">'+PERMS.map(function(p){return'<label class="perm" title="'+esc(p[2])+'"><input type="checkbox" '+attr+' value="'+p[0]+'"'+(on.indexOf(p[0])>=0?' checked':'')+'><span>'+p[1]+'</span></label>'}).join('')+'</div>'}
  function card(m){
-  var st={pending:['Waiting','#c9a46a'],active:['Active','#8bc5a0'],revoked:['Turned off','#ff9d8a']}[m.status];
+  var st={pending:['Waiting','#c9a46a'],active:['Active','#7fc29b'],revoked:['Turned off','#ff9d8a']}[m.status];
   var live=data.sessions.filter(function(s){return s.member_id===m.id});
   var sub=m.status==='pending'?'Asked '+when(m.created_at):m.last_login?'Signed in '+when(m.last_login)+(live[0]?' · '+live[0].device:''):'Hasn’t signed in yet';
-  if(m.must_change&&m.status==='active')sub+=' · still on a temporary password';
-  var acts=m.status==='pending'?'<button class="btn gold" data-do="approve">Approve</button><button class="btn" data-do="remove">Decline</button>'
-   :m.status==='revoked'?'<button class="link" data-do="restore">Give access again</button><button class="link red" data-do="remove">Remove</button>'
-   :'<button class="link" data-do="reset">New password</button>'+(live.length?'<button class="link" data-do="signout">Sign out their devices</button>':'')+'<button class="link red" data-do="revoke">Turn off access</button>';
-  return'<article class="person'+(m.status==='pending'?' wait':m.status==='revoked'?' off':'')+'" data-id="'+esc(m.id)+'">'+
-   '<div class="who"><span class="av">'+esc(m.name.charAt(0).toUpperCase())+'</span><div><b>'+esc(m.name)+'</b><small>'+esc(m.email)+'</small></div><span class="state" style="--d:'+st[1]+'" title="'+st[0]+'" aria-label="'+st[0]+'"><i></i>'+st[0]+'</span></div>'+
+  if(m.must_change&&m.status==='active')sub+=' · temporary password';
+  var acts=m.status==='pending'?'<button class="btn gold" data-do="approve">Approve</button><button class="btn red" data-do="remove">Decline</button>'
+   :m.status==='revoked'?'<button class="btn" data-do="restore">Give access again</button><button class="btn red" data-do="remove">Remove</button>'
+   :'<button class="btn" data-do="reset">New password</button>'+(live.length?'<button class="btn" data-do="signout">Sign out</button>':'')+'<button class="btn red" data-do="revoke">Turn off</button>';
+  return'<article class="card'+(m.status==='pending'?' wait':m.status==='revoked'?' off':'')+'" data-id="'+esc(m.id)+'">'+
+   '<div class="who"><span class="av">'+esc(m.name.charAt(0).toUpperCase())+'</span><div><b>'+esc(m.name)+'</b><small>'+esc(m.email)+'</small></div><span class="pill" style="--d:'+st[1]+'"><i></i>'+st[0]+'</span></div>'+
    '<p class="meta">'+esc(sub)+'</p>'+
    (m.status==='revoked'?'':'<p class="ask">'+(m.status==='pending'?'Choose what they can open, then approve':'Can open')+'</p>'+chips(m.perms,'data-perm'))+'<div class="acts">'+acts+'</div></article>';
  }
  var KIND={request:'asked for access',login:'signed in',logout:'signed out',failed:'had a wrong password',approved:'was approved',revoked:'had access turned off'};
- function draw(){
-  var w=data.members.filter(function(m){return m.status==='pending'}),o=data.members.filter(function(m){return m.status!=='pending'});
-  var setup=data.connected?'':'<section class="setup"><h3>One step before your team can work</h3><p>Their changes are saved with your GitHub key. It is stored encrypted on your server, and they never see it.</p><div class="cta"><button class="btn gold" data-do="connect">Use my current key</button></div><details><summary>Use a separate key instead</summary><p>Make a GitHub token limited to your <b>jp-portfolio</b> repository with “Contents: read and write”, and paste it here.</p><div class="row"><input class="in" type="password" id="key" autocomplete="off" placeholder="Paste the key"><button class="btn" data-do="connectkey">Save key</button></div></details></section>';
-  $('out').innerHTML=setup+
-   (w.length?'<h2>Waiting for <em>you</em><span>'+w.length+'</span></h2>'+w.map(card).join(''):'')+
-   '<h2>On the <em>team</em><span>'+o.length+'</span></h2>'+(o.length?o.map(card).join(''):'<p class="empty"><b>Just you, for now.</b>Add a member, or send the sign-in link on WhatsApp so they can ask for access.</p>')+
-   '<details class="guide"><summary>What each section allows</summary><dl>'+PERMS.map(function(p){return'<dt>'+p[1]+'</dt><dd>'+p[2]+'</dd>'}).join('')+'</dl></details>'+
-   '<h2>Recent <em>sign-ins</em></h2><div class="log">'+(data.events.length?data.events.slice(0,12).map(function(e){return'<div><span class="'+(e.ok?'':'bad')+'"><b>'+esc(e.email||'Someone')+'</b> '+(KIND[e.kind]||esc(e.kind))+'</span><small>'+when(e.at)+'<br>'+esc(e.device||'')+'</small></div>'}).join(''):'<div><span style="color:var(--m)">Sign-ins will show here.</span></div>')+'</div>'+
-   (data.connected?'<p class="end"><button class="link" data-do="disconnect">Switch off all team access</button></p>':'');
-  $('cta').hidden=false;
+ var tab='team',filter='all',find='';
+ function kpi(label,value,dot){return'<div class="kpi"><small><i style="--d:'+dot+'"></i>'+label+'</small><b>'+value+'</b></div>'}
+ function count(s){return data.members.filter(function(m){return s==='all'||m.status===s}).length}
+ function cards(){
+  var q=find.toLowerCase(),rank={pending:0,active:1,revoked:2};
+  var l=data.members.filter(function(m){return(filter==='all'||m.status===filter)&&(!q||(m.name+' '+m.email).toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return rank[a.status]-rank[b.status]});
+  return l.length?l.map(card).join(''):'<p class="empty">'+(data.members.length?'No one matches.':'No one yet. Add a member, or send the sign-in link on WhatsApp so they can ask for access.')+'</p>';
  }
+ function draw(){
+  var now=new Set(data.sessions.filter(function(s){return Date.now()-new Date(s.last_seen)<900000}).map(function(s){return s.member_id})).size;
+  var h='<section class="kpis">'+kpi('Active members',count('active'),'#7fc29b')+kpi('Waiting for you',count('pending'),'#c9a46a')+kpi('Online now',now,'#8fb6d9')+kpi('Team access',data.connected?'On':'Off',data.connected?'#7fc29b':'#ff9d8a')+'</section>';
+  if(!data.connected)h+='<section class="panel setup" style="margin-top:10px"><h3>One step before your team can work</h3><p>Their changes are saved with your GitHub key. It is stored encrypted on your server, and they never see it.</p><button class="btn gold" data-do="connect">Use my current key</button><details><summary>Use a separate key instead</summary><p>Make a GitHub token limited to your <b>jp-portfolio</b> repository with “Contents: read and write”, and paste it here.</p><div class="inline"><input class="in" type="password" id="key" autocomplete="off" placeholder="Paste the key"><button class="btn" data-do="connectkey">Save key</button></div></details></section>';
+  if(tab==='team'){
+   h+='<div class="bar"><input id="find" type="search" placeholder="Search name or email" aria-label="Search members" value="'+esc(find)+'"><button class="btn" type="button" data-do="copy">Copy sign-in link</button></div>'+
+    '<div class="chips">'+[['all','Everyone'],['pending','Waiting'],['active','Active'],['revoked','Turned off']].map(function(f){return'<button type="button" class="chip'+(filter===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'<span>'+count(f[0])+'</span></button>'}).join('')+'</div>'+
+    '<div class="list" id="list">'+cards()+'</div>'+
+    '<details class="guide"><summary>What each section allows</summary><dl>'+PERMS.map(function(p){return'<dt>'+p[1]+'</dt><dd>'+p[2]+'</dd>'}).join('')+'</dl></details>';
+  }else{
+   h+='<div class="log" style="margin-top:12px">'+(data.events.length?data.events.map(function(e){return'<div><span class="'+(e.ok?'':'bad')+'"><b>'+esc(e.email||'Someone')+'</b> '+(KIND[e.kind]||esc(e.kind))+'</span><small>'+when(e.at)+'<br>'+esc(e.device||'')+'</small></div>'}).join(''):'<div><span style="color:var(--m)">Sign-ins will show here.</span></div>')+'</div>'+
+    (data.connected?'<p style="padding:14px 16px"><button class="btn red" data-do="disconnect">Switch off all team access</button></p>':'');
+  }
+  $('out').innerHTML=h;$('add').hidden=$('invite').hidden=false;
+ }
+ $('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b||!data)return;tab=b.dataset.tab;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});draw()});
+ $('out').addEventListener('input',function(e){if(e.target.id==='find'){find=e.target.value;$('list').innerHTML=cards()}});
+ $('out').addEventListener('click',function(e){var c=e.target.closest('[data-f]');if(c){filter=c.dataset.f;draw()}});
  async function load(){
   try{data=await call({action:'overview'});draw()}
   catch(e){$('out').innerHTML='<p class="empty">'+esc(e.message)+'<br><br><a class="btn" href="/admin/">Owner sign in</a> <button class="btn" data-do="reload">Try again</button></p>'}
@@ -168,7 +164,8 @@ dialog .send{width:100%;margin-top:24px}
  $('dlg').addEventListener('click',function(e){if(e.target.closest('[data-close]'))return this.close();var r=this.getBoundingClientRect();if(e.target===this&&down===this&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))this.close()});
  $('add').onclick=function(){ask('<h3>Add a member</h3><label class="l" for="an">Name</label><input class="in" id="an" maxlength="60" autocomplete="off"><label class="l" for="ae">Email</label><input class="in" id="ae" type="email" autocomplete="off"><label class="l" for="ap">Temporary password</label><input class="in" id="ap" value="'+temp()+'" autocomplete="off"><p class="ask">Send it to them. They choose their own at first sign-in.</p><span class="l">Can open</span>'+chips([],'data-new'),
   ['Add member',async function(d){await call({action:'add',name:d.querySelector('#an').value,email:d.querySelector('#ae').value,password:d.querySelector('#ap').value,perms:[].map.call(d.querySelectorAll('[data-new]:checked'),function(i){return i.value})});toast('Added. Send them the sign-in link and password.')}])};
- $('invite').onclick=async function(){var u=location.origin+'/admin/team-login.html';try{await navigator.clipboard.writeText(u);toast('Sign-in link copied')}catch(e){prompt('Copy this link',u)}};
+ async function copyLink(){var u=location.origin+'/admin/team-login.html';try{await navigator.clipboard.writeText(u);toast('Sign-in link copied')}catch(e){prompt('Copy this link',u)}}
+ $('invite').onclick=copyLink;
  $('out').addEventListener('change',async function(e){
   var i=e.target.closest('[data-perm]');if(!i)return;var c=i.closest('[data-id]'),m=data.members.find(function(x){return x.id===c.dataset.id});
   var perms=[].map.call(c.querySelectorAll('[data-perm]:checked'),function(x){return x.value});
@@ -180,6 +177,7 @@ dialog .send{width:100%;margin-top:24px}
  $('out').addEventListener('click',async function(e){
   var b=e.target.closest('[data-do]');if(!b)return;var a=b.dataset.do,c=b.closest('[data-id]'),m=c&&data.members.find(function(x){return x.id===c.dataset.id});
   if(a==='reload')return load();
+  if(a==='copy')return copyLink();
   if(a==='reset')return ask('<h3>New password for '+esc(m.name)+'</h3><label class="l" for="rp">Temporary password (send it to them)</label><input class="in" id="rp" value="'+temp()+'" autocomplete="off">',['Set password',async function(d){await call({action:'reset',id:m.id,password:d.querySelector('#rp').value});toast('Password changed')}]);
   if(a==='revoke'&&!await JPDialog.confirm(m.name+' will be signed out at once and can’t sign in until you allow it again.',{title:'Turn off access?',confirmText:'Turn off',danger:true}))return;
   if(a==='remove'&&!await JPDialog.confirm(m.name+' will be removed from your team list.',{title:m.status==='pending'?'Decline request?':'Remove member?',confirmText:m.status==='pending'?'Decline':'Remove',danger:true}))return;

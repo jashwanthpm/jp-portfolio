@@ -8,91 +8,177 @@
 <title>JP Studio</title>
 <link rel="manifest" href="/admin/app.webmanifest">
 <link rel="icon" href="/images/favicon-1791284648615.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:#0c0b0a;color:#f1ece4;font:14px/1.4 system-ui,sans-serif}
-body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{display:flex;align-items:center;gap:12px;padding:6px 10px;border-bottom:1px solid #2a251f;flex:none}
-button{width:44px;height:44px;border:1px solid #2a251f;border-radius:12px;background:none;color:inherit;font-size:20px}
-iframe{flex:1;width:100%;border:0;min-height:0}
-#scrim{position:fixed;inset:0;background:#000a;z-index:1;display:none}
-nav{position:fixed;z-index:2;top:0;bottom:0;left:0;width:min(300px,85vw);overflow-y:auto;background:#100e0c;border-right:1px solid #2a251f;padding:calc(14px + env(safe-area-inset-top)) 10px 24px;transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s}
-.open nav{transform:none;visibility:visible}.open #scrim{display:block}
-nav h6{font-size:11px;color:#8d8377;padding:16px 10px 6px}
-nav a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:10px;color:#d4cabc;text-decoration:none}
-nav a.on{background:#241f19;color:#fff}
-nav svg{width:19px;height:19px;flex:none;fill:none;stroke:#c9a46a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-nav .n,nav .ext{margin-left:auto;color:#6f665b;font-size:11px}
-#load{height:2px;background:#c9a46a;flex:none;visibility:hidden}.busy #load{visibility:visible;animation:p 1s ease-in-out infinite alternate}@keyframes p{from{opacity:.2}}
-#set{position:fixed;inset:auto 0 0 0;z-index:3;background:#161310;border-top:1px solid #3a3228;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
-#set button{display:block;width:100%;font-size:15px;margin-top:10px}#set p{color:#a1978a;margin-top:8px}
+/* same sidebar as All tools; the chosen tool opens beside it */
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--bg:#0c0b0a;--side:#100e0c;--panel:#161310;--panel2:#1c1814;--panel3:#241f19;--line:#2a251f;--line2:#3a3228;--fg:#f1ece4;--muted:#a1978a;--faint:#6f665b;--gold:#c9a46a;--gold2:#e4c791;--serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,-apple-system,system-ui,sans-serif;--w:264px}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:8px}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.shell{display:grid;grid-template-columns:var(--w) minmax(0,1fr);height:100%}
+.side{display:flex;flex-direction:column;min-height:0;background:var(--side);border-right:1px solid var(--line);padding:14px 12px calc(10px + env(safe-area-inset-bottom));overflow:hidden}
+.top{display:flex;align-items:center;gap:11px;padding:2px 4px 14px}
+.mark{width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#2a2218,#17130e);border:1px solid var(--line2);font:600 19px var(--serif);color:var(--gold2)}
+.top div{min-width:0;flex:1}.top b{display:block;font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}.top small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.ib{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;color:var(--muted)}.ib:hover{color:var(--gold2);border-color:var(--line2)}
+.act{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 13px;border-radius:12px;font-size:13px;margin-bottom:7px}
+.act.gold{background:var(--gold);color:#1a140c;font-weight:600}.act.ghost{border:1px solid var(--line);color:var(--muted)}
+nav{flex:1;min-height:0;overflow-y:auto;margin-top:4px;scrollbar-width:thin;scrollbar-color:#80643e transparent}
+nav h6{font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding:14px 10px 5px}
+.ni{display:flex;align-items:center;gap:11px;min-height:40px;padding:0 10px;border-radius:10px;color:#d4cabc;font-size:13.5px;position:relative;white-space:nowrap}
+.ni span:not(.n):not(.ext){overflow:hidden;text-overflow:ellipsis}
+.ni:hover{background:var(--panel2);color:var(--fg)}.ni.on{background:var(--panel3);color:var(--fg)}
+.ni.on::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:2px;border-radius:2px;background:var(--gold)}
+.ni svg{color:var(--gold)}.ni .n,.ni .ext{margin-left:auto;font-size:10.5px;color:var(--faint)}
+.foot{display:flex;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.foot button{flex:1;height:40px;display:grid;place-items:center;border-radius:10px;color:var(--muted)}.foot button:hover{background:var(--panel2);color:var(--gold2)}
+.work{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{display:none}
+#load{height:2px;flex:none;background:var(--gold);visibility:hidden}.busy #load{visibility:visible;animation:p 1s ease-in-out infinite alternate}@keyframes p{from{opacity:.2}}
+#view{flex:1;width:100%;border:0;min-height:0;background:var(--bg)}
+#scrim{display:none;position:fixed;inset:0;z-index:2;background:#000a}
+/* folded: icons only, more room to work */
+@media(min-width:900px){
+ .mini{--w:68px}.mini .side{padding-left:10px;padding-right:10px}
+ .mini .top{flex-direction:column;padding-left:0;padding-right:0}.mini .top div,.mini .act b,.mini .ni span,.mini nav h6{display:none}
+ .mini .act,.mini .ni{justify-content:center;padding:0;gap:0}.mini .ni{margin-bottom:2px}.mini nav h6+a{margin-top:10px}
+ .mini .foot{flex-direction:column}
+}
+@media(max-width:899px){
+ .shell{display:block}
+ .work{height:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+ .bar{display:flex;align-items:center;gap:12px;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--side)}
+ .bar .ib{width:42px;height:42px}.bar b{flex:1;min-width:0;font:500 22px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .side{position:fixed;z-index:3;top:0;bottom:0;left:0;width:min(300px,86vw);padding-top:calc(14px + env(safe-area-inset-top));transform:translateX(-102%);visibility:hidden;transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility .24s}
+ .open .side{transform:none;visibility:visible}.open #scrim{display:block}
+ .ni{min-height:46px}#fold{display:none}
+}
+#set{width:min(380px,calc(100vw - 32px));margin:auto;padding:22px;border:1px solid var(--line2);border-radius:18px;background:var(--panel);color:var(--fg)}
+#set::backdrop{background:#000b;backdrop-filter:blur(3px)}
+#set h3{font:500 28px var(--serif);margin-bottom:4px}#set p{color:var(--muted);font-size:13px}
+#set button{display:block;width:100%;min-height:46px;margin-top:10px;border:1px solid var(--line2);border-radius:11px}
 </style></head>
 <body>
-<header><button id="menu" aria-label="Open menu" aria-expanded="false">&#9776;</button><b id="title">All tools</b></header>
-<div id="load"></div>
-<iframe id="view" name="view" src="/admin/all/" title="Selected tool" allow="clipboard-write; web-share"></iframe>
+<div class="shell" id="shell">
+ <aside class="side">
+  <div class="top"><span class="mark">JP</span><div><b>Jashwanth JP</b><small>Private studio</small></div><button class="ib" id="fold" aria-label="Fold the menu"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button></div>
+  <a class="act gold" id="new" href="/admin/enquiries.html" title="New enquiry"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><b>New enquiry</b></a>
+  <button class="act ghost" id="find" type="button" title="Search tools"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><b style="font-weight:400">Search tools</b></button>
+  <nav id="nav" aria-label="Tools"><a class="ni" href="/admin/all/"><span>All tools</span></a></nav>
+  <div class="foot">
+   <button id="reload" type="button" title="Reload this page" aria-label="Reload this page"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4v7h-7"/></svg></button>
+   <button id="pop" type="button" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v6H4V5h6"/></svg></button>
+   <button id="gear" type="button" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></button>
+  </div>
+ </aside>
+ <main class="work">
+  <header class="bar"><button class="ib" id="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b id="title">All tools</b><button class="ib" id="pop2" aria-label="Open in a new tab"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v6H4V5h6"/></svg></button></header>
+  <div id="load"></div>
+  <iframe id="view" name="view" title="Selected tool" allow="clipboard-write; web-share; fullscreen"></iframe>
+ </main>
+</div>
 <div id="scrim"></div>
-<div id="set" hidden><b>Settings</b><p id="help"></p>
-<button id="install">Install as app</button><button id="reload">Reload this page</button><button id="out">Sign out</button><button id="close">Close</button></div>
-<nav id="nav" aria-label="Tools"><a href="/admin/all/">All tools</a></nav>
+<dialog id="set"><h3>Settings</h3><p id="help">Install JP Studio on this device, or sign out.</p>
+<button id="install">Install as app</button><button id="out">Sign out</button><button id="close">Close</button></dialog>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)},view=$('view'),nav=$('nav'),built=false;
-  function open(on){document.body.classList.toggle('open',on);$('menu').setAttribute('aria-expanded',on)}
-  $('menu').onclick=function(){open(true)};
-  $('scrim').onclick=function(){open(false)};
+  var $=function(i){return document.getElementById(i)},view=$('view'),nav=$('nav'),shell=$('shell'),HOME='/admin/all/';
+  var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  function drawer(on){document.body.classList.toggle('open',on);$('menu').setAttribute('aria-expanded',on)}
+  function fold(on){shell.classList.toggle('mini',on);$('fold').setAttribute('aria-label',on?'Open the menu':'Fold the menu')}
+  fold(ls.get('jp_side')==='mini');
+  $('fold').onclick=function(){var on=!shell.classList.contains('mini');fold(on);ls.set('jp_side',on?'mini':'')};
+  $('menu').onclick=function(){drawer(true)};
+  $('scrim').onclick=function(){drawer(false)};
+  addEventListener('keydown',function(e){if(e.key==='Escape')drawer(false)});
+
+  /* only addresses on this site may open in the working area */
+  function safe(h){
+    if(!h||h.charAt(0)!=='/')return null;
+    var u;try{u=new URL(h,location.origin)}catch(e){return null}
+    return u.origin===location.origin&&u.pathname!=='/admin/app.html'?u.pathname+u.search+u.hash:null;
+  }
+  function here(){try{var l=view.contentWindow.location;return l.pathname+l.search+l.hash}catch(e){return HOME}}
+  function show(u){drawer(false);if(u===here())return;document.body.classList.add('busy');view.src=u}
+  view.src=safe(location.hash.slice(1))||HOME;
+  addEventListener('hashchange',function(){var u=safe(location.hash.slice(1))||HOME;if(u!==here())show(u)});
+
   function mark(path){
     var name='';
     nav.querySelectorAll('a').forEach(function(a){
-      var on=new URL(a.href).pathname===path;a.classList.toggle('on',on);
-      if(on){var s=a.querySelector('span');name=(s||a).textContent}
+      var on=new URL(a.href).pathname.replace(/\.html$/,'')===path.replace(/\.html$/,'');a.classList.toggle('on',on);
+      if(on){a.setAttribute('aria-current','page');name=(a.querySelector('span')||a).textContent}else a.removeAttribute('aria-current');
     });
     return name;
   }
-  function addSettings(){
-    var b=document.createElement('a');b.href='#';b.textContent='\u2699  Settings';
-    b.onclick=function(e){e.preventDefault();e.stopPropagation();open(false);$('set').hidden=false};
-    nav.appendChild(b);
-  }
-  var ask=null;
-  addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e});
-  $('install').onclick=function(){
-    if(ask){ask.prompt();ask=null}
-    else $('help').textContent='In Chrome, tap the \u22ee menu, then "Add to Home screen" or "Install app". If it is already installed, open it from your app list.';
-  };
-  $('reload').onclick=function(){$('set').hidden=true;document.body.classList.add('busy');view.contentWindow.location.reload()};
-  $('out').onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Tap again to sign out';return}if(window.JPTEAM){JPTEAM.signOut();return}localStorage.removeItem('jp_tok');location.reload()};
-  $('close').onclick=function(){$('set').hidden=true};
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('/admin/app-sw.js').catch(function(){});
   /* The menu is copied from All tools, so new tools show up here automatically. */
   function build(doc){
     var src=doc.getElementById('nav');
     if(!src||!src.querySelector('a'))return false;
     nav.innerHTML=src.innerHTML;
-    addSettings();
     nav.querySelectorAll('a').forEach(function(a){
-      a.href=new URL(a.getAttribute('href'),view.contentWindow.location.href).href;
-      if(new URL(a.href).origin===location.origin){a.target='view';a.removeAttribute('rel')}
-      else a.target='_blank';
+      a.href=new URL(a.getAttribute('href'),location.origin+HOME).href;
+      a.title=(a.querySelector('span')||a).textContent;
+      var tab=a.hasAttribute('data-newtab')||new URL(a.href).origin!==location.origin;
+      if(tab){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target');a.removeAttribute('rel');var x=a.querySelector('.ext');if(x)x.remove()}
     });
+    $('new').hidden=!!(window.JPTEAM&&!JPTEAM.has('enquiries'));
     return true;
   }
-  nav.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;open(false);if(a.target==='view'&&a.href!==view.contentWindow.location.href)document.body.classList.add('busy')});
+  var built=false;
+  if(safe(location.hash.slice(1))){
+    var helper=document.createElement('iframe');helper.hidden=true;
+    helper.onload=function(){try{if(!built&&build(helper.contentDocument)){built=true;mark(view.contentWindow.location.pathname)}}catch(e){}helper.remove()};
+    helper.src=HOME;document.body.appendChild(helper);
+  }
+  function choose(e){
+    var a=e.target.closest('a');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();var u=new URL(a.href);show(u.pathname+u.search+u.hash);
+  }
+  nav.addEventListener('click',choose);$('new').addEventListener('click',choose);
+  $('find').onclick=function(){
+    function focus(){var b=view.contentDocument.getElementById('srchbtn');if(b)b.click()}
+    drawer(false);
+    if(view.contentWindow.location.pathname===HOME)return focus();
+    view.addEventListener('load',focus,{once:true});show(HOME);
+  };
+
   view.addEventListener('load',function(){
     document.body.classList.remove('busy');
-    var doc;try{doc=view.contentDocument;if(!doc||!doc.body)return}catch(e){return}
-    var path=view.contentWindow.location.pathname;
-    if(path==='/admin/all/'){
+    var doc,path;try{doc=view.contentDocument;path=view.contentWindow.location.pathname;if(!doc||!doc.body||path==='blank')return}catch(e){return}
+    if(path==='/admin/team-login.html'){location.replace(here());return}
+    if(path===HOME){
       var st=doc.createElement('style');st.textContent='.side,.mtop{display:none!important}.app{display:block!important}';doc.head.appendChild(st);
-      if(!built)built=build(doc);
+      built=build(doc)||built;
     }
-    /* Keep this site's links inside the app instead of opening new tabs. */
+    /* this site's links stay in the working area; other sites open in a new tab */
     doc.addEventListener('click',function(e){
-      var a=e.target.closest&&e.target.closest('a[target=_blank]');
-      if(a&&a.origin===location.origin&&!a.hasAttribute('download'))a.target='_self';
+      var a=e.target.closest&&e.target.closest('a[href]');
+      if(!a||a.hasAttribute('download')||a.hasAttribute('data-newtab')||!/^https?:$/.test(a.protocol))return;
+      if(a.origin!==location.origin){a.target='_blank';a.rel='noopener'}
+      else if(a.target==='_blank'||a.target==='_top')a.target='_self';
     },true);
-    $('title').textContent=mark(path)||doc.title.split(/[|—]/)[0].trim()||'JP Studio';
+    var name=mark(path)||doc.title.split(/[|—·]/)[0].trim()||'JP Studio';
+    $('title').textContent=name;document.title=name==='All tools'?'JP Studio':name+' | JP Studio';
+    history.replaceState(null,'',path===HOME?'/admin/app.html':'#'+here());
   });
+
+  $('reload').onclick=function(){document.body.classList.add('busy');view.contentWindow.location.reload()};
+  $('pop').onclick=$('pop2').onclick=function(){window.open(here(),'_blank','noopener')};
+  var ask=null,set=$('set');
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e});
+  $('gear').onclick=function(){drawer(false);set.showModal()};
+  set.addEventListener('click',function(e){if(e.target===set)set.close()});
+  $('install').onclick=function(){
+    if(ask){ask.prompt();ask=null}
+    else $('help').textContent='In Chrome, open the \u22ee menu and choose "Add to Home screen" or "Install app". If it is already installed, open it from your app list.';
+  };
+  $('out').onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Tap again to sign out';return}if(window.JPTEAM){JPTEAM.signOut();return}try{localStorage.removeItem('jp_tok')}catch(e){}location.reload()};
+  $('close').onclick=function(){set.close()};
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('/admin/app-sw.js').catch(function(){});
 })();
 </script>
 </body></html>

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head><script src="/assets/team.js?v=20261224c"></script><script src="/assets/admin-guard.js?v=20261224c"></script>
+<script>if(window.self===window.top)location.replace('/admin/app.html'+(location.search?'#/admin/all/'+location.search:''))</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -217,7 +218,7 @@ var TOOLS=[
  {id:'enq',name:'Enquiries',href:'/admin/enquiries.html',step:'01',tag:'Step 01',journey:'Receive an enquiry',jsub:'Keep the lead and details',cta:'Open',desc:'See incoming leads, add enquiries, track follow-ups and move potential clients towards a booking.',kw:'enquiries leads clients follow up inbox new enquiry pipeline'},
  {id:'quo',name:'Quotations & packages',href:'/admin/quote.html',step:'02',tag:'Step 02',journey:'Prepare a quotation',jsub:'Quote or collaboration proposal',cta:'Open',desc:'Create and send quotations, manage package links, update your quote library and prepare collaboration proposals.',kw:'quotation quotes estimates pricing payment packages proposal collaboration'},
  {id:'pay',name:'Payments & earnings',href:'/admin/payments.html',tag:'Money',cta:'Open',desc:'Booked clients, advances received, balances to collect and what you have earned.',kw:'payments earnings money advance balance paid income booked'},
- {id:'cull',name:'Culling Master',href:'/admin/culling-master.html',step:'03',tag:'Step 03',journey:'Photograph & cull',jsub:'Rate photos on your phone',cta:'Open',desc:'Open a Lightroom catalog on your laptop, review photos on your phone, and save ratings straight back to Lightroom.',kw:'culling master lightroom catalog ratings stars sync phone swipe reject'},
+ {id:'cull',newtab:true,name:'Culling Master',href:'/admin/culling-master.html',step:'03',tag:'Step 03',journey:'Photograph & cull',jsub:'Rate photos on your phone',cta:'Open',desc:'Open a Lightroom catalog on your laptop, review photos on your phone, and save ratings straight back to Lightroom.',kw:'culling master lightroom catalog ratings stars sync phone swipe reject'},
  {id:'gal',name:'Gallery manager',href:'/admin/galleries.html',step:'04',tag:'Step 04',journey:'Deliver the gallery',jsub:'Publish and share photos',cta:'Open',desc:'Publish client galleries, organise photographs, manage delivery settings, watermark and sharing options.',kw:'galleries client delivery photos albums watermark download pins'},
  {id:'site',name:'Studio site editor',href:'/admin/',tag:'Website',cta:'Open',desc:'Update your website content, portfolio, services, enquiry form, galleries, design and publish changes.',kw:'studio site editor website content portfolio home about services settings publish'},
  {id:'form',name:'Live enquiry form',href:'/enquire',ext:true,tag:'Public page',cta:'Preview',desc:'Open the form your clients see when they enquire about a shoot or collaboration.',kw:'public enquiry form client website share booking'}
@@ -252,7 +253,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function ico(id){return ICON[id]||''}
-function attrs(t){return t.ext?' target="_blank" rel="noopener"':''}
+function attrs(t){return t.newtab?' target="_blank" rel="noopener" data-newtab':t.ext?' target="_blank" rel="noopener"':''}
 
 /* ---------- greeting ---------- */
 (function(){
@@ -270,9 +271,10 @@ function ago(t){var m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<6
 
 /* ---------- render ---------- */
 function renderNav(){
- var j=TOOLS.filter(function(t){return t.step}),w=TOOLS.filter(function(t){return!t.step}),h='';
+ var j=TOOLS.filter(function(t){return t.step}),s=TOOLS.filter(function(t){return t.id==='pay'||t.id==='team'}),w=TOOLS.filter(function(t){return!t.step&&s.indexOf(t)<0}),h='';
  if(pins.length){h+='<h6>Pinned</h6>'+pins.filter(function(id){return byId[id]}).map(function(id){return item(byId[id],true)}).join('')}
  h+='<h6>Client journey</h6>'+j.map(function(t){return item(t)}).join('');
+ if(s.length)h+='<h6>Studio</h6>'+s.map(function(t){return item(t)}).join('');
  h+='<h6>Website</h6>'+w.map(function(t){return item(t)}).join('')+LINKS.map(function(l){return'<a class="ni" href="'+l.href+'" target="_blank" rel="noopener">'+ico(l.icon)+'<span>'+esc(l.name)+'</span><span class="ext">\u2197</span></a>'}).join('');
  $('#nav').innerHTML='<a class="ni on" href="/admin/all/" aria-current="page">'+ico('home')+'<span>All tools</span></a>'+h;
  function item(t,pinned){return'<a class="ni" data-id="'+t.id+'" href="'+t.href+'"'+attrs(t)+'>'+ico(t.id)+'<span>'+esc(t.name)+'</span>'+(pinned?'<span class="n">\u2605</span>':(t.step?'<span class="n">'+t.step+'</span>':(t.ext?'<span class="ext">\u2197</span>':'')))+'</a>'}
@@ -294,7 +296,7 @@ function renderCont(){
  $('#cont').innerHTML=items.map(function(r){var t=byId[r.id];return'<a data-id="'+t.id+'" href="'+t.href+'"'+attrs(t)+'><span class="ci">'+ico(t.id)+'</span><span><b>'+esc(t.name)+'</b><small>Opened '+ago(r.t)+'</small></span></a>'}).join('');
 }
 function renderJourney(){
- $('#journey').innerHTML=TOOLS.filter(function(t){return t.step}).map(function(t,i){return'<a class="step" data-id="'+t.id+'" href="'+t.href+'"><span class="n">'+(i+1)+'</span><b>'+esc(t.journey)+'</b><small>'+esc(t.jsub)+'</small></a>'}).join('');
+ $('#journey').innerHTML=TOOLS.filter(function(t){return t.step}).map(function(t,i){return'<a class="step" data-id="'+t.id+'" href="'+t.href+'"'+attrs(t)+'><span class="n">'+(i+1)+'</span><b>'+esc(t.journey)+'</b><small>'+esc(t.jsub)+'</small></a>'}).join('');
  $('#links').innerHTML=LINKS.map(function(l){return'<a href="'+l.href+'" target="_blank" rel="noopener">'+ico(l.icon)+'<span><b>'+esc(l.name)+'<i>\u2197</i></b><small>'+esc(l.sub)+'</small></span></a>'}).join('');
 }
 function renderAll(){renderNav();renderGrid();renderChips();renderCont();renderJourney()}
@@ -340,7 +342,7 @@ function render(){
  openBox(true);
 }
 function mark(){box.querySelectorAll('.res').forEach(function(r,i){r.setAttribute('aria-selected',i===sel?'true':'false');if(i===sel)r.scrollIntoView({block:'nearest'})});q.setAttribute('aria-activedescendant',list.length?'r'+sel:'')}
-function go(it){if(!it)return;touch(it.id);if(it.ext)window.open(it.href,'_blank','noopener');else location.href=it.href}
+function go(it){if(!it)return;touch(it.id);var t=byId[it.id];if((t&&t.newtab)||(it.ext&&window.self===window.top))window.open(it.href,'_blank','noopener');else location.href=it.href}
 q.addEventListener('input',render);
 q.addEventListener('focus',function(){if(q.value.trim())render()});
 q.addEventListener('keydown',function(e){
