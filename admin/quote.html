@@ -714,6 +714,7 @@ $('#rv').onclick=async()=>{const r=st.rev||0,c=calc();
  if(fromEnquiry)toast('Enquiry details loaded — build your quote');
 })();
 </script>
+<script src="/assets/pay-sheet.js?v=20261224b"></script>
 <script>
 /* Payments: stored inside each quotation, so they sync with it. */
 function keepPays(to,from){if(to&&from&&(from.payAt||0)>(to.payAt||0)){to.pays=from.pays;to.payAt=from.payAt}}
@@ -723,24 +724,12 @@ function drawPayCard(){if(!st||!st.items)return;const t=calc().tot,i=payInfo(st,
 function openPay(id){
  const cur=String(id)===String(st.id),item=cur?null:J('q_lib',[]).find(x=>String(x.id)===String(id));if(!cur&&!item)return;
  const q=cur?st:item.st,total=cur?calc().tot:item.total,i=payInfo(q,total);
- const next=!i.list.length?'Advance':i.list.length===1?'Second payment':'Payment';
- const box='width:100%;min-height:44px;font-size:16px;margin:4px 0;padding:8px 10px;background:var(--p2);color:var(--fg);border:1px solid var(--l2);border-radius:10px';
- modal(`<div style="padding:18px 16px;max-height:85svh;overflow:auto"><h3>Payments · ${esc(q.f.c||q.f.n||'')}</h3><p>Total ${inr(total)}<br>Received ${inr(i.paid)}<br><b style="color:${i.full?'var(--ok)':'var(--a)'}">${i.full?'✓ Fully cleared':'Balance '+inr(i.due)}</b></p>
- ${i.list.map((p,n)=>`<div style="display:flex;gap:8px;align-items:center;border-top:1px solid var(--l);padding:8px 0"><div style="flex:1">${esc(p.n)} · <b>${inr(p.a)}</b><br><small>${esc(fdate(p.d))} · ${esc(p.m)}</small></div><button class="btn sm ghost" data-payrm="${n}">Remove</button></div>`).join('')}
- <input id="pa" type="number" inputmode="decimal" min="1" placeholder="Amount received (₹)" style="${box}">
- <select id="pn" style="${box}">${['Advance','Second payment','Payment','Final payment'].map(v=>`<option${v===next?' selected':''}>${v}</option>`).join('')}</select>
- <select id="pm" style="${box}"><option>UPI</option><option>Cash</option><option>Bank transfer</option><option>Other</option></select>
- <input id="pd" type="date" value="${today()}" style="${box}">
- <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="psave">Save payment</button>${i.due?'<button class="btn" id="pfull">Fill full balance</button>':''}<button class="btn ghost" id="pclose">Close</button></div></div>`);
  const save=list=>{
   q.payAt=Date.now();
   if(cur){st.pays=list;upd();if(typeof upsert==='function')upsert()}
   else{const lib=J('q_lib',[]),x=lib.find(y=>String(y.id)===String(id));x.st.pays=list;x.st.updatedAt=x.updatedAt=new Date().toISOString();LS.set('q_lib',JSON.stringify(lib));scheduleQuoteCloud(x)}
   drawPayCard();drawLib();openPay(id)};
- $('#pclose').onclick=closeModal;
- if($('#pfull'))$('#pfull').onclick=()=>{$('#pa').value=i.due;$('#pn').value='Final payment'};
- $('#psave').onclick=()=>{const a=Number($('#pa').value);if(!(a>0)){toast('Enter the amount');return}save([...i.list,{a,n:$('#pn').value,m:$('#pm').value,d:$('#pd').value||today()}])};
- document.querySelectorAll('[data-payrm]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again';return}save(i.list.filter((_,n)=>n!==+b.dataset.payrm))});
+ PaySheet.open({name:q.f.c||q.f.n||'Quotation',sub:[q.f.t||'Quotation',q.f.n].filter(Boolean).join(' · '),total,list:i.list,onSave:save});
 }
 {const u=upd;upd=function(){const r=u.apply(this,arguments);drawPayCard();return r};drawPayCard()}
 </script></body></html>

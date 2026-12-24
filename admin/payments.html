@@ -49,16 +49,8 @@ h3{font:500 25px 'Cormorant Garamond',serif}
 .chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:10px;color:var(--m);min-width:0}
 .chart i{display:block;width:100%;max-width:46px;background:var(--a);border-radius:6px 6px 2px 2px;min-height:2px}
 .hist{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--l);padding:9px 0}
-dialog{width:100%;max-width:520px;max-height:90svh;margin:auto;border:1px solid var(--l2);border-radius:22px;background:var(--p);color:inherit;padding:20px 16px calc(20px + var(--sa))}
-dialog::backdrop{background:#000b}
-dialog input,dialog select{width:100%;min-height:46px;padding:0 14px;margin-top:8px;font-size:16px;border-radius:12px;border:1px solid var(--l2);background:var(--p2)}
-dialog>.btn,dialog #pl .btn,.pair .btn{width:100%;min-height:46px;margin-top:8px}
-#pl .btn{justify-content:flex-start;overflow:hidden}
-#amt{font-size:28px;min-height:64px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:first-child{grid-column:1/-1}.earn{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.top,.appnav{padding-left:12px;padding-right:12px}.brand small,.hm{display:none}.kpis,.bar,.earn{padding-left:12px;padding-right:12px}.chips,.list{padding-left:12px;padding-right:12px}.list{grid-template-columns:minmax(0,1fr)}
- dialog{max-width:100%;margin-bottom:0;border-radius:22px 22px 0 0}}
+@media(max-width:620px){.top,.appnav{padding-left:12px;padding-right:12px}.brand small,.hm{display:none}.kpis,.bar,.earn{padding-left:12px;padding-right:12px}.chips,.list{padding-left:12px;padding-right:12px}.list{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header class="top">
  <a class="brand" href="/admin/all/"><img src="/images/favicon-1791284648615.png" alt=""><span><b>Payments</b><small>Advances, balances and earnings</small></span></a>
@@ -66,7 +58,7 @@ dialog>.btn,dialog #pl .btn,.pair .btn{width:100%;min-height:46px;margin-top:8px
 </header>
 <nav class="appnav"><button type="button" class="on" data-tab="clients">Clients</button><button type="button" data-tab="earn">Earnings</button></nav>
 <main id="out"><p class="empty" style="margin:16px">Loading your bookings…</p></main>
-<dialog id="dlg"></dialog>
+<script src="/assets/pay-sheet.js?v=20261224b"></script>
 <script src="/assets/enqdb.js?v=20261107-jp-only"></script>
 <script>
 (function(){
@@ -125,27 +117,16 @@ function draw(){
  if($('q')){$('q').oninput=ev=>{find=ev.target.value.toLowerCase();const at=ev.target.selectionStart;draw();$('q').focus();try{$('q').setSelectionRange(at,at)}catch(e){}};$('srt').onchange=ev=>{sort=ev.target.value;draw()}}
 }
 
-function show(html){const d=$('dlg');d.innerHTML=html;if(!d.open)d.showModal()}
 function pick(){
  const all=quotes.map(info);
- show(`<h3>Who paid you?</h3><input id="ps" type="search" placeholder="Search client or quote number"><div id="pl"></div><button class="btn" id="x">Close</button>`);
- const list=()=>{const f=$('ps').value.toLowerCase();$('pl').innerHTML=all.filter(j=>(j.name+' '+j.r.quote_no).toLowerCase().includes(f)).slice(0,30).map(j=>`<button class="btn" data-open="${esc(j.r.id)}">${esc(j.name)} <span class="ln">· ${esc(j.r.quote_no)} · ${inr(j.t)}</span></button>`).join('')||'<p class="ln">No quotation found. Create one first.</p>'};
- $('ps').oninput=list;list();
+ const d=PaySheet.shell('Who paid you?','Choose a client',`<input class="find" type="search" placeholder="Search name or quote number" aria-label="Search clients"><div id="pl"></div>`);
+ const find=d.querySelector('.find');
+ const list=()=>{const f=find.value.toLowerCase();d.querySelector('#pl').innerHTML=all.filter(j=>(j.name+' '+j.r.quote_no).toLowerCase().includes(f)).sort((a,b)=>b.booked-a.booked).map(j=>`<button type="button" class="p-who" data-open="${esc(j.r.id)}"><span>${esc(j.name)}<small>${esc(j.r.quote_no)} · ${j.paid?'Paid '+inr(j.paid):'Nothing paid yet'}</small></span><b>${inr(j.t)}</b></button>`).join('')||'<p class="sub">No quotation found. Create one first.</p>'};
+ find.oninput=list;list();
 }
 function open(id){
  const r=quotes.find(q=>String(q.id)===String(id));if(!r)return;const j=info(r);
- const next=!j.list.length?'Advance':j.list.length===1?'Second payment':'Payment';
- show(`<h3>${esc(j.name)}</h3><p class="ln">Total ${inr(j.t)} · Paid ${inr(j.paid)} · <span style="color:#c9a46a">Balance ${inr(j.due)}</span></p>
- ${j.list.map((p,i)=>`<div class="hist"><span>${esc(p.n)} · <b>${inr(p.a)}</b><br><small class="ln">${esc(nice(p.d))} · ${esc(p.m)}</small></span><button class="btn" data-rm="${i}">Remove</button></div>`).join('')}
- <input id="amt" type="number" inputmode="decimal" min="1" placeholder="₹ Amount">
- ${j.due?`<button class="btn" id="full">Full balance ${inr(j.due)}</button>`:''}
- <div class="pair"><select id="kind">${['Advance','Second payment','Payment','Final payment'].map(v=>`<option${v===next?' selected':''}>${v}</option>`).join('')}</select><select id="how"><option>UPI</option><option>Cash</option><option>Bank transfer</option><option>Other</option></select></div>
- <input id="day" type="date" value="${iso(new Date())}">
- <p id="err" style="color:#e58b7b;margin-top:8px"></p>
- <div class="pair"><button class="btn" id="x">Close</button><button class="btn gold" id="save">Save payment</button></div>`);
- if($('full'))$('full').onclick=()=>{$('amt').value=j.due;$('kind').value='Final payment'};
- $('save').onclick=()=>{const a=num($('amt').value);if(!(a>0)){$('err').textContent='Enter the amount you received.';return}save(r,[...j.list,{a,n:$('kind').value,m:$('how').value,d:$('day').value||iso(new Date())}])};
- $('dlg').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again';return}save(r,j.list.filter((_,i)=>i!==+b.dataset.rm))});
+ PaySheet.open({name:j.name,sub:[r.payload.f.t||'Quotation',r.quote_no].join(' · '),total:j.t,list:j.list,onSave:pays=>save(r,pays)});
 }
 /* Keep this device's Quotation Studio copy in step, so it never overwrites a payment. */
 function mirror(id,s){
@@ -157,9 +138,7 @@ function mirror(id,s){
  }catch(e){}
 }
 async function save(r,pays){
- const btns=$('dlg').querySelectorAll('button');btns.forEach(b=>b.disabled=true);
- try{
-  /* re-read first so edits made elsewhere are kept */
+ /* re-read first so edits made elsewhere are kept */
   const fresh=(await ENQDB.quoteList()).find(q=>String(q.id)===String(r.id))||r;
   const now=Date.now(),s={...fresh.payload,pays,payAt:now,updatedAt:new Date(now).toISOString()};
   await ENQDB.quoteSave({id:r.id,client_name:fresh.client_name||'',quote_no:fresh.quote_no||'',status:fresh.status,payload:s});
@@ -167,10 +146,9 @@ async function save(r,pays){
   const e=linked(r);
   if(e&&pays.length&&e.status!=='booked'){try{await ENQDB.rest('PATCH','?id=eq.'+encodeURIComponent(e.id),{status:'booked'});e.status='booked'}catch(x){}}
   draw();open(r.id);
- }catch(x){btns.forEach(b=>b.disabled=false);$('err').textContent='Not saved: '+(x.message||'check your internet and try again.')}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='add')pick();else if(b.id==='x')$('dlg').close();else if(b.dataset.open)open(b.dataset.open);else if(b.dataset.f){filter=b.dataset.f;draw()}else if(b.dataset.tab){tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));draw()}});
+ if(b.id==='add')pick();else if(b.dataset.open)open(b.dataset.open);else if(b.dataset.f){filter=b.dataset.f;draw()}else if(b.dataset.tab){tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));draw()}});
 load();
 })();
 </script></body></html>
