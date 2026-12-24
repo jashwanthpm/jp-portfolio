@@ -157,6 +157,26 @@ const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"'
  num=v=>{v=+v;return isFinite(v)&&v>0?v:0},
  imgSrc=v=>/^(data:image\/|\/|images\/|https?:\/\/)/.test(v||'')?(v.startsWith('images/')?'/'+v:v):'',
  PV=/[?&]preview\b/.test(location.search),DEMO=/[?&]demo\b/.test(location.search),TH=['noir','ivory','blush','editorial'];
+/* Payments received, shown live on the client's link. */
+let payRows=null,payFor='';
+function paySection(){
+ if(!payRows||!payRows.length||!cur||!cur.i)return;
+ const qp=document.getElementById('qp');if(!qp||qp.querySelector('#paid'))return;
+ const sub=cur.i.reduce((n,x)=>n+(Number(x[2])||0)*(Number(x[3])||0),0),base=sub-Math.min(Number(cur.ds)||0,sub),total=Math.round(base+base*(Number(cur.g)||0)/100);
+ const paid=payRows.reduce((n,p)=>n+(Number(p.a)||0),0),due=Math.max(0,total-paid),full=total>0&&!due,pc=total?Math.min(100,paid/total*100):0;
+ const money=n=>'\u20b9'+Number(n).toLocaleString('en-IN');
+ const when=d=>{const x=new Date(d+'T00:00:00');return isNaN(x)?'':x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+ const safe=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const el=document.createElement('section');el.id='paid';el.className='sec';
+ el.innerHTML='<h2>Payments received</h2><p style="font-size:1.25rem;margin:6px 0">'+(full?'\u2713 Fully paid \u00b7 '+money(paid):money(paid)+' paid \u00b7 '+money(due)+' balance')+'</p><div style="height:6px;border-radius:9px;background:rgba(128,128,128,.25);overflow:hidden;margin:10px 0"><div style="height:100%;width:'+pc+'%;background:#4f9d6e"></div></div>'+payRows.map(p=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(128,128,128,.2)"><span>'+safe(p.n)+'<br><small style="opacity:.7">'+safe(when(p.d))+' \u00b7 '+safe(p.m)+'</small></span><b>'+money(p.a)+'</b></div>').join('');
+ const before=qp.querySelector('.sec.pay');before?before.before(el):(qp.querySelector('.sec')?.parentNode||qp).appendChild(el);
+}
+async function loadPays(){
+ const key=(cur&&cur.pt)||new URLSearchParams(location.search).get('c')||'';if(!key)return;
+ try{const r=await fetch('https://kcihpkcpmklzytbsekhy.supabase.co/rest/v1/rpc/quote_payments',{method:'POST',cache:'no-store',headers:{apikey:'sb_publishable_nM8A5AzPXGZn_7phEIEy5Q_WommbEkU','Content-Type':'application/json'},body:JSON.stringify({p_key:key})});
+  const d=await r.json();if(Array.isArray(d)){payRows=d;paySection()}}catch(e){}
+}
+new MutationObserver(()=>{if(!cur)return;if(payFor!==String(cur.pt||cur.n)){payFor=String(cur.pt||cur.n);payRows=null;loadPays()}else paySection()}).observe(document.getElementById('qp'),{childList:true,subtree:true});
 let C={},cur=null;if(PV)document.body.classList.add('pv');
 const t0=new Date(),t7=new Date(),t5=new Date();t7.setDate(t7.getDate()+7);t5.setDate(t5.getDate()-3);
 const SAMPLE={n:'JP-2611-01',d:isoD(t0),x:isoD(t7),c:'Priya & Rahul',t:'Wedding photography',e:'14 Feb 2027',l:'Bengaluru',i:[['Full-day wedding coverage','Two photographers, 10 hours',1,60000],['Pre-wedding shoot','Half day, one location',1,20000],['Premium album','40 pages, hard cover',1,15000]],ds:5000,g:0,a:50,nt:'Candid and traditional coverage\n400+ edited photos in a private gallery\nPre-wedding shoot at a location you choose\nA 40-page premium album',pb:'UPI: yourname@upi',tm:'Booking is confirmed once the advance is received.\nBalance is due on or before the shoot date.\nThis quotation is valid until the date shown above.'};

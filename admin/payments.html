@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="/assets/admin-guard.js?v=20261217-auth"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Payments | JP Studio</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0c0b0a;color:#f0eae0;font:14px/1.5 system-ui,sans-serif;padding:16px 14px 110px}
+main{max-width:860px;margin:auto}
+h1{font:400 30px Georgia,serif}h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a8f82;margin:26px 0 10px}
+.mute{color:#9a8f82}a{color:#c9a46a;text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.card{background:#141210;border:1px solid #2a2521;border-radius:16px;padding:16px}
+.hero b{display:block;font:400 40px Georgia,serif;color:#e6d3ad}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.stats .card{padding:12px}.stats b{display:block;font-size:17px}.stats small{color:#9a8f82;font-size:11px}
+.chart{display:flex;align-items:flex-end;gap:10px;height:130px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:10px;color:#9a8f82}
+.chart i{display:block;width:100%;max-width:44px;background:#c9a46a;border-radius:6px 6px 2px 2px;min-height:2px}
+button,input,select{font:inherit;color:inherit;border-radius:12px;min-height:46px;border:1px solid #38312b;background:#1a1714;padding:0 14px}
+button{cursor:pointer}.gold{background:#c9a46a;border-color:#c9a46a;color:#17120b;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}.chips button{flex:none;min-height:40px;border-radius:99px}.chips .on{background:#f0eae0;color:#141210}
+#q{width:100%;font-size:16px;margin-bottom:10px}
+.job{margin-bottom:10px}.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.bar{height:7px;border-radius:9px;background:#2a2521;overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:#7fc29b}
+.job button{width:100%;margin-top:10px}
+.fab{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:860px;margin:auto;min-height:54px;box-shadow:0 10px 30px #000}
+dialog{width:100%;max-width:520px;max-height:90svh;margin:auto auto 0;border:1px solid #38312b;border-radius:22px 22px 0 0;background:#141210;color:inherit;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+dialog::backdrop{background:#000b}
+dialog input,dialog select{width:100%;font-size:16px;margin-top:8px}
+#amt{font-size:28px;min-height:64px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pair>*{margin-top:0!important}
+.hist{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #2a2521;padding:8px 0}
+.hist button{min-height:36px}
+</style></head><body><main>
+<div class="top"><h1>Payments</h1><a href="/admin/all/">All tools</a></div>
+<div id="out" class="mute">Loading your bookings…</div>
+</main>
+<button class="gold fab" id="add" hidden>+ Add payment</button>
+<dialog id="dlg"></dialog>
+<script src="/assets/enqdb.js?v=20261107-jp-only"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),num=v=>Number(v)||0;
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const nice=d=>{const x=new Date(d+'T00:00:00');return isNaN(x)?'':x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+let quotes=[],enqs=[],filter='due',find='';
+
+function total(s){const sub=(s.items||[]).reduce((n,x)=>n+num(x[2])*num(x[3]),0),base=sub-Math.min(num(s.f.ds),sub);return Math.round(base+base*num(s.f.g)/100)}
+const linked=r=>{const s=r.payload;return enqs.find(e=>(s.enqId&&String(e.id)===String(s.enqId))||(s.f.n&&String(e.quote_ref||'').split(' ')[0]===s.f.n))};
+function info(r){const s=r.payload,list=s.pays||[],paid=list.reduce((n,p)=>n+num(p.a),0),t=total(s),e=linked(r);
+ return{r,list,paid,t,due:Math.max(0,t-paid),e,name:r.client_name||s.f.c||'(no name)',booked:paid>0||(e&&e.status==='booked')}}
+
+async function load(){
+ try{
+  const [q,e]=await Promise.all([ENQDB.quoteList(),ENQDB.rest('GET','')]);
+  quotes=(q||[]).filter(r=>r.payload&&r.payload.f&&Array.isArray(r.payload.items));enqs=e||[];draw();
+ }catch(x){$('out').textContent=x.message||'Could not load. Check your internet and reload.'}
+}
+
+function draw(){
+ const jobs=quotes.map(info).filter(j=>j.booked);
+ const noQuote=enqs.filter(e=>e.status==='booked'&&!jobs.some(j=>j.e&&j.e.id===e.id));
+ const pays=jobs.flatMap(j=>j.list),got=pays.reduce((n,p)=>n+num(p.a),0),month=iso(new Date()).slice(0,7);
+ const months=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);const k=iso(d).slice(0,7);return{l:d.toLocaleDateString('en-IN',{month:'short'}),v:pays.filter(p=>String(p.d).startsWith(k)).reduce((n,p)=>n+num(p.a),0)}});
+ const max=Math.max(1,...months.map(m=>m.v));
+ const shown=jobs.filter(j=>(filter==='all'||(filter==='due')===(j.due>0||!j.t))&&j.name.toLowerCase().includes(find)).sort((a,b)=>b.due-a.due);
+ $('out').className='';
+ $('out').innerHTML=`<div class="card hero"><span class="mute">Total received</span><b>${inr(got)}</b></div>
+ <div class="stats"><div class="card"><small>This month</small><b>${inr(months[5].v)}</b></div><div class="card"><small>Still to collect</small><b>${inr(jobs.reduce((n,j)=>n+j.due,0))}</b></div><div class="card"><small>Booked value</small><b>${inr(jobs.reduce((n,j)=>n+j.t,0))}</b></div></div>
+ <h2>Last 6 months</h2><div class="card chart">${months.map(m=>`<div><span>${m.v?inr(m.v):''}</span><i style="height:${m.v/max*75}%"></i>${m.l}</div>`).join('')}</div>
+ <h2>Booked clients</h2><input id="q" type="search" placeholder="Search by name" value="${esc(find)}">
+ <div class="chips">${[['due','Balance pending'],['done','Fully paid'],['all','All booked']].map(([k,l])=>`<button data-f="${k}" class="${filter===k?'on':''}">${l}</button>`).join('')}</div>
+ ${shown.map(j=>`<div class="card job"><div class="row"><b>${esc(j.name)}</b><b>${inr(j.t)}</b></div><div class="mute">${esc(j.r.quote_no)} · ${esc(j.r.payload.f.t||'Quotation')}</div><div class="bar"><i style="width:${j.t?Math.min(100,j.paid/j.t*100):0}%"></i></div><div class="row"><span>Paid ${inr(j.paid)}</span><span style="color:${j.due?'#c9a46a':'#7fc29b'}">${j.due?'Balance '+inr(j.due):'✓ Fully paid'}</span></div><button data-open="${esc(j.r.id)}">${j.due?'+ Add payment':'View payments'}</button></div>`).join('')||'<p class="mute">Nothing here yet. Tap “Add payment” when you receive an advance.</p>'}
+ ${noQuote.length&&filter!=='done'?`<h2>Booked, no quotation yet</h2>${noQuote.map(e=>`<div class="card job"><div class="row"><b>${esc(e.name)}</b><a href="/admin/quote.html">Create quotation</a></div></div>`).join('')}`:''}`;
+ $('add').hidden=false;
+ $('q').oninput=ev=>{find=ev.target.value.toLowerCase();const at=ev.target.selectionStart;draw();$('q').focus();$('q').setSelectionRange(at,at)};
+}
+
+function show(html){const d=$('dlg');d.innerHTML=html;if(!d.open)d.showModal()}
+function pick(){
+ const all=quotes.map(info);
+ show(`<h3>Who paid you?</h3><input id="ps" type="search" placeholder="Search client or quote number"><div id="pl"></div><button id="x" style="width:100%;margin-top:12px">Close</button>`);
+ const list=()=>{const f=$('ps').value.toLowerCase();$('pl').innerHTML=all.filter(j=>(j.name+' '+j.r.quote_no).toLowerCase().includes(f)).slice(0,30).map(j=>`<button data-open="${esc(j.r.id)}" style="width:100%;margin-top:8px;text-align:left">${esc(j.name)} <span class="mute">· ${esc(j.r.quote_no)} · ${inr(j.t)}</span></button>`).join('')||'<p class="mute">No quotation found. Create one first.</p>'};
+ $('ps').oninput=list;list();
+}
+function open(id){
+ const r=quotes.find(q=>String(q.id)===String(id));if(!r)return;const j=info(r);
+ const next=!j.list.length?'Advance':j.list.length===1?'Second payment':'Payment';
+ show(`<h3>${esc(j.name)}</h3><p class="mute">Total ${inr(j.t)} · Paid ${inr(j.paid)} · <span style="color:#c9a46a">Balance ${inr(j.due)}</span></p>
+ ${j.list.map((p,i)=>`<div class="hist"><span>${esc(p.n)} · <b>${inr(p.a)}</b><br><small class="mute">${esc(nice(p.d))} · ${esc(p.m)}</small></span><button data-rm="${i}">Remove</button></div>`).join('')}
+ <input id="amt" type="number" inputmode="decimal" min="1" placeholder="₹ Amount">
+ ${j.due?`<button id="full" style="width:100%;margin-top:8px">Full balance ${inr(j.due)}</button>`:''}
+ <div class="pair"><select id="kind">${['Advance','Second payment','Payment','Final payment'].map(v=>`<option${v===next?' selected':''}>${v}</option>`).join('')}</select><select id="how"><option>UPI</option><option>Cash</option><option>Bank transfer</option><option>Other</option></select></div>
+ <input id="day" type="date" value="${iso(new Date())}">
+ <p id="err" style="color:#e58b7b;margin-top:8px"></p>
+ <div class="pair"><button id="x">Close</button><button class="gold" id="save">Save payment</button></div>`);
+ if($('full'))$('full').onclick=()=>{$('amt').value=j.due;$('kind').value='Final payment'};
+ $('save').onclick=()=>{const a=num($('amt').value);if(!(a>0)){$('err').textContent='Enter the amount you received.';return}save(r,[...j.list,{a,n:$('kind').value,m:$('how').value,d:$('day').value||iso(new Date())}])};
+ $('dlg').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again';return}save(r,j.list.filter((_,i)=>i!==+b.dataset.rm))});
+}
+/* Keep this device's Quotation Studio copy in step, so it never overwrites a payment. */
+function mirror(id,s){
+ try{
+  const lib=JSON.parse(localStorage.getItem('q_lib'))||[],x=lib.find(y=>String(y.id)===String(id));
+  if(x){x.st.pays=s.pays;x.st.payAt=s.payAt;localStorage.setItem('q_lib',JSON.stringify(lib))}
+  const c=JSON.parse(localStorage.getItem('q_cur'));
+  if(c&&String(c.id)===String(id)){c.pays=s.pays;c.payAt=s.payAt;localStorage.setItem('q_cur',JSON.stringify(c))}
+ }catch(e){}
+}
+async function save(r,pays){
+ const btns=$('dlg').querySelectorAll('button');btns.forEach(b=>b.disabled=true);
+ try{
+  /* re-read first so edits made elsewhere are kept */
+  const fresh=(await ENQDB.quoteList()).find(q=>String(q.id)===String(r.id))||r;
+  const now=Date.now(),s={...fresh.payload,pays,payAt:now,updatedAt:new Date(now).toISOString()};
+  await ENQDB.quoteSave({id:r.id,client_name:fresh.client_name||'',quote_no:fresh.quote_no||'',status:fresh.status,payload:s});
+  r.payload=s;mirror(r.id,s);
+  const e=linked(r);
+  if(e&&pays.length&&e.status!=='booked'){try{await ENQDB.rest('PATCH','?id=eq.'+encodeURIComponent(e.id),{status:'booked'});e.status='booked'}catch(x){}}
+  draw();open(r.id);
+ }catch(x){btns.forEach(b=>b.disabled=false);$('err').textContent='Not saved: '+(x.message||'check your internet and try again.')}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='add')pick();else if(b.id==='x')$('dlg').close();else if(b.dataset.open)open(b.dataset.open);else if(b.dataset.f){filter=b.dataset.f;draw()}});
+load();
+})();
+</script></body></html>

@@ -271,6 +271,7 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 <nav class="tabs"><button class="on" id="te">Edit</button><button id="tp">Preview</button></nav>
 <div class="work" id="work">
  <section class="ed"><div class="scroll" id="scroll">
+  <div class="card" id="paycard"></div>
   <div id="enqc"></div>
   <div class="card" id="pkpickcard"><div class="ch"><span class="num">+</span><h3>Start from a package</h3><small>Optional — fills the items and what's included</small></div>
    <div class="pkp" id="pkpick"></div><p class="hint" id="pkpickhint"></p></div>
@@ -368,13 +369,13 @@ function drawEnq(){const e=st.enq,box=$('#enqc');if(!e){box.innerHTML='';$('#bud
  box.innerHTML=`<div class="card enq"><div class="ch"><svg class="i" viewBox="0 0 24 24" style="color:var(--a)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><h3>Enquiry</h3><small>${esc(e.n||'')}</small></div><dl>${rows}</dl><div class="acts">${p?`<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${esc(p)}">WhatsApp</a><a class="btn sm" href="tel:+${esc(p)}">Call</a>`:''}${e.e?`<a class="btn sm" href="mailto:${esc(e.e)}">Email</a>`:''}</div></div>`;
  $('#bud').innerHTML=e.b?`Client budget: <b>${esc(e.b)}</b>`:''}
 function calc(){const it=st.items,sub=it.reduce((s,x)=>s+num(x[2])*num(x[3]),0),dis=Math.min(num(st.f.ds),sub),tx=sub-dis,gp=num(st.f.g),tot=tx+tx*gp/100,ap=Math.min(100,num(st.f.a));return{tot,ap,adv:Math.round(tot*ap/100)}}
-function payload(){const f=st.f,v=f.d||today();return{v:1,n:String(f.n||'').trim(),d:v,x:addD(v,Math.max(1,num(f.vd)||7)),c:String(f.c).trim(),t:String(f.t).trim(),e:String(f.e).trim(),l:String(f.l).trim(),i:st.items.filter(x=>String(x[0]).trim()).map(x=>[String(x[0]).trim(),String(x[1]||'').trim(),num(x[2])||1,num(x[3])]),ds:num(f.ds),g:num(f.g),a:num(f.a),nt:String(f.nt).trim(),upi:String(f.upi||'').trim(),r:(st.rev||0)>0?st.rev:undefined,rh:(st.hist||[]).length?(st.hist||[]).map(h=>[h.r,h.total,h.at,h.kind]):undefined,pb:String(f.pb).trim(),tm:String(f.tm).trim(),th:['noir','ivory','blush','editorial'].includes(f.th)?f.th:undefined,k:f.kd==='collab'?'collab':undefined,cb:f.kd==='collab'?{t:f.cbt,h:String(f.cbh||'').trim(),r:String(f.cbr||'').trim(),g:lns(f.cbg),u:lns(f.cbu),du:f.cbd,a:lns(f.cba),c:lns(f.cbc),tl:String(f.cbtl||'').trim(),v:String(f.cbv||'').trim()}:undefined}}
+function payload(){const f=st.f,v=f.d||today();if(!st.pt)st.pt=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');return{v:1,pt:st.pt,n:String(f.n||'').trim(),d:v,x:addD(v,Math.max(1,num(f.vd)||7)),c:String(f.c).trim(),t:String(f.t).trim(),e:String(f.e).trim(),l:String(f.l).trim(),i:st.items.filter(x=>String(x[0]).trim()).map(x=>[String(x[0]).trim(),String(x[1]||'').trim(),num(x[2])||1,num(x[3])]),ds:num(f.ds),g:num(f.g),a:num(f.a),nt:String(f.nt).trim(),upi:String(f.upi||'').trim(),r:(st.rev||0)>0?st.rev:undefined,rh:(st.hist||[]).length?(st.hist||[]).map(h=>[h.r,h.total,h.at,h.kind]):undefined,pb:String(f.pb).trim(),tm:String(f.tm).trim(),th:['noir','ivory','blush','editorial'].includes(f.th)?f.th:undefined,k:f.kd==='collab'?'collab':undefined,cb:f.kd==='collab'?{t:f.cbt,h:String(f.cbh||'').trim(),r:String(f.cbr||'').trim(),g:lns(f.cbg),u:lns(f.cbu),du:f.cbd,a:lns(f.cba),c:lns(f.cbc),tl:String(f.cbtl||'').trim(),v:String(f.cbv||'').trim()}:undefined}}
 let previewUpdate=0;async function upd(){const version=++previewUpdate,c=calc();$('#tot').textContent=(st.f.kd==='collab'&&st.f.cbt==='Barter'&&!(c.tot>0))?'Barter':inr(c.tot);$('#advl').textContent=`Advance (${c.ap}%)`;$('#adv').textContent=inr(c.adv);$('#dn').textContent=dn();drawRev();
  const encoded=await QCODEC.enc(payload());if(version!==previewUpdate)return;cur=encoded;$('#lnk').value=shareUrl||'Click Copy link or Send on WhatsApp to create a short link';
  const fr=$('#fr');try{if(fr.dataset.on){if(fr.contentWindow.location.hash!==('#'+cur))fr.contentWindow.location.hash=cur}else{fr.dataset.on=1;fr.src='/q.html#'+cur}}catch{fr.src='/q.html#'+cur}
  LS.set('q_cur',JSON.stringify(st));LS.set('q_upi',st.f.upi||'');LS.set('q_pb',st.f.pb);LS.set('q_tm',st.f.tm);LS.set('q_cbg',st.f.cbg||'');LS.set('q_cbu',st.f.cbu||'');LS.set('q_cba',st.f.cba||'');LS.set('q_cbc',st.f.cbc||'');clearTimeout(upd._og);upd._og=setTimeout(()=>drawOg($('#ogc')),350);upsert();scheduleEnquirySync();$('#svt').textContent='Saved'}
 const sched=()=>{shareUrl='';st.link='';$('#svt').textContent='Saving…';clearTimeout(tmr);tmr=setTimeout(upd,300)};
-function upsert(){if(!String(st.f.c).trim()&&!st.items.some(x=>String(x[0]).trim()))return;st.updatedAt=new Date().toISOString();const eid=String(st.enqId||''),lib=J('q_lib',[]).filter(x=>x.id!=st.id&&x.n!=st.f.n&&!(eid&&x.st&&String(x.st.enqId||'')===eid));const item={id:st.id,n:st.f.n,c:st.f.c,t:st.f.t,total:calc().tot,rev:st.rev||0,was:(st.hist&&st.hist.length)?st.hist[st.hist.length-1].total:0,at:today(),sent:st.sent,updatedAt:st.updatedAt,st:JSON.parse(JSON.stringify(st))};lib.unshift(item);LS.set('q_lib',JSON.stringify(lib.slice(0,200)));$('#lc').textContent=Math.min(lib.length+1,200);scheduleQuoteCloud(item)}
+function upsert(){if(!String(st.f.c).trim()&&!st.items.some(x=>String(x[0]).trim()))return;keepPays(st,J('q_lib',[]).find(x=>x.id==st.id)?.st);st.updatedAt=new Date().toISOString();const eid=String(st.enqId||''),lib=J('q_lib',[]).filter(x=>x.id!=st.id&&x.n!=st.f.n&&!(eid&&x.st&&String(x.st.enqId||'')===eid));const item={id:st.id,n:st.f.n,c:st.f.c,t:st.f.t,total:calc().tot,rev:st.rev||0,was:(st.hist&&st.hist.length)?st.hist[st.hist.length-1].total:0,at:today(),sent:st.sent,updatedAt:st.updatedAt,st:JSON.parse(JSON.stringify(st))};lib.unshift(item);LS.set('q_lib',JSON.stringify(lib.slice(0,200)));$('#lc').textContent=Math.min(lib.length+1,200);scheduleQuoteCloud(item)}
 let qCloudTimer=null,qCloudBusy=false;
 async function saveQuoteCloud(item){if(!window.ENQDB||!ENQDB.session()||!item||!item.st)return;await ENQDB.quoteSave({id:item.id,client_name:item.c||'',quote_no:item.n||'',status:item.sent?'sent':'draft',payload:item.st})}
 function scheduleQuoteCloud(item){clearTimeout(qCloudTimer);qCloudTimer=setTimeout(async()=>{if(qCloudBusy){scheduleQuoteCloud(item);return}qCloudBusy=true;try{await saveQuoteCloud(item)}catch(e){console.warn('Quotation cloud sync failed:',e);$('#svt').textContent='Saved on this device · cloud sync failed'}finally{qCloudBusy=false}},850)}
@@ -385,7 +386,8 @@ async function pullQuoteCloud(){
   for(const row of Array.isArray(cloud)?cloud:[]){
    const state=row&&row.payload;if(!state||!state.f||!Array.isArray(state.items))continue;
    const id=String(row.id),old=map.get(id),rt=Date.parse(row.updated_at||state.updatedAt||0)||0,lt=old?Date.parse(old.st?.updatedAt||old.updatedAt||0)||0:0;
-   if(old&&lt>rt){push.push(old);continue}
+   if(old&&lt>rt){keepPays(old.st,state);push.push(old);continue}
+   if(old)keepPays(state,old.st);
    const sub=(state.items||[]).reduce((n,x)=>n+(Number(x[2])||0)*(Number(x[3])||0),0),discount=Math.min(Number(state.f.ds)||0,sub),base=sub-discount,total=base+base*(Number(state.f.g)||0)/100;
    map.set(id,{id,n:row.quote_no||state.f.n||'',c:row.client_name||state.f.c||'',t:state.f.t||'',total,rev:Number(state.rev)||0,was:(state.hist||[]).length?state.hist[state.hist.length-1].total:0,at:(row.updated_at||'').slice(0,10)||today(),sent:row.status==='sent',updatedAt:row.updated_at,st:state})
   }
@@ -628,10 +630,11 @@ drawCards();drawLinks();
 const dr=$('#dr'),ov=$('#ov');const open=v=>{dr.classList.toggle('on',v);ov.classList.toggle('on',v);if(v)drawLib()};
 $('#lib').onclick=()=>open(true);$('#dx').onclick=()=>open(false);ov.onclick=()=>open(false);$('#sq').oninput=drawLib;
 function drawLib(){const q=$('#sq').value.toLowerCase(),lib=J('q_lib',[]).filter(x=>!q||(x.c+' '+x.n+' '+x.t).toLowerCase().includes(q));
- $('#ll').innerHTML=lib.length?lib.map(x=>`<div class="li${x.id==st.id?' cur':''}"><div class="r1"><b>${esc(x.c||'(no name)')}</b><b>${inr(x.total)}</b></div><small>${esc(x.n)} · ${esc(x.t||'Quote')} · ${esc(fdate(x.at))}${x.was?' · was '+inr(x.was):''}</small><div class="r2">${(x.rev||1)>1?`<span class="pill rv">R${x.rev}</span>`:''}<span class="pill${x.sent?' sent':''}">${x.sent?'Sent':'Draft'}</span><div class="sp"></div><button class="btn sm" data-o="${x.id}">Open</button><button class="btn sm" data-dup="${x.id}">Duplicate</button><button class="btn sm ghost" data-rm="${x.id}">${x.sent?'Delete':'Delete draft'}</button></div></div>`).join(''):'<div class="empty">No quotes yet. They save here automatically as you type.</div>'}
+ $('#ll').innerHTML=lib.length?lib.map(x=>`<div class="li${x.id==st.id?' cur':''}"><div class="r1"><b>${esc(x.c||'(no name)')}</b><b>${inr(x.total)}</b></div><small>${esc(x.n)} · ${esc(x.t||'Quote')} · ${esc(fdate(x.at))}${x.was?' · was '+inr(x.was):''}</small>${payBadge(x.st,x.total)}<div class="r2"><button class="btn sm" data-pay="${x.id}">₹ Payment</button>${(x.rev||1)>1?`<span class="pill rv">R${x.rev}</span>`:''}<span class="pill${x.sent?' sent':''}">${x.sent?'Sent':'Draft'}</span><div class="sp"></div><button class="btn sm" data-o="${x.id}">Open</button><button class="btn sm" data-dup="${x.id}">Duplicate</button><button class="btn sm ghost" data-rm="${x.id}">${x.sent?'Delete':'Delete draft'}</button></div></div>`).join(''):'<div class="empty">No quotes yet. They save here automatically as you type.</div>'}
 $('#ll').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const lib=J('q_lib',[]);
- if(b.dataset.o){const x=lib.find(y=>y.id==b.dataset.o);if(x){st=JSON.parse(JSON.stringify(x.st));load();upd();open(false)}}
- else if(b.dataset.dup){const x=lib.find(y=>y.id==b.dataset.dup);if(x){st=JSON.parse(JSON.stringify(x.st));st.id=uid();st.sent=false;st.rev=1;st.hist=[];st.link='';st.f.n=newNo();st.f.d=today();load();upd();open(false);toast('Duplicated')}}
+ if(b.dataset.pay){open(false);openPay(b.dataset.pay)}
+ else if(b.dataset.o){const x=lib.find(y=>y.id==b.dataset.o);if(x){st=JSON.parse(JSON.stringify(x.st));load();upd();open(false)}}
+ else if(b.dataset.dup){const x=lib.find(y=>y.id==b.dataset.dup);if(x){st=JSON.parse(JSON.stringify(x.st));st.id=uid();st.sent=false;st.pays=[];st.payAt=0;st.pt='';st.rev=1;st.hist=[];st.link='';st.f.n=newNo();st.f.d=today();load();upd();open(false);toast('Duplicated')}}
  else if(b.dataset.rm){const x=lib.find(y=>y.id==b.dataset.rm);if(!x)return;const draft=!x.sent;if(await JPDialog.confirm(draft?'Delete this draft quotation permanently?':'Delete this sent quotation from your library? This will not revoke links already shared.',{title:draft?'Delete draft?':'Remove quotation?',confirmText:'Delete',danger:true})){const next=lib.filter(y=>y.id!=b.dataset.rm);LS.set('q_lib',JSON.stringify(next));if(window.ENQDB&&ENQDB.session())try{await ENQDB.quoteDelete(b.dataset.rm)}catch(e){toast('Could not remove cloud copy: '+e.message);return}if(st&&st.id==b.dataset.rm&&draft){LS.set('q_cur','');st=blank();load();upd();toast('Draft deleted')}else{const saved=J('q_cur',null);if(saved&&saved.id==b.dataset.rm&&draft)LS.set('q_cur','');toast(draft?'Draft deleted':'Quotation removed from library')}$('#lc').textContent=next.length;drawLib()}}};
 
 
@@ -710,4 +713,34 @@ $('#rv').onclick=async()=>{const r=st.rev||0,c=calc();
  load();upd();
  if(fromEnquiry)toast('Enquiry details loaded — build your quote');
 })();
+</script>
+<script>
+/* Payments: stored inside each quotation, so they sync with it. */
+function keepPays(to,from){if(to&&from&&(from.payAt||0)>(to.payAt||0)){to.pays=from.pays;to.payAt=from.payAt}}
+function payInfo(q,total){const list=(q&&q.pays)||[],paid=list.reduce((n,p)=>n+(Number(p.a)||0),0);return{list,paid,due:Math.max(0,Math.round(total)-paid),full:total>0&&paid>=Math.round(total)}}
+function payBadge(q,total){const i=payInfo(q,total);if(!i.paid)return '';return `<small style="display:block;color:${i.full?'var(--ok)':'var(--a)'}">${i.full?'✓ Fully paid '+inr(i.paid):'Paid '+inr(i.paid)+' · Balance '+inr(i.due)}</small>`}
+function drawPayCard(){if(!st||!st.items)return;const t=calc().tot,i=payInfo(st,t);$('#paycard').innerHTML=`<div class="ch"><span class="num">₹</span><h3>Payments</h3><small>${i.full?'Fully paid':i.paid?'Part paid':'Nothing received yet'}</small></div><p class="hint">Total ${inr(t)} · Received ${inr(i.paid)} · Balance ${inr(i.due)}</p><button class="btn" type="button" onclick="openPay(st.id)">+ Add payment</button> <a class="btn ghost" href="/admin/payments.html">All earnings</a>`}
+function openPay(id){
+ const cur=String(id)===String(st.id),item=cur?null:J('q_lib',[]).find(x=>String(x.id)===String(id));if(!cur&&!item)return;
+ const q=cur?st:item.st,total=cur?calc().tot:item.total,i=payInfo(q,total);
+ const next=!i.list.length?'Advance':i.list.length===1?'Second payment':'Payment';
+ const box='width:100%;min-height:44px;font-size:16px;margin:4px 0;padding:8px 10px;background:var(--p2);color:var(--fg);border:1px solid var(--l2);border-radius:10px';
+ modal(`<div style="padding:18px 16px;max-height:85svh;overflow:auto"><h3>Payments · ${esc(q.f.c||q.f.n||'')}</h3><p>Total ${inr(total)}<br>Received ${inr(i.paid)}<br><b style="color:${i.full?'var(--ok)':'var(--a)'}">${i.full?'✓ Fully cleared':'Balance '+inr(i.due)}</b></p>
+ ${i.list.map((p,n)=>`<div style="display:flex;gap:8px;align-items:center;border-top:1px solid var(--l);padding:8px 0"><div style="flex:1">${esc(p.n)} · <b>${inr(p.a)}</b><br><small>${esc(fdate(p.d))} · ${esc(p.m)}</small></div><button class="btn sm ghost" data-payrm="${n}">Remove</button></div>`).join('')}
+ <input id="pa" type="number" inputmode="decimal" min="1" placeholder="Amount received (₹)" style="${box}">
+ <select id="pn" style="${box}">${['Advance','Second payment','Payment','Final payment'].map(v=>`<option${v===next?' selected':''}>${v}</option>`).join('')}</select>
+ <select id="pm" style="${box}"><option>UPI</option><option>Cash</option><option>Bank transfer</option><option>Other</option></select>
+ <input id="pd" type="date" value="${today()}" style="${box}">
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="psave">Save payment</button>${i.due?'<button class="btn" id="pfull">Fill full balance</button>':''}<button class="btn ghost" id="pclose">Close</button></div></div>`);
+ const save=list=>{
+  q.payAt=Date.now();
+  if(cur){st.pays=list;upd();if(typeof upsert==='function')upsert()}
+  else{const lib=J('q_lib',[]),x=lib.find(y=>String(y.id)===String(id));x.st.pays=list;x.st.updatedAt=x.updatedAt=new Date().toISOString();LS.set('q_lib',JSON.stringify(lib));scheduleQuoteCloud(x)}
+  drawPayCard();drawLib();openPay(id)};
+ $('#pclose').onclick=closeModal;
+ if($('#pfull'))$('#pfull').onclick=()=>{$('#pa').value=i.due;$('#pn').value='Final payment'};
+ $('#psave').onclick=()=>{const a=Number($('#pa').value);if(!(a>0)){toast('Enter the amount');return}save([...i.list,{a,n:$('#pn').value,m:$('#pm').value,d:$('#pd').value||today()}])};
+ document.querySelectorAll('[data-payrm]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again';return}save(i.list.filter((_,n)=>n!==+b.dataset.payrm))});
+}
+{const u=upd;upd=function(){const r=u.apply(this,arguments);drawPayCard();return r};drawPayCard()}
 </script></body></html>
