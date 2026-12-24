@@ -472,7 +472,10 @@ $('#workspaceBody').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='
 $('#workspaceBody').addEventListener('change',async e=>{const i=e.target.closest('[data-wscustom]');if(!i||!i.value)return;const r=rows.find(x=>String(x.id)===i.dataset.wscustom);if(r){await setStatus(r,'follow_up',{follow_up_on:i.value});wsFollowups()}});
 
 /* ---------- boot ---------- */
-function start(){$('#login').hidden=true;$('#app').hidden=false;setTop(true);first=true;load()}
+/* "New enquiry" in the studio menu opens the form straight away */
+let wantNew=new URLSearchParams(location.search).get('new')==='1';
+if(wantNew){const u=new URL(location.href);u.searchParams.delete('new');history.replaceState(null,'',u.pathname+u.search+u.hash)}
+function start(){$('#login').hidden=true;$('#app').hidden=false;setTop(true);first=true;load();if(wantNew){wantNew=false;$('#add').click()}}
 /* Keep checking while the dashboard is open, even in a background tab. */
 setInterval(()=>{if(!$('#app').hidden)load()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('#app').hidden)load()});

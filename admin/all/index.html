@@ -115,8 +115,8 @@ kbd{margin-left:auto;font:500 10.5px var(--sans);color:var(--faint);border:1px s
 .tool.pinned::before{content:"Pinned";position:absolute;top:-9px;left:18px;z-index:2;background:var(--gold);color:#1a140c;font:600 9.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:2px 9px;border-radius:99px}
 
 /* journey */
-.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
-.journey::before{content:"";position:absolute;left:12.5%;right:12.5%;top:22px;height:1px;background:linear-gradient(90deg,transparent,var(--line2) 10%,var(--line2) 90%,transparent)}
+.journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.journey::before{content:"";position:absolute;left:10%;right:10%;top:22px;height:1px;background:linear-gradient(90deg,transparent,var(--line2) 10%,var(--line2) 90%,transparent)}
 .step{position:relative;text-align:center;padding:0 10px;display:block}
 .step .n{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line2);font:500 20px var(--serif);color:var(--gold2);position:relative;transition:.2s}
 .step:hover .n{border-color:var(--gold);background:var(--panel3)}
@@ -216,9 +216,9 @@ var ICON={
 var TOOLS=[
  {id:'enq',name:'Enquiries',href:'/admin/enquiries.html',step:'01',tag:'Step 01',journey:'Receive an enquiry',jsub:'Keep the lead and details',cta:'Open',desc:'See incoming leads, add enquiries, track follow-ups and move potential clients towards a booking.',kw:'enquiries leads clients follow up inbox new enquiry pipeline'},
  {id:'quo',name:'Quotations & packages',href:'/admin/quote.html',step:'02',tag:'Step 02',journey:'Prepare a quotation',jsub:'Quote or collaboration proposal',cta:'Open',desc:'Create and send quotations, manage package links, update your quote library and prepare collaboration proposals.',kw:'quotation quotes estimates pricing payment packages proposal collaboration'},
- {id:'pay',name:'Payments & earnings',href:'/admin/payments.html',tag:'Money',cta:'Open',desc:'Booked clients, advances received, balances to collect and what you have earned.',kw:'payments earnings money advance balance paid income booked'},
- {id:'cull',newtab:true,name:'Culling Master',href:'/admin/culling-master.html',step:'03',tag:'Step 03',journey:'Photograph & cull',jsub:'Rate photos on your phone',cta:'Open',desc:'Open a Lightroom catalog on your laptop, review photos on your phone, and save ratings straight back to Lightroom.',kw:'culling master lightroom catalog ratings stars sync phone swipe reject'},
- {id:'gal',name:'Gallery manager',href:'/admin/galleries.html',step:'04',tag:'Step 04',journey:'Deliver the gallery',jsub:'Publish and share photos',cta:'Open',desc:'Publish client galleries, organise photographs, manage delivery settings, watermark and sharing options.',kw:'galleries client delivery photos albums watermark download pins'},
+ {id:'pay',name:'Payments & earnings',href:'/admin/payments.html',step:'03',tag:'Step 03',journey:'Confirm the booking',jsub:'Record the advance and balance',cta:'Open',desc:'Booked clients, advances received, balances to collect and what you have earned.',kw:'payments earnings money advance balance paid income booked'},
+ {id:'cull',newtab:true,name:'Culling Master',href:'/admin/culling-master.html',step:'04',tag:'Step 04',journey:'Photograph & cull',jsub:'Rate photos on your phone',cta:'Open',desc:'Open a Lightroom catalog on your laptop, review photos on your phone, and save ratings straight back to Lightroom.',kw:'culling master lightroom catalog ratings stars sync phone swipe reject'},
+ {id:'gal',name:'Gallery manager',href:'/admin/galleries.html',step:'05',tag:'Step 05',journey:'Deliver the gallery',jsub:'Publish and share photos',cta:'Open',desc:'Publish client galleries, organise photographs, manage delivery settings, watermark and sharing options.',kw:'galleries client delivery photos albums watermark download pins'},
  {id:'site',name:'Studio site editor',href:'/admin/editor.html',tag:'Website',cta:'Open',desc:'Update your website content, portfolio, services, enquiry form, galleries, design and publish changes.',kw:'studio site editor website content portfolio home about services settings publish'},
  {id:'form',name:'Live enquiry form',href:'/enquire',ext:true,tag:'Public page',cta:'Preview',desc:'Open the form your clients see when they enquire about a shoot or collaboration.',kw:'public enquiry form client website share booking'}
 ];
@@ -231,6 +231,7 @@ var LINKS=[
 var ACTIONS=[
  {id:'a1',tool:'enq',name:'View enquiries',chip:1,kw:'inbox leads new follow up'},
  {id:'a2',tool:'quo',name:'Create a quotation',chip:1,kw:'quote estimate price send'},
+ {id:'a10',tool:'pay',name:'Record a payment',chip:1,kw:'advance balance money received paid'},
  {id:'a3',tool:'cull',name:'Start culling',chip:1,kw:'lightroom catalog rate swipe phone'},
  {id:'a4',tool:'gal',name:'Publish a gallery',chip:1,kw:'deliver client photos share album'},
  {id:'a5',tool:'site',name:'Edit the website',chip:1,kw:'content portfolio publish design'},
@@ -270,7 +271,7 @@ function ago(t){var m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<6
 
 /* ---------- render ---------- */
 function renderNav(){
- var j=TOOLS.filter(function(t){return t.step}),s=TOOLS.filter(function(t){return t.id==='pay'||t.id==='team'}),w=TOOLS.filter(function(t){return!t.step&&s.indexOf(t)<0}),h='';
+ var j=TOOLS.filter(function(t){return t.step}),s=TOOLS.filter(function(t){return t.id==='team'}),w=TOOLS.filter(function(t){return!t.step&&s.indexOf(t)<0}),h='';
  if(pins.length){h+='<h6>Pinned</h6>'+pins.filter(function(id){return byId[id]}).map(function(id){return item(byId[id],true)}).join('')}
  h+='<h6>Client journey</h6>'+j.map(function(t){return item(t)}).join('');
  if(s.length)h+='<h6>Studio</h6>'+s.map(function(t){return item(t)}).join('');
