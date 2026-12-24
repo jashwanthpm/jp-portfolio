@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Team sign in | JP Studio</title>
+<link rel="icon" href="/images/favicon-1791284648615.png"><link rel="manifest" href="/admin/app.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:dark;--bg:#0c0b0a;--p:#141210;--p2:#1a1714;--l:#2a2521;--l2:#38312b;--fg:#f0eae0;--m:#9a8f82;--a:#c9a46a}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(120% 60% at 50% 0,#221c15 0,var(--bg) 70%);color:var(--fg);font:14px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+/* a studio crew pass */
+.pass{width:min(400px,100%);background:var(--p);border:1px solid var(--l2);border-radius:22px;padding:0 24px 24px;box-shadow:0 30px 70px #0009}
+.slot{width:64px;height:10px;border-radius:9px;background:var(--bg);border:1px solid var(--l2);margin:14px auto 0}
+.head{display:flex;align-items:center;gap:13px;padding:20px 0 18px;border-bottom:1px dashed var(--l2);margin-bottom:20px}
+.head img{width:46px;height:46px;border-radius:13px}
+h1{font:600 30px/1.1 'Cormorant Garamond',serif}.head p{color:var(--m);font-size:12.5px}
+label{display:block;font-size:12px;color:var(--m);margin:0 0 6px}
+.f{margin-bottom:14px}
+input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--l2);background:var(--p2);color:var(--fg);font:16px Inter,system-ui,sans-serif}
+input:focus{outline:2px solid var(--a);outline-offset:1px;border-color:transparent}
+.pw{position:relative}.pw input{padding-right:66px}
+.pw button{position:absolute;right:4px;top:4px;height:40px;padding:0 12px;border:0;background:none;color:var(--a);font:500 12px Inter,sans-serif;cursor:pointer}
+.go{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--a);color:#17120b;font:600 15px Inter,sans-serif;cursor:pointer;margin-top:4px}
+.go:disabled{opacity:.55}
+.msg{border-radius:12px;padding:11px 14px;margin-bottom:14px;font-size:13px;border:1px solid var(--l2);background:var(--p2)}
+.msg.bad{border-color:#7a3f34;color:#ffb4a4}.msg.good{border-color:#3f6b52;color:#a9e0c0}
+.alt{display:block;width:100%;margin-top:14px;background:none;border:0;color:var(--m);font:13px Inter,sans-serif;cursor:pointer;min-height:36px}
+.alt b{color:var(--a);font-weight:500}
+.foot{margin-top:14px;text-align:center;font-size:12px}.foot a{color:var(--m)}
+</style></head><body>
+<main class="pass">
+ <div class="slot" aria-hidden="true"></div>
+ <header class="head"><img src="/images/favicon-1791284648615.png" alt=""><div><h1 id="h">Crew sign in</h1><p id="s">JP Studio team</p></div></header>
+ <div class="msg" id="msg" role="status" hidden></div>
+ <form id="form" novalidate>
+  <div class="f" id="fn" hidden><label for="name">Your name</label><input id="name" autocomplete="name" maxlength="60"></div>
+  <div class="f" id="fe"><label for="email">Email</label><input id="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></div>
+  <div class="f" id="fc" hidden><label for="cur">Temporary or current password</label><div class="pw"><input id="cur" type="password" autocomplete="current-password"><button type="button" data-show="cur">Show</button></div></div>
+  <div class="f"><label for="pass" id="pl">Password</label><div class="pw"><input id="pass" type="password" autocomplete="current-password"><button type="button" data-show="pass">Show</button></div></div>
+  <button class="go" id="go" type="submit">Sign in</button>
+ </form>
+ <button class="alt" id="alt" type="button">New here? <b>Ask for access</b></button>
+ <p class="foot"><a href="/admin/">Studio owner sign in</a></p>
+</main>
+<script>
+(function(){
+ var FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/team',$=function(i){return document.getElementById(i)};
+ var q=new URLSearchParams(location.search),mode=q.get('change')?'change':'login';
+ function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+ function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+ function next(){var r=q.get('return')||'';location.replace(/^\/admin\/(?!team-login)[\w\-./?=&%]*$/.test(r)&&r!=='/admin/'?r:'/admin/app.html')}
+ function say(t,c){var m=$('msg');m.textContent=t||'';m.className='msg '+(c||'');m.hidden=!t}
+ var T={login:['Crew sign in','JP Studio team','Sign in','New here? <b>Ask for access</b>'],signup:['Ask for access','Jashwanth approves every new person','Send request','Already approved? <b>Sign in</b>'],change:['Set your password','Only you will know it','Save password','']};
+ function draw(){
+  var t=T[mode];$('h').textContent=t[0];$('s').textContent=t[1];$('go').textContent=t[2];$('alt').innerHTML=t[3];$('alt').hidden=!t[3];
+  $('fn').hidden=mode!=='signup';$('fe').hidden=mode==='change';$('fc').hidden=mode!=='change';
+  $('pl').textContent=mode==='login'?'Password':mode==='signup'?'Choose a password (8 or more characters)':'New password (8 or more characters)';
+  $('pass').autocomplete=mode==='login'?'current-password':'new-password';
+ }
+ async function call(body){
+  var h={'Content-Type':'application/json'},tk=get('jp_tok')||'';if(/^jpt_/.test(tk))h['x-team-token']=tk;
+  var r=await fetch(FN,{method:'POST',headers:h,body:JSON.stringify(body)}),d=await r.json().catch(function(){return{}});
+  if(!r.ok)throw new Error(d.error||'Could not reach the studio. Try again.');return d;
+ }
+ $('alt').onclick=function(){mode=mode==='login'?'signup':'login';say('');$('pass').value='';draw()};
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-show]');if(!b)return;var i=$(b.dataset.show),on=i.type==='password';i.type=on?'text':'password';b.textContent=on?'Hide':'Show'});
+ $('form').onsubmit=async function(e){
+  e.preventDefault();say('');var b=$('go');
+  var email=$('email').value.trim(),pass=$('pass').value,name=$('name').value.trim();
+  if(mode==='signup'&&!name)return say('Enter your name.','bad');
+  if(mode!=='change'&&!/^\S+@\S+\.\S+$/.test(email))return say('Enter your email address.','bad');
+  if(!pass||(mode!=='login'&&pass.length<8))return say(mode==='login'?'Enter your password.':'Use at least 8 characters.','bad');
+  b.disabled=true;b.textContent='One moment…';
+  try{
+   if(mode==='login'){
+    var d=await call({action:'login',email:email,password:pass});
+    set('jp_tok',d.token);set('jp_me',JSON.stringify(d.me));
+    if(d.me.must_change){mode='change';$('cur').value=pass;$('pass').value='';say('Choose your own password to finish.')}else return next();
+   }else if(mode==='signup'){
+    await call({action:'signup',name:name,email:email,password:pass});
+    mode='login';$('pass').value='';say('Request sent. You can sign in once Jashwanth approves it.','good');
+   }else{
+    await call({action:'change_password',current:$('cur').value,password:pass});
+    var me=(await call({action:'me'})).me;set('jp_me',JSON.stringify(me));return next();
+   }
+  }catch(x){say(x.message,'bad')}
+  b.disabled=false;draw();
+ };
+ if(q.get('ended'))say('Your sign-in ended. Please sign in again.');
+ draw();
+})();
+</script>
+</body></html>

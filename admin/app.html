@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head>
-<script src="/assets/admin-guard.js?v=20261217-auth"></script>
+<html lang="en"><head><script src="/assets/team.js?v=20261224c"></script>
+<script src="/assets/admin-guard.js?v=20261224c"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -61,7 +61,7 @@ nav .n,nav .ext{margin-left:auto;color:#6f665b;font-size:11px}
     else $('help').textContent='In Chrome, tap the \u22ee menu, then "Add to Home screen" or "Install app". If it is already installed, open it from your app list.';
   };
   $('reload').onclick=function(){$('set').hidden=true;document.body.classList.add('busy');view.contentWindow.location.reload()};
-  $('out').onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Tap again to sign out';return}localStorage.removeItem('jp_tok');location.reload()};
+  $('out').onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Tap again to sign out';return}if(window.JPTEAM){JPTEAM.signOut();return}localStorage.removeItem('jp_tok');location.reload()};
   $('close').onclick=function(){$('set').hidden=true};
   if('serviceWorker' in navigator)navigator.serviceWorker.register('/admin/app-sw.js').catch(function(){});
   /* The menu is copied from All tools, so new tools show up here automatically. */
