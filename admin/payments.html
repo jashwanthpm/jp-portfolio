@@ -7,40 +7,64 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* same look as the Enquiries workspace */
 *{box-sizing:border-box;margin:0}
-body{background:#0c0b0a;color:#f0eae0;font:14px/1.5 Inter,-apple-system,system-ui,sans-serif;padding:16px 14px 110px}
-main{max-width:860px;margin:auto}
-h1,h3,.logo{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}h1{font-size:32px}h1 em{color:#c9a46a}h3{font-size:25px}.logo{font-size:26px;color:#f0eae0}.logo span{color:#c9a46a}.job>.row b{font:600 21px 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums}h2{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#c9a46a;margin:26px 0 10px}
-.mute{color:#9a8f82}a{color:#c9a46a;text-decoration:none}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.card{background:#141210;border:1px solid #2a2521;border-radius:16px;padding:16px}
-.hero b{display:block;font:600 46px 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;color:#e6d3ad}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.stats .card{padding:12px}.stats b{display:block;font-size:17px;font-variant-numeric:lining-nums}.stats small{color:#9a8f82;font-size:11px}
-.chart{display:flex;align-items:flex-end;gap:10px;height:130px}
-.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:10px;color:#9a8f82}
-.chart i{display:block;width:100%;max-width:44px;background:#c9a46a;border-radius:6px 6px 2px 2px;min-height:2px}
-button,input,select{font:inherit;color:inherit;border-radius:12px;min-height:46px;border:1px solid #38312b;background:#1a1714;padding:0 14px}
-button{cursor:pointer}.gold{background:#c9a46a;border-color:#c9a46a;color:#17120b;font-weight:600}
-.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}.chips button{flex:none;min-height:40px;border-radius:99px}.chips .on{background:#f0eae0;color:#141210}
-#q{width:100%;font-size:16px;margin-bottom:10px}
-.job{margin-bottom:10px}.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.bar{height:7px;border-radius:9px;background:#2a2521;overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:#7fc29b}
-.job button{width:100%;margin-top:10px}
-.fab{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:860px;margin:auto;min-height:54px;box-shadow:0 10px 30px #000}
-dialog{width:100%;max-width:520px;max-height:90svh;margin:auto auto 0;border:1px solid #38312b;border-radius:22px 22px 0 0;background:#141210;color:inherit;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+:root{color-scheme:dark;--bg:#0c0b0a;--p:#141210;--p2:#1a1714;--p3:#221e1a;--l:#2a2521;--l2:#38312b;--fg:#f0eae0;--m:#9a8f82;--a:#c9a46a;--ok:#7fc29b;--r:14px;--sa:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(24px + var(--sa))}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
+h3{font:500 25px 'Cormorant Garamond',serif}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;min-height:58px;padding:env(safe-area-inset-top,0px) 16px 0;background:var(--p);border-bottom:1px solid var(--l)}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;min-width:0}
+.brand img{width:32px;height:32px;border-radius:9px}
+.brand b{display:block;font:500 22px/1.1 'Cormorant Garamond',serif}.brand small{display:block;font-size:11px;color:var(--m)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--l2);background:var(--p2);cursor:pointer;font-weight:500;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:var(--a)}.gold{background:var(--a);border-color:var(--a);color:#17120b;font-weight:600}
+.appnav{display:flex;gap:3px;padding:7px 14px 0;background:var(--p);border-bottom:1px solid var(--l)}
+.appnav button{border:0;border-bottom:2px solid transparent;background:none;color:var(--m);padding:10px 13px 11px;font-size:12.5px;cursor:pointer}
+.appnav button.on{color:var(--fg);border-bottom-color:var(--a)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px 16px 4px}
+.kpi{background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:11px 14px;min-width:0}
+.kpi small{display:flex;align-items:center;gap:7px;color:var(--m);font-size:11.5px}.kpi small i{width:7px;height:7px;border-radius:50%;background:var(--d)}
+.kpi b{display:block;font:600 27px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{display:flex;gap:10px;padding:10px 16px}
+.bar input{flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--l2);background:var(--p);font-size:16px}
+.bar select{min-height:44px;padding:0 10px;border-radius:11px;border:1px solid var(--l2);background:var(--p);font-size:13px}
+.chips{display:flex;gap:7px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;min-height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--l);background:none;color:var(--m);cursor:pointer;font-size:12.5px}
+.chip.on{background:var(--fg);color:#16110b;border-color:var(--fg)}.chip span{opacity:.6;margin-left:4px}
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));padding:0 16px}
+.card{background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:14px;min-width:0;display:flex;flex-direction:column;gap:9px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;min-width:0}
+.nm{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;min-width:0}.nm span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;background:var(--p3);flex:none}
+.pill{flex:none;font-size:11.5px;background:var(--p2);border-radius:99px;padding:3px 10px;display:inline-flex;align-items:center;gap:6px}.pill i{width:7px;height:7px;border-radius:50%;background:var(--d)}
+.ln{color:var(--m);font-size:12.5px}
+.track{height:7px;border-radius:9px;background:var(--l);overflow:hidden}.track i{display:block;height:100%;background:var(--ok)}
+.acts{display:flex;gap:8px;margin-top:auto}.acts .btn{flex:1;min-height:42px}
+.empty{grid-column:1/-1;text-align:center;color:var(--m);padding:34px 16px;border:1px dashed var(--l2);border-radius:var(--r)}
+.earn{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;padding:14px 16px}
+.earn h2{font:500 22px 'Cormorant Garamond',serif;margin-bottom:10px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:220px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:10px;color:var(--m);min-width:0}
+.chart i{display:block;width:100%;max-width:46px;background:var(--a);border-radius:6px 6px 2px 2px;min-height:2px}
+.hist{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--l);padding:9px 0}
+dialog{width:100%;max-width:520px;max-height:90svh;margin:auto;border:1px solid var(--l2);border-radius:22px;background:var(--p);color:inherit;padding:20px 16px calc(20px + var(--sa))}
 dialog::backdrop{background:#000b}
-dialog input,dialog select{width:100%;font-size:16px;margin-top:8px}
+dialog input,dialog select{width:100%;min-height:46px;padding:0 14px;margin-top:8px;font-size:16px;border-radius:12px;border:1px solid var(--l2);background:var(--p2)}
+dialog>.btn,dialog #pl .btn,.pair .btn{width:100%;min-height:46px;margin-top:8px}
+#pl .btn{justify-content:flex-start;overflow:hidden}
 #amt{font-size:28px;min-height:64px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pair>*{margin-top:0!important}
-.hist{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #2a2521;padding:8px 0}
-.hist button{min-height:36px}
-</style></head><body><main>
-<div class="top"><a class="logo" href="/admin/all/">JP<span>.</span></a><a href="/admin/all/">All tools</a></div>
-<h1 style="margin-bottom:14px">Payments <em>&amp; earnings</em></h1>
-<div id="out" class="mute">Loading your bookings…</div>
-</main>
-<button class="gold fab" id="add" hidden>+ Add payment</button>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:first-child{grid-column:1/-1}.earn{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.top,.appnav{padding-left:12px;padding-right:12px}.brand small,.hm{display:none}.kpis,.bar,.earn{padding-left:12px;padding-right:12px}.chips,.list{padding-left:12px;padding-right:12px}.list{grid-template-columns:minmax(0,1fr)}
+ dialog{max-width:100%;margin-bottom:0;border-radius:22px 22px 0 0}}
+</style></head><body>
+<header class="top">
+ <a class="brand" href="/admin/all/"><img src="/images/favicon-1791284648615.png" alt=""><span><b>Payments</b><small>Advances, balances and earnings</small></span></a>
+ <a class="btn hm" href="/admin/all/">All tools</a><a class="btn hm" href="/admin/quote.html">Quotations</a><button class="btn gold" id="add" type="button" hidden>+ Add payment</button>
+</header>
+<nav class="appnav"><button type="button" class="on" data-tab="clients">Clients</button><button type="button" data-tab="earn">Earnings</button></nav>
+<main id="out"><p class="empty" style="margin:16px">Loading your bookings…</p></main>
 <dialog id="dlg"></dialog>
 <script src="/assets/enqdb.js?v=20261107-jp-only"></script>
 <script>
@@ -50,7 +74,7 @@ const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const nice=d=>{const x=new Date(d+'T00:00:00');return isNaN(x)?'':x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
-let quotes=[],enqs=[],filter='due',find='';
+let quotes=[],enqs=[],filter='booked',find='',sort='due',tab='clients';
 
 function total(s){const sub=(s.items||[]).reduce((n,x)=>n+num(x[2])*num(x[3]),0),base=sub-Math.min(num(s.f.ds),sub);return Math.round(base+base*num(s.f.g)/100)}
 const linked=r=>{const s=r.payload;return enqs.find(e=>(s.enqId&&String(e.id)===String(s.enqId))||(s.f.n&&String(e.quote_ref||'').split(' ')[0]===s.f.n))};
@@ -61,46 +85,63 @@ async function load(){
  try{
   const [q,e]=await Promise.all([ENQDB.quoteList(),ENQDB.rest('GET','')]);
   quotes=(q||[]).filter(r=>r.payload&&r.payload.f&&Array.isArray(r.payload.items));enqs=e||[];draw();
- }catch(x){$('out').textContent=x.message||'Could not load. Check your internet and reload.'}
+ }catch(x){$('out').innerHTML='<p class="empty" style="margin:16px"></p>';$('out').firstChild.textContent=x.message||'Could not load. Check your internet and reload.'}
 }
 
+const phone=j=>{let n=String(j.r.payload.f.ph||(j.e&&j.e.phone)||'').replace(/\D/g,'');return n.length===10?'91'+n:n};
+function card(j){
+ const [label,dot]=!j.booked?['Not booked','var(--m)']:j.t&&!j.due?['Fully paid','var(--ok)']:j.paid?['Part paid','var(--a)']:['No advance yet','#e0964f'];
+ const ev=j.e&&j.e.event_date?'Event '+nice(j.e.event_date):'',ph=phone(j);
+ const msg='Hi '+j.name+', a gentle reminder: the balance for quotation '+j.r.quote_no+' is '+inr(j.due)+'. Thank you!';
+ return `<article class="card"><div class="row"><span class="nm"><span class="av">${esc(j.name.trim().charAt(0).toUpperCase())}</span><span>${esc(j.name)}</span></span><span class="pill"><i style="--d:${dot}"></i>${label}</span></div>
+ <div class="ln">${esc([j.r.payload.f.t||'Quotation',j.r.quote_no,ev].filter(Boolean).join(' · '))}</div>
+ <div class="row"><span class="ln">Total ${inr(j.t)}</span><span class="ln">Paid ${inr(j.paid)}</span><b style="color:${j.due?'var(--a)':'var(--ok)'}">${j.due?'Due '+inr(j.due):'✓ Cleared'}</b></div>
+ <div class="track"><i style="width:${j.t?Math.min(100,j.paid/j.t*100):0}%"></i></div>
+ <div class="acts"><button class="btn gold" type="button" data-open="${esc(j.r.id)}">${j.due?'+ Add payment':'View payments'}</button>${ph&&j.booked&&j.due?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(msg)}">Remind</a>`:''}</div></article>`;
+}
 function draw(){
- const jobs=quotes.map(info).filter(j=>j.booked);
+ const all=quotes.map(info),jobs=all.filter(j=>j.booked);
  const noQuote=enqs.filter(e=>e.status==='booked'&&!jobs.some(j=>j.e&&j.e.id===e.id));
- const pays=jobs.flatMap(j=>j.list),got=pays.reduce((n,p)=>n+num(p.a),0),month=iso(new Date()).slice(0,7);
- const months=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);const k=iso(d).slice(0,7);return{l:d.toLocaleDateString('en-IN',{month:'short'}),v:pays.filter(p=>String(p.d).startsWith(k)).reduce((n,p)=>n+num(p.a),0)}});
- const max=Math.max(1,...months.map(m=>m.v));
- const shown=jobs.filter(j=>(filter==='all'||(filter==='due')===(j.due>0||!j.t))&&j.name.toLowerCase().includes(find)).sort((a,b)=>b.due-a.due);
- $('out').className='';
- $('out').innerHTML=`<div class="card hero"><span class="mute">Total received</span><b>${inr(got)}</b></div>
- <div class="stats"><div class="card"><small>This month</small><b>${inr(months[5].v)}</b></div><div class="card"><small>Still to collect</small><b>${inr(jobs.reduce((n,j)=>n+j.due,0))}</b></div><div class="card"><small>Booked value</small><b>${inr(jobs.reduce((n,j)=>n+j.t,0))}</b></div></div>
- <h2>Last 6 months</h2><div class="card chart">${months.map(m=>`<div><span>${m.v?inr(m.v):''}</span><i style="height:${m.v/max*75}%"></i>${m.l}</div>`).join('')}</div>
- <h2>Booked clients</h2><input id="q" type="search" placeholder="Search by name" value="${esc(find)}">
- <div class="chips">${[['due','Balance pending'],['done','Fully paid'],['all','All booked']].map(([k,l])=>`<button data-f="${k}" class="${filter===k?'on':''}">${l}</button>`).join('')}</div>
- ${shown.map(j=>`<div class="card job"><div class="row"><b>${esc(j.name)}</b><b>${inr(j.t)}</b></div><div class="mute">${esc(j.r.quote_no)} · ${esc(j.r.payload.f.t||'Quotation')}</div><div class="bar"><i style="width:${j.t?Math.min(100,j.paid/j.t*100):0}%"></i></div><div class="row"><span>Paid ${inr(j.paid)}</span><span style="color:${j.due?'#c9a46a':'#7fc29b'}">${j.due?'Balance '+inr(j.due):'✓ Fully paid'}</span></div><button data-open="${esc(j.r.id)}">${j.due?'+ Add payment':'View payments'}</button></div>`).join('')||'<p class="mute">Nothing here yet. Tap “Add payment” when you receive an advance.</p>'}
- ${noQuote.length&&filter!=='done'?`<h2>Booked, no quotation yet</h2>${noQuote.map(e=>`<div class="card job"><div class="row"><b>${esc(e.name)}</b><a href="/admin/quote.html">Create quotation</a></div></div>`).join('')}`:''}`;
- $('add').hidden=false;
- $('q').oninput=ev=>{find=ev.target.value.toLowerCase();const at=ev.target.selectionStart;draw();$('q').focus();$('q').setSelectionRange(at,at)};
+ const pays=jobs.flatMap(j=>j.list.map(p=>({...p,who:j.name,id:j.r.id}))),got=pays.reduce((n,p)=>n+num(p.a),0),month=iso(new Date()).slice(0,7);
+ const sum=l=>l.reduce((n,p)=>n+num(p.a),0);
+ const kpis=[['Total received',inr(got),'var(--a)'],['This month',inr(sum(pays.filter(p=>String(p.d).startsWith(month)))),'#6fa8d8'],['Still to collect',inr(jobs.reduce((n,j)=>n+j.due,0)),'#e0964f'],['Booked value',inr(jobs.reduce((n,j)=>n+j.t,0)),'#b69ae0'],['Booked clients',jobs.length+noQuote.length,'var(--ok)']];
+ let html='<div class="kpis">'+kpis.map(([l,v,d])=>`<div class="kpi"><small><i style="--d:${d}"></i>${l}</small><b>${v}</b></div>`).join('')+'</div>';
+ if(tab==='clients'){
+  const sets={booked:jobs,due:jobs.filter(j=>j.due>0),done:jobs.filter(j=>j.t&&!j.due),quoted:all.filter(j=>!j.booked),all};
+  const shown=sets[filter].filter(j=>(j.name+' '+j.r.quote_no+' '+(j.r.payload.f.t||'')).toLowerCase().includes(find))
+   .sort((a,b)=>sort==='due'?b.due-a.due:sort==='name'?a.name.localeCompare(b.name):String(b.r.updated_at||b.r.payload.updatedAt||'').localeCompare(String(a.r.updated_at||a.r.payload.updatedAt||'')));
+  const extra=['booked','all'].includes(filter)?noQuote.filter(e=>e.name.toLowerCase().includes(find)):[];
+  html+=`<div class="bar"><input id="q" type="search" placeholder="Search name, quote number…" value="${esc(find)}"><select id="srt" aria-label="Sort">${[['due','Highest due'],['new','Newest'],['name','Name']].map(([v,l])=>`<option value="${v}"${sort===v?' selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="chips">${[['booked','Booked'],['due','Balance pending'],['done','Fully paid'],['quoted','Quoted, not booked'],['all','All quotations']].map(([k,l])=>`<button type="button" class="chip${filter===k?' on':''}" data-f="${k}">${l}<span>${sets[k].length+(k==='booked'||k==='all'?noQuote.length:0)}</span></button>`).join('')}</div>
+  <div class="list">${shown.map(card).join('')}${extra.map(e=>`<article class="card"><div class="row"><span class="nm"><span class="av">${esc(e.name.charAt(0).toUpperCase())}</span><span>${esc(e.name)}</span></span><span class="pill"><i style="--d:var(--ok)"></i>Booked</span></div><div class="ln">No quotation yet. Create one to record payments.</div><div class="acts"><a class="btn" href="/admin/quote.html">Create quotation</a></div></article>`).join('')}${shown.length||extra.length?'':'<p class="empty">Nothing here yet.</p>'}</div>`;
+ }else{
+  const months=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);const k=iso(d).slice(0,7);return{l:d.toLocaleDateString('en-IN',{month:'short'}),v:sum(pays.filter(p=>String(p.d).startsWith(k)))}});
+  const max=Math.max(1,...months.map(m=>m.v)),recent=[...pays].sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,30);
+  html+=`<div class="earn"><section class="card"><h2>Last 6 months</h2><div class="chart">${months.map(m=>`<div><span>${m.v?inr(m.v):''}</span><i style="height:${m.v/max*80}%"></i>${m.l}</div>`).join('')}</div></section>
+  <section class="card"><h2>Recent payments</h2>${recent.map(p=>`<div class="hist"><span><b>${esc(p.who)}</b><br><small class="ln">${esc(nice(p.d))} · ${esc(p.n)} · ${esc(p.m)}</small></span><b>${inr(p.a)}</b></div>`).join('')||'<p class="ln">No payments recorded yet.</p>'}</section></div>`;
+ }
+ $('out').innerHTML=html;$('add').hidden=false;
+ if($('q')){$('q').oninput=ev=>{find=ev.target.value.toLowerCase();const at=ev.target.selectionStart;draw();$('q').focus();try{$('q').setSelectionRange(at,at)}catch(e){}};$('srt').onchange=ev=>{sort=ev.target.value;draw()}}
 }
 
 function show(html){const d=$('dlg');d.innerHTML=html;if(!d.open)d.showModal()}
 function pick(){
  const all=quotes.map(info);
- show(`<h3>Who paid you?</h3><input id="ps" type="search" placeholder="Search client or quote number"><div id="pl"></div><button id="x" style="width:100%;margin-top:12px">Close</button>`);
- const list=()=>{const f=$('ps').value.toLowerCase();$('pl').innerHTML=all.filter(j=>(j.name+' '+j.r.quote_no).toLowerCase().includes(f)).slice(0,30).map(j=>`<button data-open="${esc(j.r.id)}" style="width:100%;margin-top:8px;text-align:left">${esc(j.name)} <span class="mute">· ${esc(j.r.quote_no)} · ${inr(j.t)}</span></button>`).join('')||'<p class="mute">No quotation found. Create one first.</p>'};
+ show(`<h3>Who paid you?</h3><input id="ps" type="search" placeholder="Search client or quote number"><div id="pl"></div><button class="btn" id="x">Close</button>`);
+ const list=()=>{const f=$('ps').value.toLowerCase();$('pl').innerHTML=all.filter(j=>(j.name+' '+j.r.quote_no).toLowerCase().includes(f)).slice(0,30).map(j=>`<button class="btn" data-open="${esc(j.r.id)}">${esc(j.name)} <span class="ln">· ${esc(j.r.quote_no)} · ${inr(j.t)}</span></button>`).join('')||'<p class="ln">No quotation found. Create one first.</p>'};
  $('ps').oninput=list;list();
 }
 function open(id){
  const r=quotes.find(q=>String(q.id)===String(id));if(!r)return;const j=info(r);
  const next=!j.list.length?'Advance':j.list.length===1?'Second payment':'Payment';
- show(`<h3>${esc(j.name)}</h3><p class="mute">Total ${inr(j.t)} · Paid ${inr(j.paid)} · <span style="color:#c9a46a">Balance ${inr(j.due)}</span></p>
- ${j.list.map((p,i)=>`<div class="hist"><span>${esc(p.n)} · <b>${inr(p.a)}</b><br><small class="mute">${esc(nice(p.d))} · ${esc(p.m)}</small></span><button data-rm="${i}">Remove</button></div>`).join('')}
+ show(`<h3>${esc(j.name)}</h3><p class="ln">Total ${inr(j.t)} · Paid ${inr(j.paid)} · <span style="color:#c9a46a">Balance ${inr(j.due)}</span></p>
+ ${j.list.map((p,i)=>`<div class="hist"><span>${esc(p.n)} · <b>${inr(p.a)}</b><br><small class="ln">${esc(nice(p.d))} · ${esc(p.m)}</small></span><button class="btn" data-rm="${i}">Remove</button></div>`).join('')}
  <input id="amt" type="number" inputmode="decimal" min="1" placeholder="₹ Amount">
- ${j.due?`<button id="full" style="width:100%;margin-top:8px">Full balance ${inr(j.due)}</button>`:''}
+ ${j.due?`<button class="btn" id="full">Full balance ${inr(j.due)}</button>`:''}
  <div class="pair"><select id="kind">${['Advance','Second payment','Payment','Final payment'].map(v=>`<option${v===next?' selected':''}>${v}</option>`).join('')}</select><select id="how"><option>UPI</option><option>Cash</option><option>Bank transfer</option><option>Other</option></select></div>
  <input id="day" type="date" value="${iso(new Date())}">
  <p id="err" style="color:#e58b7b;margin-top:8px"></p>
- <div class="pair"><button id="x">Close</button><button class="gold" id="save">Save payment</button></div>`);
+ <div class="pair"><button class="btn" id="x">Close</button><button class="btn gold" id="save">Save payment</button></div>`);
  if($('full'))$('full').onclick=()=>{$('amt').value=j.due;$('kind').value='Final payment'};
  $('save').onclick=()=>{const a=num($('amt').value);if(!(a>0)){$('err').textContent='Enter the amount you received.';return}save(r,[...j.list,{a,n:$('kind').value,m:$('how').value,d:$('day').value||iso(new Date())}])};
  $('dlg').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again';return}save(r,j.list.filter((_,i)=>i!==+b.dataset.rm))});
@@ -128,7 +169,7 @@ async function save(r,pays){
  }catch(x){btns.forEach(b=>b.disabled=false);$('err').textContent='Not saved: '+(x.message||'check your internet and try again.')}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='add')pick();else if(b.id==='x')$('dlg').close();else if(b.dataset.open)open(b.dataset.open);else if(b.dataset.f){filter=b.dataset.f;draw()}});
+ if(b.id==='add')pick();else if(b.id==='x')$('dlg').close();else if(b.dataset.open)open(b.dataset.open);else if(b.dataset.f){filter=b.dataset.f;draw()}else if(b.dataset.tab){tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));draw()}});
 load();
 })();
 </script></body></html>
