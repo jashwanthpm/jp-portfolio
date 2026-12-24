@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 export const SITE = "https://jp.sakkhi.co.in", HOST = "https://files.sakkhi.co.in";
 export const sha = (b) => createHash("sha256").update(b).digest("hex");
-export const G = { open: "aaaaaaaaaaaaaaaaaaaaaaaa", pin: "bbbbbbbbbbbbbbbbbbbbbbbb", off: "cccccccccccccccccccccccc" };
+export const G = { open: "aaaaaaaaaaaaaaaaaaaaaaaa", pin: "bbbbbbbbbbbbbbbbbbbbbbbb", off: "cccccccccccccccccccccccc", std: "dddddddddddddddddddddddd" };
 export const TOKEN = { owner: "github_pat_owner", other: "github_pat_other", team: "jpt_gallery", quotes: "jpt_quotes" };
 export async function start(clients, favourites = () => null, port) {
   return new Miniflare({

@@ -70,7 +70,7 @@ let content = { at: 0, list: [] };
 async function settings(env) {
   const r = await fetch(env.CONTENT_URL + "?v=" + now(), { cf: { cacheTtl: 0 } });
   if (!r.ok) { if (!content.at) throw new Stop(503, "Gallery settings could not be loaded."); return; }
-  const list = ((await r.json()).clients || []).filter((c) => c.r2?.id).map((c) => ({ id: c.r2.id, pinHash: c.pinHash || "", pinSalt: c.pinSalt || "", dlHash: c.dlPinHash || "", dlSalt: c.dlPinSalt || "", dl: !!c.download && c.download !== "off" }));
+  const list = ((await r.json()).clients || []).filter((c) => c.r2?.id).map((c) => ({ id: c.r2.id, pinHash: c.pinHash || "", pinSalt: c.pinSalt || "", dlHash: c.dlPinHash || "", dlSalt: c.dlPinSalt || "", dl: !!c.download && c.download !== "off" && c.download !== "std" }));
   content = { at: now(), list };
 }
 async function gallery(env, gid) {

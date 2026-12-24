@@ -7,6 +7,7 @@ const clients = [
   { slug: "open", r2: { id: G.open }, download: "orig" },
   { slug: "pin", r2: { id: G.pin }, download: "orig", pinSalt: "s1", pinHash: sha("s14321"), dlPinSalt: "s2", dlPinHash: sha("s29999") },
   { slug: "off", r2: { id: G.off }, download: "off" },
+  { slug: "std", r2: { id: G.std }, download: "std" },
 ];
 let mf;
 const call = (path, o = {}) => mf.dispatchFetch(HOST + path, { redirect: "manual", ...o });
@@ -46,6 +47,10 @@ test("gallery PIN and download PIN are both enforced", async () => {
 test("downloads switched off blocks originals only", async () => {
   const c = jar(await open(G.off)), at = (p) => call(`/g/${G.off}/${p}`, { headers: { Cookie: c } }).then((r) => r.status);
   assert.equal(await at(prev), 200); assert.equal(await at(orig), 401);
+});
+test("standard-size galleries never give the original", async () => {
+  const s = await open(G.std), c = jar(s); assert.equal((await s.json()).download, false);
+  assert.equal((await call(`/g/${G.std}/${prev}`, { headers: { Cookie: c } })).status, 200); assert.equal((await call(`/g/${G.std}/${orig}`, { headers: { Cookie: c } })).status, 401);
 });
 test("PIN guessing is slowed down", async () => {
   let last; for (let i = 0; i < 14; i++) last = (await open(G.pin, { pin: "1" + i }, "", { "CF-Connecting-IP": "9.9.9.9" })).status; assert.equal(last, 429);

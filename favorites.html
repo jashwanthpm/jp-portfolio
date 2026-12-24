@@ -75,6 +75,9 @@ const R2=/^https:\/\/files\.sakkhi\.co\.in\/g\/([a-z0-9]+)\/previews\/([a-f0-9]{
 async function signR2(){const ids=[...new Set(items.map(x=>(x.file.match(R2)||[])[1]).filter(Boolean))];
  for(const id of ids){try{const r=await fetch('https://files.sakkhi.co.in/g/'+id+'/share',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});if(!r.ok)continue;const j=await r.json();
   items=items.map(x=>{const m=x.file.match(R2);return m&&m[1]===id&&j.sigs[m[2]]?{...x,file:x.file+'?e='+j.exp+'&s='+j.sigs[m[2]]}:x})}catch(_){}}}
+/* Older favourites were saved with a Drive ID or the gallery's name. Show the photo's real file name instead. */
+async function fixNames(gallery){const bad=x=>!/\.[a-z0-9]{2,5}$/i.test(x.name||'')||x.name===gallery;if(!items.some(bad))return;
+ try{const r=await fetch('/content.json');if(!r.ok)return;const n=(await r.json()).names||{};items=items.map(x=>bad(x)&&n[x.file]?{...x,name:String(n[x.file]).split(/[\\/]/).pop()}:x)}catch(_){}}
 const zipFilename=x=>filename(x).replace(/[\\/:*?"<>|]/g,'_');
 async function call(body){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Error(j.error||('Request failed ('+r.status+')'));return j}
 async function imageRatio(url){return new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:1);im.onerror=()=>resolve(1);im.src=url})}
@@ -148,7 +151,7 @@ async function autoAlignFace(url,fallback){
  }catch(_){/* Retain the crop focus saved in Gallery Manager if detection is unavailable. */}
 }
 async function start(){if(!/^[a-f0-9]{48}$/.test(token)){throw Error('This favorites link is invalid.')}
- const data=await call({action:'getfavshare',token});items=Array.isArray(data.items)?data.items.filter(x=>x&&typeof x.file==='string'&&/^https:\/\//i.test(x.file)):[];if(!items.length)throw Error('This favorite list has no photos.');await signR2();const galleryName=String(data.gallery||'Client');$('#clientName').textContent=galleryName;$('#companyName').textContent=data.companyName||'Off beat by JP';$('#title').textContent=data.list||'My favourites';$('#listLabel').textContent='Client favourites';$('#subtitle').textContent=[items.length+' selected photographs',data.selectedBy?'Selected by '+data.selectedBy:''].filter(Boolean).join(' · ');await render(data.layout||{});document.title=(galleryName+' — '+(data.list||'Favourites'))+' | Jashwanth JP'}
+ const data=await call({action:'getfavshare',token});items=Array.isArray(data.items)?data.items.filter(x=>x&&typeof x.file==='string'&&/^https:\/\//i.test(x.file)):[];if(!items.length)throw Error('This favorite list has no photos.');await fixNames(data.gallery);await signR2();const galleryName=String(data.gallery||'Client');$('#clientName').textContent=galleryName;$('#companyName').textContent=data.companyName||'Off beat by JP';$('#title').textContent=data.list||'My favourites';$('#listLabel').textContent='Client favourites';$('#subtitle').textContent=[items.length+' selected photographs',data.selectedBy?'Selected by '+data.selectedBy:''].filter(Boolean).join(' · ');await render(data.layout||{});document.title=(galleryName+' — '+(data.list||'Favourites'))+' | Jashwanth JP'}
 start().catch(e=>{$('#grid').hidden=true;$('#count').textContent='';$('#empty').hidden=false;$('#error').textContent=e.message||'This link is unavailable.';$('#download').disabled=true});
 })();
 </script>
