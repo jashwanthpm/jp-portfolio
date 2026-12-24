@@ -1,6 +1,7 @@
 /* JP Gallery Manager: Cloudflare storage for client galleries (pilot).
    Off until it is switched on in Settings, Cloudflare. Google Drive stays the default.
-   To make Cloudflare the default for new client galleries later, set DEFAULT_ON to true. */
+   To make Cloudflare the default for new client galleries later, set DEFAULT_ON to true.
+   Galleries that already have photos elsewhere stay where they are until their own switch is turned on. */
 (()=>{'use strict';
   const HOST='https://files.sakkhi.co.in',PILOT='jp_r2_pilot',DEFAULT_ON=false;
   const PREVIEW=2400,THUMB=1000,TRIES=3;
@@ -10,6 +11,7 @@
   const pilot=()=>DEFAULT_ON||localStorage.getItem(PILOT)==='1';
   const is=p=>String(p||'').startsWith(HOST+'/g/');
   const size=(p,w)=>is(p)&&w<=THUMB?p.replace('/previews/','/thumbnails/'):p;
+  const wants=c=>!!c&&c.type==='client'&&(c.r2On??(DEFAULT_ON&&!(c.sets||[{photos:c.photos||[]}]).some(s=>(s.photos||[]).some(p=>!is(p)))));
   const newId=()=>hex(crypto.getRandomValues(new Uint8Array(12)));
   /* File names are kept as they are. Only characters a file name can never hold are swapped. */
   const clean=n=>{const s=String(n||'photo.jpg').replace(/[\/\\\x00-\x1f\x7f]/g,'_');if(s.length<=200)return s;const e=(s.match(/\.[^.]{1,10}$/)||[''])[0];return s.slice(0,200-e.length)+e};
@@ -55,11 +57,11 @@
       say(ok+' photo'+(ok===1?'':'s')+' saved to Cloudflare.'+(ok?' Publish to update the gallery.':'')+(dup?' '+dup+' already in this gallery.':'')+(failed.length?' '+failed.length+' failed. '+failed.slice(0,2).join(' | '):''));
     }catch(e){say(e instanceof TypeError?'Cloudflare storage could not be reached. Nothing was uploaded.':e.message)}
     finally{P&&P.classList.remove('on');if($('#files'))$('#files').value=''}}
-  const panel=()=>`<div class="panel"><h2>Cloudflare storage (pilot)</h2><p class="muted" style="margin:0 0 12px">Stores client photographs privately in Cloudflare. Google Drive stays the default, and existing galleries are not changed.</p><div class="deploystate"><b id="r2state">Not checked</b><span class="muted">After switching it on, choose Cloudflare inside a client gallery: Settings, General.</span></div><div class="actions"><button class="primary" id="r2check">Check connection</button><button id="r2toggle">${pilot()?'Switch pilot off':'Switch pilot on'}</button></div></div>`;
+  const panel=()=>`<div class="panel"><h2>Cloudflare storage${DEFAULT_ON?'':' (pilot)'}</h2><p class="muted" style="margin:0 0 12px">Stores client photographs privately in Cloudflare. ${DEFAULT_ON?'New client galleries use it. Galleries already on Google Drive stay there.':'Google Drive stays the default, and existing galleries are not changed.'}</p><div class="deploystate"><b id="r2state">Not checked</b><span class="muted">${DEFAULT_ON?'To change one gallery,':'After switching it on,'} choose Cloudflare inside a client gallery: Settings, General.</span></div><div class="actions"><button class="primary" id="r2check">Check connection</button>${DEFAULT_ON?'':`<button id="r2toggle">${pilot()?'Switch pilot off':'Switch pilot on'}</button>`}</div></div>`;
   document.addEventListener('click',async e=>{
     if(e.target.id==='r2check'){const s=$('#r2state');s.textContent='Checking…';s.textContent=await check()}
     if(e.target.id==='r2toggle'){localStorage.setItem(PILOT,pilot()?'0':'1');B()?.render()}});
   /* Studio pages need the owner cookie before private photos can show. */
   function ready(){const D=B()?.data();if(D&&(D.clients||[]).some(c=>c.r2)&&!opened)owner().then(()=>B().render()).catch(e=>say(e instanceof TypeError?'Cloudflare storage could not be reached.':e.message))}
-  window.JPR2={HOST,is,size,pilot,panel,upload,ready,clean,on:c=>!!c&&c.type==='client'&&(c.r2On??DEFAULT_ON)&&pilot()};
+  window.JPR2={HOST,is,size,pilot,panel,upload,ready,clean,wants,on:c=>wants(c)&&pilot()};
 })();

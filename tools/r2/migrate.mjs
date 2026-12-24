@@ -6,11 +6,15 @@
    node tools/r2/migrate.mjs copy   <slug>              copy; safe to stop and run again
    node tools/r2/migrate.mjs verify <slug>              compare counts, names and sizes
    node tools/r2/migrate.mjs switch <slug>              write the link map into your local content.json
+   node tools/r2/migrate.mjs batch                      list what a full copy would do
+   node tools/r2/migrate.mjs batch --yes                copy and verify every client gallery; stops at the first problem,
+                                                        can be run again, and never switches a gallery
    node tools/r2/migrate.mjs rollback <slug>            take the map out again; Google Drive serves the gallery
 
    copy and verify need your Studio Admin GitHub token:  export JP_TOKEN=...   */
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash, randomBytes } from "node:crypto";
+import { spawnSync } from "node:child_process";
 const HOST = process.env.R2_HOST || "https://files.sakkhi.co.in", FILE = process.env.CONTENT || "content.json", STATE = process.env.STATE_DIR || ".r2-migration";
 const LH = process.env.DRIVE_IMG || "https://lh3.googleusercontent.com/d/", DL = process.env.DRIVE_DL || "https://drive.google.com/uc?export=download&id=";
 const [cmd, slug] = process.argv.slice(2);
@@ -80,4 +84,10 @@ if (cmd === "inventory") {
   const g = pick(); if (!g.r2?.map) die("This gallery has no Cloudflare map.");
   delete g.r2.map; if (!photosOf(g).some((p) => p.startsWith(HOST))) delete g.r2;
   await writeFile(FILE, JSON.stringify(C, null, 2) + (raw.endsWith("\n") ? "\n" : "")); console.log(`${slug} will load from Google Drive again once published.`);
-} else die("Use: inventory | copy <slug> | verify <slug> | switch <slug> | rollback <slug>");
+} else if (cmd === "batch") {
+  const todo = (C.clients || []).filter((g) => g.type === "client" && photosOf(g).some(driveId)), rows = [];
+  for (const g of todo) { const s = await load(g), l = photosOf(g).filter(driveId), n = l.filter((p) => s.photos[driveId(p)]?.done).length; rows.push({ slug: g.slug, photos: l.length, copied: n, state: g.r2?.map ? "switched" : n === l.length ? "copied" : n ? "partly copied" : "not started" }); }
+  console.table(rows);
+  if (slug !== "--yes") console.log("Nothing was copied. Add --yes to start.");
+  else for (const g of todo) for (const step of ["copy", "verify"]) { console.log(`\n${g.slug}: ${step}`); const r = spawnSync(process.execPath, [process.argv[1], step, g.slug], { stdio: "inherit" }); if (r.status) die(`Stopped at ${g.slug}. Fix that and run batch --yes again.`); }
+} else die("Use: inventory | batch [--yes] | copy <slug> | verify <slug> | switch <slug> | rollback <slug>");
