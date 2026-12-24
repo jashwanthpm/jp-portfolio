@@ -6,33 +6,47 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}
-:root{color-scheme:dark;--bg:#0c0b0a;--p:#141210;--p2:#1a1714;--l:#2a2521;--l2:#38312b;--fg:#f0eae0;--m:#9a8f82;--a:#c9a46a}
-body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(120% 60% at 50% 0,#221c15 0,var(--bg) 70%);color:var(--fg);font:14px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-[hidden]{display:none!important}
-/* a studio crew pass */
-.pass{width:min(400px,100%);background:var(--p);border:1px solid var(--l2);border-radius:22px;padding:0 24px 24px;box-shadow:0 30px 70px #0009}
-.slot{width:64px;height:10px;border-radius:9px;background:var(--bg);border:1px solid var(--l2);margin:14px auto 0}
-.head{display:flex;align-items:center;gap:13px;padding:20px 0 18px;border-bottom:1px dashed var(--l2);margin-bottom:20px}
-.head img{width:46px;height:46px;border-radius:13px}
-h1{font:600 30px/1.1 'Cormorant Garamond',serif}.head p{color:var(--m);font-size:12.5px}
-label{display:block;font-size:12px;color:var(--m);margin:0 0 6px}
-.f{margin-bottom:14px}
-input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--l2);background:var(--p2);color:var(--fg);font:16px Inter,system-ui,sans-serif}
-input:focus{outline:2px solid var(--a);outline-offset:1px;border-color:transparent}
-.pw{position:relative}.pw input{padding-right:66px}
-.pw button{position:absolute;right:4px;top:4px;height:40px;padding:0 12px;border:0;background:none;color:var(--a);font:500 12px Inter,sans-serif;cursor:pointer}
-.go{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--a);color:#17120b;font:600 15px Inter,sans-serif;cursor:pointer;margin-top:4px}
-.go:disabled{opacity:.55}
-.msg{border-radius:12px;padding:11px 14px;margin-bottom:14px;font-size:13px;border:1px solid var(--l2);background:var(--p2)}
-.msg.bad{border-color:#7a3f34;color:#ffb4a4}.msg.good{border-color:#3f6b52;color:#a9e0c0}
-.alt{display:block;width:100%;margin-top:14px;background:none;border:0;color:var(--m);font:13px Inter,sans-serif;cursor:pointer;min-height:36px}
-.alt b{color:var(--a);font-weight:500}
-.foot{margin-top:14px;text-align:center;font-size:12px}.foot a{color:var(--m)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--bg:#0c0b0a;--line2:#3a3228;--fg:#f1ece4;--m:#a1978a;--gold:#c9a46a;--gold2:#e4c791;--serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,-apple-system,system-ui,sans-serif}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100vh;min-height:100dvh}
+.photo{position:relative;overflow:hidden;background:#15120f}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.7);opacity:0;transition:opacity .7s}.photo img.on{opacity:1}
+.photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0c0b0a66,#0c0b0a00 35%,#0c0b0ad9)}
+.jp{position:absolute;z-index:1;top:calc(22px + env(safe-area-inset-top,0px));left:clamp(22px,4vw,48px);font:600 28px var(--serif)}.jp i,.name i{font-style:normal;color:var(--gold)}
+.name{position:absolute;z-index:1;left:clamp(22px,4vw,48px);bottom:36px;font:500 clamp(46px,6vw,88px)/.95 var(--serif)}.name i{font-style:italic;font-weight:400}
+main{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(24px,6vw,88px);max-width:640px;width:100%}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1{font:500 clamp(44px,5vw,64px)/1.02 var(--serif);margin:12px 0 10px}h1 em{font-style:italic;font-weight:400;color:var(--gold)}
+#s{color:var(--m);margin-bottom:30px}
+label{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.f{margin-bottom:22px}
+input{width:100%;height:48px;background:none;border:0;border-bottom:1px solid var(--line2);border-radius:0;color:var(--fg);font:16px var(--sans);outline:0}
+input:focus{border-color:var(--gold);box-shadow:0 1px 0 var(--gold)}
+input:-webkit-autofill{-webkit-text-fill-color:var(--fg);transition:background-color 99999s}
+.pw{position:relative}.pw input{padding-right:64px}
+.pw button{position:absolute;right:0;top:2px;height:44px;padding:0 4px;background:none;border:0;color:var(--m);font:500 12px var(--sans);cursor:pointer}
+.go{width:100%;min-height:54px;margin-top:8px;border:0;background:var(--gold);color:#17120b;font:600 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.go:hover{background:var(--gold2)}.go:disabled{opacity:.55}
+.msg{border-left:2px solid var(--gold);background:#c9a46a12;padding:12px 14px;margin-bottom:22px;font-size:13px}
+.msg.bad{border-color:#ff9d8a;background:#ff9d8a12;color:#ffc0b3}.msg.good{border-color:#8bc5a0;background:#8bc5a012;color:#b9e3c9}
+.alt{margin-top:16px;min-height:44px;background:none;border:0;color:var(--m);font:13.5px var(--sans);cursor:pointer;align-self:flex-start;text-align:left}
+.alt b{color:var(--gold2);font-weight:500;border-bottom:1px solid #c9a46a66}
+.foot{margin-top:28px;padding-top:18px;border-top:1px solid #2a251f;font-size:12px;color:var(--m)}
+@media(max-width:860px){
+ .wrap{display:block}
+ .photo{height:34dvh;min-height:210px}
+ .photo::after{background:linear-gradient(180deg,#0c0b0a80,#0c0b0a00 40%,var(--bg))}
+ .name{display:none}
+ main{justify-content:flex-start;margin:-34px auto 0;position:relative;z-index:1;padding:0 24px calc(32px + env(safe-area-inset-bottom,0px));max-width:480px}
+}
 </style></head><body>
-<main class="pass">
- <div class="slot" aria-hidden="true"></div>
- <header class="head"><img src="/images/favicon-1791284648615.png" alt=""><div><h1 id="h">Crew sign in</h1><p id="s">JP Studio team</p></div></header>
+<div class="wrap">
+<div class="photo"><img id="pic" alt=""><a class="jp" href="/">JP<i>.</i></a><p class="name" aria-hidden="true">Jashwanth <i>JP</i></p></div>
+<main>
+ <p class="eyebrow">Private studio</p>
+ <h1 id="h">Team <em>sign in</em></h1><p id="s"></p>
  <div class="msg" id="msg" role="status" hidden></div>
  <form id="form" novalidate>
   <div class="f" id="fn" hidden><label for="name">Your name</label><input id="name" autocomplete="name" maxlength="60"></div>
@@ -41,9 +55,10 @@ input:focus{outline:2px solid var(--a);outline-offset:1px;border-color:transpare
   <div class="f"><label for="pass" id="pl">Password</label><div class="pw"><input id="pass" type="password" autocomplete="current-password"><button type="button" data-show="pass">Show</button></div></div>
   <button class="go" id="go" type="submit">Sign in</button>
  </form>
- <button class="alt" id="alt" type="button">New here? <b>Ask for access</b></button>
- <p class="foot"><a href="/admin/">Studio owner sign in</a></p>
+ <button class="alt" id="alt" type="button"></button>
+ <p class="foot">Are you the studio owner? <a href="/admin/" style="color:var(--fg);text-decoration:underline">Sign in here</a></p>
 </main>
+</div>
 <script>
 (function(){
  var FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/team',$=function(i){return document.getElementById(i)};
@@ -52,9 +67,9 @@ input:focus{outline:2px solid var(--a);outline-offset:1px;border-color:transpare
  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
  function next(){var r=q.get('return')||'';location.replace(/^\/admin\/(?!team-login)[\w\-./?=&%]*$/.test(r)&&r!=='/admin/'?r:'/admin/app.html')}
  function say(t,c){var m=$('msg');m.textContent=t||'';m.className='msg '+(c||'');m.hidden=!t}
- var T={login:['Crew sign in','JP Studio team','Sign in','New here? <b>Ask for access</b>'],signup:['Ask for access','Jashwanth approves every new person','Send request','Already approved? <b>Sign in</b>'],change:['Set your password','Only you will know it','Save password','']};
+ var T={login:['Team <em>sign in</em>','Welcome back. Your studio tools are waiting.','Sign in','New here? <b>Ask for access</b>'],signup:['Join the <em>crew</em>','Send a request. Jashwanth approves every new person.','Send request','Already approved? <b>Sign in</b>'],change:['Your own <em>password</em>','Choose one that only you know.','Save password','']};
  function draw(){
-  var t=T[mode];$('h').textContent=t[0];$('s').textContent=t[1];$('go').textContent=t[2];$('alt').innerHTML=t[3];$('alt').hidden=!t[3];
+  var t=T[mode];$('h').innerHTML=t[0];$('s').textContent=t[1];$('go').textContent=t[2];$('alt').innerHTML=t[3];$('alt').hidden=!t[3];
   $('fn').hidden=mode!=='signup';$('fe').hidden=mode==='change';$('fc').hidden=mode!=='change';
   $('pl').textContent=mode==='login'?'Password':mode==='signup'?'Choose a password (8 or more characters)':'New password (8 or more characters)';
   $('pass').autocomplete=mode==='login'?'current-password':'new-password';
@@ -90,6 +105,7 @@ input:focus{outline:2px solid var(--a);outline-offset:1px;border-color:transpare
  };
  if(q.get('ended'))say('Your sign-in ended. Please sign in again.');
  draw();
+ fetch('/content.json').then(function(r){return r.json()}).then(function(d){var p=(d.heroPics||[])[0];if(!p)return;var i=$('pic');i.onload=function(){i.className='on'};i.style.objectPosition=(d.focus||{})[p]||'50% 40%';i.src=p}).catch(function(){});
 })();
 </script>
 </body></html>
