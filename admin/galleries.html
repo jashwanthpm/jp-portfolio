@@ -527,7 +527,9 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 .lkv{display:block;padding:6px;background:var(--lb);color:var(--lf)}
 .lkc{display:block;position:relative;height:84px;overflow:hidden;background:#6b6055}.lkc img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72)}
 .lkc em{position:absolute;left:6px;right:6px;top:50%;transform:translateY(-50%);text-align:center;color:#f6f1e8;font:500 18px/1.2 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lkv.left .lkc em{text-align:left;top:auto;bottom:5px;transform:none}
+.lkv.story .lkc{height:106px;background:var(--lb)}.lkv.story .lkc img{position:absolute;right:0;top:0;width:54%;filter:none}
+.lkv.story .lkc em{left:8px;right:56%;text-align:left;color:var(--lf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;font-size:14px}
+.lkv.story .lkg{display:none}
 .lkg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:3px;margin-top:5px;height:36px}.lkg.sq{grid-template-columns:repeat(3,36px);justify-content:center}
 .lkg i{display:block;overflow:hidden;background:#6b605555}.lkg img{width:100%;height:100%;object-fit:cover;display:block}
 .lkt{display:block;padding:8px 10px 10px;border-top:1px solid var(--line)}.lkt b{display:flex;justify-content:space-between;font:500 17px var(--serif)}.lkt b u{text-decoration:none;color:var(--gold)}.lkt small{margin:0;font-size:11.5px;white-space:normal}
@@ -1616,13 +1618,13 @@ $('#deploycheck').onclick=checkLiveGalleryPages;
 const FONTS={elegant:['Cormorant Garamond','Elegant'],classic:['Playfair Display','Classic'],modern:['Montserrat','Modern'],minimal:['Jost','Minimal'],editorial:['DM Serif Display','Editorial'],script:['Pinyon Script','Script']};
 const SCHEMES={dark:{n:'Dark',bg:'#0d0c0b',fg:'#efe9df',acc:'#c9a46a'},light:{n:'Light',bg:'#faf8f5',fg:'#1b1a18',acc:'#a8793f'},sand:{n:'Sand',bg:'#efe6d9',fg:'#33281e',acc:'#9b5a34'},midnight:{n:'Midnight',bg:'#0b1220',fg:'#e8eef9',acc:'#8fb3ff'},forest:{n:'Forest',bg:'#0f1a14',fg:'#e6efe4',acc:'#9cc59a'},rose:{n:'Rose',bg:'#1a1113',fg:'#f6e9ec',acc:'#e59ab0'},wine:{n:'Wine',bg:'#241015',fg:'#f4e8e1',acc:'#d3a567'},olive:{n:'Olive',bg:'#eceadd',fg:'#2b2d20',acc:'#6f7443'}};
 function ensureFonts(){if(document.getElementById('dzfonts'))return;document.head.insertAdjacentHTML('beforeend','<link id="dzfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@400;500&family=Jost:wght@400;500&family=DM+Serif+Display&family=Pinyon+Script&display=swap">')}
-const COVERS=[['center','Center'],['left','Left'],['novel','Novel'],['vintage','Vintage'],['frame','Frame'],['stripe','Stripe'],['divider','Divider']];
+const COVERS=[['story','Signature'],['center','Center'],['left','Left'],['novel','Novel'],['vintage','Vintage'],['frame','Frame'],['stripe','Stripe'],['divider','Divider']];
 const LOOKS=[
  ['default','Default','Your website style',{},{}],
- ['light','Light','White background',{cover:'center',scheme:'light'},{style:'masonry'}],
- ['warm','Warm','Sand, softer lettering',{cover:'left',font:'elegant',scheme:'sand'},{style:'masonry'}],
- ['minimal','Minimal','Square photos, small title',{cover:'left',font:'minimal',tsize:'s',scheme:'light'},{style:'grid',gap:6,cols:3}]];
-const lookOn=(c,L)=>{const d=c.dz||{},y=c.lay||{},a=L[3],b=L[4];return (d.cover||'center')===(a.cover||'center')&&(d.font||'default')===(a.font||'default')&&(!isCloud||(d.scheme||'dark')===(a.scheme||'dark'))&&(y.style||'masonry')===(b.style||'masonry')&&!y.frame};
+ ['light','Light','White background',{scheme:'light'},{style:'masonry'}],
+ ['warm','Warm','Sand, softer lettering',{font:'elegant',scheme:'sand'},{style:'masonry'}],
+ ['minimal','Minimal','Square photos, small title',{font:'minimal',tsize:'s',scheme:'light'},{style:'grid',gap:6,cols:3}]];
+const lookOn=(c,L)=>{const d=c.dz||{},y=c.lay||{},a=L[3],b=L[4];const def=isCloud?'story':'center';return (d.cover||def)===(a.cover||def)&&(d.font||'default')===(a.font||'default')&&(!isCloud||(d.scheme||'dark')===(a.scheme||'dark'))&&(y.style||'masonry')===(b.style||'masonry')&&!y.frame};
 let lookUndo=null;
 function cvSvg(k){const P='<rect x="2" y="2" width="56" height="40" rx="2" fill="#6b6055"/>',W='fill="#f3ecdf"';
  return `<svg viewBox="0 0 60 44" aria-hidden="true">${({
@@ -1632,6 +1634,7 @@ function cvSvg(k){const P='<rect x="2" y="2" width="56" height="40" rx="2" fill=
  vintage:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#2a251f"/><rect x="8" y="6" width="44" height="25" fill="#6b6055"/><rect ${W} x="21" y="36" width="18" height="3" rx="1.5"/>`,
  frame:P+`<rect x="7" y="7" width="46" height="30" fill="none" stroke="#f3ecdf" stroke-width=".9"/><rect ${W} x="21" y="20" width="18" height="3" rx="1.5"/>`,
  stripe:P+`<rect ${W} x="14" y="14" width="32" height=".9"/><rect ${W} x="20" y="21" width="20" height="3" rx="1.5"/><rect ${W} x="14" y="30" width="32" height=".9"/>`,
+ story:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#2a251f"/><rect x="28" y="2" width="30" height="40" fill="#6b6055"/><rect ${W} x="7" y="12" width="17" height="4" rx="1"/><path d="M7 23h16M7 28h16M7 33h16" stroke="#f3ecdf" stroke-opacity=".5"/>`,
  divider:P+`<rect ${W} x="29.5" y="8" width=".9" height="9"/><rect ${W} x="20" y="20" width="20" height="3" rx="1.5"/><rect ${W} x="29.5" y="26" width=".9" height="9"/>`})[k]}</svg>`}
 const schOf=(c,d)=>d.scheme&&d.scheme!=='dark'&&c.type==='client'?(d.scheme==='custom'?{bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'}:SCHEMES[d.scheme]):SCHEMES.dark;
 const swHtml=s=>`<span class="sws"><i style="background:${s.bg}"></i><i style="background:${s.fg}"></i><i style="background:${s.acc}"></i></span>`;
@@ -1641,10 +1644,10 @@ function designControls(c){
   const d=c.dz=c.dz||{},cv=c.cover||c.photos[0],L=c.lay=c.lay||{};ensureFonts();
   if(dSec==='looks'){
     const nm=esc(c.name||'Gallery'),th=c.photos.filter(x=>x!==cv).slice(0,3);
-    const card=([k,n,t,dz,lay])=>{const sc=isCloud?SCHEMES[dz.scheme]||SCHEMES.dark:SCHEMES.dark,f=FONTS[dz.font],on=lookOn(c,[k,n,t,dz,lay]);return `<button class="lookc ${on?'on':''}" data-act="applylook" data-v="${k}" aria-pressed="${on}" style="--lb:${sc.bg};--lf:${sc.fg}"><span class="lkv ${dz.cover==='left'?'left':''}"><span class="lkc">${cv?`<img src="${esc(tsrc(cv,420))}" style="object-position:${focusOf(cv)}" alt="">`:''}<em style="${f?`font-family:'${f[0]}',${f[1]};`:''}${dz.tsize==='s'?'font-size:14px':''}">${nm}</em></span><span class="lkg ${lay.style==='grid'?'sq':''}">${[0,1,2].map(i=>`<i>${th[i]?`<img loading="lazy" src="${esc(tsrc(th[i],200))}" alt="">`:''}</i>`).join('')}</span></span><span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`};
+    const card=([k,n,t,dz,lay])=>{const sc=isCloud?SCHEMES[dz.scheme]||SCHEMES.dark:SCHEMES.dark,f=FONTS[dz.font],on=lookOn(c,[k,n,t,dz,lay]);return `<button class="lookc ${on?'on':''}" data-act="applylook" data-v="${k}" aria-pressed="${on}" style="--lb:${sc.bg};--lf:${sc.fg}"><span class="lkv ${isCloud?'story':''}"><span class="lkc">${cv?`<img src="${esc(tsrc(cv,420))}" style="object-position:${focusOf(cv)}" alt="">`:''}<em style="${f?`font-family:'${f[0]}',${f[1]};`:''}${dz.tsize==='s'?'font-size:14px':''}">${nm}</em></span><span class="lkg ${lay.style==='grid'?'sq':''}">${[0,1,2].map(i=>`<i>${th[i]?`<img loading="lazy" src="${esc(tsrc(th[i],200))}" alt="">`:''}</i>`).join('')}</span></span><span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`};
     return `<h2 class="sh">Looks</h2><p class="hp">Pick a starting style. You can change any part of it in the other sections.</p><div class="looks">${LOOKS.filter(l=>isCloud||l[0]!=='light').map(card).join('')}</div>`+(lookUndo&&lookUndo.slug===c.slug?'<button class="lookundo" data-act="lookundo">↺ Undo</button>':'')}
   if(dSec==='cover'){const sb=dsub.cover;let b;
-    if(sb==='style')b=`<p class="hp">How the gallery opens.</p><div class="otiles four2">${COVERS.map(([v,t])=>TL('dz.cover',v,d.cover||'center',cvSvg(v),t)).join('')}</div>`;
+    if(sb==='style')b=`<p class="hp">How the gallery opens.</p><div class="otiles four2">${COVERS.map(([v,t])=>TL('dz.cover',v,d.cover||(isCloud?'story':'center'),cvSvg(v),t)).join('')}</div>`;
     else if(sb==='photo')b=`${cv?`<img class="dzimg" src="${esc(tsrc(cv,700))}" alt="Cover">`:'<div class="covph2" style="aspect-ratio:3/2;border-radius:8px">No cover yet</div>'}<div class="actions"><button class="primary" data-act="pickcover">${cv?'Change cover':'Choose cover'}</button></div>`+SW('Show large cover','showCover',c.showCover!==false,'Turn off to start straight with the photos.');
     else b=`<p class="hp">How tall the cover is.</p><div class="otiles three">${[['full','Full screen',34],['tall','Tall',24],['half','Half',15]].map(([v,t,h])=>TL('coverSize',v,c.coverSize||'full',MSVG([[2,2,56,h],[2,h+5,17,8],[21,h+5,17,8],[40,h+5,17,8]].filter(r=>r[1]<42),2),t)).join('')}</div>`;
     return `<h2 class="sh">Cover</h2>`+SUBT('cover',[['style','Style'],['photo','Photo'],['size','Size']])+b}
