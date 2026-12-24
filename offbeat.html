@@ -171,11 +171,22 @@ section.ob-hero{background:radial-gradient(ellipse 55% 45% at 50% 48%,rgba(170,0
 .ob-dark .ob-tray{height:auto}
 .ob-dark .ob-tray img{display:block;width:100%;height:auto;max-height:64svh;object-fit:contain}
 .ob-dark .ob-tray .ob-mark{display:block!important;z-index:2;opacity:1;left:24px;width:8px;font-size:8px}
+/* cover: drifting wall of photos */
+section.ob-hero{background:#0c0b0a!important;overflow:hidden}
+.ob-wall{position:absolute;inset:0;display:flex;gap:8px;overflow:hidden;opacity:.34}
+.ob-wall>div{flex:1;min-width:0;align-self:flex-start;animation:ob-roll linear infinite}
+.ob-wall>div:nth-child(even){animation-direction:reverse}
+.ob-wall img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;margin-bottom:8px}
+@keyframes ob-roll{to{transform:translateY(-50%)}}
+.ob-hero:after{content:""!important;display:block!important;position:absolute;inset:0;pointer-events:none;-webkit-mask:none;mask:none;background:radial-gradient(ellipse 75% 55% at 50% 50%,rgba(12,11,10,.86),rgba(12,11,10,.3) 80%),linear-gradient(transparent 70%,#0c0b0a)!important}
+.ob-hero .ob-hero-in{position:relative;z-index:2;text-shadow:0 1px 14px #000}
+@media(prefers-reduced-motion:reduce){.ob-wall>div{animation:none}}
 </style>
 </head>
 <body data-p="offbeat">
 <main>
 <section class="ob-hero">
+ <div class="ob-wall" aria-hidden="true"></div>
  <div class="ob-light" aria-hidden="true"></div><div class="ob-finder" aria-hidden="true"></div>
  <div class="ob-hero-in">
   <div class="ob-kicker">Visual journey by Jashwanth JP</div>
@@ -231,6 +242,9 @@ section.ob-hero{background:radial-gradient(ellipse 55% 45% at 50% 48%,rgba(170,0
   root.innerHTML=items.map(p=>'<figure class="ob-shot t" data-s="'+esc(p.src)+'"><img src="'+esc(p.src)+'" alt="Offbeat photograph by Jashwanth JP" loading="lazy"></figure>').join('');
   root.querySelectorAll('img').forEach(img=>{const fit=()=>{const r=img.naturalWidth/img.naturalHeight;if(r)img.parentNode.style.flex=r+' 1 calc(var(--h) * '+r+')'};img.complete?fit():img.addEventListener('load',fit)});
   frames=items.map(p=>p.src);show(0);
+  const wall=$q('.ob-wall'),n=innerWidth<700?3:6;
+  wall.innerHTML=items.length?Array.from({length:n},(_,c)=>{let l=items.filter((_,i)=>i%n===c);if(!l.length)l=items;while(l.length<4)l=l.concat(l);
+   const h=l.map(p=>'<img src="'+esc(p.src)+'" alt="">').join('');return '<div style="animation-duration:'+(l.length*(7+c%3*2))+'s">'+h+h+'</div>'}).join(''):'';
   if(typeof bind==='function')bind(root,items);
   const reveal=[...document.querySelectorAll('.ob-intro,.ob-gallery-head,.ob-shot,.ob-note')];
   reveal.forEach((el,i)=>{el.classList.add('ob-reveal');el.style.setProperty('--ob-delay',(Math.min(i%6,5)*70)+'ms')});
