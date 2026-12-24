@@ -147,28 +147,27 @@ body.hasbar .wrap{padding-bottom:96px}
 *::-webkit-scrollbar-corner{background:#171512}
 
 .chip.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent)}
-.bk{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 11%,var(--paper)),var(--paper) 55%)}
-.bkh{display:flex;gap:18px;align-items:flex-start}
-.seal{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--ink);font-size:24px;box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 18%,transparent)}
-.bkh small{display:block;font:500 10px var(--b);letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
-.bkh h2{font:400 clamp(1.9rem,5.5vw,2.7rem)/1.1 var(--d);margin-bottom:8px}.bkh h2 em{color:var(--acc)}.bkh p{color:var(--mute);max-width:560px}
-.bkf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border:1px solid var(--line);border-radius:16px;background:var(--paper2);overflow:hidden}
-.bkf>div{padding:16px 18px;border-left:1px solid var(--line)}.bkf>div:first-child{border-left:0}
-.bkf small{display:block;font:500 10px var(--b);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
-.bkf b{font:500 clamp(1.45rem,4.6vw,2.1rem)/1.15 var(--d);font-variant-numeric:lining-nums;white-space:nowrap}.bkf .due b{color:var(--acc)}
-.bkbar{height:4px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:14px}.bkbar i{display:block;height:100%;background:var(--acc)}
-.bkl,.bks{list-style:none;padding:0;margin:0}.bkl{margin-top:12px}
-.bkl li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
-.bkl b{display:block;font-weight:500}.bkl small{display:block;color:var(--mute);font-size:12.5px}.bkl em{font:500 1.35rem var(--d);font-style:normal;font-variant-numeric:lining-nums}
-.bks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
-.bks li{position:relative;padding-top:20px;border-top:1px solid var(--line)}
-.bks li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--acc)}
+.sec.bk{border-color:color-mix(in srgb,var(--acc) 24%,var(--line));padding:20px 22px}
+.bkh{display:flex;gap:13px;align-items:flex-start}
+.seal{flex:none;width:30px;height:30px;margin-top:2px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--acc) 55%,var(--line));color:var(--acc);font-size:15px}
+.bkh h2{font:500 1.45rem/1.2 var(--d);margin:0 0 3px;letter-spacing:0;text-transform:none;color:inherit}.bkh h2 em{color:var(--acc)}.bkh p{color:var(--mute);font-size:13px;line-height:1.55;max-width:560px}
+.bkf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.bkf small{display:block;font:500 9.5px var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.bkf b{font:500 1.25rem/1.2 var(--d);font-variant-numeric:lining-nums;white-space:nowrap}.bkf .due b{color:var(--acc)}
+.bkbar{height:3px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.bkbar i{display:block;height:100%;background:var(--acc)}
+.bkl,.bks{list-style:none;padding:0;margin:0}.bkl{margin-top:6px}
+.bkl li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.bkl b{font-weight:500}.bkl small{color:var(--mute);font-size:12px;margin-left:8px}.bkl em{font:500 1.05rem var(--d);font-style:normal;font-variant-numeric:lining-nums;white-space:nowrap}
+.bks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.bks li{position:relative;padding-top:13px;border-top:1px solid var(--line)}
+.bks li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--paper);border:1px solid var(--acc)}
 .bks li.done{border-color:var(--acc)}.bks li.done::before{background:var(--acc)}
-.bks b{display:block;font:500 1.1rem/1.25 var(--d)}.bks span{display:block;color:var(--mute);font-size:12.5px}
+.bks b{display:block;font:500 .98rem/1.25 var(--d)}.bks span{display:block;color:var(--mute);font-size:11.5px;line-height:1.45}
+.chip.booked b{color:var(--acc)}
 @media(max-width:640px){
- .bkh{flex-direction:column}
- .bkf{grid-template-columns:1fr}.bkf>div{display:flex;justify-content:space-between;align-items:baseline;border-left:0;border-top:1px solid var(--line);padding:12px 16px}.bkf>div:first-child{border-top:0}.bkf small{margin:0}
- .bks{grid-template-columns:1fr;gap:0;margin-left:5px;border-left:1px solid var(--line)}.bks li{border-top:0;padding:0 0 16px 20px}.bks li:last-child{padding-bottom:0}.bks li::before{top:7px;left:-5px}
+ .sec.bk{padding:16px}
+ .bkf{gap:8px}.bkf b{font-size:1.12rem}.bkf small{letter-spacing:.12em}
+ .bks{grid-template-columns:1fr 1fr;gap:12px 10px}
 }
 @media print{.bk{background:#fff}.seal{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2"></head><body data-theme="noir"><div class="wrap" id="qp"></div>
@@ -199,10 +198,10 @@ function booking(q,tot){
  const paid=payRows.reduce((n,p)=>n+(Number(p.a)||0),0),due=Math.max(0,Math.round(tot)-paid),full=!due,pc=tot?Math.min(100,paid/tot*100):100,
   steps=[['Booking confirmed',payRows[0]&&fd(payRows[0].d),'done'],['Shoot day',q.e||'As planned',''],['Balance',full?'Received':inr(due)+' after the shoot',full?'done':''],['Your photos','Shared in a private gallery','']];
  return {paid,due,full,html:`<section class="sec bk">
-  <div class="bkh"><span class="seal" aria-hidden="true">\u2713</span><div><small>${full?'Paid in full':'Booking confirmed'}</small><h2>${full?'All settled, <em>thank you</em>':'Your date is <em>reserved</em>'}</h2><p>${full?'Every payment has reached me. Keep this link as your receipt.':'I have received your payment and I am looking forward to the shoot. The balance can be settled after the shoot, and this link stays open for you.'}</p></div></div>
+  <div class="bkh"><span class="seal" aria-hidden="true">\u2713</span><div><h2>${full?'All settled, <em>thank you</em>':'Your date is <em>reserved</em>'}</h2><p>${full?'Paid in full. Keep this link as your receipt.':'Booking confirmed. The balance can be paid after the shoot, and this link stays open.'}</p></div></div>
   <div class="bkf"><div><small>Total</small><b>${inr(tot)}</b></div><div><small>Received</small><b>${inr(paid)}</b></div><div class="${full?'':'due'}"><small>Balance</small><b>${full?'Nil':inr(due)}</b></div></div>
   <div class="bkbar" role="img" aria-label="${Math.round(pc)} percent paid"><i style="width:${pc}%"></i></div>
-  <ol class="bkl">${payRows.map(p=>`<li><span><b>${esc(p.n||'Payment')}</b><small>${esc([fd(p.d),p.m].filter(Boolean).join(' \u00b7 '))}</small></span><em>${inr(Number(p.a)||0)}</em></li>`).join('')}</ol>
+  <ol class="bkl">${payRows.map(p=>`<li><span><b>${esc(p.n||'Payment')}</b> <small>${esc([fd(p.d),p.m].filter(Boolean).join(' \u00b7 '))}</small></span><em>${inr(Number(p.a)||0)}</em></li>`).join('')}</ol>
   <ol class="bks">${steps.map(x=>`<li class="${x[2]}"><b>${x[0]}</b><span>${esc(x[1]||'')}</span></li>`).join('')}</ol>
  </section>`};
 }
@@ -270,7 +269,7 @@ function draw(){
  <section class="cover${cover?' photo':''}"${cover?` style="background-image:url('${esc(cover)}')"`:''}>
   <div class="eb">${esc(kind?(Q.colEyebrow||'Collaboration proposal'):(Q.eyebrow||'Photography quotation'))}</div><h1>${kind?`${esc(name)} <span class="xx">\u00d7</span> <em>${esc(client||'You')}</em>`:esc(title)}</h1>
   ${kind&&cb?`<div class="for mute">${esc(cb.t==='Barter'?'A barter collaboration':cb.t==='Paid'?'A paid collaboration':'A hybrid collaboration')}${cb.r?' with a '+esc(String(cb.r).toLowerCase()):''}</div>`:client?`<div class="for mute">Prepared for <em>${esc(client)}</em></div>`:''}
-  <div class="chips">${chip('Date',q.e)}${chip('Venue',q.l)}${chip('Issued',fd(q.d))}${booked?`<div class="chip on"><small>Status</small><b>${bk.full?'Paid in full':'Booked'}</b></div>`:''}${!booked&&fd(q.x)?`<div class="chip"><small>Valid until</small><b>${fd(q.x)}${exp?'<span class="pill x">Expired</span>':''}</b></div>`:''}</div>
+  <div class="chips">${chip('Date',q.e)}${chip('Venue',q.l)}${chip('Issued',fd(q.d))}${booked?`<div class="chip booked"><small>Status</small><b>${bk.full?'Paid in full':'Booked'}</b></div>`:''}${!booked&&fd(q.x)?`<div class="chip"><small>Valid until</small><b>${fd(q.x)}${exp?'<span class="pill x">Expired</span>':''}</b></div>`:''}</div>
  </section>
  ${bk?bk.html:''}
  ${rev?`<section class="sec rev"><div class="revh"><span class="revb">R${rev}</span><div><h2>${esc(Q.revTitle||'Revised quotation')}</h2><p>${esc(Q.revNote||'This replaces my earlier quotation.')}</p></div></div>

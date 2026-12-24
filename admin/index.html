@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><script src="/assets/team.js?v=20261224e"></script>
-<script src="/assets/admin-guard.js?v=20261224e"></script>
+<html lang="en"><head><script src="/assets/team.js?v=20261224f"></script>
+<script src="/assets/admin-guard.js?v=20261224f"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -19,8 +19,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 :focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:8px}
 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .shell{display:grid;grid-template-columns:var(--w) minmax(0,1fr);height:100%}
-.side{display:flex;flex-direction:column;min-height:0;margin:10px 0 10px 10px;background:linear-gradient(180deg,#17130f,#110f0d);border:1px solid var(--line);border-radius:20px;padding:14px 10px calc(8px + env(safe-area-inset-bottom));overflow:hidden}
-.top{display:flex;align-items:center;gap:11px;padding:2px 4px 14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.side{display:flex;flex-direction:column;min-height:0;background:var(--bg);border-right:1px solid var(--line);padding:0 12px calc(8px + env(safe-area-inset-bottom));overflow:hidden}
+/* the brand row is as tall as every tool header, so one line runs across the screen */
+.top{display:flex;flex:none;align-items:center;gap:11px;height:60px;margin:0 -12px 12px;padding:0 14px 0 16px;border-bottom:1px solid var(--line)}
 .mark{width:40px;height:40px;flex:none;border-radius:12px;object-fit:cover;border:1px solid var(--line2)}
 .top div{min-width:0;flex:1}.top b{display:block;font:600 21px/1.1 var(--serif);white-space:nowrap}.top small{display:block;font:italic 500 14px var(--serif);color:var(--gold2)}
 .ib{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;color:var(--muted)}.ib:hover{color:var(--gold2);border-color:var(--line2)}
@@ -38,23 +39,24 @@ nav h6{font:italic 500 16px var(--serif);color:var(--gold);padding:12px 10px 4px
 .foot{display:flex;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
 .foot button{flex:1;height:40px;display:grid;place-items:center;border-radius:11px;color:var(--muted)}.foot button:hover{background:var(--panel2);color:var(--gold2)}
 .work{display:flex;flex-direction:column;min-width:0;min-height:0}
-.bar{display:none}
+.bar{display:none;height:60px;flex:none}
 #load{height:2px;flex:none;background:var(--gold);visibility:hidden}.busy #load{visibility:visible;animation:p 1s ease-in-out infinite alternate}@keyframes p{from{opacity:.2}}
 #view{flex:1;width:100%;border:0;min-height:0;background:var(--bg)}
 #scrim{display:none;position:fixed;inset:0;z-index:2;background:#000a}
 /* folded: icons only, more room to work */
 @media(min-width:900px){
  .mini{--w:80px}.mini .side{padding-left:8px;padding-right:8px}
- .mini .top{flex-direction:column;padding-left:0;padding-right:0}.mini .top div,.mini .act b,.mini .ni span,.mini nav h6{display:none}
+ .mini .top{flex-direction:column;justify-content:center;gap:6px;height:auto;min-height:60px;margin-left:-8px;margin-right:-8px;padding:9px 0}.mini .top div,.mini .act b,.mini .ni span,.mini nav h6{display:none}
  .mini .act,.mini .ni{justify-content:center;padding:0;gap:0}.mini .ni{margin-bottom:2px}.mini nav h6+a{margin-top:10px}.mini .ni svg{width:34px;height:34px;padding:8px}
  .mini .foot{flex-direction:column}
 }
 @media(max-width:899px){
  .shell{display:block}
  .work{height:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
- .bar{display:flex;align-items:center;gap:12px;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--side)}
+ .bar{display:flex;align-items:center;gap:12px;padding:0 10px;border-bottom:1px solid var(--line);background:var(--bg)}
+ .own .bar{display:none}
  .bar .ib{width:42px;height:42px}.bar b{flex:1;min-width:0;font:500 22px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .side{position:fixed;z-index:3;top:0;bottom:0;left:0;width:min(300px,86vw);padding-top:calc(14px + env(safe-area-inset-top));margin:0;border-radius:0 20px 20px 0;transform:translateX(-102%);visibility:hidden;transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility .24s}
+ .side{position:fixed;z-index:3;top:0;bottom:0;left:0;width:min(300px,86vw);padding-top:env(safe-area-inset-top);border-radius:0 18px 18px 0;transform:translateX(-102%);visibility:hidden;transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility .24s}
  .open .side{transform:none;visibility:visible}.open #scrim{display:block}
  .ni{min-height:46px}#fold{display:none}
 }
@@ -163,10 +165,37 @@ nav h6{font:italic 500 16px var(--serif);color:var(--gold);padding:12px 10px 4px
     view.addEventListener('load',focus,{once:true});show(HOME);
   };
 
+  /* A tool with its own header uses it as the only header: same height and colour as the menu,
+     with the menu button inside it on phones. */
+  var narrow=matchMedia('(max-width:899px)');
+  var HEAD='html,body{background-color:#0c0b0a!important}'
+   +'.jphead{box-sizing:border-box!important;height:60px!important;min-height:60px!important;padding-top:0!important;padding-bottom:0!important;background:#0c0b0a!important;border-bottom:1px solid #2a251f!important}'
+   +'.jphead .brand,.jphead .brand b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:22px;white-space:nowrap}'
+   +'#jpmenu{display:none;width:38px;height:38px;flex:none;place-items:center;padding:0;border:1px solid #2a251f;border-radius:11px;background:none;color:#a1978a;cursor:pointer}'
+   +'#jpmenu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}'
+   +'html.jpm #jpmenu{display:grid}html.jpm .jphead{gap:8px!important;padding-left:10px!important;padding-right:10px!important}html.jpm .jphead .brand b,html.jpm .jphead .brand{font-size:20px}'
+   /* narrow phones: the title gives way so Publish is never cut off */
+   +'html.jpm .jphead .brand{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}'
+   +'@media(max-width:400px){html.jpm .jphead{gap:6px!important}html.jpm .jphead .brand b,html.jpm .jphead .brand{font-size:17px}html.jpm .jphead button.primary,html.jpm .jphead #save,html.jpm .jphead #pub{padding-left:10px!important;padding-right:10px!important;font-size:12px!important;white-space:nowrap}html.jpm .jphead .bw{display:none}}';
+  function oneHeader(doc,path){
+    var head=path===HOME?null:doc.querySelector('header.top,div.top');
+    document.body.classList.toggle('own',!!head);
+    if(!head)return;
+    head.classList.add('jphead');
+    var st=doc.createElement('style');st.textContent=HEAD;doc.head.appendChild(st);
+    var b=doc.createElement('button');b.id='jpmenu';b.type='button';b.setAttribute('aria-label','Open menu');
+    b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    b.onclick=function(e){e.preventDefault();drawer(true)};
+    head.insertBefore(b,head.firstChild);
+    doc.documentElement.classList.toggle('jpm',narrow.matches);
+  }
+  narrow.addEventListener('change',function(){try{view.contentDocument.documentElement.classList.toggle('jpm',narrow.matches)}catch(e){}});
+
   view.addEventListener('load',function(){
     document.body.classList.remove('busy');
     var doc,path;try{doc=view.contentDocument;path=view.contentWindow.location.pathname;if(!doc||!doc.body||path==='blank')return}catch(e){return}
     if(path==='/admin/team-login.html'){location.replace(here());return}
+    oneHeader(doc,path);
     if(path===HOME){
       var st=doc.createElement('style');st.textContent='.side,.mtop{display:none!important}.app{display:block!important}';doc.head.appendChild(st);
       built=build(doc)||built;
