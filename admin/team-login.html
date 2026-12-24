@@ -43,7 +43,7 @@ input:focus{outline:0;border-color:var(--a)}
   </form>
   <button class="alt" id="alt" type="button"></button>
  </div>
- <p class="foot">Studio owner? <a href="/admin/">Sign in here</a></p>
+ <p class="foot">Studio owner? <a href="/admin/editor.html?return=%2Fadmin%2F">Sign in here</a></p>
 </main>
 <script>
 (function(){
@@ -51,7 +51,7 @@ input:focus{outline:0;border-color:var(--a)}
  var q=new URLSearchParams(location.search),mode=q.get('change')?'change':'login';
  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
- function next(){var r=q.get('return')||'';location.replace(/^\/admin\/(?!team-login)[\w\-./?=&%]*$/.test(r)&&r!=='/admin/'?r:'/admin/app.html')}
+ function next(){var r=q.get('return')||'';location.replace(/^\/admin\/(?!team-login)[\w\-./?=&%]*$/.test(r)&&r.indexOf('/admin/editor')!==0?r:'/admin/')}
  function say(t,c){var m=$('msg');m.textContent=t||'';m.className='msg '+(c||'');m.hidden=!t}
  var T={login:['Team sign in','Welcome back. Your studio tools are waiting.','Sign in','New here? <b>Ask for access</b>'],signup:['Ask for access','Jashwanth approves every new person.','Send request','Already approved? <b>Sign in</b>'],change:['Set your password','Choose one that only you know.','Save password','']};
  function draw(){

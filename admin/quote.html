@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script src="/assets/team.js?v=20261224d"></script><script src="/assets/admin-guard.js?v=20261224c"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Quotation Studio</title>
+<!doctype html><html lang="en"><head><script src="/assets/team.js?v=20261224e"></script><script src="/assets/admin-guard.js?v=20261224e"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Quotation Studio</title>
 <link rel="icon" type="image/png" sizes="256x256" href="/images/favicon-1791284648615.png"><link rel="apple-touch-icon" href="/images/favicon-1791284648615.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -166,7 +166,7 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 @media(max-width:900px){
  html,body{width:100%;max-width:100%;overflow-x:hidden}
  .top{width:100%;max-width:100%;min-width:0;gap:5px;padding-left:9px;padding-right:9px;overflow:hidden}
- .top .brand{flex:0 0 30px;width:30px;min-width:30px;overflow:hidden}
+ .top .brand{display:none}
  .top .brand>div,#allToolsLink,.top #nw,.top #cp,.top .hm{display:none!important}
  .top .modes{flex:1 1 auto;min-width:0;margin:0;justify-content:center}
  .top .modes button{padding-left:8px;padding-right:8px;font-size:11px}
@@ -185,7 +185,7 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 /* Mobile header: balanced controls with a clear Library action and no clipped labels. */
 @media(max-width:900px){
  .top{display:flex;align-items:center;gap:6px;padding-left:10px;padding-right:10px;overflow:hidden}
- .top .brand{flex:0 0 30px;width:30px;min-width:30px}
+ .top .brand{display:none}
  .top .brand>div{display:none!important}
  .top .modes{flex:1 1 0;min-width:0;width:auto;margin:0 1px;padding:2px;gap:1px}
  .top .modes button{flex:1 1 50%;min-width:0;height:32px;padding:0 5px;font-size:10.5px;white-space:nowrap}
@@ -217,7 +217,7 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
   padding:9px 12px 10px;
   overflow:visible;
  }
- .top .brand{grid-area:brand;width:30px;min-width:30px}
+ .top .brand{display:none}
  .top .sp{grid-area:spacer;display:block;min-width:0}
  .top #lib{grid-area:lib;justify-self:end;height:36px;padding:0 11px;gap:6px;font-size:12px}
  .top #lib .t{font-size:12px}
@@ -258,7 +258,7 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 
 </style></head><body>
 <header class="top">
- <div class="brand"><img src="/images/favicon-1791284648615.png" alt=""><div><b>Quotation Studio</b><small>Create &amp; send quotes</small></div></div><a class="btn ghost" id="allToolsLink" href="all/" title="All tools dashboard">All tools</a>
+ <div class="brand"><div><b>Quotation Studio</b><small>Create &amp; send quotes</small></div></div><a class="btn ghost" id="allToolsLink" href="all/" title="All tools dashboard">All tools</a>
  <div class="modes" id="modes" role="tablist" aria-label="Studio section"><button type="button" data-m="q" class="on" role="tab">Quotes</button><button type="button" data-m="p" role="tab">Package links</button></div>
  <div class="doc"><span id="dn">JP-0000-01</span><span class="pill" id="ds2">Draft</span><span class="sv"><i></i><span id="svt">Saved</span></span></div>
  <div class="sp"></div>
@@ -495,6 +495,46 @@ $('#op').onclick=()=>window.open(shareUrl||location.origin+'/q.html#'+cur,'_blan
 $('#nw').onclick=()=>{st=blank();load();upd();$('#f_c').focus()};
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key=='s'){e.preventDefault();upd();toast('Saved')}});
 $$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.classList.toggle('on',x==b));$('#dev').classList.toggle('m',b.dataset.d=='m')});
+/* The preview follows whatever you are editing, so you see it as the client will. */
+const followAt=(()=>{
+ const sec=(d,t)=>[...d.querySelectorAll('.sec')].find(x=>{const h=x.querySelector('h2');return h&&h.textContent.trim().toLowerCase().startsWith(t)});
+ const money=d=>d.querySelector('.tot')?.closest('.sec');
+ const BY={f_nt:d=>sec(d,'what'),f_tm:d=>sec(d,'terms'),f_upi:d=>d.querySelector('.adv,.sec.pay'),f_ds:d=>d.querySelector('.tot'),f_g:d=>d.querySelector('.tot'),f_a:d=>d.querySelector('.adv'),f_pb:d=>d.querySelector('.sec.pay'),
+  f_cbg:d=>d.querySelector('.xch'),f_cba:d=>d.querySelector('.xch'),f_cbv:d=>d.querySelector('.xch'),f_cbu:d=>sec(d,'how the content'),f_cbd:d=>sec(d,'how the content'),f_cbtl:d=>sec(d,'timeline'),f_cbc:d=>sec(d,'conditions')};
+ let last='',wait=0;
+ return (from,force)=>{
+  clearTimeout(wait);wait=setTimeout(()=>{
+   const d=$('#fr').contentDocument;if(!d||!d.body)return;
+   let el=from&&from.closest('input,textarea,select'),card=from&&from.closest('.card'),pick=el&&BY[el.id];
+   if(!pick&&from&&from.closest('#incbox'))pick=BY.f_nt;
+   if(!pick&&card){
+    if(card.id==='paycard')pick=d=>d.querySelector('.bk')||d.querySelector('.adv');
+    else if(card.querySelector('#items')||card.id==='pricecard'||card.id==='pkpickcard')pick=money;
+    else if(card.id==='rvcard')pick=d=>d.querySelector('.sec.rev')||money(d);
+    else if(card.id==='cbcard')pick=d=>d.querySelector('.xch');
+    else if(card.querySelector('#f_nt'))pick=BY.f_nt;
+    else pick=d=>d.querySelector('.cover');
+   }
+   const t=pick&&pick(d);if(!t)return;
+   const key=(el&&el.id)||(card&&(card.id||card.querySelector('h3')?.textContent))||'';
+   if(!force&&key===last)return;last=key;
+   const top=Math.max(0,t.getBoundingClientRect().top+d.scrollingElement.scrollTop-18);
+   d.scrollingElement.scrollTo({top,behavior:'smooth'});
+  },force?80:160);
+ };
+})();
+{const box=$('#scroll');let typing=0;
+ box.addEventListener('focusin',e=>{typing=Date.now();followAt(e.target,true)});
+ box.addEventListener('click',e=>followAt(e.target,true));
+ box.addEventListener('input',e=>{typing=Date.now();setTimeout(()=>followAt(e.target,true),450)});
+ box.addEventListener('scroll',()=>{if(Date.now()-typing<700)return;
+  /* whatever sits a third of the way down the editor */
+  const r=box.getBoundingClientRect(),y=r.top+r.height*.4,hit=[...box.querySelectorAll('.card,#incbox,#f_tm,#f_upi')].filter(x=>x.offsetParent&&x.getBoundingClientRect().top<=y).pop();
+  const atEnd=box.scrollTop+box.clientHeight>=box.scrollHeight-4;
+  if(box.scrollTop<60){followAt(box.querySelector('#f_c'));return}
+  if(atEnd)followAt(box.querySelector('#f_tm'));else if(hit)followAt(hit)},{passive:true});
+ $('#tp').addEventListener('click',()=>followAt(document.activeElement!==document.body?document.activeElement:null,true));
+}
 $('#te').onclick=()=>{$('#work').classList.remove('showpv');$('#te').classList.add('on');$('#tp').classList.remove('on')};
 $('#tp').onclick=()=>{$('#work').classList.add('showpv');$('#tp').classList.add('on');$('#te').classList.remove('on')};
 

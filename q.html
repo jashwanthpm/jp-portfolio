@@ -145,6 +145,32 @@ body.hasbar .wrap{padding-bottom:96px}
 *::-webkit-scrollbar-thumb{background:#80643e;border:2px solid #171512;border-radius:10px}
 *::-webkit-scrollbar-thumb:hover{background:#c9a46a}
 *::-webkit-scrollbar-corner{background:#171512}
+
+.chip.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.bk{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 11%,var(--paper)),var(--paper) 55%)}
+.bkh{display:flex;gap:18px;align-items:flex-start}
+.seal{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--ink);font-size:24px;box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 18%,transparent)}
+.bkh small{display:block;font:500 10px var(--b);letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.bkh h2{font:400 clamp(1.9rem,5.5vw,2.7rem)/1.1 var(--d);margin-bottom:8px}.bkh h2 em{color:var(--acc)}.bkh p{color:var(--mute);max-width:560px}
+.bkf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border:1px solid var(--line);border-radius:16px;background:var(--paper2);overflow:hidden}
+.bkf>div{padding:16px 18px;border-left:1px solid var(--line)}.bkf>div:first-child{border-left:0}
+.bkf small{display:block;font:500 10px var(--b);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.bkf b{font:500 clamp(1.45rem,4.6vw,2.1rem)/1.15 var(--d);font-variant-numeric:lining-nums;white-space:nowrap}.bkf .due b{color:var(--acc)}
+.bkbar{height:4px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:14px}.bkbar i{display:block;height:100%;background:var(--acc)}
+.bkl,.bks{list-style:none;padding:0;margin:0}.bkl{margin-top:12px}
+.bkl li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.bkl b{display:block;font-weight:500}.bkl small{display:block;color:var(--mute);font-size:12.5px}.bkl em{font:500 1.35rem var(--d);font-style:normal;font-variant-numeric:lining-nums}
+.bks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.bks li{position:relative;padding-top:20px;border-top:1px solid var(--line)}
+.bks li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--acc)}
+.bks li.done{border-color:var(--acc)}.bks li.done::before{background:var(--acc)}
+.bks b{display:block;font:500 1.1rem/1.25 var(--d)}.bks span{display:block;color:var(--mute);font-size:12.5px}
+@media(max-width:640px){
+ .bkh{flex-direction:column}
+ .bkf{grid-template-columns:1fr}.bkf>div{display:flex;justify-content:space-between;align-items:baseline;border-left:0;border-top:1px solid var(--line);padding:12px 16px}.bkf>div:first-child{border-top:0}.bkf small{margin:0}
+ .bks{grid-template-columns:1fr;gap:0;margin-left:5px;border-left:1px solid var(--line)}.bks li{border-top:0;padding:0 0 16px 20px}.bks li:last-child{padding-bottom:0}.bks li::before{top:7px;left:-5px}
+}
+@media print{.bk{background:#fff}.seal{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2"></head><body data-theme="noir"><div class="wrap" id="qp"></div>
 <script src="assets/quote.js?v=20261108-revision-state"></script>
 <script>
@@ -157,27 +183,30 @@ const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"'
  num=v=>{v=+v;return isFinite(v)&&v>0?v:0},
  imgSrc=v=>/^(data:image\/|\/|images\/|https?:\/\/)/.test(v||'')?(v.startsWith('images/')?'/'+v:v):'',
  PV=/[?&]preview\b/.test(location.search),DEMO=/[?&]demo\b/.test(location.search),TH=['noir','ivory','blush','editorial'];
-/* Payments received, shown live on the client's link. */
-let payRows=null,payFor='';
-function paySection(){
- if(!payRows||!payRows.length||!cur||!cur.i)return;
- const qp=document.getElementById('qp');if(!qp||qp.querySelector('#paid'))return;
- const sub=cur.i.reduce((n,x)=>n+(Number(x[2])||0)*(Number(x[3])||0),0),base=sub-Math.min(Number(cur.ds)||0,sub),total=Math.round(base+base*(Number(cur.g)||0)/100);
- const paid=payRows.reduce((n,p)=>n+(Number(p.a)||0),0),due=Math.max(0,total-paid),full=total>0&&!due,pc=total?Math.min(100,paid/total*100):0;
- const money=n=>'\u20b9'+Number(n).toLocaleString('en-IN');
- const when=d=>{const x=new Date(d+'T00:00:00');return isNaN(x)?'':x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
- const safe=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
- const el=document.createElement('section');el.id='paid';el.className='sec';
- el.innerHTML='<h2>Payments received</h2><p style="font-size:1.25rem;margin:6px 0">'+(full?'\u2713 Fully paid \u00b7 '+money(paid):money(paid)+' paid \u00b7 '+money(due)+' balance')+'</p><div style="height:6px;border-radius:9px;background:rgba(128,128,128,.25);overflow:hidden;margin:10px 0"><div style="height:100%;width:'+pc+'%;background:#4f9d6e"></div></div>'+payRows.map(p=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(128,128,128,.2)"><span>'+safe(p.n)+'<br><small style="opacity:.7">'+safe(when(p.d))+' \u00b7 '+safe(p.m)+'</small></span><b>'+money(p.a)+'</b></div>').join('');
- const before=qp.querySelector('.sec.pay');before?before.before(el):(qp.querySelector('.sec')?.parentNode||qp).appendChild(el);
-}
+/* Payments recorded in the studio, shown live on the client's link. Once money has come in the booking never expires. */
+let payRows=[],payFor='',payDone=null;
+const payKey=()=>(cur&&cur.pt)||new URLSearchParams(location.search).get('c')||'';
 async function loadPays(){
- const key=(cur&&cur.pt)||new URLSearchParams(location.search).get('c')||'';if(!key)return;
+ const key=payKey();if(key!==payFor){payRows=[];payFor=key}
+ if(!key||PV&&DEMO)return false;
  try{const r=await fetch('https://kcihpkcpmklzytbsekhy.supabase.co/rest/v1/rpc/quote_payments',{method:'POST',cache:'no-store',headers:{apikey:'sb_publishable_nM8A5AzPXGZn_7phEIEy5Q_WommbEkU','Content-Type':'application/json'},body:JSON.stringify({p_key:key})});
-  const d=await r.json();if(Array.isArray(d)){payRows=d;paySection()}}catch(e){}
+  const d=await r.json();if(Array.isArray(d)&&key===payKey()){payRows=d.filter(p=>Number(p.a)>0);return payRows.length>0}}catch(e){}
+ return false;
 }
-new MutationObserver(()=>{if(!cur)return;if(payFor!==String(cur.pt||cur.n)){payFor=String(cur.pt||cur.n);payRows=null;loadPays()}else paySection()}).observe(document.getElementById('qp'),{childList:true,subtree:true});
-let C={},cur=null;if(PV)document.body.classList.add('pv');
+/* wait briefly so a booked client never sees "expired" flash up first */
+async function show(){if(payKey()===payDone){draw();return}let done=false;const key=payKey(),first=loadPays().then(has=>{payDone=key;if(done&&has)draw()});await Promise.race([first,new Promise(r=>setTimeout(r,2500))]);done=true;draw()}
+function booking(q,tot){
+ const paid=payRows.reduce((n,p)=>n+(Number(p.a)||0),0),due=Math.max(0,Math.round(tot)-paid),full=!due,pc=tot?Math.min(100,paid/tot*100):100,
+  steps=[['Booking confirmed',payRows[0]&&fd(payRows[0].d),'done'],['Shoot day',q.e||'As planned',''],['Balance',full?'Received':inr(due)+' after the shoot',full?'done':''],['Your photos','Shared in a private gallery','']];
+ return {paid,due,full,html:`<section class="sec bk">
+  <div class="bkh"><span class="seal" aria-hidden="true">\u2713</span><div><small>${full?'Paid in full':'Booking confirmed'}</small><h2>${full?'All settled, <em>thank you</em>':'Your date is <em>reserved</em>'}</h2><p>${full?'Every payment has reached me. Keep this link as your receipt.':'I have received your payment and I am looking forward to the shoot. The balance can be settled after the shoot, and this link stays open for you.'}</p></div></div>
+  <div class="bkf"><div><small>Total</small><b>${inr(tot)}</b></div><div><small>Received</small><b>${inr(paid)}</b></div><div class="${full?'':'due'}"><small>Balance</small><b>${full?'Nil':inr(due)}</b></div></div>
+  <div class="bkbar" role="img" aria-label="${Math.round(pc)} percent paid"><i style="width:${pc}%"></i></div>
+  <ol class="bkl">${payRows.map(p=>`<li><span><b>${esc(p.n||'Payment')}</b><small>${esc([fd(p.d),p.m].filter(Boolean).join(' \u00b7 '))}</small></span><em>${inr(Number(p.a)||0)}</em></li>`).join('')}</ol>
+  <ol class="bks">${steps.map(x=>`<li class="${x[2]}"><b>${x[0]}</b><span>${esc(x[1]||'')}</span></li>`).join('')}</ol>
+ </section>`};
+}
+let C={},cur=null;if(PV||window.self!==window.top)document.body.classList.add('pv');
 const t0=new Date(),t7=new Date(),t5=new Date();t7.setDate(t7.getDate()+7);t5.setDate(t5.getDate()-3);
 const SAMPLE={n:'JP-2611-01',d:isoD(t0),x:isoD(t7),c:'Priya & Rahul',t:'Wedding photography',e:'14 Feb 2027',l:'Bengaluru',i:[['Full-day wedding coverage','Two photographers, 10 hours',1,60000],['Pre-wedding shoot','Half day, one location',1,20000],['Premium album','40 pages, hard cover',1,15000]],ds:5000,g:0,a:50,nt:'Candid and traditional coverage\n400+ edited photos in a private gallery\nPre-wedding shoot at a location you choose\nA 40-page premium album',pb:'UPI: yourname@upi',tm:'Booking is confirmed once the advance is received.\nBalance is due on or before the shoot date.\nThis quotation is valid until the date shown above.'};
 const SAMPLE_R=Object.assign({},SAMPLE,{r:2,rh:[[1,90000,isoD(t5)]],ds:12000}),DEMOK=/[?&]kind=collab/.test(location.search),SAMPLE_C={n:'JP-2611-02',d:isoD(t0),x:isoD(t7),c:'Maya Rao',t:'Brand shoot',e:'20 Jan 2027',l:'Bengaluru',i:[],ds:0,g:0,a:0,nt:'',pb:'',tm:'',k:'collab',cb:{t:'Barter',h:'',r:'Model',g:['Professionally edited photos','Instagram-ready reels','Behind-the-scenes content'],u:['Portfolio and website','Instagram posts and stories'],a:['Tag @offbeatbyjp on every post you share','Credit \u201cPhotography: Offbeat by JP\u201d'],c:['Content created in this collaboration may be shared by both sides.','Either side may reschedule once with 48 hours notice.'],du:'Forever',tl:'Photos within 10 days',v:''}};
@@ -216,7 +245,7 @@ function draw(){
  const hist=Array.isArray(q.rh)?q.rh.slice(-6).map((h,i)=>({r:num(h[0]),t:num(h[1]),d:String(h[2]||''),kind:String(h[3]||(i===0?'original':'revision'))})).filter(h=>h.t):[],rev=num(q.r),prev=hist.length?hist[hist.length-1]:null;
  const items=(q.i||[]).slice(0,40).map(r=>({d:r[0],n:r[1],q:num(r[2])||1,r:num(r[3])})),
   sub=items.reduce((s,x)=>s+x.q*x.r,0),dis=Math.min(num(q.ds),sub),tx=sub-dis,gp=num(q.g),gs=tx*gp/100,tot=tx+gs,ap=Math.min(100,num(q.a)),adv=Math.round(tot*ap/100),bal=tot-adv,
-  exp=/^\d{4}-\d{2}-\d{2}$/.test(q.x||'')&&q.x<isoD(new Date()),title=q.t||'Photography',client=q.c||'',
+  booked=payRows.length>0,exp=!booked&&/^\d{4}-\d{2}-\d{2}$/.test(q.x||'')&&q.x<isoD(new Date()),title=q.t||'Photography',client=q.c||'',
   wa=(C.phone||'').replace(/\D/g,''),
   link=m=>wa?`https://wa.me/${wa}?text=${encodeURIComponent(m)}`:`mailto:${C.email||''}?subject=${encodeURIComponent('Quotation '+(q.n||''))}&body=${encodeURIComponent(m)}`,
   accept=rev?`Hi ${name}, I'd like to confirm the revised quotation ${q.n||''} (R${rev}, ${title}) for ${inr(tot)}. Please share the next steps.`:`Hi ${name}, I'd like to confirm quotation ${q.n||''} (${title}) for ${inr(tot)}. Please share the next steps.`,
@@ -224,7 +253,7 @@ function draw(){
   logo=C.logoImg?`<img class="lgi" src="${esc(imgSrc(C.logoImg))}" alt="${esc(name)}">`:`<span class="lg">${esc(C.logoMark||name.slice(0,2))}<i>.</i>${C.logoText?`<span>${esc(C.logoText)}</span>`:''}</span>`,
   cover=imgSrc(Q.cover),upi=String(q.upi||((String(q.pb||'').match(/([\w.\-]{2,})@([a-zA-Z][a-zA-Z0-9]{1,})(?![\w.])/)||[])[0])||'').trim(),upiOk=/^[A-Za-z0-9._-]{2,256}@[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/.test(upi),
   intro=((q.k==='collab'?(Q.colIntro||'I would love to create something beautiful with you. Here is exactly how this collaboration works: what you will get, how the content will be used, and what I would love from you.'):Q.intro)||'Thank you for thinking of me for your story. Here is everything I have put together for you, with clear pricing and no surprises.').replace(/\{client\}/g,client.split(' ')[0]||'there'),
-  inc=lines(q.nt),trm=lines(q.tm);
+  inc=lines(q.nt),trm=lines(q.tm).filter(x=>!(booked&&/valid|expir/i.test(x))),bk=booked?booking(q,tot):null;
  document.title=`${rev?'Revised quotation':'Quotation'} ${q.n||''}${rev?' (R'+rev+')':''} \u2014 ${name}`.trim();
  const kind=q.k==='collab',cb=kind&&q.cb?q.cb:null,pk=Array.isArray(q.pk)?q.pk.slice(0,8):[],li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join(''),
   accept2=`Hi ${name}, I would love to go ahead with the collaboration (${q.n||''}${client?' with '+client:''}). Please share the next steps.`,
@@ -241,8 +270,9 @@ function draw(){
  <section class="cover${cover?' photo':''}"${cover?` style="background-image:url('${esc(cover)}')"`:''}>
   <div class="eb">${esc(kind?(Q.colEyebrow||'Collaboration proposal'):(Q.eyebrow||'Photography quotation'))}</div><h1>${kind?`${esc(name)} <span class="xx">\u00d7</span> <em>${esc(client||'You')}</em>`:esc(title)}</h1>
   ${kind&&cb?`<div class="for mute">${esc(cb.t==='Barter'?'A barter collaboration':cb.t==='Paid'?'A paid collaboration':'A hybrid collaboration')}${cb.r?' with a '+esc(String(cb.r).toLowerCase()):''}</div>`:client?`<div class="for mute">Prepared for <em>${esc(client)}</em></div>`:''}
-  <div class="chips">${chip('Date',q.e)}${chip('Venue',q.l)}${chip('Issued',fd(q.d))}${fd(q.x)?`<div class="chip"><small>Valid until</small><b>${fd(q.x)}${exp?'<span class="pill x">Expired</span>':''}</b></div>`:''}</div>
+  <div class="chips">${chip('Date',q.e)}${chip('Venue',q.l)}${chip('Issued',fd(q.d))}${booked?`<div class="chip on"><small>Status</small><b>${bk.full?'Paid in full':'Booked'}</b></div>`:''}${!booked&&fd(q.x)?`<div class="chip"><small>Valid until</small><b>${fd(q.x)}${exp?'<span class="pill x">Expired</span>':''}</b></div>`:''}</div>
  </section>
+ ${bk?bk.html:''}
  ${rev?`<section class="sec rev"><div class="revh"><span class="revb">R${rev}</span><div><h2>${esc(Q.revTitle||'Revised quotation')}</h2><p>${esc(Q.revNote||'This replaces my earlier quotation.')}</p></div></div>
  ${prev?`<div class="cmp"><div><small>${prev.kind==='original'?'Original quotation':'Earlier \u00b7 R'+prev.r}</small><s>${inr(prev.t)}</s></div><div class="ar" aria-hidden="true">\u2192</div><div class="nw"><small>Revised \u00b7 R${rev}</small><b>${inr(tot)}</b></div>${prev.t>tot?`<div class="sv">You save ${inr(prev.t-tot)}</div>`:''}</div>`:''}
  ${hist.length?`<ol class="tl">${hist.map(h=>`<li><b>${h.kind==='original'?'Original':'R'+h.r}</b><span>${esc(fd(h.d)||'')}</span><em>${inr(h.t)}</em></li>`).join('')}<li class="cur"><b>R${rev}</b><span>Current</span><em>${inr(tot)}</em></li></ol>`:''}</section>`:''}
@@ -253,11 +283,11 @@ function draw(){
  ${pkHtml}${items.length?`<section class="sec"><h2>Your investment</h2><div class="tb"><div class="row hd"><span>Description</span><span class="r q">Qty</span><span class="r rt">Rate</span><span class="r">Amount</span></div>
   ${items.map(x=>`<div class="row"><div class="d"><b>${esc(x.d)}</b>${x.n?`<small>${esc(x.n)}</small>`:''}<div class="calc">${x.q} \u00d7 ${inr(x.r)}</div></div><div class="r q">${x.q}</div><div class="r rt">${inr(x.r)}</div><div class="r">${inr(x.q*x.r)}</div></div>`).join('')}</div>
   <div class="tot"><div><span>Subtotal</span><span>${inr(sub)}</span></div>${dis?`<div><span>Discount</span><span>\u2212 ${inr(dis)}</span></div>`:''}${gp?`<div><span>GST (${gp}%)</span><span>${inr(gs)}</span></div>`:''}<div class="g"><span>${rev?'Revised total':'Total'}</span><span>${inr(tot)}</span></div></div>
-  ${ap?`<div class="adv"><div><small>${ap<100?'To confirm your date':'Payable to confirm'}</small><b>${inr(ap<100?adv:tot)}</b><p>${ap<100?`Advance (${ap}%) \u00b7 Balance ${inr(bal)}`:'Full payment'}</p></div>${upiOk&&Q.showUpi!==false&&!exp?`<a class="btn f" href="upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(name)}&am=${ap<100?adv:Math.round(tot)}&cu=INR&tn=${encodeURIComponent('Quotation '+(q.n||''))}">Pay via UPI</a><button class="btn g" id="qupicopy" type="button">Copy UPI ID</button>`:''}</div>`:''}
+  ${ap&&!booked?`<div class="adv"><div><small>${ap<100?'To confirm your date':'Payable to confirm'}</small><b>${inr(ap<100?adv:tot)}</b><p>${ap<100?`Advance (${ap}%) \u00b7 Balance ${inr(bal)}`:'Full payment'}</p></div>${upiOk&&Q.showUpi!==false&&!exp?`<a class="btn f" href="upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(name)}&am=${ap<100?adv:Math.round(tot)}&cu=INR&tn=${encodeURIComponent('Quotation '+(q.n||''))}">Pay via UPI</a><button class="btn g" id="qupicopy" type="button">Copy UPI ID</button>`:''}</div>`:''}
  </section>`:''}
- ${q.pb?`<section class="sec pay"><h2>Payment details</h2>${lines(q.pb).map(x=>`<p>${esc(x)}</p>`).join('')}</section>`:''}
+ ${q.pb&&!(bk&&bk.full)?`<section class="sec pay"><h2>Payment details</h2>${lines(q.pb).map(x=>`<p>${esc(x)}</p>`).join('')}</section>`:''}
  ${trm.length?`<section class="sec"><h2>Terms</h2><ol class="terms">${trm.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`:''}
- <section class="sec cta"><h3>${exp?'Need an <em>updated</em> quote?':kind?'Let\u2019s <em>collaborate</em>':'Ready to <em>book?</em>'}</h3><p>${exp?'Message me and I will refresh the dates for you.':kind?'Say yes in one tap, or ask me anything before you decide.':'Confirm in one tap, or ask me anything before you decide.'}</p><div class="btns"><a class="btn f" href="${esc(link(exp?fresh:(kind?accept2:accept)))}" target="_blank" rel="noopener">${esc(exp?'Request a fresh quote':(kind?(Q.colAccept||'Let\u2019s collaborate'):(Q.acceptLabel||'Accept & confirm')))}</a>${exp?'':`<a class="btn g" href="${esc(link(ask))}" target="_blank" rel="noopener">Ask a question</a>`}${Q.showPdf===false?'':'<button class="btn g" id="qpdf" type="button">Save as PDF</button>'}</div></section>
+ ${bk?`<section class="sec cta"><h3>${bk.full?'Until next <em>time</em>':'Questions before the <em>shoot?</em>'}</h3><p>${bk.full?'It was a pleasure. Message me whenever you need me again.':'Message me anytime about timings, locations or ideas.'}</p><div class="btns">${!bk.full&&upiOk&&Q.showUpi!==false?`<a class="btn f" href="upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(name)}&am=${bk.due}&cu=INR&tn=${encodeURIComponent('Balance '+(q.n||''))}">Pay balance via UPI</a><button class="btn g" id="qupicopy" type="button">Copy UPI ID</button>`:''}<a class="btn ${bk.full?'f':'g'}" href="${esc(link(`Hi ${name}, this is about my booking ${q.n||''} (${title}).`))}" target="_blank" rel="noopener">Message me</a>${Q.showPdf===false?'':'<button class="btn g" id="qpdf" type="button">Save as PDF</button>'}</div></section>`:`<section class="sec cta"><h3>${exp?'Need an <em>updated</em> quote?':kind?'Let\u2019s <em>collaborate</em>':'Ready to <em>book?</em>'}</h3><p>${exp?'Message me and I will refresh the dates for you.':kind?'Say yes in one tap, or ask me anything before you decide.':'Confirm in one tap, or ask me anything before you decide.'}</p><div class="btns"><a class="btn f" href="${esc(link(exp?fresh:(kind?accept2:accept)))}" target="_blank" rel="noopener">${esc(exp?'Request a fresh quote':(kind?(Q.colAccept||'Let\u2019s collaborate'):(Q.acceptLabel||'Accept & confirm')))}</a>${exp?'':`<a class="btn g" href="${esc(link(ask))}" target="_blank" rel="noopener">Ask a question</a>`}${Q.showPdf===false?'':'<button class="btn g" id="qpdf" type="button">Save as PDF</button>'}</div></section>`}
  <footer class="foot">${(kind&&Q.colClosing!==undefined?Q.colClosing:Q.closing)===''?'':`<div class="close">${esc((kind&&Q.colClosing!==undefined?Q.colClosing:Q.closing)||'Thank you for considering me. I would love to be part of your story.')}</div>`}<div>${esc(name)}</div><div class="c">${wa?`<a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}${C.email?`<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`:''}${C.instagram?`<a href="${esc(C.instagram)}" target="_blank" rel="noopener">Instagram</a>`:''}</div></footer>${PV&&DEMO?'<span class="demo">Sample</span>':''}`;
  const p=$('#qpdf');if(p)p.onclick=()=>window.print();const uc=$('#qupicopy');if(uc)uc.onclick=async()=>{try{await navigator.clipboard.writeText(upi)}catch{const t=document.createElement('textarea');t.value=upi;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}uc.textContent='UPI ID copied';uc.disabled=true};
 }
@@ -270,8 +300,8 @@ async function load(){
  }else{
   try{cur=await QCODEC.dec(location.hash);if(!cur||!Array.isArray(cur.i))throw 0}catch(e){cur=(DEMO||PV)?(DEMOK?SAMPLE_C:(/[?&]demo=revised/.test(location.search)?SAMPLE_R:SAMPLE)):null}
  }
- draw()}
-addEventListener('hashchange',async()=>{try{cur=await QCODEC.dec(location.hash);if(!cur||!Array.isArray(cur.i))throw 0}catch(e){cur=null}draw()});
+ await show()}
+addEventListener('hashchange',async()=>{try{cur=await QCODEC.dec(location.hash);if(!cur||!Array.isArray(cur.i))throw 0}catch(e){cur=null}show()});
 if(PV)addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='content'||!e.data.data)return;C=e.data.data;if(!location.hash||location.hash==='#')cur=DEMOK?SAMPLE_C:SAMPLE;draw()});
 load();
 })();

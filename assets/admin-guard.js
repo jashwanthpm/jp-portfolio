@@ -1,7 +1,7 @@
 (function(){
  'use strict';
  var target=location.pathname+location.search+location.hash;
- var login='/admin/?return='+encodeURIComponent(target),token='';
+ var login='/admin/editor.html?return='+encodeURIComponent(target),token='';
  try{token=String(localStorage.getItem('jp_tok')||'').trim()}catch(e){}
  if(!/^jpt_/.test(token))document.documentElement.style.visibility='hidden';
  function go(){location.replace(login)}

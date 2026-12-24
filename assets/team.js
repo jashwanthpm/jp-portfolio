@@ -3,11 +3,18 @@
    "team" function, which enforces permissions on the server. */
 (function(){
  'use strict';
+ /* Studio tools open inside the one screen at /admin/. A direct visit goes there too. */
+ var KEY={'/admin/all/':'tools','/admin/enquiries':'enquiries','/admin/quote':'quotations','/admin/payments':'payments','/admin/galleries':'gallery','/admin/team':'team','/admin/editor':'website'};
+ var key=KEY[location.pathname.replace(/(index)?\.html$/,'')];
+ if(window.self===window.top&&key&&!/[?&](solo|return)\b/.test(location.search)){
+  var h=key+location.search+(location.hash?'/'+location.hash.slice(1):'');
+  location.replace('/admin/'+(h==='tools'?'':'#'+h));return;
+ }
  /* Inside the one-screen studio the menu already shows the logo, so tool headers keep only their title. */
  if(window.self!==window.top){
   document.documentElement.classList.add('framed');
   var f=document.createElement('style');
-  f.textContent='html.framed .brand>img{display:none!important}html.framed #allToolsLink,html.framed .top a.btn[href$="all/"]{display:none!important}'
+  f.textContent='html.framed .brand>img{display:none!important}html.framed #allToolsLink,html.framed .top a.btn[href$="all/"],html.framed .top a.tlink{display:none!important}'
    /* the menu takes some width, so tighten the Quotation Studio bar */
    +'html.framed .top a.btn.hm[href="enquiries.html"]{display:none!important}@media(max-width:1350px){html.framed .top .doc{display:none}html.framed .top .brand small{display:none}html.framed .top .brand b{font-size:19px}}';
   document.documentElement.appendChild(f);
@@ -20,7 +27,7 @@
  var me;try{me=JSON.parse(LS.get('jp_me'))||{}}catch(e){me={}}
  me.perms=me.perms||[];
  var path=location.pathname.replace(/index\.html$/,'');
- var NEED={'/admin/':'website','/admin/enquiries.html':'enquiries','/admin/quote.html':'quotes','/admin/payments.html':'payments','/admin/galleries.html':'gallery','/admin/culling-master.html':'culling','/admin/team.html':'owner'};
+ var NEED={'/admin/editor.html':'website','/admin/enquiries.html':'enquiries','/admin/quote.html':'quotes','/admin/payments.html':'payments','/admin/galleries.html':'gallery','/admin/culling-master.html':'culling','/admin/team.html':'owner'};
  var need=NEED[path],real=window.fetch.bind(window),root=document.documentElement;
 
  function toLogin(q){location.replace('/admin/team-login.html?'+(q?q+'&':'')+'return='+encodeURIComponent(location.pathname+location.search))}
