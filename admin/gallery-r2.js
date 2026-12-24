@@ -1,0 +1,65 @@
+/* JP Gallery Manager: Cloudflare storage for client galleries (pilot).
+   Off until it is switched on in Settings, Cloudflare. Google Drive stays the default.
+   To make Cloudflare the default for new client galleries later, set DEFAULT_ON to true. */
+(()=>{'use strict';
+  const HOST='https://files.sakkhi.co.in',PILOT='jp_r2_pilot',DEFAULT_ON=false;
+  const PREVIEW=2400,THUMB=1000,TRIES=3;
+  const $=s=>document.querySelector(s),B=()=>window.__jpDriveV2Bridge,token=()=>String(localStorage.getItem('jp_tok')||'').trim();
+  const say=m=>{const n=$('#toast');if(!n)return;n.textContent=m;n.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>n.style.display='none',6000)};
+  const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),sha=async b=>hex(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()));
+  const pilot=()=>DEFAULT_ON||localStorage.getItem(PILOT)==='1';
+  const is=p=>String(p||'').startsWith(HOST+'/g/');
+  const size=(p,w)=>is(p)&&w<=THUMB?p.replace('/previews/','/thumbnails/'):p;
+  const newId=()=>hex(crypto.getRandomValues(new Uint8Array(12)));
+  /* File names are kept as they are. Only characters a file name can never hold are swapped. */
+  const clean=n=>{const s=String(n||'photo.jpg').replace(/[\/\\\x00-\x1f\x7f]/g,'_');if(s.length<=200)return s;const e=(s.match(/\.[^.]{1,10}$/)||[''])[0];return s.slice(0,200-e.length)+e};
+  let opened=0;
+  async function owner(force){
+    if(!force&&Date.now()-opened<6*3600e3)return true;
+    const r=await fetch(HOST+'/owner',{method:'POST',credentials:'include',headers:{Authorization:'Bearer '+token()}});
+    if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||'Cloudflare storage did not answer ('+r.status+').');
+    opened=Date.now();return true}
+  async function check(){try{const r=await fetch(HOST+'/health'),j=await r.json();if(!j.storage||!j.signing)return 'Reached, but setup is not finished.';await owner(true);return 'Connected'}catch(e){return e instanceof TypeError?'Not reachable yet. The Cloudflare setup has not been deployed.':e.message}}
+  async function put(path,blob,type,sum){let last;
+    for(let i=0;i<TRIES;i++){try{const r=await fetch(HOST+path,{method:'PUT',headers:{Authorization:'Bearer '+token(),'Content-Type':type,'X-Content-SHA256':sum},body:blob}),j=await r.json().catch(()=>({}));
+        if(r.ok){if(j.size!==blob.size&&!j.existed)throw Error('The saved file is incomplete.');return j}
+        last=Error(j.error||'Upload failed ('+r.status+')');if(r.status<500&&r.status!==422&&r.status!==429)throw Object.assign(last,{stop:true})}
+      catch(e){last=e;if(e.stop)break}
+      if(i<TRIES-1)await new Promise(ok=>setTimeout(ok,800*(i+1)))}
+    throw last}
+  function shrink(bmp,edge,q){const k=Math.min(1,edge/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*k));c.height=Math.max(1,Math.round(bmp.height*k));
+    const g=c.getContext('2d');g.imageSmoothingQuality='high';g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
+    return new Promise((ok,no)=>c.toBlob(b=>b?ok({b,w:c.width,h:c.height}):no(Error('A preview could not be made.')),'image/jpeg',q))}
+  async function one(gid,f){
+    let bmp;try{bmp=await createImageBitmap(f)}catch{throw Error('this browser cannot open this photo type. Export it as JPG.')}
+    const sum=await sha(f),pid=sum.slice(0,32),name=clean(f.name),base='/g/'+gid+'/';
+    try{
+      const pv=await shrink(bmp,PREVIEW,.88),tn=await shrink(bmp,THUMB,.8);
+      /* The original goes first, so a photo is only added once its original is safe. */
+      const o=base+'originals/'+pid+'/'+encodeURIComponent(name);
+      await put(o,f,f.type,sum);
+      await put(base+'previews/'+pid+'.jpg',pv.b,'image/jpeg',await sha(pv.b));
+      await put(base+'thumbnails/'+pid+'.jpg',tn.b,'image/jpeg',await sha(tn.b));
+      return{src:HOST+base+'previews/'+pid+'.jpg',hi:HOST+o,name:f.name,dims:[pv.w,pv.h]}
+    }finally{bmp.close&&bmp.close()}}
+  async function upload(files){
+    const b=B(),cx=b&&b.ctx();if(!cx||cx.kind!=='client'){say('Open a client gallery first.');return}
+    const c=cx.c,D=b.data(),arr=cx.arr,P=$('#prog'),bar=(t,s,p)=>{if($('#progtitle'))$('#progtitle').textContent=t;if($('#progsub'))$('#progsub').textContent=s;if($('#progbar'))$('#progbar').style.width=p+'%'};
+    let ok=0,dup=0;const failed=[];P&&P.classList.add('on');
+    try{await owner();c.r2=c.r2||{id:newId()};for(const k of ['hi','names','dims'])D[k]=D[k]||{};
+      for(let i=0;i<files.length;i++){const f=files[i];bar('Uploading '+(i+1)+' of '+files.length+' to Cloudflare',f.name,Math.round(i/files.length*100));
+        try{const r=await one(c.r2.id,f);if((c.sets||[]).some(s=>s.photos.includes(r.src))){dup++;continue}
+          D.hi[r.src]=r.hi;D.names[r.src]=r.name;D.dims[r.src]=r.dims;arr.push(r.src);if(!c.cover)c.cover=r.src;ok++;b.mark()}
+        catch(e){failed.push(f.name+': '+e.message)}}
+      b.render();
+      say(ok+' photo'+(ok===1?'':'s')+' saved to Cloudflare.'+(ok?' Publish to update the gallery.':'')+(dup?' '+dup+' already in this gallery.':'')+(failed.length?' '+failed.length+' failed. '+failed.slice(0,2).join(' | '):''));
+    }catch(e){say(e instanceof TypeError?'Cloudflare storage could not be reached. Nothing was uploaded.':e.message)}
+    finally{P&&P.classList.remove('on');if($('#files'))$('#files').value=''}}
+  const panel=()=>`<div class="panel"><h2>Cloudflare storage (pilot)</h2><p class="muted" style="margin:0 0 12px">Stores client photographs privately in Cloudflare. Google Drive stays the default, and existing galleries are not changed.</p><div class="deploystate"><b id="r2state">Not checked</b><span class="muted">After switching it on, choose Cloudflare inside a client gallery: Settings, General.</span></div><div class="actions"><button class="primary" id="r2check">Check connection</button><button id="r2toggle">${pilot()?'Switch pilot off':'Switch pilot on'}</button></div></div>`;
+  document.addEventListener('click',async e=>{
+    if(e.target.id==='r2check'){const s=$('#r2state');s.textContent='Checking…';s.textContent=await check()}
+    if(e.target.id==='r2toggle'){localStorage.setItem(PILOT,pilot()?'0':'1');B()?.render()}});
+  /* Studio pages need the owner cookie before private photos can show. */
+  function ready(){const D=B()?.data();if(D&&(D.clients||[]).some(c=>c.r2)&&!opened)owner().then(()=>B().render()).catch(e=>say(e instanceof TypeError?'Cloudflare storage could not be reached.':e.message))}
+  window.JPR2={HOST,is,size,pilot,panel,upload,ready,clean,on:c=>!!c&&c.type==='client'&&(c.r2On??DEFAULT_ON)&&pilot()};
+})();

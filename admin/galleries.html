@@ -645,7 +645,8 @@ const ROWH=[100,140,190,250,330],COLW=[150,190,240,300,380];
 let size=Math.min(5,Math.max(1,+localStorage.getItem('gm_size')||3));
 const DRIVE_W=2000;
 const isDrive=p=>/googleusercontent\.com\/d\//.test(p||'');
-const tsrc=(p,w=520)=>{const u=imgUrl(p);return isDrive(u)?u.replace(/=w\d+$/,'=w'+w):u};
+const isR2=p=>!!(window.JPR2&&JPR2.is(p));
+const tsrc=(p,w=520)=>{const u=imgUrl(p);return isDrive(u)?u.replace(/=w\d+$/,'=w'+w):isR2(u)?JPR2.size(u,w):u};
 const rawThumb=p=>{const u=imgUrl(p);return u.startsWith('/')?'https://raw.githubusercontent.com/'+REPO+'/'+BR+u:''};
 const driveSrc=id=>'https://lh3.googleusercontent.com/d/'+id+'=w'+DRIVE_W;
 const driveDl=id=>'https://drive.google.com/uc?export=download&id='+id;
@@ -813,6 +814,7 @@ function settingsForm(c){
   const url=shareUrl(c),H=(t,d)=>`<h2 class="sh">${t}</h2><p class="hp">${d}</p>`,card=x=>`<div class="scard">${x}</div>`;
   const sec=['general','privacy','download','watermark'].concat(isCloud?['favorites','email']:[]).includes(sSec)?sSec:'general';
   if(sec==='general')return H('General Settings','Name, event date and links.')+card(`<div class="two">${F('Gallery name','name',c.name||'')}${F('Event date','date',c.date||'')}</div>${F('Short story','story',c.story||'',true)}${F('WhatsApp message','shareMessage',c.shareMessage||defaultGalleryShare,true)}<small>Personalize the message before sharing. Use {gallery} for the gallery name, {url} for its link, {pin} for the client PIN and {downloadPin} for the download PIN. PIN lines are included only when that protection is enabled.</small>`)
+    +(isCloud&&window.JPR2&&JPR2.pilot()?card(SW('Store new photos in Cloudflare','r2On',!!c.r2On,'Pilot. Photos already in this gallery stay where they are.')):'')
     +(isCloud?card(SW('Show file names','showFileNames',!!c.showFileNames,'Display each photo’s original file name below it in the shared gallery.')):'')
     +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><a class="btn2" id="waShareBtn" data-act="sharewa" href="https://wa.me/?text=${encodeURIComponent(galleryShareText(c,url))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="mailto:?subject=${encodeURIComponent(c.name||'Gallery')}&body=${encodeURIComponent(url)}">Email</a><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
     +(isCloud?card(`<div class="field"><label>Logo link</label><input data-f="homeUrl" value="${esc(c.homeUrl||'')}" placeholder="https://jp.sakkhi.co.in"><small>Visitors who click your JP. logo on the client gallery go to this page. Leave empty to use your website home.</small></div>`):'')
@@ -887,7 +889,8 @@ function feedItems(){
   return it.filter(i=>new Date(i.t).getTime()>clearedAt).sort((a,b)=>b.t.localeCompare(a.t)).slice(0,40);
 }
 function bellBadge(){const n=feedItems().filter(i=>new Date(i.t).getTime()>seenAt).length,b=$('#bellc');if(b){b.hidden=!n;b.textContent=n>9?'9+':n}}
-async function loadFeed(){try{const r=await fetch(FN+'?feed=1',{headers:{'x-gh-token':token}});if(r.ok){feed=await r.json();bellBadge()}}catch(e){}}
+let feedAt=0;
+async function loadFeed(){feedAt=Date.now();try{const r=await fetch(FN+'?feed=1',{headers:{'x-gh-token':token}});if(r.ok){feed=await r.json();bellBadge()}}catch(e){}}
 const ago=t=>{const m=Math.max(1,Math.round((Date.now()-new Date(t))/60000));return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'};
 const NI={dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',fav:'<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1l1.7 1.7L12 21.5l7.1-7.1 1.7-1.7a5 5 0 0 0 0-7.1z"/>',reg:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'};
 const dayLabel=t=>{const d=new Date(t),sm=(a,b)=>a.toDateString()===b.toDateString();return sm(d,new Date())?'Today':sm(d,new Date(Date.now()-864e5))?'Yesterday':d.toLocaleDateString(undefined,{day:'numeric',month:'short'})};
@@ -1297,8 +1300,8 @@ const brandPanel=()=>`<div class="panel"><h2>Client gallery branding</h2><p clas
 const drivePanel=()=>`<div class="panel"><h2>Google Drive</h2><p class="muted" style="margin:0 0 12px">Connect once to upload full-quality photos straight to your Drive. It stays connected on this browser.</p><div id="jpDriveSlot"></div></div><div class="panel"><h2>Folder import key</h2><div class="field"><label>Google API key</label><input id="skey" value="${esc(localStorage.getItem('gm_gkey')||'')}" placeholder="Paste your API key"><small>Used to import Drive folders and for clients to download ZIPs of originals. Limit it to your site address, then publish.</small></div></div>`;
 const emailsPanel=()=>`<div class="panel"><h2>Client emails</h2><p class="muted" style="margin:0">Registrations are saved in your Supabase project “jp-portfolio”, in the table <b>gallery_emails</b>. Open it from the Supabase dashboard under Table Editor.</p></div>`;
 function viewSettings(){
-  const rows=[['brand','Branding','Logo, name and link'],['watermark','Watermark','Landscape and portrait placement'],['drive','Google Drive','Connect and import key'],['emails','Client emails','Where registrations are saved']];
-  return `<div class="page"><div class="pagehead"><div><h1 class="big">Settings</h1><p class="muted">Everything that applies to all your galleries.</p></div></div><div class="setpage"><nav class="setnav">${rows.map(([k,t,d])=>`<button class="snrow ${stSec===k?'on':''}" data-act="stsec" data-s="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}</nav><section class="setbody">${stSec==='brand'?brandPanel():stSec==='watermark'?wmPanel():stSec==='drive'?drivePanel():emailsPanel()}</section></div></div>`;
+  const rows=[['brand','Branding','Logo, name and link'],['watermark','Watermark','Landscape and portrait placement'],['drive','Google Drive','Connect and import key'],['r2','Cloudflare','Private photo storage (pilot)'],['emails','Client emails','Where registrations are saved']];
+  return `<div class="page"><div class="pagehead"><div><h1 class="big">Settings</h1><p class="muted">Everything that applies to all your galleries.</p></div></div><div class="setpage"><nav class="setnav">${rows.map(([k,t,d])=>`<button class="snrow ${stSec===k?'on':''}" data-act="stsec" data-s="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}</nav><section class="setbody">${stSec==='brand'?brandPanel():stSec==='watermark'?wmPanel():stSec==='drive'?drivePanel():stSec==='r2'?JPR2.panel():emailsPanel()}</section></div></div>`;
 }
 function newClient(){
   const d=$('#dlg');let type='web';
@@ -1443,6 +1446,7 @@ async function uploadGit(files){
 function setDest(n){const e=$('#progdest');if(e)e.textContent=n?'Uploading to '+n:''}
 async function upload(files){
   files=[...files].filter(f=>f.type.startsWith('image/'));if(!files.length){toast('Choose image files to upload');return}
+  if(view==='client'&&window.JPR2&&JPR2.on(CUR())){setDest('Cloudflare');return JPR2.upload(files)}
   const G=window.__jpDriveV2;
   if(G&&(G.isConnected()||await G.ensure())){setDest('Google Drive');return G.upload(files)}
   const ready=!!(G&&G.configured&&G.configured()),d=$('#dlg');
@@ -1471,7 +1475,7 @@ async function load(){
     D.clients=D.clients||[];D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});D.clients.forEach(c=>{c.sets=c.sets&&c.sets.length?c.sets:[{id:'s1',name:c.type==='client'?'Photos':'All photos',photos:c.photos||[]}];c.photos=c.sets.flatMap(x=>x.photos)});D.cloudSettings=D.cloudSettings||{};deployExpectedClients=JSON.stringify(D.clients);
     $('#login').hidden=true;$('#status').textContent='All changes saved';
     fetch(API,{headers:hdr()}).then(r=>r.ok?r.json():null).then(j=>{if(j){repoKB=j.size;repoText()}}).catch(()=>{});
-    route();loadFeed();if(!window.__feedT)window.__feedT=setInterval(loadFeed,300000);
+    route();window.JPR2&&JPR2.ready();loadFeed();if(!window.__feedT){window.__feedT=setInterval(()=>{if(!document.hidden)loadFeed()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-feedAt>300000)loadFeed()})}
     // Background self-heal: if a client has a slug but its public page is missing
     // or stale, regenerate it without requiring a manual publish.
     setTimeout(()=>syncPublicGalleryPages(D,{repairOnly:true}).then(()=>{if(!dirty)$('#status').textContent='Gallery pages checked'}).catch(e=>{if(!dirty)$('#status').textContent='Gallery link repair pending';console.warn('Gallery auto-repair:',e)}),0);
@@ -1500,7 +1504,7 @@ async function syncPublicGalleryPages(data,options={}){
     // Use the gallery's selected cover as the social preview image.
     // Covers may be hosted externally (e.g. Google Photos/Drive), so keep their
     // complete URL unchanged. Fall back to the legacy per-gallery/share image.
-    const image=c.ogOn===false?'':(c.cover||((c.ogImg)?location.origin+c.ogImg+'?v='+(c.ogv||1):(share.image?location.origin+share.image+'?v='+(share.v||1):'')));
+    const image=c.ogOn===false?'':((!isR2(c.cover)&&c.cover)||((c.ogImg)?location.origin+c.ogImg+'?v='+(c.ogv||1):(share.image?location.origin+share.image+'?v='+(share.v||1):'')));
     const canonical=location.origin+'/g/'+slug+'/';
     const block=['<!--og-->',`<title>${esc(title)}</title>`, `<meta name="description" content="${esc(desc)}">`,locked?'<meta name="robots" content="noindex,nofollow">':'','<meta property="og:type" content="website">',`<meta property="og:site_name" content="${esc(name)}">`,`<meta property="og:title" content="${esc(title)}">`,`<meta property="og:description" content="${esc(desc)}">`,`<meta property="og:url" content="${canonical}">`,image?`<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(c.name)}">`:'',`<meta name="twitter:card" content="${image?'summary_large_image':'summary'}">`,'<!--/og-->'].filter(Boolean).join('\n');
     const html=template.replace(/<!--og-->[\s\S]*?<!--\/og-->/,()=>block).replace(/(href|src)="assets\//g,'$1="/assets/').replace(/<script\s+src="\/assets\/site\.js(?:\?[^"]*)?"><\/script>/,m=>`<script>window.GSLUG=${JSON.stringify(slug)}<\/script>`+m);
@@ -1508,7 +1512,7 @@ async function syncPublicGalleryPages(data,options={}){
     if(repairOnly&&old){
       const current=decodeURIComponent(escape(atob((old.content||'').replace(/\n/g,''))));
       const expected=location.origin+'/g/'+slug+'/';
-      const expectedImage=c.ogOn===false?'':(c.cover||((c.ogImg)?location.origin+c.ogImg+'?v='+(c.ogv||1):(share.image?location.origin+share.image+'?v='+(share.v||1):'')));
+      const expectedImage=c.ogOn===false?'':((!isR2(c.cover)&&c.cover)||((c.ogImg)?location.origin+c.ogImg+'?v='+(c.ogv||1):(share.image?location.origin+share.image+'?v='+(share.v||1):'')));
       if(current.includes('window.GSLUG='+JSON.stringify(slug))&&current.includes('content="'+expected+'"')&&(!expectedImage||current.includes('property="og:image" content="'+esc(expectedImage)+'"')))continue;
     }
     if(old&&decodeURIComponent(escape(atob((old.content||'').replace(/\n/g,''))))===html)continue;
@@ -1767,4 +1771,4 @@ window.__jpDriveV2Bridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,drive
 $('#token').value=token;$('#save').onclick=publish;
 load();
 document.addEventListener('click',async e=>{const a=e.target.closest('#waShareBtn,a[href^="mailto:?subject"]');if(!a||!dirty)return;e.preventDefault();if(await ensurePublished())window.open(a.href,'_blank','noopener')},true);
-</script><script src="gallery-drive-v2.js"></script></body></html>
+</script><script src="gallery-drive-v2.js"></script><script src="gallery-r2.js?v=1"></script></body></html>

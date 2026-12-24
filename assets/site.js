@@ -13,19 +13,28 @@ const wk=()=>(C.portfolio||[]).length?C.portfolio.map(s=>({src:s})):pics();
 const ME=[['.hero h1','b:name'],['.logo','lg:logoText'],['#portrait','b:portrait'],['#mq','r'],['#igsec','i'],['#feat','pf'],['#gal','c'],['#apics','a']];
 const pos=s=>(C.focus||{})[s]||'50% 50%';
 const imgp=(s,h=0)=>s?`<img src="${s}" alt="" style="object-position:${pos(s)}">`:`<span class="ph" style="--h:${h}"></span>`;
-const th=s=>/^\/images\/[^/]/.test(s||'')?s.replace('/images/','/images/t/'):s;
+const R2H='https://files.sakkhi.co.in';
+/* A photo is on Cloudflare when its address says so, or when this gallery has a migration map for its Drive ID. */
+const r2Of=s=>{const m=String(s||'').match(/^https:\/\/files\.sakkhi\.co\.in\/g\/([a-z0-9]+)\/previews\/([a-f0-9]{32})\.jpg$/);if(m)return[m[1],m[2]];const r=(window.__dlc||{}).r2;if(!r||!r.map||window.__r2off)return null;const id=(String(s||'').match(/googleusercontent\.com\/d\/([\w-]+)/)||[])[1],p=id&&r.map[id];return p?[r.id,p]:null};
+const r2U=(r,kind,name)=>R2H+'/g/'+r[0]+'/'+kind+'/'+r[1]+(name===undefined?'.jpg':'/'+encodeURIComponent(name));
+const fullOf=s=>{const r=r2Of(s);return r?r2U(r,'previews'):s};
+/* Opens the gallery on the file server. Gives {pin:true} when it wants the PIN, {} when it can't be reached. */
+let r2At=0;
+const r2Open=(c,body={})=>fetch(R2H+'/g/'+c.r2.id+'/session',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(async r=>{const j=await r.json().catch(()=>({}));if(r.ok){r2At=Date.now();window.__r2dl=!!j.download;window.__r2off=false}else if(!j.pin)window.__r2off=true;return j}).catch(()=>{window.__r2off=true;return{}});
+const th=s=>{const r=r2Of(s);return r?r2U(r,'thumbnails'):th0(s)};
+const th0=s=>/^\/images\/[^/]/.test(s||'')?s.replace('/images/','/images/t/'):s;
 window.__jpStageReady=function(im){const stage=im.closest('.photo-stage');if(!stage)return;const photo=stage.querySelector('img.photo-main'),logo=stage.querySelector('img.wmk');if(photo&&logo&&photo.complete&&photo.naturalWidth>0&&logo.complete&&logo.naturalWidth>0)stage.classList.add('ready');else if(photo&&!logo&&photo.complete&&photo.naturalWidth>0)stage.classList.add('ready')};
 const thimg=(s,x='')=>{const t=th(s);return `<img class="photo-main" src="${hx(t)}" data-full="${hx(s)}" alt="" decoding="async" onload="window.__jpStageReady(this)" onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src=this.dataset.full}else{this.onerror=null;this.classList.add('img-error')}"${x}>`};
 const imgt=(s,h=0)=>s?`<img src="${th(s)}"${th(s)!=s?` onerror="this.onerror=null;this.src='${s}'"`:''} alt="" decoding="async" style="object-position:${pos(s)}">`:`<span class="ph" style="--h:${h}"></span>`;
 const RC={};
-const getR=s=>{const d=(C.dims||{})[s],lh=/googleusercontent\.com\/d\//.test(s);if(d&&!lh)return Promise.resolve(d[0]/d[1]);return RC[s]||(RC[s]=new Promise(res=>{const a=new Image();a.onload=()=>res(a.naturalWidth/a.naturalHeight||.8);a.onerror=()=>{const b=new Image();b.onload=()=>res(b.naturalWidth/b.naturalHeight||.8);b.onerror=()=>res(.8);b.src=s};a.src=lh?s.replace(/=w\d+$/,'=w240'):th(s)}))};
+const getR=s=>{const d=(C.dims||{})[s],lh=/googleusercontent\.com\/d\//.test(s);if(d&&(!lh||r2Of(s)))return Promise.resolve(d[0]/d[1]);return RC[s]||(RC[s]=new Promise(res=>{const a=new Image();a.onload=()=>res(a.naturalWidth/a.naturalHeight||.8);a.onerror=()=>{const b=new Image();b.onload=()=>res(b.naturalWidth/b.naturalHeight||.8);b.onerror=()=>res(.8);b.src=s};a.src=lh&&!r2Of(s)?s.replace(/=w\d+$/,'=w240'):th(s)}))};
 function lprog(el){let bar=$('#lp');if(!bar){document.body.insertAdjacentHTML('beforeend','<div id="lp"><i></i><span></span></div>');bar=$('#lp')}
  const imgs=$$('img',el),t=Math.min(12,imgs.length);let n=0;const upd=()=>{bar.firstChild.style.width=(t?n/t*100:100)+'%';bar.lastChild.textContent='';bar.classList.toggle('done',n>=t)};
  imgs.forEach((im,k)=>{const d=()=>{im.classList.add('l');if(im._c)return;im._c=1;if(k<12){n++;upd()}};im.complete&&im.naturalWidth?d():(im.addEventListener('load',d),im.addEventListener('error',d))});upd()}
 const LAY=l=>{l=l||{};return{s:l.style||'masonry',g:(l.gap===undefined||l.gap==='')?14:+l.gap,c:+l.cols||3,m:+l.mcols||2,r:+l.round||0}};
 const spanOf=(z,n)=>z>=3?n:(z==2?Math.min(n,Math.max(2,Math.round(n*2/3))):1);
 function packSpan(items,n,W,g,sq){const cw=(W-(n-1)*g)/n,placed=[];return items.map(p=>{const s=Math.min(n,spanOf(p.sz||1,n)),w=s*cw+(s-1)*g,h=w/(sq?1:(p.r||.8))+g,ys=[0,...placed.map(r=>r.y+r.h)].sort((a,b)=>a-b);let best=null;for(const y of ys){for(let k=0;k<=n-s;k++){if(!placed.some(r=>r.k<k+s&&r.k+r.s>k&&r.y<y+h-.5&&r.y+r.h>y+.5)){best={k,y};break}}if(best)break}placed.push({k:best.k,s,y:best.y,h});return{k:best.k,s,y:Math.round(best.y),h:Math.ceil(h)}})}
-const thimgBig=(s,x)=>thimg(s,x).replace(/src="[^"]*"/,'src="'+hx(s)+'"');
+const thimgBig=(s,x)=>thimg(s,x).replace(/src="[^"]*"/,'src="'+hx(fullOf(s))+'"');
 async function mason(el,all,lay){const gen=el._g=(el._g||0)+1;el._items=all;el._lay=lay;const L=LAY(lay);let items=all;
  await Promise.all(items.map(async p=>{if(p.r==null)p.r=p.src?await getR(p.src):.8}));if(el._g!=gen)return;
  if(L.s=='portrait'){const f=items.filter(p=>p.r<=.92);if(f.length)items=f}
@@ -45,10 +54,12 @@ async function mason(el,all,lay){const gen=el._g=(el._g||0)+1;el._items=all;el._
  if(!window.__mr){window.__mr=1;let tt;addEventListener('resize',()=>{clearTimeout(tt);tt=setTimeout(()=>{const m=$('.mas');if(m&&m._items){const l=LAY(m._lay),k=innerWidth<700?l.m:l.c;if(l.s=='rows'||l.s=='pair'||l.s=='story'||m._sp||k!=m._n)mason(m,m._items,m._lay)}},150)})}}
 const DLI='<svg class="dlsv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
 const LOCK='<svg class="lk" viewBox="0 0 24 24" role="img" aria-label="PIN protected"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-const dlSrc=p=>{const u=(C.hi||{})[p]||p;return /lh3\.googleusercontent\.com\/d\//.test(u)?u.replace(/=w\d+$/,'=s0'):u};
+const dlSrc=p=>{const r=r2Of(p);if(r)return p.startsWith(R2H)&&(C.hi||{})[p]||r2U(r,'originals',dlName(p));const u=(C.hi||{})[p]||p;return /lh3\.googleusercontent\.com\/d\//.test(u)?u.replace(/=w\d+$/,'=s0'):u};
 const SBURL='https://kcihpkcpmklzytbsekhy.supabase.co',SBKEY='sb_publishable_nM8A5AzPXGZn_7phEIEy5Q_WommbEkU';
 const gid=u=>(String(u).match(/[?&]id=([\w-]+)/)||String(u).match(/\/d\/([\w-]+)/)||[])[1];
 const dlFetch=u=>/drive\.google\.com\/uc/.test(u)&&(C.cloudSettings||{}).driveKey?`https://www.googleapis.com/drive/v3/files/${gid(u)}?alt=media&key=${C.cloudSettings.driveKey}`:u;
+/* drive.google.com does not let web pages read its downloads, so ZIPs and watermarking read the same photo at full size from Google's image server. */
+const dlRead=u=>{const x=dlFetch(u);return x.startsWith(R2H)?fetch(x,{credentials:'include'}):fetch(/drive\.google\.com\/uc/.test(x)?'https://lh3.googleusercontent.com/d/'+gid(x)+'=s0':x)};
 const FN=SBURL+'/functions/v1/gallery',FAV=new Set();
 const visitorId=()=>{const c=window.__dlc||{};if(!c.slug)return null;try{let id=localStorage.getItem('vid_'+c.slug);if(!id){id=crypto.randomUUID();localStorage.setItem('vid_'+c.slug,id)}return id}catch{return crypto.randomUUID()}};
 const gcall=(action,x={})=>{const c=window.__dlc||{};if(c.type!=='client')return Promise.resolve({});let em='',nm='',ph='';try{em=localStorage.getItem('em_'+c.slug)||'';nm=localStorage.getItem('nm_'+c.slug)||'';ph=localStorage.getItem('ph_'+c.slug)||''}catch{}
@@ -85,8 +96,8 @@ async function singleDl(){
    const res=g.querySelector('[name="single-res"]:checked').value,btn=g.querySelector('[data-go]');btn.disabled=true;btn.textContent='Preparing…';
    if(!(await needEmail())||!(await needDlPin())){g.remove();return}
    try{
-    const url=dlFetch(res==='web'?p:dlSrc(p));let response=null;
-    for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}
+    const url=res==='web'?fullOf(p):dlSrc(p);let response=null;
+    for(let attempt=0;attempt<3;attempt++){try{response=await dlRead(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}
     if(!response||!response.ok)throw new Error('Photo could not be fetched');
     let blob=await response.blob(),name=dlName(p);
     if(wmDl()){blob=await wmBake(blob);name=name.replace(/\.\w+$/,'')+'.jpg'}
@@ -135,7 +146,7 @@ const FF=(()=>{const BASE='/assets/vendor/face',KEY='jpff2',live=new Map(),wait=
  const manual=u=>{const f=C.focus||{};return f[u]||f[id(u)]};
  const save=()=>{try{const k=Object.keys(mem);k.slice(0,Math.max(0,k.length-1500)).forEach(x=>delete mem[x]);localStorage.setItem(KEY,JSON.stringify(mem))}catch{}};
  const load=()=>lib||(lib=new Promise((ok,no)=>{const t=document.createElement('script');t.src=BASE+'/face-api.js';t.onload=ok;t.onerror=no;document.head.appendChild(t)}).then(async()=>{await faceapi.nets.tinyFaceDetector.loadFromUri(BASE);await faceapi.tf.ready()}));
- const picture=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=small(u)});
+ const picture=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin=u.startsWith(R2H)?'use-credentials':'anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=small(u)});
  async function scan(u){const k=id(u);if(k in mem)return mem[k];if(dead)return null;
   try{await load()}catch{dead=true;return null}
   let im;try{im=await picture(u);cors=0}catch{try{await new Promise(ok=>setTimeout(ok,700));im=await picture(u);cors=0}catch{if(++cors>7)dead=true;wait.delete(k);return null}}
@@ -227,13 +238,13 @@ function needEmail(force){const c=window.__dlc||{},slug=c.slug||'gallery',askNam
  const first=f.querySelector('input');if(first)first.focus();document.getElementById('emx').onclick=()=>{g.remove();ok(false)};
  f.onsubmit=e=>{e.preventDefault();const nm=get('visitor_name'),em=get('email'),ph=get('phone');try{if(askName)localStorage.setItem('nm_'+slug,nm);if(askEmail)localStorage.setItem('em_'+slug,em);if(askPhone)localStorage.setItem('ph_'+slug,ph);localStorage.setItem('reg_'+slug,'1')}catch{}
  gcall('email',{email:em||null,visitor_name:nm,phone:ph});if(window.__fav&&em)loadFavs();g.remove();ok(true)}})}
-const dlName=p=>{const c=window.__dlc||{},known=(c.names||{})[p];if(known)return String(known).split(/[\\/]/).pop();let f=String(p||'').split('?')[0].split('/').pop().replace(/=w\d+$/,'');try{f=decodeURIComponent(f)}catch{}return f||'photo.jpg'};
+const dlName=p=>{const c=window.__dlc||{},known=(c.names||{})[p]||(C.names||{})[p];if(known)return String(known).split(/[\\/]/).pop();let f=String(p||'').split('?')[0].split('/').pop().replace(/=w\d+$/,'');try{f=decodeURIComponent(f)}catch{}return f||'photo.jpg'};
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function gate(c,ok){document.body.insertAdjacentHTML('beforeend',`<div id="gate"><i class="gbg"></i><form><span class="eb">Private gallery</span><h2>${c.name}</h2><p>Enter the PIN you were given to open this gallery.</p><input type="password" id="pin" autocomplete="off" placeholder="PIN" aria-label="PIN"><button class="btn f">Open gallery</button><small id="pe"></small></form></div>`);
  const f=$('#gate form'),cands=[c.cover,...(c.photos||[])].filter(Boolean).slice(0,4);let bg=cands[0];if(bg){const im=new Image();im.onerror=()=>{cands.shift();if(cands.length){bg=cands[0];im.src=bg}};im.onload=()=>{const g=$('#gate .gbg');if(g){g.style.backgroundImage=`url('${bg}')`;g.style.backgroundPosition=pos(bg);g.classList.add('on')}};im.src=bg}
  setTimeout(()=>$('#pin').focus(),50);
  f.onsubmit=async e=>{e.preventDefault();const v=$('#pin').value.trim(),h=await sha((c.pinSalt||'')+v);
-  if(h==c.pinHash){try{sessionStorage.setItem('pin_'+c.slug,c.pinHash)}catch{}$('#gate').remove();ok()}
+  if(h==c.pinHash){try{sessionStorage.setItem('pin_'+c.slug,c.pinHash)}catch{}$('#gate').remove();ok(v)}
   else{$('#pe').textContent='That PIN is not correct.';f.classList.add('shake');setTimeout(()=>f.classList.remove('shake'),500);$('#pin').value=''}}}
 
 /* ===== gallery pro: watermark, download PIN, cover styles, typography, colours ===== */
@@ -257,10 +268,10 @@ async function wmBake(blob){const w=WMC();if(!w)return blob;const [bm,mk]=await 
 function lbName(){let n=document.getElementById('lbname');const c=window.__dlc;if(!c||!c.showFileNames){if(n)n.remove();return}
  if(!n){document.getElementById('lb').insertAdjacentHTML('beforeend','<div id="lbname"></div>');n=document.getElementById('lbname')}
  const p=LB[LI];let f=(C.names||{})[p];if(!f){f=String(p||'').split('?')[0].split('/').pop();try{f=decodeURIComponent(f)}catch{}}n.textContent=f}
-function needDlPin(){const c=window.__dlc||{};if(!c.dlPinHash)return Promise.resolve(true);try{if(sessionStorage.getItem('dlpin_'+c.slug)===c.dlPinHash)return Promise.resolve(true)}catch{}
+function needDlPin(){const c=window.__dlc||{};if(!c.dlPinHash)return Promise.resolve(true);try{if(sessionStorage.getItem('dlpin_'+c.slug)===c.dlPinHash&&(!c.r2||window.__r2dl||window.__r2off))return Promise.resolve(true)}catch{}
  return new Promise(ok=>sModal(`<h3>Download PIN</h3><p>Enter the PIN to download these photos.</p><input class="dl-pin-input" type="password" inputmode="numeric" autocomplete="off" aria-label="Download PIN"><small class="pe" style="display:block;min-height:18px;margin-top:8px;color:#ff8f80"></small><div class="sa"><button data-x>Cancel</button><button class="btn f" data-ok>Download</button></div>`,g=>{
   const i=g.querySelector('input'),e=g.querySelector('.pe');i.focus();g.querySelector('[data-x]').addEventListener('click',()=>ok(false));
-  const go=async()=>{const h=await sha((c.dlPinSalt||'')+i.value.trim());if(h===c.dlPinHash){try{sessionStorage.setItem('dlpin_'+c.slug,h)}catch{}g.remove();ok(true)}else{e.textContent='That PIN is not correct.';i.value='';i.focus()}};
+  const go=async()=>{const h=await sha((c.dlPinSalt||'')+i.value.trim());if(h===c.dlPinHash){try{sessionStorage.setItem('dlpin_'+c.slug,h)}catch{}if(c.r2)await r2Open(c,{downloadPin:i.value.trim()});g.remove();ok(true)}else{e.textContent='That PIN is not correct.';i.value='';i.focus()}};
   g.querySelector('[data-ok]').onclick=go;i.onkeydown=ev=>{if(ev.key==='Enter')go()}}))}
 const FONTS={elegant:['Cormorant Garamond','serif'],classic:['Playfair Display','serif'],modern:['Montserrat','sans-serif'],minimal:['Jost','sans-serif'],editorial:['DM Serif Display','serif'],script:['Pinyon Script','cursive']};
 const SCHEMES={dark:{bg:'#0d0c0b',fg:'#efe9df',acc:'#c9a46a'},light:{bg:'#faf8f5',fg:'#1b1a18',acc:'#a8793f'},sand:{bg:'#efe6d9',fg:'#33281e',acc:'#9b5a34'},midnight:{bg:'#0b1220',fg:'#e8eef9',acc:'#8fb3ff'},forest:{bg:'#0f1a14',fg:'#e6efe4',acc:'#9cc59a'},rose:{bg:'#1a1113',fg:'#f6e9ec',acc:'#e59ab0'},wine:{bg:'#241015',fg:'#f4e8e1',acc:'#d3a567'},olive:{bg:'#eceadd',fg:'#2b2d20',acc:'#6f7443'}};
@@ -282,7 +293,7 @@ function applyDesign(c){coverCss();const d=c.dz||{},f=FONTS[d.font];
  let st=document.getElementById('dzcss');if(!st){st=document.createElement('style');st.id='dzcss';document.head.appendChild(st)}st.textContent=css}
 
 async function dlBlob(a){a.classList.add('busy');const wm=wmDl();let name=a.getAttribute('download')||'photo.jpg';
- try{const r=await fetch(dlFetch(a.href));if(!r.ok)throw 0;let b=await r.blob();if(wm){b=await wmBake(b);name=name.replace(/\.\w+$/,'')+'.jpg'}const u=URL.createObjectURL(b),t=document.createElement('a');t.href=u;t.download=name;document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+ try{const r=await(wm||a.href.startsWith(R2H)?dlRead(a.href):fetch(dlFetch(a.href)));if(!r.ok)throw 0;let b=await r.blob();if(wm){b=await wmBake(b);name=name.replace(/\.\w+$/,'')+'.jpg'}const u=URL.createObjectURL(b),t=document.createElement('a');t.href=u;t.download=name;document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
  catch{if(wm)sModal('<h3>Download unavailable</h3><p>This photo could not be prepared with the watermark. Please try again.</p><div class="sa"><button class="btn f" data-x>OK</button></div>');
   else{let frame=document.getElementById('jp-gallery-download-frame');if(!frame){frame=document.createElement('iframe');frame.id='jp-gallery-download-frame';frame.title='Photo download';frame.style.cssText='position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none;border:0';document.body.appendChild(frame)}frame.src='about:blank';setTimeout(()=>{frame.src=a.href},40)}}
  a.classList.remove('busy')}
@@ -306,8 +317,8 @@ async function zipAll(c,btn,list,zn,res){if(!(await needEmail()))return;if(!(awa
   for(let part=0;part<total;part++){
    const z=new JSZip(),batch=ps.slice(part*chunkSize,(part+1)*chunkSize);
    for(let i=0;i<batch.length;i++){
-    const p=batch[i],url=dlFetch(res==='web'?p:dlSrc(p));let response=null;
-    for(let attempt=0;attempt<3;attempt++){try{response=await fetch(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}
+    const p=batch[i],url=res==='web'?fullOf(p):dlSrc(p);let response=null;
+    for(let attempt=0;attempt<3;attempt++){try{response=await dlRead(url);if(response.ok)break}catch{}if(attempt<2)await new Promise(ok=>setTimeout(ok,500*(attempt+1)))}
     if(!response||!response.ok)throw new Error('Could not fetch '+dlName(p));
     let blob=await response.blob(),name=dlName(p);if(wmDl()){blob=await wmBake(blob);name=name.replace(/\.\w+$/,'')+'.jpg'}
     z.file(name,blob);sp.textContent=`Preparing part ${part+1}/${total} · ${i+1}/${batch.length} photos`;
@@ -341,10 +352,10 @@ function bind(root,list){root.onclick=e=>{if(e.target.closest('.dli'))return;con
 const LBPRELOAD=new Map();
 function preloadClientNeighbors(){const c=window.__dlc||{};if(c.type!=='client'||LB.length<2)return;
  const order=[1,2,-1].map(d=>(LI+d+LB.length)%LB.length).filter((n,i,a)=>n!==LI&&a.indexOf(n)===i);
- order.forEach((n,k)=>{const src=LB[n];if(!src||LBPRELOAD.has(src))return;const im=new Image();im.decoding='async';im.fetchPriority=k===0?'high':'low';LBPRELOAD.set(src,im);im.src=src});
+ order.forEach((n,k)=>{const src=LB[n];if(!src||LBPRELOAD.has(src))return;const im=new Image();im.decoding='async';im.fetchPriority=k===0?'high':'low';LBPRELOAD.set(src,im);im.src=fullOf(src)});
  while(LBPRELOAD.size>6)LBPRELOAD.delete(LBPRELOAD.keys().next().value);
 }
-function show(){const l=$('#lb');if(!l.classList.contains('o')&&!window.__lbHistory){try{history.pushState({...history.state,jpGalleryLightbox:true},'',location.href);window.__lbHistory=true}catch{}}l.classList.add('o');setTimeout(lbFav,0);const im=$('img',l);im.decoding='async';im.fetchPriority='high';im.src=LB[LI];preloadClientNeighbors();setTimeout(wmLb,0);setTimeout(lbName,0);$('small',l).textContent=`${LI+1} / ${LB.length}`;const dl=$('.dl',l);if(dl){if(window.__dlon){dl.hidden=false;dl.href=dlSrc(LB[LI]);dl.setAttribute('download',dlName(LB[LI]))}else dl.hidden=true}}
+function show(){const l=$('#lb');if(!l.classList.contains('o')&&!window.__lbHistory){try{history.pushState({...history.state,jpGalleryLightbox:true},'',location.href);window.__lbHistory=true}catch{}}l.classList.add('o');setTimeout(lbFav,0);const im=$('img',l);im.decoding='async';im.fetchPriority='high';{const s=LB[LI],f=fullOf(s);im.onerror=f===s?null:()=>{im.onerror=null;im.src=s};im.src=f}preloadClientNeighbors();setTimeout(wmLb,0);setTimeout(lbName,0);$('small',l).textContent=`${LI+1} / ${LB.length}`;const dl=$('.dl',l);if(dl){if(window.__dlon){dl.hidden=false;dl.href=dlSrc(LB[LI]);dl.setAttribute('download',dlName(LB[LI]))}else dl.hidden=true}}
 function footerHtml(){const F=C.ftr||{},s=F.style||'classic',yr=new Date().getFullYear(),cp=(F.copy||'© {year} {name}').replace(/\{year\}/g,yr).replace(/\{name\}/g,C.name||''),tg=F.tagline||'';
  const menu=F.menu!==false?NV().map(n=>`<a href="${n[0]}">${n[1]}</a>`):[],
   con=[F.email!==false&&C.email?`<a href="mailto:${C.email}">${C.email}</a>`:'',F.insta!==false&&C.instagram?`<a href="${C.instagram}" target="_blank" rel="noopener">Instagram</a>`:'',F.wa&&waNumber()?`<a href="${waHref()}" target="_blank" rel="noopener">WhatsApp</a>`:''].filter(Boolean),
@@ -450,7 +461,10 @@ gallery(){
   if(bar&&ga&&ga.parentNode!==bar)bar.appendChild(ga);
   applyDesign(c);clientMode(c);gcover(c)};
  let ok=false;try{ok=sessionStorage.getItem('pin_'+c.slug)==c.pinHash}catch{}
- if(c.pinHash&&!PV&&!ok){$('#gt').textContent='';gate(c,run)}else run()
+ /* Galleries on Cloudflare are also opened on the file server, which checks the PIN itself. */
+ const start=pin=>{if(!c.r2)return run();r2Open(c,pin?{pin}:{}).then(r=>{if(r.pin&&!pin&&!PV){$('#gt').textContent='';gate(c,start)}else run()})};
+ if(c.r2&&!window.__r2v){window.__r2v=1;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&r2At&&Date.now()-r2At>3600e3)r2Open(c)})}
+ if(c.pinHash&&!PV&&!ok){$('#gt').textContent='';gate(c,start)}else start()
 },
 about(){
  $('#story').innerHTML=(C.story||DFL.story).split(/\n\s*\n/).filter(Boolean).map(p=>`<p>${p}</p>`).join('');txt('quote',C.intro);

@@ -70,6 +70,11 @@ let items=[],index=0,busy=false;
 const say=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>t.style.display='none',2600)};
 const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const filename=x=>String(x.name||x.file.split('/').pop()||'photo');
+const R2=/^https:\/\/files\.sakkhi\.co\.in\/g\/([a-z0-9]+)\/previews\/([a-f0-9]{32})\.jpg$/;
+/* Photos kept privately on Cloudflare open with a link that works for this list only and expires. */
+async function signR2(){const ids=[...new Set(items.map(x=>(x.file.match(R2)||[])[1]).filter(Boolean))];
+ for(const id of ids){try{const r=await fetch('https://files.sakkhi.co.in/g/'+id+'/share',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});if(!r.ok)continue;const j=await r.json();
+  items=items.map(x=>{const m=x.file.match(R2);return m&&m[1]===id&&j.sigs[m[2]]?{...x,file:x.file+'?e='+j.exp+'&s='+j.sigs[m[2]]}:x})}catch(_){}}}
 const zipFilename=x=>filename(x).replace(/[\\/:*?"<>|]/g,'_');
 async function call(body){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Error(j.error||('Request failed ('+r.status+')'));return j}
 async function imageRatio(url){return new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:1);im.onerror=()=>resolve(1);im.src=url})}
@@ -97,7 +102,10 @@ async function render(layout={}){
  }
  g.innerHTML=html;$('#count').textContent=items.length+' selected photographs';$('#download').disabled=!items.length;
 }
-async function getBlob(item){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'photo',source:item.file})});if(!r.ok){const j=await r.json().catch(()=>({}));throw Error(j.error||'Could not retrieve '+filename(item))}const b=await r.blob();if(!b.size)throw Error('Empty file: '+filename(item));return b}
+async function getBlob(item){
+ /* Straight from the photo host first. The server copy is only a fallback, because it uses the monthly data allowance. */
+ try{const d=await fetch(item.file,{credentials:'omit'});if(d.ok){const b=await d.blob();if(b.size)return b}}catch(_){}
+ const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'photo',token,source:item.file})});if(!r.ok){const j=await r.json().catch(()=>({}));throw Error(j.error||'Could not retrieve '+filename(item))}const b=await r.blob();if(!b.size)throw Error('Empty file: '+filename(item));return b}
 function open(i){index=i;const x=items[index];$('#lbimg').src=x.file;$('#lbname').textContent=(index+1)+' / '+items.length+' · '+filename(x);$('#lightbox').classList.add('on')}
 function move(n){if(!items.length)return;index=(index+n+items.length)%items.length;const x=items[index];$('#lbimg').src=x.file;$('#lbname').textContent=(index+1)+' / '+items.length+' · '+filename(x)}
 $('#grid').onclick=e=>{const f=e.target.closest('figure[data-i]');if(f)open(+f.dataset.i)};
@@ -140,7 +148,7 @@ async function autoAlignFace(url,fallback){
  }catch(_){/* Retain the crop focus saved in Gallery Manager if detection is unavailable. */}
 }
 async function start(){if(!/^[a-f0-9]{48}$/.test(token)){throw Error('This favorites link is invalid.')}
- const data=await call({action:'getfavshare',token});items=Array.isArray(data.items)?data.items.filter(x=>x&&typeof x.file==='string'&&/^https:\/\//i.test(x.file)):[];if(!items.length)throw Error('This favorite list has no photos.');const galleryName=String(data.gallery||'Client');$('#clientName').textContent=galleryName;$('#companyName').textContent=data.companyName||'Off beat by JP';$('#title').textContent=data.list||'My favourites';$('#listLabel').textContent='Client favourites';$('#subtitle').textContent=[items.length+' selected photographs',data.selectedBy?'Selected by '+data.selectedBy:''].filter(Boolean).join(' · ');await render(data.layout||{});document.title=(galleryName+' — '+(data.list||'Favourites'))+' | Jashwanth JP'}
+ const data=await call({action:'getfavshare',token});items=Array.isArray(data.items)?data.items.filter(x=>x&&typeof x.file==='string'&&/^https:\/\//i.test(x.file)):[];if(!items.length)throw Error('This favorite list has no photos.');await signR2();const galleryName=String(data.gallery||'Client');$('#clientName').textContent=galleryName;$('#companyName').textContent=data.companyName||'Off beat by JP';$('#title').textContent=data.list||'My favourites';$('#listLabel').textContent='Client favourites';$('#subtitle').textContent=[items.length+' selected photographs',data.selectedBy?'Selected by '+data.selectedBy:''].filter(Boolean).join(' · ');await render(data.layout||{});document.title=(galleryName+' — '+(data.list||'Favourites'))+' | Jashwanth JP'}
 start().catch(e=>{$('#grid').hidden=true;$('#count').textContent='';$('#empty').hidden=false;$('#error').textContent=e.message||'This link is unavailable.';$('#download').disabled=true});
 })();
 </script>
