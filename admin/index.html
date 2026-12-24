@@ -60,6 +60,24 @@ nav h6{font:italic 500 16px var(--serif);color:var(--gold);padding:12px 10px 4px
  .open .side{transform:none;visibility:visible}.open #scrim{display:block}
  .ni{min-height:46px}#fold{display:none}
 }
+/* the menu stays quiet so the work beside it leads; only the open tool is picked out */
+.top b{font-size:19px;font-weight:500}.top small{color:var(--faint);font-size:13px}
+.mark{width:34px;height:34px;border-radius:10px;border-color:var(--line)}
+.side .ib{border-color:transparent;color:var(--faint)}
+.act{min-height:38px;border-radius:11px;font-weight:400}
+.act.gold{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:400;justify-content:flex-start}
+.act.gold b{font-weight:400}.act.gold:hover{border-color:var(--line2);background:var(--panel)}
+.act.ghost{background:transparent;border-color:transparent;color:var(--muted)}.act.ghost:hover{background:var(--panel);border-color:transparent}
+.act{padding:0 12px}
+nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding:16px 12px 6px}nav h6::after{display:none}
+.ni{gap:12px;min-height:38px;padding:0 12px;border-radius:10px;color:var(--muted);margin-bottom:1px}
+.ni:hover{border-color:transparent;background:var(--panel)}
+.ni.on{background:var(--panel);border-color:transparent;color:var(--fg)}
+.ni svg,.ni.on svg{width:18px;height:18px;padding:0;border:0;border-radius:0;background:none;color:var(--faint)}
+.ni.on svg{color:var(--gold)}
+.foot{border-top-color:var(--line)}.foot button{color:var(--faint)}
+@media(min-width:900px){.mini .ni,.mini .act{justify-content:center;padding:0}.mini .ni svg{width:18px;height:18px;padding:0}}
+@media(max-width:899px){.ni{min-height:44px}.act{min-height:42px}}
 #set{width:min(380px,calc(100vw - 32px));margin:auto;padding:22px;border:1px solid var(--line2);border-radius:18px;background:var(--panel);color:var(--fg)}
 #set::backdrop{background:#000b;backdrop-filter:blur(3px)}
 #set h3{font:500 28px var(--serif);margin-bottom:4px}#set p{color:var(--muted);font-size:13px}
