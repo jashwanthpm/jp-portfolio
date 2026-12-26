@@ -384,7 +384,9 @@ function common(){
  txt('about',C.about);txt('stat-intro',C.intro);
  const st=$('#stats');if(st)st.innerHTML=shown(C.stats).map(([s,i])=>`<div${at('stats',i,s)}><b>${s.n}</b><span>${s.l}</span></div>`).join('');
  const pt=$('#pts');if(pt)pt.innerHTML=shown(C.points).map(([p,i],n)=>`<div${at('points',i,p)}><b>0${n+1}</b><h3>${p.t}</h3><p>${p.d}</p></div>`).join('');
- const mq=$('#mq');if(mq){const h=(C.brands||[]).map(b=>`<span>${b.name}</span><b>✦</b>`).join('');mq.innerHTML=h+h+h+h}
+ const mq=$('#mq');if(mq){const h=(C.brands||[]).map(b=>`<span>${b.name}</span><b>✦</b>`).join('');mq.innerHTML=h+h+h+h;
+  /* steady reading pace: the loop time follows the length of the text, so more names never means faster */
+  const pace=()=>{const half=mq.scrollWidth/2;if(half>0)mq.style.animationDuration=Math.max(20,Math.round(half/(innerWidth<700?30:42)))+'s'};pace();document.fonts&&document.fonts.ready.then(pace)}
  const pr=$('#portrait');if(pr)pr.innerHTML=imgp(C.portrait);
  const em=$('#em');if(em){em.href='mailto:'+C.email;txt('emt',C.email)}const ig=$('#ig');if(ig){ig.href=C.instagram;txt('igt','@'+(C.instagram||'').replace(/\/$/,'').split('/').pop())}
  const wa=$('#wa');if(wa&&waNumber()){wa.hidden=false;wa.href=waHref();txt('wat','+'+C.phone)}
