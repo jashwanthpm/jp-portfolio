@@ -56,12 +56,10 @@ body[data-theme=editorial] .ew-eyebrow,body[data-theme=editorial] .ew-l{text-tra
 body[data-theme=editorial] .ew-sub{font-size:1.02rem}
 body[data-theme=ivory] nav{background:rgba(236,228,214,.98)}body[data-theme=blush] nav{background:rgba(244,230,226,.98)}body[data-theme=editorial] nav{background:rgba(243,243,241,.98)}
 body[data-theme=ivory] #hd nav a,body[data-theme=blush] #hd nav a,body[data-theme=editorial] #hd nav a{color:var(--fg)}
-.ew-logo{width:72px;height:72px;margin:4px 4px 34px;display:block;flex:none;border-radius:50%;text-decoration:none;box-shadow:0 0 0 3px var(--bg),0 0 0 4px color-mix(in srgb,var(--acc) 55%,var(--line))}.ew-logo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff}a.ew-logo:focus-visible{outline:2px solid var(--acc);outline-offset:6px}
 body.ew-wait{opacity:0}body{transition:opacity .25s,background .3s}
 </style>
 <link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2"></head><body data-p="enquire" data-theme="noir" class="ew-wait"><script>if(/[?&]preview\b/.test(location.search))document.body.classList.remove("ew-wait");else setTimeout(function(){document.body.classList.remove("ew-wait")},1400)</script>
 <main class="ew-wrap"><div class="ew" id="ew">
-<div id="ewlogo"></div>
 <div class="ew-top"><div class="ew-prog"><i id="ewb"></i></div><span id="ewl">Step 1 of 5</span></div>
 <form id="ef" novalidate>
 <section class="ew-step" data-s="0"><h1>What are we <em>shooting?</em></h1><p class="ew-sub">Tap the one that fits best.</p>
@@ -105,7 +103,7 @@ body.ew-wait{opacity:0}body{transition:opacity .25s,background .3s}
 <div class="ew-ok" id="ewok" hidden><div class="ew-tick"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1 id="ewokn">Thank <em>you</em></h1><p>I've got your details and will send your quotation shortly.</p><a class="btn f" id="ewokw" target="_blank" rel="noopener" style="display:none">Message me on WhatsApp</a></div>
 <p class="ew-tiny">Your details are only used to reply to your enquiry.</p>
 </div></main>
-<script src="/assets/brand-logo.js?v=20261226-logo-only"></script><script src="assets/enqdb.js?v=20261107-jp-only"></script>
+<script src="assets/enqdb.js?v=20261107-jp-only"></script>
 <script>
 /* Also saves each enquiry to your private enquiry dashboard (admin/enquiries). The email still goes out as before. */
 (()=>{const of=window.fetch,ref=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():null;
@@ -124,7 +122,7 @@ window.fetch=function(u,o){try{const url=String(u&&u.url||u);if(/formspree\.io/.
  let mo=null,live=false;
  function apply(D){document.body.classList.remove('ew-wait');
   const E=D.enq||{};
-  document.body.dataset.theme=['noir','ivory','blush','editorial'].includes(E.theme)?E.theme:'noir';if(['sharp','soft','round'].includes(E.corners))document.body.dataset.corners=E.corners;else document.body.removeAttribute('data-corners');$('#ewlogo').innerHTML=window.JPLogo?JPLogo.html(D,'ew-logo'):'';
+  document.body.dataset.theme=['noir','ivory','blush','editorial'].includes(E.theme)?E.theme:'noir';if(['sharp','soft','round'].includes(E.corners))document.body.dataset.corners=E.corners;else document.body.removeAttribute('data-corners');
   const txt=(sel,v,html)=>{const e=$(sel);if(e&&typeof v==='string'&&v.trim())html?e.innerHTML=em(v):e.textContent=v};
   const opts=(g,l,other)=>{const b=$('[data-g="'+g+'"]'),a=list(l);if(!b)return;if(!a.length){if(!other){const o=b.querySelector('[data-v="Other"]');o&&o.remove()}return}b.innerHTML=a.map(btn).join('')+(other?btn('Other'):'')};
   [['0','s1h','s1s'],['1','s2h','s2s'],['5','collabStepH','collabStepS'],['2','s3h','s3s'],['3','s4h','s4s'],['4','s5h','s5s']].forEach(([n,h,s])=>{txt('[data-s="'+n+'"] h1',E[h],1);txt('[data-s="'+n+'"] .ew-sub',E[s])});

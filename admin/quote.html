@@ -343,7 +343,7 @@ html.jpm .jphead #wa{flex:none!important;width:auto!important;height:38px!import
  <input id="sq" placeholder="Search quotes" style="margin-bottom:12px"><div id="ll"></div>
 </div></aside>
 <div id="toast"></div>
-<script src="/assets/brand-logo.js?v=20261226-logo-only"></script><script src="/assets/share-card.js?v=20261226-logo-only"></script><script src="/assets/quote.js"></script><script src="/assets/enqdb.js?v=20261107-jp-only"></script>
+<script src="/assets/share-card.js?v=20261214-card"></script><script src="/assets/quote.js"></script><script src="/assets/enqdb.js?v=20261107-jp-only"></script>
 <script src="../assets/dialog.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -553,7 +553,7 @@ const OGC={noir:['#0c0b0a','#c9a46a','#f0eae0','#9a8f82'],ivory:['#ece4d6','#a67
 const hexA=(h,a)=>{h=h.replace('#','');const n=parseInt(h,16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 let logoP=null;const getLogo=()=>logoP||(logoP=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='/images/favicon-1791284648615.png'}));
 async function drawOg(cv,o){o=o||{};if(!cv)return null;const Q=QC.quote||{},kind=(!o.label&&st.f.kd==='collab')?'collab':'quote',name=String(o.name!==undefined?o.name:(st.f.c||'')).trim()||'Your name',raw=String((kind==='collab'?Q.cardCImg:Q.cardQImg)||'').trim(),img=(!o.label&&raw&&!/^(blob:|data:)/.test(raw))?(/^(https?:)?\//.test(raw)?raw:'/'+raw):'';
- return JPCard.draw(cv,Q,{kind,name,th:o.th!==undefined?o.th:st.f.th,own:(QC.look||{}).logo||'',label:o.label,img})}
+ return JPCard.draw(cv,Q,{kind,name,th:o.th!==undefined?o.th:st.f.th,label:o.label,img})}
 
 /* ---------- start from a package ---------- */
 const money=n=>'\u20b9'+Number(n||0).toLocaleString('en-IN');
@@ -718,7 +718,7 @@ $('#rv').onclick=async()=>{const r=st.rev||0,c=calc();
  setTimeout(()=>{const f=$('#f_ag');f.scrollIntoView({behavior:'smooth',block:'center'});f.focus({preventScroll:true})},200)};
 /* boot */
 
-(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),2500);const r=await fetch('/content.json?t='+Date.now(),{cache:'no-store',signal:c.signal});if(r.ok){const d=await r.json();QC={look:d.look||{},quote:d.quote||{},qRates:Array.isArray(d.qRates)?d.qRates:[]};drawQuick();drawIncludedQuick()}}catch(e){}
+(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),2500);const r=await fetch('/content.json?t='+Date.now(),{cache:'no-store',signal:c.signal});if(r.ok){const d=await r.json();QC={quote:d.quote||{},qRates:Array.isArray(d.qRates)?d.qRates:[]};drawQuick();drawIncludedQuick()}}catch(e){}
  $('#lc').textContent=J('q_lib',[]).length;
  await pullQuoteCloud();
   $('#lc').textContent=J('q_lib',[]).length;

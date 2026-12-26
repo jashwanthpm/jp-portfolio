@@ -26,7 +26,6 @@ img{max-width:100%}a{color:inherit}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
 .lg{font:500 30px/1 var(--d);letter-spacing:.02em}.lg i{color:var(--acc);font-style:normal}.lg span{font:400 11px var(--b);letter-spacing:.3em;text-transform:uppercase;margin-left:10px;color:var(--mute)}
 .lgi{height:34px;width:auto;display:block}
-.blogo{width:58px;height:58px;margin:4px;display:block;flex:none;border-radius:50%;text-decoration:none;box-shadow:0 0 0 3px var(--bg),0 0 0 4px color-mix(in srgb,var(--acc) 55%,var(--line))}.blogo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff}a.blogo:focus-visible{outline:2px solid var(--acc);outline-offset:6px}
 .no{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);text-align:right}.no b{display:block;color:var(--fg);font-weight:500;letter-spacing:.14em;font-size:12.5px;margin-top:2px}
 /* cover */
 .cover{position:relative;border-radius:22px;overflow:hidden;background:var(--paper);border:1px solid var(--line);padding:clamp(34px,7vw,70px) clamp(24px,5vw,60px);box-shadow:var(--shadow);isolation:isolate}
@@ -172,7 +171,7 @@ body.hasbar .wrap{padding-bottom:96px}
 }
 @media print{.bk{background:#fff}.seal{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2"></head><body data-theme="noir"><div class="wrap" id="qp"></div>
-<script src="/assets/brand-logo.js?v=20261226-logo-only"></script><script src="assets/quote.js?v=20261108-revision-state"></script>
+<script src="assets/quote.js?v=20261108-revision-state"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
@@ -221,7 +220,7 @@ function drawPkgs(q){
   link=m=>wa?`https://wa.me/${wa}?text=${encodeURIComponent(m)}`:`mailto:${C.email||''}?subject=${encodeURIComponent('Package enquiry')}&body=${encodeURIComponent(m)}`,
   hot=p=>/recommended|popular|best/i.test(p.t),li=a=>a.map(x=>`<li>${esc(x)}</li>`).join(''),price=p=>p.p>0?inr(p.p):'On request',
   enq=p=>`Hi ${name}, I would like to enquire about the ${p.n} package${p.p>0?' ('+inr(p.p)+')':''}.${client?' This is '+client+'.':''}`,
-  logo=(window.JPLogo&&JPLogo.html(C,'blogo'))||(C.logoImg?`<img class="lgi" src="${esc(imgSrc(C.logoImg))}" alt="${esc(name)}">`:`<span class="lg">${esc(C.logoMark||name.slice(0,2))}<i>.</i>${C.logoText?`<span>${esc(C.logoText)}</span>`:''}</span>`),
+  logo=C.logoImg?`<img class="lgi" src="${esc(imgSrc(C.logoImg))}" alt="${esc(name)}">`:`<span class="lg">${esc(C.logoMark||name.slice(0,2))}<i>.</i>${C.logoText?`<span>${esc(C.logoText)}</span>`:''}</span>`,
   title=String(q.t||(single?(pk[0]||{}).n:'Photography packages')||'Photography packages');
  document.title=title+' \u2014 '+name;
  if(!pk.length){$('#qp').innerHTML='<div class="bad"><h1>No packages <em>here</em></h1><p style="margin-top:16px">This link has no packages in it. Please ask for a fresh one.</p></div>';return}
@@ -250,7 +249,7 @@ function draw(){
   link=m=>wa?`https://wa.me/${wa}?text=${encodeURIComponent(m)}`:`mailto:${C.email||''}?subject=${encodeURIComponent('Quotation '+(q.n||''))}&body=${encodeURIComponent(m)}`,
   accept=rev?`Hi ${name}, I'd like to confirm the revised quotation ${q.n||''} (R${rev}, ${title}) for ${inr(tot)}. Please share the next steps.`:`Hi ${name}, I'd like to confirm quotation ${q.n||''} (${title}) for ${inr(tot)}. Please share the next steps.`,
   ask=`Hi ${name}, I have a question about ${rev?'revised ':''}quotation ${q.n||''}${rev?' (R'+rev+')':''} (${title}).`,fresh=`Hi ${name}, quotation ${q.n||''} has expired. Could you please send me an updated one?`,
-  logo=(window.JPLogo&&JPLogo.html(C,'blogo'))||(C.logoImg?`<img class="lgi" src="${esc(imgSrc(C.logoImg))}" alt="${esc(name)}">`:`<span class="lg">${esc(C.logoMark||name.slice(0,2))}<i>.</i>${C.logoText?`<span>${esc(C.logoText)}</span>`:''}</span>`),
+  logo=C.logoImg?`<img class="lgi" src="${esc(imgSrc(C.logoImg))}" alt="${esc(name)}">`:`<span class="lg">${esc(C.logoMark||name.slice(0,2))}<i>.</i>${C.logoText?`<span>${esc(C.logoText)}</span>`:''}</span>`,
   cover=imgSrc(Q.cover),upi=String(q.upi||((String(q.pb||'').match(/([\w.\-]{2,})@([a-zA-Z][a-zA-Z0-9]{1,})(?![\w.])/)||[])[0])||'').trim(),upiOk=/^[A-Za-z0-9._-]{2,256}@[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/.test(upi),
   intro=((q.k==='collab'?(Q.colIntro||'I would love to create something beautiful with you. Here is exactly how this collaboration works: what you will get, how the content will be used, and what I would love from you.'):Q.intro)||'Thank you for thinking of me for your story. Here is everything I have put together for you, with clear pricing and no surprises.').replace(/\{client\}/g,client.split(' ')[0]||'there'),
   inc=lines(q.nt),trm=lines(q.tm).filter(x=>!(booked&&/valid|expir/i.test(x))),bk=booked?booking(q,tot):null;
