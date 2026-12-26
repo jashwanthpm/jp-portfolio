@@ -57,12 +57,23 @@
   var a=function(h,n){var c=rgb(h);return'rgba('+c+','+n+')'},sp=function(n){try{x.letterSpacing=n+'px'}catch(e){}};
   x.fillStyle=p.bg;x.fillRect(0,0,W,H);[[1020,30,620,.2],[60,640,420,.08]].forEach(function(q){var g=x.createRadialGradient(q[0],q[1],0,q[0],q[1],q[2]);g.addColorStop(0,a(p.fill,q[3]));g.addColorStop(1,a(p.fill,0));x.fillStyle=g;x.fillRect(0,0,W,H)});
   x.strokeStyle=a(p.acc,.45);x.lineWidth=1.5;x.strokeRect(28,28,W-56,H-56);x.textBaseline='alphabetic';x.textAlign='left';
-  x.fillStyle=p.fg;x.font='500 46px '+SF;var mk=o.mark||'JP';x.fillText(mk,84,104);var w=x.measureText(mk).width;x.fillStyle=p.acc;x.fillText('.',84+w,104);
-  x.fillStyle=p.line;x.fillRect(84+w+28,80,1.5,17);x.fillStyle=p.mute;x.font='500 14px Inter,sans-serif';sp(4);x.fillText(String((o.name||'Jashwanth JP')+' · Photography').toUpperCase(),84+w+46,94);
+  var lg=await load(logoOk(o.logo)),w;if(lg){disc(x,lg,116,92,32,a(p.acc,.6));w=40}else{x.fillStyle=p.fg;x.font='500 46px '+SF;var mk=o.mark||'JP';x.fillText(mk,84,104);w=x.measureText(mk).width;x.fillStyle=p.acc;x.fillText('.',84+w,104);x.fillStyle=p.line;x.fillRect(84+w+28,80,1.5,17)}
+  x.fillStyle=p.mute;x.font='500 14px Inter,sans-serif';sp(4);x.fillText(String((o.name||'Jashwanth JP')+' · Photography').toUpperCase(),84+w+46,lg?97:94);
   x.fillStyle=p.acc;x.font='500 15px Inter,sans-serif';sp(5);x.fillText('ENQUIRY FORM',84,189);sp(0);
   x.fillStyle=p.fg;x.font='500 98px '+SF;x.fillText('Tell me about',84,292);x.fillStyle=p.acc;x.font='italic 500 98px '+SF;x.fillText('your shoot',84,390);
   x.fillStyle=p.mute;x.font='400 23px Inter,sans-serif';x.fillText('A few quick questions, then your quotation, sent personally.',84,456);
   x.fillStyle=p.fill;x.fillRect(84,510,334,54);x.fillStyle=p.ink;x.font='600 15px Inter,sans-serif';sp(4);x.textAlign='center';x.fillText('START YOUR ENQUIRY →',253,542);sp(1);
   x.textAlign='right';x.fillStyle=p.mute;x.font='400 17px Inter,sans-serif';x.fillText(o.url||'jp.sakkhi.co.in/enquire',W-84,543);sp(0);return cv.toDataURL('image/jpeg',.9)}
- root.JPLook={COLORS:COLORS,THEMES:THEMES,clean:clean,palette:palette,apply:apply,ratio:ratio,fromImage:fromImage,enquiryCard:enquiryCard};
+ /* ---- logos and Instagram pages ---- */
+ function handle(v){v=String(v||'').trim().replace(/^(https?:\/\/)?(www\.|m\.)?instagram\.com\//i,'').replace(/^@/,'').split(/[\/?#\s]/)[0];return /^[\w.]{1,30}$/.test(v)&&!/^(p|reel|reels|stories|explore|tv|share)$/i.test(v)?v:''}
+ function logoOk(v){v=String(v||'');return(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)&&v.length<400000)||/^\/images\/[\w.\/-]+$/.test(v)?v:''}
+ function load(src){return new Promise(function(r){if(!src)return r(null);var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src})}
+ /* a small square copy, cut from the middle, so it stays light enough to travel with a quotation */
+ async function square(src,size){var i=await load(src);if(!i||!i.naturalWidth)return'';var n=Math.min(i.naturalWidth,i.naturalHeight),z=size||256,c=document.createElement('canvas');c.width=c.height=z;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,z,z);x.imageSmoothingQuality='high';x.drawImage(i,(i.naturalWidth-n)/2,(i.naturalHeight-n)/2,n,n,0,0,z,z);return c.toDataURL('image/jpeg',.88)}
+ /* asks Instagram for the profile picture of a page. Resolves to a picture, or throws a message to show */
+ async function instagram(h){var k='';try{k=localStorage.getItem('jp_tok')||''}catch(e){}
+  var r=await fetch('https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/jp-instagram-logo',{method:'POST',headers:{'Content-Type':'application/json','x-studio-key':k.trim()},body:JSON.stringify({handle:h})}),d={};try{d=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(d.error||'Instagram did not answer. Please try again in a moment.');var p=logoOk(d.picture)&&await square(d.picture);if(!p)throw new Error('No picture found for @'+h+'. Check the name, or upload the logo instead.');return p}
+ function disc(x,img,cx,cy,r,ring){x.save();x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.clip();x.drawImage(img,cx-r,cy-r,r*2,r*2);x.restore();x.strokeStyle=ring;x.lineWidth=2;x.beginPath();x.arc(cx,cy,r+1,0,Math.PI*2);x.stroke()}
+ root.JPLook={handle:handle,logoOk:logoOk,load:load,square:square,instagram:instagram,disc:disc,COLORS:COLORS,THEMES:THEMES,clean:clean,palette:palette,apply:apply,ratio:ratio,fromImage:fromImage,enquiryCard:enquiryCard};
 })(typeof window!=='undefined'?window:globalThis);

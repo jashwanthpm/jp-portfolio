@@ -26,6 +26,16 @@ img{max-width:100%}a{color:inherit}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
 .lg{font:500 30px/1 var(--d);letter-spacing:.02em}.lg i{color:var(--acc);font-style:normal}.lg span{font:400 11px var(--b);letter-spacing:.3em;text-transform:uppercase;margin-left:10px;color:var(--mute)}
 .lgi{height:34px;width:auto;display:block}
+/* logos: always a clean circle with a fine ring, so any profile picture sits well on any look */
+.av{display:block;flex:none;object-fit:cover;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--paper),0 0 0 4px color-mix(in srgb,var(--acc) 55%,var(--line))}
+[data-theme=editorial] .av{border-radius:26%}
+.bl{display:flex;align-items:center;gap:14px;flex:none;max-width:68%;text-decoration:none}.bl .igl{white-space:nowrap}.bl .av{width:46px;height:46px;box-shadow:0 0 0 3px var(--bg),0 0 0 4px color-mix(in srgb,var(--acc) 55%,var(--line))}.bl b{display:block;font:500 1.45rem/1.1 var(--d);overflow-wrap:anywhere}
+.igl{display:inline-flex;align-items:center;gap:6px;font:400 13px/1.4 var(--b);font-style:normal;letter-spacing:0;color:var(--mute);text-decoration:none;overflow-wrap:anywhere}.igl svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}a.igl:hover,.bl:hover .igl{color:var(--acc)}
+.who{display:flex;align-items:center;gap:20px;margin-top:4px}.who .av{width:76px;height:76px}.who .for small{display:block;font:italic 400 1.15rem/1.2 var(--d)}.who .igl{margin-top:6px}
+.duo{display:flex;align-items:center;gap:20px;margin:0 0 26px 4px}.duo .av{width:84px;height:84px}.duo i{font:italic 400 2.4rem/1 var(--d);color:var(--acc)}
+.cover.photo .av{box-shadow:0 0 0 3px rgba(255,255,255,.9)}.cover.photo .igl{color:rgba(255,255,255,.8)}.cover.photo .duo i{color:var(--onphoto,#e8cd9c)}
+@media(max-width:640px){.who{gap:16px}.who .av{width:62px;height:62px}.duo .av{width:70px;height:70px}.duo{gap:15px}.bl .av{width:42px;height:42px}.bl{gap:12px}.bl b{font-size:1.25rem}}
+@media print{.av{box-shadow:0 0 0 1px #d8d8d8;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .no{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);text-align:right}.no b{display:block;color:var(--fg);font-weight:500;letter-spacing:.14em;font-size:12.5px;margin-top:2px}
 /* cover */
 .cover{position:relative;border-radius:22px;overflow:hidden;background:var(--paper);border:1px solid var(--line);padding:clamp(34px,7vw,70px) clamp(24px,5vw,60px);box-shadow:var(--shadow);isolation:isolate}
@@ -171,7 +181,7 @@ body.hasbar .wrap{padding-bottom:96px}
 }
 @media print{.bk{background:#fff}.seal{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2"></head><body data-theme="noir"><div class="wrap" id="qp"></div>
-<script src="/assets/brand-look.js?v=20261226-brand"></script><script src="assets/quote.js?v=20261108-revision-state"></script>
+<script src="/assets/brand-look.js?v=20261226-logo"></script><script src="assets/quote.js?v=20261108-revision-state"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
@@ -211,6 +221,12 @@ const SAMPLE={n:'JP-2611-01',d:isoD(t0),x:isoD(t7),c:'Priya & Rahul',t:'Wedding 
 const SAMPLE_R=Object.assign({},SAMPLE,{r:2,rh:[[1,90000,isoD(t5)]],ds:12000}),DEMOK=/[?&]kind=collab/.test(location.search),SAMPLE_C={n:'JP-2611-02',d:isoD(t0),x:isoD(t7),c:'Maya Rao',t:'Brand shoot',e:'20 Jan 2027',l:'Bengaluru',i:[],ds:0,g:0,a:0,nt:'',pb:'',tm:'',k:'collab',cb:{t:'Barter',h:'',r:'Model',g:['Professionally edited photos','Instagram-ready reels','Behind-the-scenes content'],u:['Portfolio and website','Instagram posts and stories'],a:['Tag @offbeatbyjp on every post you share','Credit \u201cPhotography: Offbeat by JP\u201d'],c:['Content created in this collaboration may be shared by both sides.','Either side may reschedule once with 48 hours notice.'],du:'Forever',tl:'Photos within 10 days',v:''}};
 function fonts(){const T=C.theme||{},want=[T.headFont,T.bodyFont].filter(Boolean);want.forEach(f=>{if(document.querySelector('link[data-f="'+f+'"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.f=f;l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f).replace(/%20/g,'+')+':ital,wght@0,400;0,500;1,400&display=swap';document.head.appendChild(l)});
  if(T.headFont)document.documentElement.style.setProperty('--d',`'${T.headFont}',Georgia,serif`);if(T.bodyFont)document.documentElement.style.setProperty('--b',`'${T.bodyFont}',system-ui,sans-serif`)}
+const LK=window.JPLook,IGI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01"/></svg>';
+const igTag=h=>h?`<a class="igl" href="https://www.instagram.com/${h}/" target="_blank" rel="noopener">${IGI}@${h}</a>`:'';
+/* the studio at the top: its logo and Instagram page when set, otherwise the wordmark */
+function brandTop(name){const lg=LK&&LK.logoOk((C.look||{}).logo),h=LK?LK.handle(C.instagram):'';
+ if(lg){const inn=`<img class="av" src="${esc(lg)}" alt=""><span><b>${esc(name)}</b>${h?`<span class="igl">${IGI}@${h}</span>`:''}</span>`;return h?`<a class="bl" href="https://www.instagram.com/${h}/" target="_blank" rel="noopener">${inn}</a>`:`<span class="bl">${inn}</span>`}
+ return C.logoImg?`<img class="lgi" src="${esc(imgSrc(C.logoImg))}" alt="${esc(name)}">`:`<span class="lg">${esc(C.logoMark||name.slice(0,2))}<i>.</i>${C.logoText?`<span>${esc(C.logoText)}</span>`:''}</span>`}
 function drawPkgs(q){
  const Q=C.quote||{},name=C.name||'',th=TH.includes(q.th)?q.th:(TH.includes(Q.theme)?Q.theme:'noir');document.body.dataset.theme=th;
  const acc=(C.theme&&C.theme.accent)||'';if(acc)document.documentElement.style.setProperty('--site-acc',acc);else document.documentElement.style.removeProperty('--site-acc');if(window.JPLook)JPLook.apply(document,th,JPLook.clean(q.ac)||(C.look||{}).color,'quote');fonts();
@@ -220,7 +236,7 @@ function drawPkgs(q){
   link=m=>wa?`https://wa.me/${wa}?text=${encodeURIComponent(m)}`:`mailto:${C.email||''}?subject=${encodeURIComponent('Package enquiry')}&body=${encodeURIComponent(m)}`,
   hot=p=>/recommended|popular|best/i.test(p.t),li=a=>a.map(x=>`<li>${esc(x)}</li>`).join(''),price=p=>p.p>0?inr(p.p):'On request',
   enq=p=>`Hi ${name}, I would like to enquire about the ${p.n} package${p.p>0?' ('+inr(p.p)+')':''}.${client?' This is '+client+'.':''}`,
-  logo=C.logoImg?`<img class="lgi" src="${esc(imgSrc(C.logoImg))}" alt="${esc(name)}">`:`<span class="lg">${esc(C.logoMark||name.slice(0,2))}<i>.</i>${C.logoText?`<span>${esc(C.logoText)}</span>`:''}</span>`,
+  logo=brandTop(name),
   title=String(q.t||(single?(pk[0]||{}).n:'Photography packages')||'Photography packages');
  document.title=title+' \u2014 '+name;
  if(!pk.length){$('#qp').innerHTML='<div class="bad"><h1>No packages <em>here</em></h1><p style="margin-top:16px">This link has no packages in it. Please ask for a fresh one.</p></div>';return}
@@ -249,7 +265,7 @@ function draw(){
   link=m=>wa?`https://wa.me/${wa}?text=${encodeURIComponent(m)}`:`mailto:${C.email||''}?subject=${encodeURIComponent('Quotation '+(q.n||''))}&body=${encodeURIComponent(m)}`,
   accept=rev?`Hi ${name}, I'd like to confirm the revised quotation ${q.n||''} (R${rev}, ${title}) for ${inr(tot)}. Please share the next steps.`:`Hi ${name}, I'd like to confirm quotation ${q.n||''} (${title}) for ${inr(tot)}. Please share the next steps.`,
   ask=`Hi ${name}, I have a question about ${rev?'revised ':''}quotation ${q.n||''}${rev?' (R'+rev+')':''} (${title}).`,fresh=`Hi ${name}, quotation ${q.n||''} has expired. Could you please send me an updated one?`,
-  logo=C.logoImg?`<img class="lgi" src="${esc(imgSrc(C.logoImg))}" alt="${esc(name)}">`:`<span class="lg">${esc(C.logoMark||name.slice(0,2))}<i>.</i>${C.logoText?`<span>${esc(C.logoText)}</span>`:''}</span>`,
+  logo=brandTop(name),
   cover=imgSrc(Q.cover),upi=String(q.upi||((String(q.pb||'').match(/([\w.\-]{2,})@([a-zA-Z][a-zA-Z0-9]{1,})(?![\w.])/)||[])[0])||'').trim(),upiOk=/^[A-Za-z0-9._-]{2,256}@[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/.test(upi),
   intro=((q.k==='collab'?(Q.colIntro||'I would love to create something beautiful with you. Here is exactly how this collaboration works: what you will get, how the content will be used, and what I would love from you.'):Q.intro)||'Thank you for thinking of me for your story. Here is everything I have put together for you, with clear pricing and no surprises.').replace(/\{client\}/g,client.split(' ')[0]||'there'),
   inc=lines(q.nt),trm=lines(q.tm).filter(x=>!(booked&&/valid|expir/i.test(x))),bk=booked?booking(q,tot):null;
@@ -264,11 +280,13 @@ function draw(){
  ${cb.tl?`<section class="sec"><h2>Timeline</h2><p class="tlp">${esc(cb.tl)}</p></section>`:''}
  ${cb.c&&cb.c.length?`<section class="sec"><h2>Conditions</h2><ol class="terms">${li(cb.c)}</ol></section>`:''}`:'';
  const pkHtml=pk.length?`<section class="sec pks"><h2>${kind?'Collaboration options':'Choose your package'}</h2><div class="pkg">${pk.map(p=>`<article class="pkc${hot(p)?' hot':''}">${p.t?`<span class="pkt">${esc(p.t)}</span>`:''}<h3>${esc(p.n)}</h3><div class="pkp">${p.p>0?inr(p.p):'Barter'}</div>${p.d?`<p>${esc(p.d)}</p>`:''}<ul class="inc">${li(p.i)}</ul><a class="btn ${hot(p)?'f':'g'}" href="${esc(link(pkMsg(p)))}" target="_blank" rel="noopener">Choose ${esc(p.n)}</a></article>`).join('')}</div></section>`:'';
+ const tl=LK&&LK.logoOk(q.lg),th2=LK?LK.handle(q.ig||(cb&&cb.h)):'',ownLg=(LK&&LK.logoOk((C.look||{}).logo))||'/images/favicon-1791284648615.png',
+  duo=kind&&tl?`<div class="duo"><img class="av" src="${esc(ownLg)}" alt="${esc(name)}"><i aria-hidden="true">\u00d7</i><img class="av" src="${esc(tl)}" alt="${esc(client)}"></div>`:'';
  const chip=(a,b)=>b?`<div class="chip"><small>${a}</small><b>${esc(b)}</b></div>`:'';
  $('#qp').innerHTML=`<header class="top">${logo}<div class="no">${kind?'Collaboration proposal':rev?'Revised quotation':'Quotation'}${q.n?`<b>${esc(q.n)}${rev?' \u00b7 R'+rev:''}</b>`:''}</div></header>
  <section class="cover${cover?' photo':''}"${cover?` style="background-image:url('${esc(cover)}')"`:''}>
-  <div class="eb">${esc(kind?(Q.colEyebrow||'Collaboration proposal'):(Q.eyebrow||'Photography quotation'))}</div><h1>${kind?`${esc(name)} <span class="xx">\u00d7</span> <em>${esc(client||'You')}</em>`:esc(title)}</h1>
-  ${kind&&cb?`<div class="for mute">${esc(cb.t==='Barter'?'A barter collaboration':cb.t==='Paid'?'A paid collaboration':'A hybrid collaboration')}${cb.r?' with a '+esc(String(cb.r).toLowerCase()):''}</div>`:client?`<div class="for mute">Prepared for <em>${esc(client)}</em></div>`:''}
+  <div class="eb">${esc(kind?(Q.colEyebrow||'Collaboration proposal'):(Q.eyebrow||'Photography quotation'))}</div>${duo}<h1>${kind?`${esc(name)} <span class="xx">\u00d7</span> <em>${esc(client||'You')}</em>`:esc(title)}</h1>
+  ${kind&&cb?`<div class="for mute">${esc(cb.t==='Barter'?'A barter collaboration':cb.t==='Paid'?'A paid collaboration':'A hybrid collaboration')}${cb.r?' with a '+esc(String(cb.r).toLowerCase()):''}</div>${igTag(th2)}`:client?(tl?`<div class="who"><img class="av" src="${esc(tl)}" alt=""><div class="for mute"><small>Prepared for</small><em>${esc(client)}</em>${th2?`<div>${igTag(th2)}</div>`:''}</div></div>`:`<div class="for mute">Prepared for <em>${esc(client)}</em></div>${igTag(th2)}`):''}
   <div class="chips">${chip('Date',q.e)}${chip('Venue',q.l)}${chip('Issued',fd(q.d))}${booked?`<div class="chip booked"><small>Status</small><b>${bk.full?'Paid in full':'Booked'}</b></div>`:''}${!booked&&fd(q.x)?`<div class="chip"><small>Valid until</small><b>${fd(q.x)}${exp?'<span class="pill x">Expired</span>':''}</b></div>`:''}</div>
  </section>
  ${bk?bk.html:''}

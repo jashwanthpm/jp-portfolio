@@ -26,7 +26,7 @@
   ctx.clearRect(0,0,W,H);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
   var g=ctx.createRadialGradient(W*.9,0,0,W*.9,0,W*.75);g.addColorStop(0,hexA(ac,.24));g.addColorStop(1,hexA(ac,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.strokeStyle=hexA(ac,.5);ctx.lineWidth=2;ctx.strokeRect(30,30,W-60,H-60);
-  var logo=await getLogo();if(logo){ctx.save();ctx.beginPath();ctx.arc(W/2,112,36,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,W/2-36,76,72,72);ctx.restore();ctx.strokeStyle=hexA(ac,.65);ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,112,37,0,Math.PI*2);ctx.stroke()}
+  var LK=window.JPLook,own=LK&&LK.logoOk(o.own)?await LK.load(o.own):null,their=LK&&LK.logoOk(o.logo)?await LK.load(o.logo):null,logo=own||await getLogo();if(logo&&their){LK.disc(ctx,logo,W/2-58,112,38,hexA(ac,.65));LK.disc(ctx,their,W/2+58,112,38,hexA(ac,.65));ctx.fillStyle=ac;ctx.textAlign='center';ctx.font='italic 500 34px "Cormorant Garamond",Georgia,serif';ctx.fillText('\u00d7',W/2,122)}else if(logo){ctx.save();ctx.beginPath();ctx.arc(W/2,112,36,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,W/2-36,76,72,72);ctx.restore();ctx.strokeStyle=hexA(ac,.65);ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,112,37,0,Math.PI*2);ctx.stroke()}
   ctx.textAlign='center';ctx.textBaseline='alphabetic';
   var label=String(o.label||txt(Q,collab?'cardCLabel':'cardQLabel')).toUpperCase();
   ctx.fillStyle=ac;ctx.font='600 20px Inter,sans-serif';try{ctx.letterSpacing='7px'}catch(e){}ctx.fillText(label,W/2+4,208);try{ctx.letterSpacing='0px'}catch(e){}
