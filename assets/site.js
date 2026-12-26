@@ -397,6 +397,13 @@ function igInit(){const sec=$('#igsec');if(!sec)return;const it=(C.igItems||[]).
  const half=Array.from({length:Math.max(1,Math.ceil(8/it.length))},()=>it).flat(),all=[...half,...half];
  $('#igr').innerHTML=all.map(x=>`<a class="igi"${PV?` data-item="igItems:${x.k}"${x.h?' data-hid="1"':''}`:''} href="${x.url||C.instagram}" target="_blank" rel="noopener">${thimg(x.src)}</a>`).join('');
  $('#igr').style.setProperty('--t',Math.max(30,half.length*7)+'s')}
+/* the end of a public gallery: the next three galleries as cards. The list loops, so there is always more to see. */
+function galleryEnd(c){const nav=$('#gallery-nav');if(!nav)return;
+ const all=(C.clients||[]).filter(x=>!x.private&&x.slug),i=all.findIndex(x=>x.slug===c.slug),n=all.length;
+ nav.hidden=i<0||n<2;if(nav.hidden){nav.replaceChildren();return}
+ const list=Array.from({length:Math.min(3,n-1)},(_,k)=>all[(i+1+k)%n]);
+ nav.innerHTML=`<div class="gn-head"><h2>More <em>galleries</em></h2><a class="gn-all" href="/clients">All galleries</a></div><div class="gn-cards">${cards(list)}</div>`;
+ nav.querySelectorAll('.rv').forEach(x=>x.classList.remove('rv'))}
 const INIT={
 notfound(){const im=(C.heroPics||[])[0]||(C.portfolio||[])[0],b=$('.nfb');if(im&&b){b.style.backgroundImage=`url('${im}')`;b.style.backgroundPosition=pos(im);const t=new Image();t.onload=()=>b.classList.add('on');t.src=im}},
 home(){
@@ -448,15 +455,7 @@ gallery(){
   if(sets.length>1){$('#grid').insertAdjacentHTML('beforebegin','<div id="gsets" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 18px"></div>');
    const paint=()=>{$('#gsets').innerHTML=sets.map((x,i)=>`<button data-i="${i}" class="btn ${i===si?'f':''}" style="padding:7px 16px">${x.name}</button>`).join('')+(window.__dlon?'<button id="dlset" class="btn" style="margin-left:auto;padding:7px 16px">Download folder</button>':'')};paint();
    $('#gsets').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='dlset'){zipAll(c,b,sets[si].photos,c.slug+'-'+sets[si].name.toLowerCase().replace(/[^a-z0-9]+/g,'-'));return}si=+b.dataset.i;paint();draw()}}
-  const publicGalleries=(C.clients||[]).filter(x=>!x.private&&x.slug),currentIndex=publicGalleries.findIndex(x=>x.slug===s||x.slug===c.slug),prevGallery=currentIndex>0?publicGalleries[currentIndex-1]:null,nextGallery=currentIndex>=0?publicGalleries[currentIndex+1]:null;
-  const gnav=$('#gallery-nav');
-  if(gnav){
-   gnav.replaceChildren();
-   const addStep=(item,kind,label)=>{if(!item)return;const a=document.createElement('a');a.className='gallery-step '+kind;a.href='/g/'+encodeURIComponent(item.slug)+'/';const small=document.createElement('small');small.textContent=label;const name=document.createElement('b');name.textContent=item.name||'View gallery';a.append(small,name);gnav.appendChild(a)};
-   addStep(prevGallery,'prev','← Previous gallery');
-   addStep(nextGallery,'next','Next gallery →');
-   gnav.hidden=!prevGallery&&!nextGallery;
-  }
+  galleryEnd(c);
   let ga=$('#gact');if(!ga){$('#gs').insertAdjacentHTML('afterend','<div id="gact"></div>');ga=$('#gact')}
   ga.innerHTML=window.__dlon&&(c.photos||[]).length?`<span id="dlp"></span><button class="ibtn" id="dlall" title="Download all pictures" aria-label="Download all pictures">${DLI}</button>`:'';
   if($('#dlall'))$('#dlall').onclick=()=>zipAll(c,$('#dlall'));
