@@ -2586,7 +2586,7 @@
   "faq": [],
   "email": "jashwanthjp18@gmail.com",
   "phone": "91 9482819581",
-  "instagram": "https://instagram.com/jp_jashwanth",
+  "instagram": "https://www.instagram.com/offbeat_by_jp/",
   "formEndpoint": "https://formspree.io/f/xeaeebod",
   "home": [
     {
@@ -11594,5 +11594,8 @@
   "obNoteLabel": "Have an idea?",
   "obNoteHeading": "Let's make something\n*unordinary.*",
   "obNoteText": "Open to thoughtful creative collaborations, expressive portraits and ideas that feel a little different. If it speaks to both of us, let's make it happen.",
-  "obIgLabel": "Explore Offbeat on Instagram ↗"
+  "obIgLabel": "Explore Offbeat on Instagram ↗",
+  "look": {
+    "logo": "/images/brand-logo-1798303548751.jpg"
+  }
 }
