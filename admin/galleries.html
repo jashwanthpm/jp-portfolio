@@ -864,7 +864,7 @@ function pvPlace(){const at=$('#dzpv');if(!pvBox||!at||pvBox.hidden)return;const
 function syncLive(){const on=view==='client'&&gTab==='design'&&$('#dzpv')&&CUR();
   if(!on){if(pvBox){pvBox.remove();pvBox=null;pvSlug='';pvReady=false;pvSec=''}return}
   if(!pvBox){pvBox=document.createElement('div');pvBox.id='livepv';pvBox.innerHTML='<div class="lvdev"><iframe title="Live preview of the client gallery"></iframe></div>';document.body.appendChild(pvBox)}
-  const slug=CUR().slug;if(pvSlug!==slug){pvSlug=slug;pvReady=false;pvFrame().src='/gallery.html?preview=1&c='+encodeURIComponent(slug)}
+  const slug=CUR().slug;if(pvSlug!==slug){pvSlug=slug;pvReady=false;pvFrame().src='/gallery.html?preview=1&c='+encodeURIComponent(slug)+'&fresh='+Date.now()}
   pvPlace();pvSend()}
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='ready'&&pvFrame()&&e.source===pvFrame().contentWindow){pvReady=true;pvSend()}});
 addEventListener('resize',pvPlace);

@@ -529,7 +529,7 @@ async function drawQCards(){const q=D.quote||{},a=side.querySelector('#ogq'),c=s
 /* ---------- preview ---------- */
 function push(){clearTimeout(tm);tm=setTimeout(()=>{let s=JSON.stringify(D);for(const p in blobs)s=s.split(p).join(blobs[p]);const w=$('#fr').contentWindow;w&&w.postMessage({type:'content',data:JSON.parse(s)},location.origin)},80)}
 function pages(){const c=(D.clients||[]).filter(x=>x.slug),v=$('#pg').value;$('#pg').innerHTML=[['index.html','Home'],['portfolio.html','Portfolio'],['clients.html','Galleries'],...c.map(x=>['gallery.html?c='+x.slug,'↳ '+x.name]),['offbeat.html','Offbeat'],['about.html','About'],['contact.html','Contact'],['enquire.html','Enquiry form'],['q.html?demo=1','Quotation'],['q.html?demo=1&kind=collab','Collaboration proposal']].map(p=>`<option value="${p[0]}">${esc(p[1])}</option>`).join('');if(v)$('#pg').value=v}
-const go=()=>{$('#fr').src='../'+$('#pg').value+($('#pg').value.includes('?')?'&':'?')+'preview=1'};
+const go=()=>{$('#fr').src='../'+$('#pg').value+($('#pg').value.includes('?')?'&':'?')+'preview=1&fresh='+Date.now()};
 function showPage(pg){const s=$('#pg');if(!pg||![...s.options].some(o=>o.value==pg))return;if(s.value!=pg){s.value=pg;go()}}
 const scrollPrev=sel=>{const w=$('#fr').contentWindow;w&&w.postMessage({type:'scroll',sel},location.origin)};
 $('#pg').onchange=go;

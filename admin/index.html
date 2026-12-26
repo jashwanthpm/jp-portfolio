@@ -209,11 +209,26 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
   }
   narrow.addEventListener('change',function(){try{view.contentDocument.documentElement.classList.toggle('jpm',narrow.matches)}catch(e){}});
 
+  /* Browsers keep a saved copy of each page for about ten minutes, so a page opened in here could be older than the
+     live site. Ask the site for the newest copy and swap it in when its files have changed. */
+  var swapped={};
+  function freshen(doc,path){
+    if(/^\/admin(\/|$)/.test(path))return;
+    var url=view.contentWindow.location.pathname+view.contentWindow.location.search;
+    fetch(url,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+      if(!t||view.contentDocument!==doc)return;
+      var sig=function(d){return[].map.call(d.querySelectorAll('script[src],link[rel=stylesheet][href]'),function(x){return x.getAttribute('src')||x.getAttribute('href')})};
+      var have=sig(doc),want=sig(new DOMParser().parseFromString(t,'text/html')),key=url+want.join();
+      if(swapped[key]||want.every(function(x){return have.indexOf(x)>-1}))return;
+      swapped[key]=1;document.body.classList.add('busy');view.contentWindow.location.reload();
+    }).catch(function(){});
+  }
+
   view.addEventListener('load',function(){
     document.body.classList.remove('busy');
     var doc,path;try{doc=view.contentDocument;path=view.contentWindow.location.pathname;if(!doc||!doc.body||path==='blank')return}catch(e){return}
     if(path==='/admin/team-login.html'){location.replace(here());return}
-    oneHeader(doc,path);
+    oneHeader(doc,path);freshen(doc,path);
     if(path===HOME){
       var st=doc.createElement('style');st.textContent='.side,.mtop{display:none!important}.app{display:block!important}';doc.head.appendChild(st);
       built=build(doc)||built;
