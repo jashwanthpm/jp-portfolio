@@ -1,0 +1,17 @@
+{
+  // The room server for jp.sakkhi.co.in/ludo: referees the game and introduces the callers to each other.
+  // Video and audio go straight between the players. They only pass through Cloudflare's relay (TURN)
+  // when two networks can't reach each other, which is common on mobile data.
+  // Secrets: TURN_KEY_ID and TURN_KEY_API_TOKEN. Without them calls work on most Wi-Fi but not every network.
+  "name": "jp-ludo",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "ludo.sakkhi.co.in", "custom_domain": true }],
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "ratelimits": [{ "name": "NEW_ROOM", "namespace_id": "4201", "simple": { "limit": 10, "period": 60 } }],
+  "vars": { "SITE": "https://jp.sakkhi.co.in" },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ludo, face to face | Jashwanth JP</title>
+<meta name="description" content="A 3D ludo table with a video call built in, for two to four people.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0c0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jashwanth JP">
+<meta property="og:title" content="Come play ludo with me">
+<meta property="og:description" content="Open the link, type your name, and we're at the table on a video call.">
+<meta property="og:url" content="https://jp.sakkhi.co.in/ludo">
+<meta property="og:image" content="https://jp.sakkhi.co.in/assets/ludo/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The word LUDO in 3D letters standing on a ludo board">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/ludo/ludo.css?v=1"><link rel="modulepreload" href="/assets/vendor/three/three.js">
+<link rel="icon" type="image/png" sizes="256x256" href="/images/favicon-1791284648615.png"><link rel="apple-touch-icon" href="/images/favicon-1791284648615.png"></head>
+<body data-view="hero">
+<canvas id="table" aria-label="The ludo board"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="m15.5 11 5.5-3.2v8.4L15.5 13"/></symbol>
+<symbol id="i-faces" viewBox="0 0 24 24"><circle cx="8.5" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.4"/><path d="M3 19c.3-3.4 2.4-5 5.5-5s5.2 1.6 5.5 5M15.5 14.6c3-.4 5.1 1 5.5 4.400"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.5 4v16M14.5 4v16M4 9.5h16M4 14.5h16"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.5h-4.500M20 12a8 8 0 0 1-13.7 5.600L4 15.500M4 20v-4.5h4.500"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</defs></svg>
+
+<header id="top"><a class="logo" href="/" aria-label="Jashwanth JP, home">JP<i>.</i></a>
+ <div class="ctl" id="ctl" hidden>
+  <button data-do="audio" aria-pressed="true" aria-label="Microphone"><svg><use href="#i-mic"/></svg></button>
+  <button data-do="video" aria-pressed="true" aria-label="Camera"><svg><use href="#i-cam"/></svg></button>
+  <button data-do="flip" id="flip" hidden aria-label="Switch between front and back camera"><svg><use href="#i-flip"/></svg></button>
+  <button data-do="view" id="viewb" hidden><svg><use href="#i-faces"/></svg><span></span></button>
+  <button data-do="menu" aria-label="Rules, sound and leaving"><svg><use href="#i-more"/></svg></button>
+ </div>
+</header>
+
+<main id="panel">
+ <form id="enter"><h1><span class="sr">Ludo. </span><span id="hi">A ludo table, <em>and your faces around it</em></span></h1>
+  <p id="sub">Start a table and send the link. Two to four people play on a video call that stays on after the game.</p>
+  <label for="name">Your name</label><input id="name" name="name" maxlength="18" autocomplete="given-name" enterkeyhint="go" required>
+  <button class="btn f" id="go">Start a table</button>
+  <small>Your browser will ask to use your camera and microphone.</small></form>
+ <div id="lobby" hidden><h2 id="lt" tabindex="-1">Your table is ready</h2>
+  <div class="seats" id="seats"></div>
+  <div class="link"><label for="url">Send this link to play</label><div><input id="url" readonly><button class="btn" data-do="share">Copy link</button></div></div>
+  <button class="btn f" data-do="start" id="start" disabled>Start game</button></div>
+</main>
+
+<section id="call" aria-label="Video call"><div class="res" id="res" hidden></div><div class="grid" id="grid"></div></section>
+<div id="bar" hidden><div id="pip"></div><div class="say"><b id="who"></b><span id="what"></span></div><button class="btn f" id="roll" data-do="roll">Roll</button></div>
+<div id="banner" aria-hidden="true"></div>
+<div id="toast" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
+<div id="stash" aria-hidden="true"></div>
+
+<dialog id="menu"><form method="dialog"><h2>How we play</h2>
+ <ul><li>Roll a six to bring a piece out. A six also gives you another roll.</li><li>Three sixes in a row and the turn is lost.</li><li>Land on a single piece to send it back, and roll again. Starred squares are safe.</li><li>Two pieces of one colour on a square guard it. You can pass them, but not land there.</li><li>Get home on the exact number, and roll again. All four pieces home wins.</li><li>If someone drops off the call, their turns are played for them until they are back.</li></ul>
+ <p class="keys">On a keyboard: Space rolls, and 1 to 4 choose a piece.</p>
+ <div class="row"><button class="btn f" autofocus>Close</button><button class="btn" type="button" data-do="sound" id="snd">Sound is on</button><button class="btn quiet" type="button" data-do="leave">Leave the call</button></div></form></dialog>
+<script type="module" src="/assets/ludo/main.js?v=1"></script></body></html>
