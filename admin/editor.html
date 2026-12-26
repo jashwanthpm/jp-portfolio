@@ -198,6 +198,32 @@ input[type=text],input[type=password],textarea,#side select,.vbar select{backgro
  #side{padding:16px 12px calc(130px + env(safe-area-inset-bottom,0px))}
  .phead h2{font-size:26px}
 }
+
+/* ---- resize canvas ---- */
+#hc{position:fixed;inset:0;z-index:85;background:var(--bg);display:flex;flex-direction:column}#hc[hidden]{display:none}
+#hc .pmt .ib{border:1px solid var(--l);width:38px;height:38px}#hc .pmt .ib:disabled{opacity:.35}#hc .pmt .ib svg{width:17px;height:17px}
+.hcs{flex:1;overflow:auto;padding:24px 18px 190px;-webkit-overflow-scrolling:touch}
+.hcf{margin:0 auto;box-sizing:content-box}.hcf.m{padding:12px;border:8px solid #2a2520;border-radius:34px;background:#0d0c0b}
+.hcv{position:relative;width:100%}
+.hct{position:absolute;left:0;top:0;overflow:hidden;background:#1a1512;border-radius:var(--hr,0px);cursor:pointer;transition:transform .28s cubic-bezier(.2,.7,.2,1),width .28s cubic-bezier(.2,.7,.2,1),height .28s cubic-bezier(.2,.7,.2,1);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.hcv.live .hct{transition-duration:.12s}.hcv.still .hct{transition:none}
+.hct img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.hct::after{content:"";position:absolute;inset:0;border:2px solid transparent;border-radius:inherit;pointer-events:none}
+@media(hover:hover){.hct:hover::after{border-color:#ffffff59}}.hct.sel::after{border:3px solid var(--a)}.hct:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.hcv.moving .hct:not(.src){opacity:.62}.hct.src{opacity:.25}
+.hct.bef::before,.hct.aft::before{content:"";position:absolute;top:0;bottom:0;width:6px;background:var(--a);z-index:3}.hct.bef::before{left:0}.hct.aft::before{right:0}
+.hcbd{position:absolute;left:10px;bottom:10px;background:#0d0c0be0;color:var(--fg);font:600 12px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:6px 9px;border-radius:7px;pointer-events:none}.hcbd:empty{display:none}.hct.sel .hcbd{background:var(--a);color:#16110b}
+.hct.sel.hl .hcbd{left:auto;right:10px}
+.hcr{display:none;position:absolute;right:0;bottom:0;width:48px;height:48px;border:0;padding:0;background:none;touch-action:none;cursor:nwse-resize;place-items:center}.hct.sel .hcr{display:grid}
+.hcr i{width:32px;height:32px;border-radius:50%;background:var(--a);display:grid;place-items:center;color:#16110b}.hcr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hct.hl .hcr{right:auto;left:0;cursor:nesw-resize}.hct.hl .hcr svg{transform:scaleX(-1)}
+.hcm{display:none;position:absolute;left:0;top:0;width:48px;height:48px;border:0;padding:0;background:none;touch-action:none;cursor:grab;place-items:center}.hct.sel .hcm{display:grid}.hcm i{width:32px;height:32px;border-radius:9px;background:var(--a);display:grid;place-items:center;color:#16110b}.hcm svg{width:16px;height:16px;fill:currentColor}
+.hcg{position:fixed;left:0;top:0;z-index:90;width:130px;background:#1a1512;pointer-events:none;border-radius:8px;overflow:hidden;border:2px solid var(--a)}.hcg img{display:block;width:100%;height:100%;object-fit:cover}
+.hcb{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;justify-content:center;background:#201d1a;border:1px solid var(--l);border-radius:14px;padding:12px 14px;max-width:96vw}.hcb[hidden]{display:none}
+.hcrg{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--m)}.hcrg input{width:190px;accent-color:var(--a)}.hcrg output{min-width:44px;color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.hcb .seg button.on{background:var(--a);color:#16110b;font-weight:600}.hcempty{padding:60px 20px;text-align:center;color:var(--m)}
+@media(max-width:700px){.hcs{padding:14px 10px 220px}.hcb{width:calc(100vw - 20px);padding:12px}.hcb .seg,.hcrg{flex:1 1 100%}.hcrg input{flex:1;width:auto;min-width:0;height:32px}.hcb .seg button{flex:1;min-height:42px;padding:0 4px}.hcb>button{flex:1;min-height:42px}#hc .pmh{display:none}#hc .pmt{gap:8px}#hc .pmti{flex:1 1 auto;min-width:0}#hc .pmti b{font-size:18px}#hcv{order:5;flex:1}#hcv button{flex:1;min-height:40px}#hc .pmt [data-hc="reset"]{order:6}#hc .pmt .sp{display:none}}
+@media(prefers-reduced-motion:reduce){.hct{transition:none}}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></head><body>
 <div id="login" hidden><div><h1>Site Editor</h1><p style="margin-bottom:14px"><a id="teamlink" href="/admin/team-login.html" style="display:block;text-align:center;border:1px solid #3a332d;border-radius:10px;padding:12px;color:inherit;text-decoration:none">Team member? Sign in here →</a></p><script>(function(){var r=new URLSearchParams(location.search).get('return');if(r)document.getElementById('teamlink').href+='?return='+encodeURIComponent(r)})()</script><p>Paste your GitHub token to sign in. It stays only in this browser.</p><input type="password" id="tk" autocomplete="current-password" placeholder="GitHub access token" style="margin-bottom:12px"><button class="pri" id="go" style="width:100%">Connect</button><p id="le" style="color:#ff8f80;margin-top:12px"></p></div></div>
@@ -205,6 +231,12 @@ input[type=text],input[type=password],textarea,#side select,.vbar select{backgro
 <div id="mpop" hidden><small id="mst"></small><a href="all/" style="display:block;padding:9px 12px;color:var(--a)">All tools dashboard ↗</a><button id="mh" type="button">How it works</button><a href="galleries.html" target="_blank" rel="noopener">Gallery manager ↗</a><a href="culling-master.html" target="_blank" rel="noopener">Culling Master ↗</a><a href="enquiries.html" target="_blank" rel="noopener">Enquiry dashboard ↗</a><a href="quote.html" target="_blank" rel="noopener">Quotation studio ↗</a><a href=".." target="_blank" rel="noopener">View site ↗</a></div>
 <div class="main"><nav id="rail"></nav><div id="side"></div><div class="view"><div class="vbar"><select id="pg" aria-label="Preview page"></select><small>Live preview. Click any text to type on it.</small></div><div class="stage" id="st"><iframe id="fr" title="Preview"></iframe></div></div></div>
 <div id="mbar"><button class="on" data-m="edit" type="button">Edit</button><button data-m="pv" type="button">Preview</button></div>
+<div id="hc" hidden>
+ <div class="pmt"><button class="ghost" data-hc="done">← Back</button><div class="pmti"><b>Resize &amp; arrange</b><small id="hcn"></small></div><div class="sp"></div><button class="ib" data-hc="undo" aria-label="Undo" title="Undo"><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="ib" data-hc="redo" aria-label="Redo" title="Redo"><svg class="i" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><div class="seg" id="hcv"><button data-hv="d" class="on">Laptop</button><button data-hv="m">Phone</button></div><button class="ghost" data-hc="reset">Reset sizes</button><button class="pri" data-hc="done">Done</button></div>
+ <div class="pmh" id="hch"></div>
+ <div class="hcs" id="hcs"><div class="hcf" id="hcf"><div class="hcv" id="hcc"></div></div></div>
+ <div class="hcb" id="hcb" hidden><div class="hcrg" id="hcrg"><label for="hcx">Width</label><input type="range" id="hcx" min="20" max="100" step="1"><output id="hco"></output></div><div class="seg" id="hcz"><button data-hz="0">Auto</button><button data-hz="50">Half</button><button data-hz="66.7">Two thirds</button><button data-hz="100">Full</button></div><button data-hb="-1">← Earlier</button><button data-hb="1">Later →</button></div>
+</div>
 <div id="pm" hidden>
  <div class="pmt"><button class="ghost" data-pm="done">← Back</button><div class="pmti"><b id="pmt"></b><small id="pmn"></small></div><div class="sp"></div><div class="seg" id="pms"><button data-pz="120">S</button><button data-pz="170" class="on">M</button><button data-pz="250">L</button></div><button class="ghost" data-pm="all">Select all</button><button data-pm="add">Add pictures</button><button class="pri" data-pm="done">Done</button></div>
  <div class="pmh">Drag a picture to move it. Click pictures to select them (hold Shift to select a range), then use the bar at the bottom.</div>
@@ -221,7 +253,7 @@ input[type=text],input[type=password],textarea,#side select,.vbar select{backgro
 <li><b>Publish changes</b> sends everything to GitHub. You will see each step, and your site updates in about a minute. (Shortcut: Cmd/Ctrl + S)</li></ol><div class="btns" style="margin-top:20px"><button class="pri" id="helpx">Got it</button></div></div></div>
 <div id="toast"></div>
 <input type="file" id="fi" accept="image/*" hidden>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@500;600&display=swap"><script src="../assets/share-card.js?v=20261214-card"></script><script src="../assets/dialog.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@500;600&display=swap"><script src="../assets/share-card.js?v=20261214-card"></script><script src="../assets/dialog.js"></script><script src="../assets/photo-fit.js?v=20261226-fit"></script>
 <script>
 const LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
 const REPO='jashwanthpm/jp-portfolio',BR='main',API=`https://api.github.com/repos/${REPO}/contents/`,GIT=`https://api.github.com/repos/${REPO}/git/`;
@@ -387,7 +419,7 @@ function panel(){
   sec('p','How I work','Short points about your approach',list('points',x=>x.t||'New point',i=>f(`points.${i}.t`,'Title')+f(`points.${i}.d`,'Description',3),'Add a point'),D.points.length)+
   sec('r','Companies I\'ve worked with','The names in the scrolling strip',`<div class="fld"><label>One company per line</label><textarea rows="9" data-bulk="brands">${esc(D.brands.map(b=>b.name).join('\n'))}</textarea></div>`,D.brands.length)+
   sec('i','Instagram strip','Highlights, posts and reels',`<p class="hint">Paste a link, then add its pictures (every slide of a post). They slide across your home page and a click opens Instagram.</p>`+list('igItems',x=>x.url?x.url.replace(/^https?:\/\/(www\.)?instagram\.com\//,'').slice(0,30):'New item',i=>f(`igItems.${i}.url`,'Instagram link')+pgrid(i,'ig')+`<div class="btns"><button data-act="auto" data-i="${i}">Try to find the cover from the link</button></div>`,'Add an Instagram item'),D.igItems.length);
- if(tab=='pf')return sec('pp','Pictures','Add and arrange',pgrid(0,'pf','Portfolio pictures'),D.portfolio.length)+sec('pl','Look & layout','Arrangement, spacing and corners',layCard('pfLay'));
+ if(tab=='pf')return sec('pp','Pictures','Add and arrange',pgrid(0,'pf','Portfolio pictures'),D.portfolio.length)+sec('hl','Resize & arrange','Make your best pictures bigger',hlCard(),hlCount())+sec('pl','Look & layout','Arrangement, spacing and corners',layCard('pfLay'));
  if(tab=='gal')return gi>=0&&D.clients[gi]?galDetail(gi):`<p class="hint" style="margin-top:0">Click a gallery to edit it. Press the house icon on the ones you want on the home page; the rest stay only on the Galleries page. If none are marked, the home page shows a random few (3 on a laptop, 4 on a phone).</p>`+galList();
  if(tab=='ob')return sec('o1','Pictures','Add and arrange the Offbeat gallery. These pictures appear below the text-led opening; the first picture is no longer used as a hero background.',pgrid(0,'ob','Offbeat pictures'),D.offbeatPics.length)+sec('o2','Opening section','The opening is typography-led: no background photograph.',f('obKicker','Small line above the main title')+f('obTitle','Main title',2,'Use *stars* around a word to make it gold italic. Example: Offbeat *by JP*.')+f('obSub','Supporting line under the title',3)+f('obMark','Small vertical side note') )+sec('o3','Beyond the brief','Edit every label, heading and paragraph in this section.',f('obIntroLabel','Small section label')+f('obHeading','Intro heading',3,'Use *stars* around a word to make it gold italic. Use a new line to control the line breaks.')+f('obText','Intro paragraph',6))+sec('o4','Selected frames','Edit the gallery heading and its supporting line.',f('obGalLabel','Small gallery label')+f('obGalHeading','Gallery heading',3,'Use *stars* around a word to make it gold italic.')+f('obGalDesc','Gallery supporting text',3))+sec('o5','Closing section','Edit the final invitation and Instagram button.',f('obNoteLabel','Small closing label')+f('obNoteHeading','Closing heading',3,'Use *stars* around a word to make it gold italic.')+f('obNoteText','Closing paragraph',4)+f('obIgLabel','Instagram button text')+f('obIg','Instagram link'));
  if(tab=='about')return sec('a1','My story','Your story and the services heading',f('story','My story','9','Leave a blank line between paragraphs.')+f('svcEyebrow','Small label above the services')+f('svcHeading','Services heading','','Put *stars* around a word to make it gold italic.'))+
@@ -529,6 +561,8 @@ side.onclick=async e=>{const b=e.target.closest('[data-act]');if(!b)return;const
  if(a=='ghome'){D.clients[i].onHome=!D.clients[i].onHome;render();touch();push();return}
  if(a=='gnew'){D.clients.push(NEW.clients());gi=D.clients.length-1;open1.gal='g1';pages();render();touch();push();showPage('gallery.html?c='+D.clients[gi].slug);side.scrollTop=0;return}
  if(a=='pm'){pmOpen(b.dataset.g,i);return}
+ if(a=='hc'){hcOpen();return}
+ if(a=='hcreset'){hcReset();return}
  if(a=='opt'){optimize();return}
  if(a=='shpick'){tgt={share:1};fi.multiple=false;fi.click();return}
  if(a=='gstubs'){forceStubs=true;touch();toast('Press Publish changes to refresh every gallery link preview.');return}
@@ -597,10 +631,82 @@ $('#pm').addEventListener('drop',e=>{e.preventDefault();document.querySelectorAl
  const S=PM.sel.has(k)?[...PM.sel].sort((p,q)=>p-q):[k];if(!PM.sel.has(k))PM.sel=new Set([k]);if(S.includes(t)||(S.length==1&&t==S[0]+1))return pmDraw();pmMove(S,t);touch();push();pmDraw()});
 $('#helpx').onclick=()=>{$('#helpm').hidden=true;try{LS.set('jp_seen','1')}catch{}};$('#help').onclick=()=>$('#helpm').hidden=false;
 addEventListener('keydown',e=>{
+ if(!$('#hc').hidden)return hcKey(e);
  if(e.key=='Escape'){if(!$('#helpm').hidden){$('#helpx').click();return}if(PM)pmClose();return}
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=='s'){e.preventDefault();if(!$('#save').disabled)save();return}
  if(PM&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=='a'){e.preventDefault();pmAct('all');return}
  if(PM&&(e.key=='Delete'||e.key=='Backspace')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')){e.preventDefault();pmAct('del')}});
+/* ---------- resize canvas: sizes and order of the portfolio, drawn with the same engine as the live page ---------- */
+const HC={view:'d',sel:null,drag:null,boxes:[],click:1,undo:[],redo:[]},HCR={};
+const hcShare=p=>JPFit.share(D,p),hcCols=()=>+(D.pfLay||{}).cols||3;
+const hcRatio=p=>{const d=D.dims[p];return d&&d[0]&&d[1]?d[0]/d[1]:(HCR[p]||.8)};
+const hlCount=()=>D.portfolio.filter(p=>hcShare(p)!=null).length||undefined;
+const hcSnap=()=>JSON.stringify([D.portfolio,D.pfW||null,D.pfSize||null]);
+function hcRestore(v){const [a,w,z]=JSON.parse(v);D.portfolio.splice(0,D.portfolio.length,...a);w?D.pfW=w:delete D.pfW;z?D.pfSize=z:delete D.pfSize}
+function hcStep(from,to){if(!from.length)return;to.push(hcSnap());hcRestore(from.pop());touch();push();hcDraw()}
+function hcDone(before){if(before===hcSnap())return;HC.undo.push(before);if(HC.undo.length>60)HC.undo.shift();HC.redo=[];touch();push()}
+function hcWrite(p,pct){if(D.pfSize){D.pfW=D.pfW||{};D.portfolio.forEach(x=>{const v=hcShare(x);if(v!=null&&!D.pfW[x])D.pfW[x]=+(v*100).toFixed(1)});delete D.pfSize}
+ D.pfW=D.pfW||{};if(pct)D.pfW[p]=+Math.max(20,Math.min(100,pct)).toFixed(1);else delete D.pfW[p]}
+function hlCard(){const s=(D.pfLay||{}).style||'masonry',on=D.portfolio.filter(p=>hcShare(p)!=null);
+ return `<p class="hint" style="margin-top:0">Drag any picture to the size you want. The pictures around it close up by themselves, so there are never gaps, and phones get their own matching layout.</p>`+(s=='masonry'||s=='grid'?'':`<p class="hint" style="color:#e6a35a">Your current layout shows its own sizes. Choose Columns or Square grid under Look & layout to use yours.</p>`)
+ +(on.length?`<div class="pg">${on.slice(0,8).map(p=>`<div data-act="hc" title="Open the resize screen">${timg(p)}</div>`).join('')}</div>`:'')
+ +`<div class="btns"><button class="pri" data-act="hc">Resize pictures</button>${on.length?'<button data-act="hcreset">Reset sizes</button>':''}</div>`}
+function hcDraw(){const cv=$('#hcc');if($('#hc').hidden)return;const L=D.pfLay||{},mob=HC.view=='m',sc=$('#hcs'),room=sc.clientWidth-(innerWidth>700?36:20),real=mob?330:1300,W=Math.floor(mob?Math.min(340,room-40):Math.min(1180,room)),g0=(L.gap===undefined||L.gap==='')?14:+L.gap,gap=g0*Math.min(1,W/real),n=mob?(+L.mcols||2):hcCols();
+ $('#hcf').classList.toggle('m',mob);$('#hcf').style.width=W+'px';cv.style.setProperty('--hr',(+L.round||0)*Math.min(1,W/real)+'px');
+ $('#hch').textContent=mob?'This is how phones show it. It is worked out from your laptop sizes, so there is nothing to set here. You can still change the order.':'Click a picture, then drag its round corner to any size. Drag the square grip to move it.';
+ $('#hcn').textContent=D.portfolio.length+' pictures · '+(hlCount()||0)+' resized';$('[data-hc="undo"]').disabled=!HC.undo.length;$('[data-hc="redo"]').disabled=!HC.redo.length;
+ if(!D.portfolio.length){cv.style.height='';cv.innerHTML='<div class="hcempty">Add pictures to your portfolio first, then come back to resize them.</div>';HC.sel=null;$('#hcb').hidden=true;return}
+ const F=JPFit.layout(D.portfolio.map(p=>({r:L.style=='grid'?1:hcRatio(p),w:hcShare(p),lead:HC.lead===p})),{width:W,gap,cols:n,desk:hcCols(),phone:mob});HC.boxes=F.boxes;HC.W=W;cv.style.height=Math.ceil(F.height)+'px';
+ const old=new Map([...cv.querySelectorAll('.hct')].map(e=>[e.dataset.s,e]));const em=cv.querySelector('.hcempty');if(em)em.remove();
+ D.portfolio.forEach((p,i)=>{let e=old.get(p),b=F.boxes[i];if(!e){e=document.createElement('div');e.className='hct';e.dataset.s=p;e.tabIndex=0;e.setAttribute('role','button');
+   e.innerHTML=`<img alt="" draggable="false" loading="lazy" src="${esc(tsrc(p))}"><span class="hcbd"></span><button class="hcm" type="button" tabindex="-1" aria-label="Drag to move this picture"><i><svg viewBox="0 0 24 24"><circle cx="8" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="19" r="2"/><circle cx="16" cy="19" r="2"/></svg></i></button><button class="hcr" type="button" tabindex="-1" aria-label="Drag to resize this picture"><i><svg viewBox="0 0 24 24"><path d="M20 12v8h-8M4 12V4h8M20 20 4 4"/></svg></i></button>`;
+   const im=e.querySelector('img');im.onerror=()=>{im.onerror=null;im.src=src(p)};im.onload=()=>{if(!D.dims[p]&&!HCR[p]&&im.naturalWidth){HCR[p]=im.naturalWidth/im.naturalHeight;hcDraw()}};cv.appendChild(e)}else old.delete(p);
+  e.style.transform=`translate(${b.x}px,${b.y}px)`;e.style.width=b.w+'px';e.style.height=b.h+'px';const on=HC.sel===p,pc=Math.round(b.w/W*100);e.classList.toggle('sel',on);e.setAttribute('aria-label',`Picture ${i+1}, ${pc}% wide`);e.setAttribute('aria-pressed',on);
+  e.querySelector('.hcr').style.display=mob?'none':'';if(!HC.drag)e.classList.toggle('hl',b.x>W*.08&&b.x+b.w>W-2);
+  e.querySelector('.hcbd').textContent=on||(hcShare(p)!=null&&!mob)?pc+'%':''});
+ old.forEach(e=>e.remove());hcBar()}
+function hcBar(){const b=$('#hcb'),i=D.portfolio.indexOf(HC.sel);if(i<0){HC.sel=null;b.hidden=true;return}b.hidden=false;const mob=HC.view=='m',s=hcShare(HC.sel),pc=Math.round(HC.boxes[i].w/HC.W*100);$('#hcrg').style.display=$('#hcz').style.display=mob?'none':'';
+ $('#hco').textContent=pc+'%';if(document.activeElement!==$('#hcx')||!HC.slide)$('#hcx').value=pc;document.querySelectorAll('#hcz button').forEach(x=>{const z=+x.dataset.hz;x.classList.toggle('on',z?s!=null&&Math.abs(s*100-z)<1:s==null)});
+ b.querySelector('[data-hb="-1"]').disabled=i<1;b.querySelector('[data-hb="1"]').disabled=i>=D.portfolio.length-1}
+const hcEl=p=>[...document.querySelectorAll('#hcc .hct')].find(e=>e.dataset.s===p);
+/* after a change the page can grow or shrink above the picture, so follow it once it has settled */
+function hcFollow(){const p=HC.sel;setTimeout(()=>{if(HC.drag||HC.sel!==p)return;const e=hcEl(p),s=$('#hcs');if(!e)return;const r=e.getBoundingClientRect(),q=s.getBoundingClientRect(),low=q.bottom-150;if(r.bottom<q.top+60||r.top>low-60)s.scrollBy({top:r.top-q.top-80,behavior:'smooth'})},300)}
+/* keep exactly what was on screen: neighbours that gave way remember the size they ended up with */
+function hcSettle(){const p=HC.lead;if(!p)return;const i=D.portfolio.indexOf(p),b=HC.boxes[i];if(b)HC.boxes.forEach((x,j)=>{const q=D.portfolio[j];if(x.band===b.band&&hcShare(q)!=null)hcWrite(q,x.w/HC.W*100)});HC.lead=null}
+function hcSet(pct){if(!HC.sel||HC.view=='m')return;const b=hcSnap();hcWrite(HC.sel,pct);HC.lead=HC.sel;hcDraw();hcSettle();hcDone(b);hcDraw();hcFollow()}
+function hcMove(p,to){const a=D.portfolio,f=a.indexOf(p);to=Math.max(0,Math.min(a.length-1,to));if(f<0||f===to)return;const b=hcSnap();a.splice(f,1);a.splice(to,0,p);hcDone(b);hcDraw();hcFollow()}
+function hcOpen(){if(D.pfW){const k=new Set(D.portfolio);Object.keys(D.pfW).forEach(x=>k.has(x)||delete D.pfW[x])}
+ HC.sel=null;HC.view='d';HC.undo=[];HC.redo=[];document.querySelectorAll('#hcv button').forEach(b=>b.classList.toggle('on',b.dataset.hv=='d'));$('#hc').hidden=false;const cv=$('#hcc');cv.innerHTML='';cv.classList.add('still');$('#hcs').scrollTop=0;hcDraw();requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.remove('still')))}
+function hcClose(){hcEnd(true);$('#hc').hidden=true;render();showPage('portfolio.html');push()}
+async function hcReset(){if(!hlCount())return toast('No pictures are resized yet');if(!await JPDialog.confirm('Every picture goes back to its automatic size. The order stays as it is.',{title:'Reset sizes?',confirmText:'Reset sizes',danger:true}))return;const b=hcSnap();delete D.pfSize;D.pfW={};hcDone(b);if($('#hc').hidden)render();else hcDraw()}
+function hcKey(e){if(document.querySelector('.jpdlg-backdrop'))return;const k=e.key.toLowerCase();if((e.metaKey||e.ctrlKey)&&k=='z'){e.preventDefault();e.shiftKey?hcStep(HC.redo,HC.undo):hcStep(HC.undo,HC.redo);return}
+ if((e.metaKey||e.ctrlKey)&&k=='s'){e.preventDefault();if(!$('#save').disabled)save();return}
+ if(e.key=='Escape'){if(HC.drag)hcEnd(true);else if(HC.sel){HC.sel=null;hcDraw()}else hcClose();return}
+ const t=e.target.closest&&e.target.closest('.hct');if(t&&(e.key=='Enter'||e.key==' ')){e.preventDefault();HC.sel=HC.sel===t.dataset.s?null:t.dataset.s;hcDraw();return}
+ if(!HC.sel||e.target.id=='hcx')return;const i=D.portfolio.indexOf(HC.sel),now=HC.boxes[i].w/HC.W*100;
+ if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();hcMove(HC.sel,i+(e.key=='ArrowLeft'?-1:1))}else if(k=='+'||k=='='){hcSet(now+5)}else if(k=='-')hcSet(now-5)}
+function hcEnd(cancel){const d=HC.drag;if(!d)return;HC.drag=null;cancelAnimationFrame(d.raf);const cv=$('#hcc');cv.classList.remove('live','moving');cv.querySelectorAll('.bef,.aft,.src').forEach(x=>x.classList.remove('bef','aft','src'));if(d.ghost)d.ghost.remove();
+ if(cancel){HC.lead=null;hcRestore(d.before)}else if(d.k=='r'){hcSettle();hcDone(d.before)}else if(d.to!=null){const f=D.portfolio.indexOf(d.p);hcMove(d.p,d.to>f?d.to-1:d.to)}
+ if(d.moved){HC.click=0;setTimeout(()=>{HC.click=1},60)}hcDraw();if(d.k=='r')hcFollow()}
+(()=>{const cv=$('#hcc'),sc=$('#hcs');
+ cv.addEventListener('click',e=>{if(!HC.click||e.target.closest('.hcr,.hcm'))return;const t=e.target.closest('.hct');HC.sel=t&&HC.sel!==t.dataset.s?t.dataset.s:null;hcDraw()});
+ sc.addEventListener('click',e=>{if(HC.click&&(e.target===sc||e.target.id=='hcf')){HC.sel=null;hcDraw()}});
+ cv.addEventListener('pointerdown',e=>{if(e.button||HC.drag)return;const t=e.target.closest('.hct');if(!t)return;const r=e.target.closest('.hcr'),m=e.target.closest('.hcm');if(!r&&!m)return;e.preventDefault();const i=D.portfolio.indexOf(t.dataset.s);
+  HC.drag={k:r?'r':'m',p:t.dataset.s,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,w0:HC.boxes[i].w,r:HC.boxes[i].w/HC.boxes[i].h,dir:t.classList.contains('hl')?-1:1,before:hcSnap(),moved:0,to:null,raf:0,id:e.pointerId};
+  try{cv.setPointerCapture(e.pointerId)}catch{}});
+ const step=()=>{const d=HC.drag;if(!d)return;d.raf=0;
+  if(d.k=='r'){/* follow whichever way the corner is pulled further, sideways or down */const dx=(d.x-d.x0)*d.dir,dy=(d.y-d.y0)*d.r,by=Math.abs(dx)>=Math.abs(dy)?dx:dy;let pct=(d.w0+by)/HC.W*100;for(const s of [33.3,50,66.7,100])if(Math.abs(pct-s)<1.6)pct=s;hcWrite(d.p,pct);HC.lead=d.p;cv.classList.add('live');hcDraw();return}
+  if(!d.ghost){d.ghost=document.createElement('div');d.ghost.className='hcg';d.ghost.style.height=Math.round(130/d.r)+'px';d.ghost.innerHTML=`<img alt="" src="${esc(tsrc(d.p))}">`;document.body.appendChild(d.ghost);cv.classList.add('moving');const s=hcEl(d.p);s&&s.classList.add('src')}
+  d.ghost.style.transform=`translate(${d.x-40}px,${d.y-40}px)`;const c=cv.getBoundingClientRect(),px=d.x-c.left,py=d.y-c.top;cv.querySelectorAll('.bef,.aft').forEach(x=>x.classList.remove('bef','aft'));d.to=null;
+  const j=HC.boxes.findIndex(b=>px>=b.x-8&&px<=b.x+b.w+8&&py>=b.y-8&&py<=b.y+b.h+8);if(j>=0&&D.portfolio[j]!==d.p){const b=HC.boxes[j],aft=px>b.x+b.w/2;d.to=j+(aft?1:0);const t=hcEl(D.portfolio[j]);t&&t.classList.add(aft?'aft':'bef')}
+  const q=sc.getBoundingClientRect(),v=d.y<q.top+70?-14:d.y>q.bottom-120?14:0;if(v){sc.scrollTop+=v;d.raf=requestAnimationFrame(step)}};
+ cv.addEventListener('pointermove',e=>{const d=HC.drag;if(!d||e.pointerId!==d.id)return;d.x=e.clientX;d.y=e.clientY;if(!d.moved&&Math.hypot(d.x-d.x0,d.y-d.y0)<4)return;d.moved=1;if(!d.raf)d.raf=requestAnimationFrame(step)});
+ cv.addEventListener('pointerup',e=>{if(HC.drag&&e.pointerId===HC.drag.id)hcEnd()});cv.addEventListener('pointercancel',()=>hcEnd(true));
+ const x=$('#hcx');x.addEventListener('input',()=>{if(!HC.sel)return;if(!HC.slide)HC.slide=hcSnap();hcWrite(HC.sel,+x.value);HC.lead=HC.sel;cv.classList.add('live');hcDraw()});x.addEventListener('change',()=>{cv.classList.remove('live');const b=HC.slide;HC.slide=null;if(b){hcSettle();hcDone(b)}hcDraw();hcFollow()});
+ $('#hcb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!HC.sel)return;if(b.dataset.hz)hcSet(+b.dataset.hz);else hcMove(HC.sel,D.portfolio.indexOf(HC.sel)+ +b.dataset.hb)});
+ $('#hcv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;HC.view=b.dataset.hv;document.querySelectorAll('#hcv button').forEach(y=>y.classList.toggle('on',y===b));hcDraw()});
+ $('#hc').addEventListener('click',e=>{const b=e.target.closest('[data-hc]');if(!b)return;const a=b.dataset.hc;if(a=='done')hcClose();else if(a=='reset')hcReset();else if(a=='undo')hcStep(HC.undo,HC.redo);else if(a=='redo')hcStep(HC.redo,HC.undo)});
+ addEventListener('resize',()=>{if(!$('#hc').hidden)hcDraw()})})();
 /* ---------- GitHub: load, step-by-step save, live check ---------- */
 async function load(){const r=await fetch(API+'content.json?ref='+BR+'&t='+Date.now(),{headers:hd()});
  if(!r.ok){$('#login').hidden=false;$('#le').textContent=r.status==401?'That token was not accepted.':'Could not load content ('+r.status+'). Check the token has Contents access to '+REPO+'.';return}

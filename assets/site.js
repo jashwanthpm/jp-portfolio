@@ -32,15 +32,14 @@ function lprog(el){let bar=$('#lp');if(!bar){document.body.insertAdjacentHTML('b
  const imgs=$$('img',el),t=Math.min(12,imgs.length);let n=0;const upd=()=>{bar.firstChild.style.width=(t?n/t*100:100)+'%';bar.lastChild.textContent='';bar.classList.toggle('done',n>=t)};
  imgs.forEach((im,k)=>{const d=()=>{im.classList.add('l');if(im._c)return;im._c=1;if(k<12){n++;upd()}};im.complete&&im.naturalWidth?d():(im.addEventListener('load',d),im.addEventListener('error',d))});upd()}
 const LAY=l=>{l=l||{};return{s:l.style||'masonry',g:(l.gap===undefined||l.gap==='')?14:+l.gap,c:+l.cols||3,m:+l.mcols||2,r:+l.round||0}};
-const spanOf=(z,n)=>z>=3?n:(z==2?Math.min(n,Math.max(2,Math.round(n*2/3))):1);
-function packSpan(items,n,W,g,sq){const cw=(W-(n-1)*g)/n,placed=[];return items.map(p=>{const s=Math.min(n,spanOf(p.sz||1,n)),w=s*cw+(s-1)*g,h=w/(sq?1:(p.r||.8))+g,ys=[0,...placed.map(r=>r.y+r.h)].sort((a,b)=>a-b);let best=null;for(const y of ys){for(let k=0;k<=n-s;k++){if(!placed.some(r=>r.k<k+s&&r.k+r.s>k&&r.y<y+h-.5&&r.y+r.h>y+.5)){best={k,y};break}}if(best)break}placed.push({k:best.k,s,y:best.y,h});return{k:best.k,s,y:Math.round(best.y),h:Math.ceil(h)}})}
 const thimgBig=(s,x)=>thimg(s,x).replace(/src="[^"]*"/,'src="'+hx(fullOf(s))+'"');
 async function mason(el,all,lay){const gen=el._g=(el._g||0)+1;el._items=all;el._lay=lay;const L=LAY(lay);let items=all;
  await Promise.all(items.map(async p=>{if(p.r==null)p.r=p.src?await getR(p.src):.8}));if(el._g!=gen)return;
  if(L.s=='portrait'){const f=items.filter(p=>p.r<=.92);if(f.length)items=f}
- const n=L.s=='pair'?2:(innerWidth<700?L.m:L.c),showcase=(L.s=='masonry'||L.s=='grid')&&items.some(p=>(p.sz||1)>1);el.className=showcase?'mas spanl':'mas '+({grid:'gridl',rows:'rowsl',pair:'rowsl',stack:'stackl',strip:'stripl',story:'storyl',portrait:'portl'}[L.s]||'');el.style.setProperty('--g',L.g+'px');el.style.setProperty('--rd',L.r+'px');el.style.setProperty('--n',n);
- const tile=(p,i,sq,pl)=>`<figure class="t" ${p.src?`data-s="${p.src}"`:''} style="aspect-ratio:${sq||p.r};--d:${Math.min(i,10)}${pl?`;grid-column:${pl.k+1}/span ${pl.s};grid-row:${pl.y+1}/span ${pl.h}`:''}">${p.src?`<span class="photo-stage">${(pl&&pl.s>1?thimgBig:thimg)(p.src,i<8?'':' loading="lazy"')}${wmTag(p.r)}</span>`:`<span class="ph"></span>`}${window.__fav&&p.src?`<button class="fv${FAV.has(p.src)?' on':''}" data-fv="${p.src}" aria-label="Favorite">${HRT}</button>`:''}${window.__dlon&&p.src?`<a class="dli" href="${dlSrc(p.src)}" download="${dlName(p.src)}" title="Download" aria-label="Download">${DLI}</a>`:''}</figure>`;let html;
- if(showcase){const W=el.clientWidth||1000,P=packSpan(items,n,W,L.g,L.s=='grid');html=items.map((p,i)=>tile(p,i,L.s=='grid'?1:0,P[i])).join('')}
+ const n=L.s=='pair'?2:(innerWidth<700?L.m:L.c),showcase=!!window.JPFit&&(L.s=='masonry'||L.s=='grid')&&items.some(p=>p.fit);el.className=showcase?'mas fitl':'mas '+({grid:'gridl',rows:'rowsl',pair:'rowsl',stack:'stackl',strip:'stripl',story:'storyl',portrait:'portl'}[L.s]||'');el.style.setProperty('--g',L.g+'px');el.style.setProperty('--rd',L.r+'px');el.style.setProperty('--n',n);
+ const tile=(p,i,sq,big)=>`<figure class="t" ${p.src?`data-s="${p.src}"`:''} style="aspect-ratio:${sq||p.r};--d:${Math.min(i,10)}">${p.src?`<span class="photo-stage">${(big?thimgBig:thimg)(p.src,i<8?'':' loading="lazy"')}${wmTag(p.r)}</span>`:`<span class="ph"></span>`}${window.__fav&&p.src?`<button class="fv${FAV.has(p.src)?' on':''}" data-fv="${p.src}" aria-label="Favorite">${HRT}</button>`:''}${window.__dlon&&p.src?`<a class="dli" href="${dlSrc(p.src)}" download="${dlName(p.src)}" title="Download" aria-label="Download">${DLI}</a>`:''}</figure>`;let html;
+ if(showcase){const W=el.clientWidth||1000,mob=innerWidth<700,dpr=Math.min(2,devicePixelRatio||1),F=JPFit.layout(items.map(p=>({r:L.s=='grid'?1:p.r,w:p.w})),{width:W,gap:L.g,cols:n,desk:L.c,phone:mob});
+  html=F.bands.map(b=>`<div class="pfband" style="aspect-ratio:${(W/b.h).toFixed(5)}">${b.cols.map(c=>`<div class="pfcol" style="flex-grow:${c.w.toFixed(3)}">${c.items.map(({i,h})=>tile(items[i],i,(c.w/h).toFixed(4),c.w*dpr>700).replace('style="',`style="flex-grow:${h.toFixed(3)};`)).join('')}</div>`).join('')}</div>`).join('')}
  else if(L.s=='grid')html=items.map((p,i)=>tile(p,i,1)).join('');
  else if(L.s=='portrait')html=items.map((p,i)=>tile(p,i,'2/3')).join('');
  else if(L.s=='story'){const m=innerWidth<700;html=items.map((p,i)=>tile(p,i).replace('style="','style="--w:'+(p.r>1?(m?92:68):(m?68:42))+'%;')).join('')}
@@ -50,8 +49,8 @@ async function mason(el,all,lay){const gen=el._g=(el._g||0)+1;el._items=all;el._
   items.forEach((p,i)=>{cur.push([p,i]);sum+=p.r;if(sum*th+L.g*(cur.length-1)>=W){rows.push({a:cur,s:sum,last:0});cur=[];sum=0}});if(cur.length)rows.push({a:cur,s:sum,last:1});
   html=rows.map(r=>{const w=Math.round(r.s*th+L.g*(r.a.length-1)),full=!r.last||w>=W*.7;return `<div class="fr2"${full?'':` style="max-width:${w}px"`}>${r.a.map(([p,i])=>tile(p,i).replace('style="','style="flex:'+p.r+' 1 0;')).join('')}</div>`}).join('')}
  else{const H=Array(n).fill(0),cols=Array.from({length:n},()=>[]);items.forEach((p,i)=>{const k=H.indexOf(Math.min(...H));cols[k].push([p,i]);H[k]+=1/p.r});html=cols.map(c=>`<div class="mc">${c.map(([p,i])=>tile(p,i)).join('')}</div>`).join('')}
- el.innerHTML=html;el._n=n;el._sp=showcase;bind(el,items);lprog(el);
- if(!window.__mr){window.__mr=1;let tt;addEventListener('resize',()=>{clearTimeout(tt);tt=setTimeout(()=>{const m=$('.mas');if(m&&m._items){const l=LAY(m._lay),k=innerWidth<700?l.m:l.c;if(l.s=='rows'||l.s=='pair'||l.s=='story'||m._sp||k!=m._n)mason(m,m._items,m._lay)}},150)})}}
+ el.innerHTML=html;el._n=n;el._sp=showcase;el._w=el.clientWidth;bind(el,items);lprog(el);
+ if(!window.__mr){window.__mr=1;let tt;addEventListener('resize',()=>{clearTimeout(tt);tt=setTimeout(()=>{const m=$('.mas');if(m&&m._items){const l=LAY(m._lay),k=innerWidth<700?l.m:l.c;if(l.s=='rows'||l.s=='pair'||l.s=='story'||(m._sp&&m._w!=m.clientWidth)||k!=m._n)mason(m,m._items,m._lay)}},150)})}}
 const DLI='<svg class="dlsv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
 const LOCK='<svg class="lk" viewBox="0 0 24 24" role="img" aria-label="PIN protected"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 /* Galleries set to Standard give the web-size photo, never the original. */
@@ -90,7 +89,7 @@ function favDrawer(re){let d=document.getElementById('fdr');if(d&&!re){d.remove(
   else if(t.dataset.a==='dl'){window.__zset=FL.active;zipAll(c,t,FL.lists[FL.active],c.slug+'-'+FL.active.toLowerCase().replace(/[^a-z0-9]+/g,'-'),'original')}
   else if(t.dataset.r){const L=FL.lists[FL.active],i=L.indexOf(t.dataset.r);if(i>=0){L.splice(i,1);gcall('unfav',{file:t.dataset.r,list:FL.active});saveFL();favSync();favDrawer(true)}}}}
  const L=FL.lists,names=Object.keys(L),files=L[FL.active]||[];
- d.innerHTML=`<div class="fh"><b>Favorites</b><button class="fx" aria-label="Close">✕</button></div><div class="fl">${names.map(n=>`<button data-l="${hx(n)}" class="${n===FL.active?'on':''}">${hx(n)} <i>${L[n].length}</i></button>`).join('')}<button data-a="new">＋ New list</button></div><div class="fb"><button data-a="ren">Rename</button><button data-a="del">Delete</button><button data-a="dl" ${window.__dlon&&files.length?'':'disabled'}>Download list</button></div><div class="fg">${files.map(f=>`<div class="fi"><img src="${hx(thumb(f))}" onerror="this.onerror=null;this.src='${hx(f)}'" alt=""><button data-r="${hx(f)}" aria-label="Remove">✕</button></div>`).join('')||'<p>Tap the heart on any photo to add it to this list.</p>'}</div>`}
+ d.innerHTML=`<div class="fh"><b>Favorites</b><button class="fx" aria-label="Close">✕</button></div><div class="fl">${names.map(n=>`<button data-l="${hx(n)}" class="${n===FL.active?'on':''}">${hx(n)} <i>${L[n].length}</i></button>`).join('')}<button data-a="new">＋ New list</button></div><div class="pfband"><button data-a="ren">Rename</button><button data-a="del">Delete</button><button data-a="dl" ${window.__dlon&&files.length?'':'disabled'}>Download list</button></div><div class="fg">${files.map(f=>`<div class="fi"><img src="${hx(thumb(f))}" onerror="this.onerror=null;this.src='${hx(f)}'" alt=""><button data-r="${hx(f)}" aria-label="Remove">✕</button></div>`).join('')||'<p>Tap the heart on any photo to add it to this list.</p>'}</div>`}
 async function singleDl(){
  const c=window.__dlc||{},p=LB[LI];if(!p)return;
  const std=dlStd();sModal('<div class="dl-head"><h3>Download photo</h3><p>Choose the image quality you need.</p></div><div class="dl-section">'+(std?'':'<label class="rd"><input type="radio" name="single-res" value="original" checked><span><b>Full resolution</b><small>Original file · best quality</small></span></label>')+'<label class="rd"><input type="radio" name="single-res" value="web"'+(std?' checked':'')+'><span><b>Web size</b><small>Smaller file · quicker to share</small></span></label></div><div class="sa"><button data-x>Cancel</button><button class="btn f" data-go>Download photo</button></div>',g=>{
@@ -439,7 +438,7 @@ const hp=(C.heroPics||[]).filter(Boolean);
  igInit();
 },
 portfolio(){
- const s=(C.portfolio||[]).length?C.portfolio.map(src=>({src,sz:Math.min(3,Math.max(1,Math.round(+(C.pfSize||{})[src])||1))})):demo(9);mason($('#grid'),s,C.pfLay);
+ const s=(C.portfolio||[]).length?C.portfolio.map(src=>({src,fit:1,w:window.JPFit?JPFit.share(C,src):null})):demo(9);mason($('#grid'),s,C.pfLay);
 },
 clients(){$('#gal').innerHTML=cards((C.clients||[]).filter(c=>!c.private))},
 gallery(){
