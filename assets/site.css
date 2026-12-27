@@ -445,7 +445,7 @@ body.jplook{scrollbar-color:#b98b90 #f1e8e1}body.jplook *{scrollbar-color:#b98b9
 .hx .dots{z-index:6;bottom:26px;left:50%}.hx .dots button{width:26px;height:20px;border:0;border-radius:0;background:linear-gradient(#ffffff80,#ffffff80) 50%/100% 2px no-repeat;transform:none}.hx .dots button.on{background:linear-gradient(#fff,#fff) 50%/100% 2px no-repeat;transform:none}
 body.pv .hx{height:100svh}
 @media(max-width:860px){.hx{height:150svh}.hx-s{--L:calc(var(--q)*10cqw);--T:calc(76px + 13cqh - var(--p)*(76px + 13cqh));--B:calc(var(--q)*23cqh);--Y:56cqh}
- .hx-k,.hx .hx-r{width:auto}.hx .hx-k{left:10cqw;right:10cqw;top:84px;text-align:center;font-size:1.3rem}.hx .hx-r{left:10cqw;right:10cqw;bottom:auto;top:79cqh;text-align:center}.hx .hx-r p{margin-bottom:14px}.hx .dots{bottom:14px}}
+ .hx .hx-k,.hx .hx-r{width:auto;max-width:none}.hx .hx-k{left:10cqw;right:10cqw;top:84px;text-align:center;font-size:1.3rem}.hx .hx-r{left:10cqw;right:10cqw;bottom:auto;top:79cqh;text-align:center}.hx .hx-r p{margin-bottom:14px}.hx .dots{bottom:14px}}
 @media(prefers-reduced-motion:reduce){.hx{height:100svh}.hx-w,.hx .hx-n,.hx-c,.hx-k,.hx .hx-r{animation:none}.hx-w .sl.on{transition:none}}
 
 /* gallery opening: the couple's names right across the photograph */

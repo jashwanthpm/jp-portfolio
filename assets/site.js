@@ -582,7 +582,7 @@ function bigName(c){const h=$('#gcov h1');if(!h||!document.body.classList.contai
  lay();document.fonts&&document.fonts.ready.then(lay);window.__bn=lay;
  if(!window.__bnr){window.__bnr=1;addEventListener('resize',()=>$('#gcov h1')&&window.__bn());if(!PV&&!calm())addEventListener('scroll',()=>requestAnimationFrame(()=>{const x=$('#gcov h1');if(x&&scrollY<innerHeight)x.style.transform=`translateY(${(scrollY*.16).toFixed(1)}px)`}),{passive:true})}}
 /* numbers: every digit rolls up from zero when the row comes into view */
-function rollStats(st){if(PV||calm()||window.__rolled||!document.body.classList.contains('jplook')||!window.IntersectionObserver)return;
+function rollStats(st){if(!st||PV||calm()||window.__rolled||!document.body.classList.contains('jplook')||!window.IntersectionObserver)return;
  const cv=document.createElement('canvas').getContext('2d');
  const go=()=>{$$('#stats b').forEach((b,k)=>{const t=b.textContent.trim(),inf=t==='∞',m=inf?['','','999','']:t.match(/^(\D*)([\d,]+)(.*)$/);if(!m)return;const cs=getComputedStyle(b);cv.font=`${cs.fontSize} ${cs.fontFamily}`;const fs=parseFloat(cs.fontSize);
   b.setAttribute('aria-label',inf?'Endless':t);let h=`<span class="sx">${m[1]||''}</span>`,i=0;const ds=m[2];
