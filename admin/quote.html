@@ -1,8 +1,8 @@
-<!doctype html><html lang="en"><head><script src="/assets/team.js?v=20261224f"></script><script src="/assets/admin-guard.js?v=20261224f"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Quotation Studio</title>
+<!doctype html><html lang="en" data-st="quo"><head><script src="/assets/team.js?v=20261224f"></script><script src="/assets/admin-guard.js?v=20261224f"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8f3ee"><title>Quotation Studio</title>
 <link rel="icon" type="image/png" sizes="256x256" href="/images/favicon-1791284648615.png"><link rel="apple-touch-icon" href="/images/favicon-1791284648615.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c0b0a;--p:#141210;--p2:#1a1714;--p3:#221e1a;--l:#2a2521;--l2:#38312b;--fg:#f0eae0;--m:#9a8f82;--a:#c9a46a;--a2:rgba(201,164,106,.12);--ok:#7fc29b;--r:14px}
+:root{--bg:#f8f3ee;--p:#fdf9f5;--p2:#f3eae3;--p3:#ecddd5;--l:#e2d3cb;--l2:#cdb7ae;--fg:#2d1218;--m:#6f5054;--a:#8f2740;--a2:#8f274014;--ok:#2c7550;--r:14px}
 *{box-sizing:border-box;margin:0}html,body{height:100%}
 body{font:13.5px/1.5 Inter,-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
 svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -10,14 +10,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* top bar */
 .top{display:flex;align-items:center;gap:14px;height:60px;padding:0 16px;border-bottom:1px solid var(--l);background:var(--p);flex:none}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover;flex:none}
-.brand b{font:500 21px 'Cormorant Garamond',serif;letter-spacing:.01em;white-space:nowrap}.brand small{display:block;color:var(--m);font-size:11px;margin-top:-3px}
+.brand b{font:500 21px 'JP Bodoni','Cormorant Garamond',serif;letter-spacing:.01em;white-space:nowrap}.brand small{display:block;color:var(--m);font-size:11px;margin-top:-3px}
 .doc{display:flex;align-items:center;gap:8px;margin-left:10px;padding:5px 6px 5px 12px;border:1px solid var(--l);border-radius:99px;background:var(--p2);font-size:12px;white-space:nowrap}
-.pill{padding:2px 9px;border-radius:99px;font-size:11px;font-weight:500;background:var(--p3);color:var(--m)}.pill.sent{background:rgba(127,194,155,.14);color:var(--ok)}
+.pill{padding:2px 9px;border-radius:99px;font-size:11px;font-weight:500;background:var(--p3);color:var(--m)}.pill.sent{background:#2c755024;color:var(--ok)}
 .sv{color:var(--m);font-size:11.5px;display:flex;align-items:center;gap:5px}.sv i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
 .sp{flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--l2);background:var(--p2);cursor:pointer;font-weight:500;font-size:13px;white-space:nowrap;transition:.15s}
-.btn:hover{border-color:var(--a)}.btn.pri{background:var(--a);color:#18120a;border-color:var(--a)}.btn.pri:hover{filter:brightness(1.08)}.btn.ghost{background:none}.btn.sm{height:30px;padding:0 10px;font-size:12px;border-radius:8px}
-.bd2{background:var(--a);color:#18120a;border-radius:99px;font-size:11px;font-weight:600;padding:0 6px;margin-left:2px}
+.btn:hover{border-color:var(--a)}.btn.pri{background:var(--a);color:#fff8f2;border-color:var(--a)}.btn.pri:hover{filter:brightness(1.08)}.btn.ghost{background:none}.btn.sm{height:30px;padding:0 10px;font-size:12px;border-radius:8px}
+.bd2{background:var(--a);color:#fff8f2;border-radius:99px;font-size:11px;font-weight:600;padding:0 6px;margin-left:2px}
 .tabs{display:none}
 /* workspace */
 .work{flex:1;min-height:0;display:grid;grid-template-columns:minmax(430px,540px) 1fr}
@@ -30,11 +30,11 @@ label{display:block;font-size:11.5px;color:var(--m);margin:0 0 5px;font-weight:5
 input,select,textarea{width:100%;background:var(--p2);border:1px solid var(--l);border-radius:9px;padding:9px 11px;outline:0;transition:border-color .15s;min-width:0}
 input:focus,select:focus,textarea:focus{border-color:var(--a)}textarea{resize:vertical;line-height:1.45}
 input[type=number]{-moz-appearance:textfield}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239a8f82' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:28px}
-select option{background:#1a1714}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236f5054' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:28px}
+select option{background:#fbf6f1}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.fl{margin-bottom:10px}.fl:last-child{margin-bottom:0}
 /* enquiry card */
-.enq{border-color:rgba(201,164,106,.4);background:linear-gradient(180deg,rgba(201,164,106,.08),var(--p) 60%)}
+.enq{border-color:#8f274066;background:linear-gradient(180deg,#8f274014,var(--p) 60%)}
 .enq dl{display:grid;grid-template-columns:96px 1fr;gap:7px 12px;font-size:12.5px}.enq dt{color:var(--m)}.enq dd{word-break:break-word}
 .enq .bud{color:var(--a);font-weight:600}.enq .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.enq a.btn{text-decoration:none}
 /* items */
@@ -44,34 +44,34 @@ select option{background:#1a1714}
 .ir .dn{margin-top:5px;font-size:12px;padding:6px 9px;color:var(--m)}
 .ir input.q,.ir input.r{text-align:right}
 .ir .am{text-align:right;padding-top:9px;font-weight:500;font-variant-numeric:tabular-nums}
-.ir .x{width:28px;height:36px;border:0;background:none;color:var(--m);cursor:pointer;border-radius:8px}.ir .x:hover{color:#e59080;background:var(--p2)}
+.ir .x{width:28px;height:36px;border:0;background:none;color:var(--m);cursor:pointer;border-radius:8px}.ir .x:hover{color:#b3372b;background:var(--p2)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}.chips button{height:28px;padding:0 11px;border-radius:99px;border:1px dashed var(--l2);background:none;color:var(--m);font-size:12px;cursor:pointer}.chips button:hover{color:var(--a);border-color:var(--a)}
 .hint{color:var(--m);font-size:11.5px;margin-top:8px}
 /* dock */
 .dock{flex:none;border-top:1px solid var(--l);background:var(--p);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-.tt{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.tt .big{font:500 30px 'Cormorant Garamond',serif;line-height:1}.tt small{color:var(--m)}.tt .adv{margin-left:auto;text-align:right;color:var(--a);font-weight:500}
+.tt{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.tt .big{font:500 30px 'JP Bodoni','Cormorant Garamond',serif;line-height:1}.tt small{color:var(--m)}.tt .adv{margin-left:auto;text-align:right;color:var(--a);font-weight:500}
 .tt .adv small{display:block;font-weight:400}
 .bud2{margin-top:6px;font-size:11.5px;color:var(--m)}.bud2 b{color:var(--a);font-weight:500}
 .lk{display:flex;gap:8px;margin-top:10px}.lk input{font-size:12px;color:var(--m)}
 /* preview */
-.pv{display:flex;flex-direction:column;min-width:0;min-height:0;background:#090807}
+.pv{display:flex;flex-direction:column;min-width:0;min-height:0;background:#f8f3ee}
 .pt{display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border-bottom:1px solid var(--l);flex:none}.pt .lab{color:var(--m);font-size:12px}
 .seg{display:flex;background:var(--p2);border:1px solid var(--l);border-radius:9px;padding:2px}.seg button{border:0;background:none;color:var(--m);height:28px;padding:0 12px;border-radius:7px;cursor:pointer;font-size:12px;display:flex;align-items:center;gap:6px}.seg button.on{background:var(--p3);color:var(--fg)}
-.stage{flex:1;min-height:0;padding:16px;display:flex;justify-content:center;background:radial-gradient(circle at 50% 0,#14110e,#090807 70%)}
+.stage{flex:1;min-height:0;padding:16px;display:flex;justify-content:center;background:radial-gradient(circle at 50% 0,#fdf9f5,#f8f3ee 70%)}
 .dev{width:100%;height:100%;border:1px solid var(--l);border-radius:12px;overflow:hidden;background:#0d0c0b;transition:width .3s,border-radius .3s,border-width .3s}
 .dev.m{width:392px;border:9px solid #26211c;border-radius:34px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 iframe{width:100%;height:100%;border:0;background:#0d0c0b}
 /* drawer */
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.2s;z-index:20}.ov.on{opacity:1;pointer-events:auto}
+.ov{position:fixed;inset:0;background:#1d0b1070;opacity:0;pointer-events:none;transition:.2s;z-index:20}.ov.on{opacity:1;pointer-events:auto}
 .dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--p);border-left:1px solid var(--l);z-index:21;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}.dr.on{transform:none}
-.dh{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--l)}.dh b{font:500 22px 'Cormorant Garamond',serif}.dh .sp{flex:1}
+.dh{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--l)}.dh b{font:500 22px 'JP Bodoni','Cormorant Garamond',serif}.dh .sp{flex:1}
 .db{flex:1;overflow:auto;padding:14px 16px}
 .li{border:1px solid var(--l);border-radius:12px;padding:11px 12px;margin-bottom:8px;background:var(--p2)}.li.cur{border-color:var(--a)}
 .li .r1{display:flex;justify-content:space-between;gap:10px}.li .r1 b{font-weight:500}.li small{color:var(--m)}
 .li .r2{display:flex;gap:6px;margin-top:9px;align-items:center}
 .empty{color:var(--m);text-align:center;padding:26px 10px;font-size:12.5px}
 .sec2{margin-top:20px;padding-top:16px;border-top:1px solid var(--l)}.sec2 h4{font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:8px}
-#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--fg);color:#18120a;padding:9px 16px;border-radius:99px;font-weight:500;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;z-index:40}#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--fg);color:#fff8f2;padding:9px 16px;border-radius:99px;font-weight:500;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;z-index:40}#toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:1100px){.work{grid-template-columns:minmax(400px,470px) 1fr}.btn .t{display:none}.doc .sv{display:none}}
 @media(max-width:900px){
  .ih{display:none}.ir{grid-template-columns:70px minmax(0,1fr) 92px 28px}.ir>div:first-child{grid-column:1/-1}.ir .am{padding-top:9px}
@@ -80,56 +80,56 @@ iframe{width:100%;height:100%;border:0;background:#0d0c0b}
  .doc,.brand small{display:none}.top{gap:7px;padding:0 10px;height:56px;min-height:56px}.brand b{font-size:17px}.top>a.btn.ghost{display:none}.top .modes{margin-left:0;padding:2px}.top .modes button{height:28px;padding:0 9px;font-size:11.5px}.top #lib{width:38px;padding:0}.top #wa{padding:0 10px}.btn.hm{display:none}
  .stage{padding:12px;overflow:auto;align-items:flex-start}.dev{width:100%;min-height:100%;border:1px solid var(--l);border-radius:12px;box-shadow:none;flex:1 1 auto}.dev.m{width:min(390px,100%);max-width:100%;min-height:100%;flex:0 1 390px;margin:0 auto;border:8px solid #26211c;border-radius:28px;box-shadow:0 16px 38px rgba(0,0,0,.38)}.pt{min-height:48px;height:auto;padding:7px 12px}.pt .seg{display:flex}.pt .lab{display:none}.g3{grid-template-columns:1fr 1fr}.dr{width:100%}
 }
-a.btn{color:var(--fg);text-decoration:none}a.btn.pri{color:#18120a}
-.rvc{border-color:rgba(201,164,106,.4);background:linear-gradient(180deg,rgba(201,164,106,.06),var(--p) 55%)}
+a.btn{color:var(--fg);text-decoration:none}a.btn.pri{color:#fff8f2}
+.rvc{border-color:#8f274066;background:linear-gradient(180deg,#8f27400f,var(--p) 55%)}
 .rvt{display:grid;gap:8px;margin:0 0 14px}
 .rvr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--l);border-radius:12px;background:var(--p2);flex-wrap:wrap}
 .rvr.cur{border-color:var(--a);background:color-mix(in srgb,var(--a) 9%,var(--p2))}
 .rvr>b{font-weight:600;min-width:28px;color:var(--a)}.rvr .mid{flex:1;min-width:110px}.rvr .mid small{color:var(--m);font-size:11.5px;display:block;line-height:1.3}
 .rvr .am{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}.rvr .am i{display:block;font-style:normal;font-size:11.5px;font-weight:500}
-.rvr .am i.dn{color:#7fc29b}.rvr .am i.up{color:#e59080}
+.rvr .am i.dn{color:#2c7550}.rvr .am i.up{color:#b3372b}
 .rvr a.btn{text-decoration:none}
 .rvx{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
 .rvx .btn{min-height:40px}
 .pill.rv{background:color-mix(in srgb,var(--a) 18%,transparent);color:var(--a)}
 
-.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--p2);border:1px solid var(--l);border-radius:11px;padding:3px}.seg2 button{height:36px;border:0;border-radius:8px;background:none;color:var(--m);cursor:pointer;font-weight:500;font-size:13px}.seg2 button.on{background:var(--a);color:#18120a}
-.cbc{border-color:rgba(181,139,224,.4);background:linear-gradient(180deg,rgba(181,139,224,.07),var(--p) 55%)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--p2);border:1px solid var(--l);border-radius:11px;padding:3px}.seg2 button{height:36px;border:0;border-radius:8px;background:none;color:var(--m);cursor:pointer;font-weight:500;font-size:13px}.seg2 button.on{background:var(--a);color:#fff8f2}
+.cbc{border-color:#7446a366;background:linear-gradient(180deg,#7446a312,var(--p) 55%)}
 .pkl{display:grid;gap:8px}.pkr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--l);border-radius:12px;background:var(--p2)}.pkr input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--a);flex:none}.pkr .mid{flex:1;min-width:0}.pkr .mid b{display:block;font-weight:600}.pkr .mid small{color:var(--m);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pkr .am{font-variant-numeric:tabular-nums;font-weight:500;color:var(--a);white-space:nowrap}.pkr .star{width:30px;height:30px;border:0;background:none;color:var(--m);cursor:pointer;font-size:17px;border-radius:8px}.pkr .star.on{color:var(--a)}
 .ogc{width:100%;aspect-ratio:1200/630;height:auto;border-radius:12px;border:1px solid var(--l);display:block;background:#0c0b0a}
 .pke{border:1px solid var(--l);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--p2)}.pke .pr1{display:grid;grid-template-columns:1fr 120px;gap:8px}.pke .pr2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pke .pa{display:flex;gap:6px;margin-top:10px}.pke label{margin-top:8px}
 
 
-.modes{display:flex;background:var(--p2);border:1px solid var(--l);border-radius:11px;padding:3px;margin-left:6px;flex:none}.modes button{border:0;background:none;color:var(--m);height:30px;padding:0 13px;border-radius:8px;cursor:pointer;font-weight:500;font-size:12.5px;white-space:nowrap}.modes button.on{background:var(--a);color:#18120a}
-.pkw{display:none;flex:1;min-height:0;overflow:auto;background:radial-gradient(ellipse 70% 40% at 85% -5%,#1b1610,var(--bg) 70%);-webkit-overflow-scrolling:touch}body.pkmode .pkw{display:block}
+.modes{display:flex;background:var(--p2);border:1px solid var(--l);border-radius:11px;padding:3px;margin-left:6px;flex:none}.modes button{border:0;background:none;color:var(--m);height:30px;padding:0 13px;border-radius:8px;cursor:pointer;font-weight:500;font-size:12.5px;white-space:nowrap}.modes button.on{background:var(--a);color:#fff8f2}
+.pkw{display:none;flex:1;min-height:0;overflow:auto;background:radial-gradient(ellipse 70% 40% at 85% -5%,#fbf6f1,var(--bg) 70%);-webkit-overflow-scrolling:touch}body.pkmode .pkw{display:block}
 body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmode #nw,body.pkmode #cp,body.pkmode #wa{display:none!important}
 .pkw-in{max-width:1240px;margin:0 auto;padding:28px 22px calc(120px + env(safe-area-inset-bottom))}
-.pkw-head{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}.pkw-head h1{font:500 clamp(32px,5vw,46px)/1.05 'Cormorant Garamond',serif}.pkw-head p{color:var(--m);max-width:600px;margin-top:8px;font-size:13.5px}.pkw-act{display:flex;gap:10px;flex-wrap:wrap}
+.pkw-head{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}.pkw-head h1{font:500 clamp(32px,5vw,46px)/1.05 'JP Bodoni','Cormorant Garamond',serif}.pkw-head p{color:var(--m);max-width:600px;margin-top:8px;font-size:13.5px}.pkw-act{display:flex;gap:10px;flex-wrap:wrap}
 .pkw-tabs{display:none;gap:4px;background:var(--p2);border:1px solid var(--l);border-radius:12px;padding:3px;margin-bottom:16px}.pkw-tabs button{flex:1;height:38px;border:0;border-radius:9px;background:none;color:var(--m);font-weight:500;cursor:pointer}.pkw-tabs button.on{background:var(--p3);color:var(--fg)}
 .pkw-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
-.pkcol{background:var(--p);border:1px solid var(--l);border-radius:18px;padding:18px}.pkcol-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}.pkcol-h h2{font:500 26px 'Cormorant Garamond',serif}.pkcol-t{display:flex;gap:2px;flex-wrap:wrap}
+.pkcol{background:var(--p);border:1px solid var(--l);border-radius:18px;padding:18px}.pkcol-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}.pkcol-h h2{font:500 26px 'JP Bodoni','Cormorant Garamond',serif}.pkcol-t{display:flex;gap:2px;flex-wrap:wrap}
 .pkcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .pkcard{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--l);border-radius:16px;background:var(--p2);cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;outline:0;-webkit-tap-highlight-color:transparent}.pkcard:hover{border-color:var(--l2)}.pkcard:focus-visible{border-color:var(--a)}
 .pkcard.sel{border-color:var(--a);background:color-mix(in srgb,var(--a) 8%,var(--p2));box-shadow:0 0 0 1px var(--a)}
-.pkcard-top{display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:start}.pkchk{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--l2);margin-top:3px;display:grid;place-items:center;transition:.15s;flex:none}.pkcard.sel .pkchk{background:var(--a);border-color:var(--a)}.pkcard.sel .pkchk::after{content:"";width:5px;height:10px;border:solid #18120a;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.pkcard-n h3{font:500 25px/1.1 'Cormorant Garamond',serif}.pkcard-n .pill{display:inline-block;margin:6px 0 0}.pkcard-p{font:500 23px/1.1 'Cormorant Garamond',serif;color:var(--a);white-space:nowrap}.pkcard-d{color:var(--m);font-size:13px}
+.pkcard-top{display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:start}.pkchk{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--l2);margin-top:3px;display:grid;place-items:center;transition:.15s;flex:none}.pkcard.sel .pkchk{background:var(--a);border-color:var(--a)}.pkcard.sel .pkchk::after{content:"";width:5px;height:10px;border:solid #dfd0c7;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.pkcard-n h3{font:500 25px/1.1 'JP Bodoni','Cormorant Garamond',serif}.pkcard-n .pill{display:inline-block;margin:6px 0 0}.pkcard-p{font:500 23px/1.1 'JP Bodoni','Cormorant Garamond',serif;color:var(--a);white-space:nowrap}.pkcard-d{color:var(--m);font-size:13px}
 .pkcard-l{list-style:none;padding:0;display:grid;gap:6px;font-size:12.5px}.pkcard-l li{position:relative;padding-left:18px}.pkcard-l li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:9px;border:solid var(--a);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}.pkcard-l li.more{padding-left:0;color:var(--m)}.pkcard-l li.more::before{display:none}
 .pkcard-a{display:flex;gap:4px;margin-top:auto;padding-top:10px;border-top:1px solid var(--l)}
-.pkempty{grid-column:1/-1;text-align:center;color:var(--m);padding:34px 14px;border:1px dashed var(--l2);border-radius:14px}.pkempty b{display:block;font:500 24px 'Cormorant Garamond',serif;color:var(--fg);margin-bottom:4px}
+.pkempty{grid-column:1/-1;text-align:center;color:var(--m);padding:34px 14px;border:1px dashed var(--l2);border-radius:14px}.pkempty b{display:block;font:500 24px 'JP Bodoni','Cormorant Garamond',serif;color:var(--fg);margin-bottom:4px}
 .plk{border:1px solid var(--l);border-radius:14px;padding:14px;background:var(--p2);margin-bottom:10px}.plk.off{opacity:.78}.plk-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.plk-t b{font-weight:600;font-size:14.5px;min-width:0;overflow-wrap:anywhere}.plk small{display:block;color:var(--m);font-size:12px;margin-top:3px}
 .plk-u{display:block;margin:10px 0;padding:8px 11px;border-radius:9px;background:var(--bg);border:1px solid var(--l);color:var(--a);font-size:12.5px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .plk-a{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.plk-a .btn{padding:0 6px;min-width:0}
-.pill.off{background:rgba(216,107,91,.15);color:#e59080}
-.pkst{color:var(--m);text-align:center;padding:28px 12px;font-size:13px}.pkst b{display:block;color:var(--fg);font:500 22px 'Cormorant Garamond',serif;margin-bottom:4px}.pkst .btn{margin-top:12px}
-.pksel{position:fixed;left:0;right:0;bottom:0;z-index:15;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,calc((100vw - 1240px)/2 + 22px)) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--p) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--l2);box-shadow:0 -16px 40px rgba(0,0,0,.4)}body.pkmode .pksel.on{display:flex}
-.pksel-i b{font:500 22px 'Cormorant Garamond',serif;display:block;line-height:1.1}.pksel-i small{color:var(--m);font-size:12px;display:block;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pksel-a{display:flex;gap:8px}
-.pkm{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}.pkm.on{display:flex}
-.pkmb{width:min(580px,100%);max-height:92dvh;overflow:auto;background:var(--p);border:1px solid var(--l2);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-.pkmh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px 6px}.pkmh h2{font:500 28px/1.1 'Cormorant Garamond',serif}.pkmh .x{width:34px;height:34px;border:0;border-radius:9px;background:none;color:var(--m);font-size:22px;cursor:pointer}.pkmh .x:hover{background:var(--p2);color:var(--fg)}
+.pill.off{background:#b3372b26;color:#b3372b}
+.pkst{color:var(--m);text-align:center;padding:28px 12px;font-size:13px}.pkst b{display:block;color:var(--fg);font:500 22px 'JP Bodoni','Cormorant Garamond',serif;margin-bottom:4px}.pkst .btn{margin-top:12px}
+.pksel{position:fixed;left:0;right:0;bottom:0;z-index:15;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,calc((100vw - 1240px)/2 + 22px)) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--p) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--l2);box-shadow:0 -16px 40px #4a1c2a21}body.pkmode .pksel.on{display:flex}
+.pksel-i b{font:500 22px 'JP Bodoni','Cormorant Garamond',serif;display:block;line-height:1.1}.pksel-i small{color:var(--m);font-size:12px;display:block;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pksel-a{display:flex;gap:8px}
+.pkm{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:#1d0b107e;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}.pkm.on{display:flex}
+.pkmb{width:min(580px,100%);max-height:92dvh;overflow:auto;background:var(--p);border:1px solid var(--l2);border-radius:20px;box-shadow:0 30px 80px #4a1c2a2d}
+.pkmh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px 6px}.pkmh h2{font:500 28px/1.1 'JP Bodoni','Cormorant Garamond',serif}.pkmh .x{width:34px;height:34px;border:0;border-radius:9px;background:none;color:var(--m);font-size:22px;cursor:pointer}.pkmh .x:hover{background:var(--p2);color:var(--fg)}
 .pkmbody{padding:8px 20px 6px}.pkmbody .fl{margin-bottom:12px}.pkmbody .hint{margin:4px 0 12px}
 .pkmf{display:flex;align-items:center;gap:8px;padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--l);position:sticky;bottom:0;background:var(--p)}.pkmf .sp{flex:1}
 .pksum{display:grid;gap:6px;margin:6px 0 16px}.pksum div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid var(--l);border-radius:10px;background:var(--p2);font-size:13px}.pksum b{font-weight:500}.pksum span{color:var(--a);font-variant-numeric:tabular-nums}
-.pkok{text-align:center;padding:10px 20px 4px}.pkok .tick{width:54px;height:54px;border-radius:50%;margin:8px auto 12px;display:grid;place-items:center;background:rgba(127,194,155,.14);color:var(--ok);font-size:26px}.pkok h2{font:500 30px 'Cormorant Garamond',serif}.pkok p{color:var(--m);font-size:13px;margin:4px auto 14px;max-width:380px}
+.pkok{text-align:center;padding:10px 20px 4px}.pkok .tick{width:54px;height:54px;border-radius:50%;margin:8px auto 12px;display:grid;place-items:center;background:#2c755024;color:var(--ok);font-size:26px}.pkok h2{font:500 30px 'JP Bodoni','Cormorant Garamond',serif}.pkok p{color:var(--m);font-size:13px;margin:4px auto 14px;max-width:380px}
 .pkurl{display:flex;gap:8px;margin:0 20px 14px}.pkurl input{font-size:13px;color:var(--a)}
 .pkbtns{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:0 20px 8px}.pkbtns .btn{height:42px}
 @media(max-width:900px){.pkw-in{padding:18px 14px calc(120px + env(safe-area-inset-bottom))}.pkw-tabs{display:flex}.pkw-grid{grid-template-columns:1fr}.pkw-grid[data-pt="lib"] #pkLinks,.pkw-grid[data-pt="links"] #pkLib{display:none}.pkcol{padding:14px;border-radius:16px}.pkcards{grid-template-columns:1fr}.pkw-act{width:100%}.pkw-act .btn{flex:1}.brand>div{display:none}.modes button{padding:0 10px}.pksel-i small{max-width:38vw}
@@ -139,28 +139,12 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 .pkp{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin:2px -2px 0;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .pkpc{flex:0 0 auto;width:196px;text-align:left;border:1px solid var(--l2);border-radius:14px;background:var(--p2);padding:12px 13px;cursor:pointer;scroll-snap-align:start;color:var(--fg);transition:border-color .15s,background .15s,transform .12s;position:relative}
 .pkpc:hover{border-color:var(--a)}.pkpc:active{transform:scale(.985)}
-.pkpc.on{border-color:var(--a);background:var(--a2);box-shadow:0 0 0 3px rgba(201,164,106,.1)}
-.pkpc.on::after{content:"\2713";position:absolute;right:10px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--a);color:#17120a;font-size:12px;font-weight:700;display:grid;place-items:center}
+.pkpc.on{border-color:var(--a);background:var(--a2);box-shadow:0 0 0 3px #8f27401a}
+.pkpc.on::after{content:"\2713";position:absolute;right:10px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--a);color:#fff8f2;font-size:12px;font-weight:700;display:grid;place-items:center}
 .pkpc b{display:block;font-size:14px;padding-right:24px}.pkpc .pr{margin-top:3px;color:var(--a);font-weight:600;font-size:15px}
 .pkpc .tg{display:inline-block;margin-top:5px;padding:1px 8px;border-radius:99px;border:1px solid var(--l2);color:var(--m);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
 .pkpc small{display:block;margin-top:7px;color:var(--m);font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pkpc .n{display:block;margin-top:6px;color:var(--m);font-size:11px}
-
-/* Match browser scrollbars to the JP charcoal and champagne-gold theme. */
-*{scrollbar-width:thin;scrollbar-color:#8f7044 #171512}
-*::-webkit-scrollbar{width:8px;height:8px}
-*::-webkit-scrollbar-track{background:#171512;border-radius:10px}
-*::-webkit-scrollbar-thumb{background:#80643e;border:2px solid #171512;border-radius:10px}
-*::-webkit-scrollbar-thumb:hover{background:#c9a46a}
-*::-webkit-scrollbar-corner{background:#171512}
-
-/* JP portfolio — consistent charcoal and champagne-gold scrollbars */
-*{scrollbar-width:thin;scrollbar-color:#8f7044 #171512}
-*::-webkit-scrollbar{width:8px;height:8px}
-*::-webkit-scrollbar-track{background:#171512;border-radius:10px}
-*::-webkit-scrollbar-thumb{background:#80643e;border:2px solid #171512;border-radius:10px}
-*::-webkit-scrollbar-thumb:hover{background:#c9a46a}
-*::-webkit-scrollbar-corner{background:#171512}
 
 /* Mobile layout guard: prevent the editor/header from widening the phone viewport. */
 @media(max-width:900px){
@@ -266,7 +250,7 @@ html.jpm .jphead #lib{flex:none!important;width:auto!important;height:38px!impor
 html.jpm .jphead #lib .t{display:none!important}
 html.jpm .jphead #wa{flex:none!important;width:auto!important;height:38px!important;min-width:0!important;padding:0 11px!important}
 @media(max-width:380px){html.jpm .jphead .modes button{font-size:10.5px!important}html.jpm .jphead #wa{padding:0 9px!important}html.jpm .jphead #lib{padding:0 7px!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="/assets/studio.css?v=20261228"></head><body>
 <header class="top">
  <div class="brand"><div><b>Quotation Studio</b><small>Create &amp; send quotes</small></div></div><a class="btn ghost" id="allToolsLink" href="all/" title="All tools dashboard">All tools</a>
  <div class="modes" id="modes" role="tablist" aria-label="Studio section"><button type="button" data-m="q" class="on" role="tab">Quotes</button><button type="button" data-m="p" role="tab">Package links</button></div>
@@ -344,7 +328,7 @@ html.jpm .jphead #wa{flex:none!important;width:auto!important;height:38px!import
 </div></aside>
 <div id="toast"></div>
 <script src="/assets/share-card.js?v=20261214-card"></script><script src="/assets/quote.js"></script><script src="/assets/enqdb.js?v=20261107-jp-only"></script>
-<script src="../assets/dialog.js"></script>
+<script src="../assets/dialog.js?v=20261228-ivory"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}},J=(k,d)=>{try{return JSON.parse(LS.get(k))||d}catch{return d}};
@@ -594,7 +578,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PM.classList.contai
 /* package cards */
 function updSel(){const n=PSEL.size,ids=selIds(),names=ids.map(id=>PKS.find(p=>p.id===id).name);$('#pksel').classList.toggle('on',n>0);$('#pkseln').textContent=n+' selected';$('#pkselt').textContent=names.join(' · ')}
 function drawCards(){try{drawPkPick()}catch(e){}[...PSEL].forEach(id=>{if(!PKS.some(p=>p.id===id))PSEL.delete(id)});
- $('#pkcards').innerHTML=PKS.length?PKS.map(p=>{const on=PSEL.has(p.id),inc=p.inc||[];return `<article class="pkcard${on?' sel':''}" data-id="${esc(p.id)}" tabindex="0" role="checkbox" aria-checked="${on}" aria-label="${esc(p.name)}"><div class="pkcard-top"><span class="pkchk" aria-hidden="true"></span><div class="pkcard-n"><h3>${esc(p.name||'Untitled')}</h3>${p.tag?`<span class="pill">${esc(p.tag)}</span>`:''}</div><div class="pkcard-p">${p.price>0?inr(p.price):'On request'}</div></div>${p.desc?`<p class="pkcard-d">${esc(p.desc)}</p>`:''}${inc.length?`<ul class="pkcard-l">${inc.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}${inc.length>4?`<li class="more">+ ${inc.length-4} more</li>`:''}</ul>`:''}<div class="pkcard-a"><button type="button" class="btn sm" data-pedit="${esc(p.id)}">Edit</button><button type="button" class="btn sm ghost" data-pdup="${esc(p.id)}">Duplicate</button><button type="button" class="btn sm ghost" data-pdel="${esc(p.id)}" style="color:#e59080">Delete</button></div></article>`}).join(''):'<div class="pkempty"><b>No packages yet</b>Select New package to create your first one.</div>';
+ $('#pkcards').innerHTML=PKS.length?PKS.map(p=>{const on=PSEL.has(p.id),inc=p.inc||[];return `<article class="pkcard${on?' sel':''}" data-id="${esc(p.id)}" tabindex="0" role="checkbox" aria-checked="${on}" aria-label="${esc(p.name)}"><div class="pkcard-top"><span class="pkchk" aria-hidden="true"></span><div class="pkcard-n"><h3>${esc(p.name||'Untitled')}</h3>${p.tag?`<span class="pill">${esc(p.tag)}</span>`:''}</div><div class="pkcard-p">${p.price>0?inr(p.price):'On request'}</div></div>${p.desc?`<p class="pkcard-d">${esc(p.desc)}</p>`:''}${inc.length?`<ul class="pkcard-l">${inc.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}${inc.length>4?`<li class="more">+ ${inc.length-4} more</li>`:''}</ul>`:''}<div class="pkcard-a"><button type="button" class="btn sm" data-pedit="${esc(p.id)}">Edit</button><button type="button" class="btn sm ghost" data-pdup="${esc(p.id)}">Duplicate</button><button type="button" class="btn sm ghost" data-pdel="${esc(p.id)}" style="color:#b3372b">Delete</button></div></article>`}).join(''):'<div class="pkempty"><b>No packages yet</b>Select New package to create your first one.</div>';
  $('#pkcnt').textContent=PKS.length;updSel()}
 function togglePk(id){PSEL.has(id)?PSEL.delete(id):PSEL.add(id);const c=$('#pkcards [data-id="'+id+'"]');if(c){c.classList.toggle('sel',PSEL.has(id));c.setAttribute('aria-checked',PSEL.has(id))}updSel()}
 $('#pkcards').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.pedit)openEdit(b.dataset.pedit);else if(b.dataset.pdup){const p=PKS.find(x=>x.id===b.dataset.pdup);if(p){PKS.splice(PKS.indexOf(p)+1,0,{...JSON.parse(JSON.stringify(p)),id:uid(),name:p.name+' copy'});savePks();drawCards();toast('Package duplicated')}}else if(b.dataset.pdel)delPk(b.dataset.pdel);return}
@@ -613,8 +597,8 @@ function openEdit(id){const p=id?PKS.find(x=>x.id===id):{id:'',name:'',price:'',
  <div class="g2 fl"><div><label for="pe_t">Badge</label><select id="pe_t">${BADGES.map(t=>`<option value="${t}"${p.tag===t?' selected':''}>${t||'None'}</option>`).join('')}</select></div><div></div></div>
  <div class="fl"><label for="pe_d">Short description</label><input id="pe_d" value="${esc(p.desc||'')}" placeholder="Our most-loved package" autocomplete="off"></div>
  <div class="fl"><label for="pe_i">What is included <span style="font-weight:400">(one per line)</span></label><textarea id="pe_i" rows="6" placeholder="6 hours of coverage&#10;150 edited photos">${esc((p.inc||[]).join('\n'))}</textarea></div>
- <p class="hint">Changes here only affect your library and links you create from now on. Links already shared keep what they were created with.</p><div class="err" id="pe_e" style="color:#e59080;min-height:1.2em"></div></div>
- <div class="pkmf">${id?'<button class="btn ghost" type="button" data-pdelm style="color:#e59080">Delete</button>':''}<span class="sp"></span><button class="btn" type="button" data-mc>Cancel</button><button class="btn pri" type="button" id="pe_s">Save package</button></div>`);
+ <p class="hint">Changes here only affect your library and links you create from now on. Links already shared keep what they were created with.</p><div class="err" id="pe_e" style="color:#b3372b;min-height:1.2em"></div></div>
+ <div class="pkmf">${id?'<button class="btn ghost" type="button" data-pdelm style="color:#b3372b">Delete</button>':''}<span class="sp"></span><button class="btn" type="button" data-mc>Cancel</button><button class="btn pri" type="button" id="pe_s">Save package</button></div>`);
  const del=PMB.querySelector('[data-pdelm]');if(del)del.onclick=()=>delPk(id);
  $('#pe_s').onclick=()=>{const name=$('#pe_n').value.trim();if(!name){$('#pe_e').textContent='Please give the package a name.';$('#pe_n').focus();return}
   const v={id:id||uid(),name,price:num($('#pe_p').value),tag:$('#pe_t').value,desc:$('#pe_d').value.trim(),inc:lns($('#pe_i').value)};
@@ -633,7 +617,7 @@ function openCreate(){const ids=selIds();if(!ids.length){toast('Select one or mo
  <div class="fl"><label for="pm_t">Page title <span style="font-weight:400">(optional)</span></label><input id="pm_t" data-focus value="${esc(PKS_SH.title||'')}" placeholder="${snap.length===1?esc(snap[0].n):'Photography packages'}" autocomplete="off"></div>
  <div class="g2 fl"><div><label for="pm_c">Prepared for <span style="font-weight:400">(optional)</span></label><input id="pm_c" placeholder="Client name" autocomplete="off"></div><div><label for="pm_th">Look</label><select id="pm_th"><option value="">Site default</option>${['noir','ivory','blush','editorial'].map(t=>`<option value="${t}"${PKS_SH.th===t?' selected':''}>${t[0].toUpperCase()+t.slice(1)}</option>`).join('')}</select></div></div>
  <div class="fl"><label for="pm_n">Note to your client <span style="font-weight:400">(optional)</span></label><textarea id="pm_n" rows="2" placeholder="A line or two shown at the top of the page"></textarea></div>
- <p class="hint">Prices and details are saved with the link as they are right now. Editing a package later will not change a link you have already shared.</p><div class="err" id="pm_e" style="color:#e59080;min-height:1.2em"></div></div>
+ <p class="hint">Prices and details are saved with the link as they are right now. Editing a package later will not change a link you have already shared.</p><div class="err" id="pm_e" style="color:#b3372b;min-height:1.2em"></div></div>
  <div class="pkmf"><button class="btn" type="button" id="pm_pv">Preview</button><span class="sp"></span><button class="btn" type="button" data-mc>Cancel</button><button class="btn pri" type="button" id="pm_go">Create link</button></div>`);
  const form=()=>{const f={title:$('#pm_t').value.trim(),client:$('#pm_c').value.trim(),note:$('#pm_n').value.trim(),th:$('#pm_th').value};LS.set('q_pksh',JSON.stringify({title:f.title,th:f.th}));return f};
  const payload=f=>({v:1,k:'pkgs',n:'',d:today(),i:[],c:f.client,t:f.title||(snap.length===1?snap[0].n:'Photography packages'),nt:f.note,th:f.th||undefined,pk:snap});
@@ -655,7 +639,7 @@ function drawLinks(){const el=$('#pklist');$('#pklc').textContent=LK.list.length
  if(LK.status==='loading'){el.innerHTML='<div class="pkst">Loading your links…</div>';return}
  if(LK.status==='auth'){el.innerHTML='<div class="pkst"><b>Sign in needed</b>Your shared links are protected. Sign in through Studio Admin, then come back.<br><a class="btn pri" href="/admin/">Open Studio Admin</a></div>';return}
  if(LK.status==='error'){el.innerHTML='<div class="pkst"><b>Could not load links</b>'+esc(LK.msg)+'<br><button class="btn" type="button" id="pkretry">Try again</button></div>';$('#pkretry').onclick=loadLinks;return}
- el.innerHTML=LK.list.length?LK.list.map(l=>`<div class="plk${l.active?'':' off'}" data-id="${esc(l.id)}"><div class="plk-t"><b>${esc(l.title||'Photography packages')}</b><span class="pill ${l.active?'sent':'off'}">${l.active?'Active':'Inactive'}</span></div><small>${l.count} ${l.count===1?'package':'packages'}${l.names&&l.names.length?': '+esc(l.names.join(', ')):''}</small><small>${l.client?'For '+esc(l.client)+' · ':''}Created ${esc(fdt(l.created))}</small><a class="plk-u" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.url.replace(/^https?:\/\//,''))}</a><div class="plk-a"><button class="btn sm" type="button" data-lc>Copy</button><button class="btn sm" type="button" data-lp>Preview</button><button class="btn sm" type="button" data-ls>Share</button><button class="btn sm ghost" type="button" data-ld style="${l.active?'color:#e59080':''}">${l.active?'Deactivate':'Activate'}</button><button class="btn sm ghost" type="button" data-lx style="color:#e59080">Delete</button></div></div>`).join(''):'<div class="pkst"><b>No links yet</b>Select one or more packages and choose Create package link.</div>'}
+ el.innerHTML=LK.list.length?LK.list.map(l=>`<div class="plk${l.active?'':' off'}" data-id="${esc(l.id)}"><div class="plk-t"><b>${esc(l.title||'Photography packages')}</b><span class="pill ${l.active?'sent':'off'}">${l.active?'Active':'Inactive'}</span></div><small>${l.count} ${l.count===1?'package':'packages'}${l.names&&l.names.length?': '+esc(l.names.join(', ')):''}</small><small>${l.client?'For '+esc(l.client)+' · ':''}Created ${esc(fdt(l.created))}</small><a class="plk-u" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.url.replace(/^https?:\/\//,''))}</a><div class="plk-a"><button class="btn sm" type="button" data-lc>Copy</button><button class="btn sm" type="button" data-lp>Preview</button><button class="btn sm" type="button" data-ls>Share</button><button class="btn sm ghost" type="button" data-ld style="${l.active?'color:#b3372b':''}">${l.active?'Deactivate':'Activate'}</button><button class="btn sm ghost" type="button" data-lx style="color:#b3372b">Delete</button></div></div>`).join(''):'<div class="pkst"><b>No links yet</b>Select one or more packages and choose Create package link.</div>'}
 async function loadLinks(){LK.status='loading';drawLinks();try{const d=await pkApi('/pkg/links');LK.list=d.links||[];LK.status='ok'}catch(e){LK.status=e.auth?'auth':'error';LK.msg=e.message}drawLinks()}
 $('#pklist').addEventListener('click',async e=>{const b=e.target.closest('button'),row=e.target.closest('.plk');if(!b||!row)return;const l=LK.list.find(x=>x.id===row.dataset.id);if(!l)return;
  if(b.hasAttribute('data-lc')){await copy(l.url);toast('Link copied')}
@@ -764,7 +748,7 @@ $('#rv').onclick=async()=>{const r=st.rev||0,c=calc();
  if(fromEnquiry)toast('Enquiry details loaded — build your quote');
 })();
 </script>
-<script src="/assets/pay-sheet.js?v=20261224b"></script>
+<script src="/assets/pay-sheet.js?v=20261228-ivory"></script>
 <script>
 /* Payments: stored inside each quotation, so they sync with it. */
 function keepPays(to,from){if(to&&from&&(from.payAt||0)>(to.payAt||0)){to.pays=from.pays;to.payAt=from.payAt}}
