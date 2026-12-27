@@ -194,7 +194,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && jo
 
 $('snd').textContent = `Sound is ${soundOn ? 'on' : 'off'}`; if (navigator.share && matchMedia('(pointer:coarse)').matches) document.querySelector('[data-do=share]').textContent = 'Share';
 $('flip').hidden = !matchMedia('(pointer:coarse)').matches; $('name').value = store.get('name') || '';
-if (room) { $('hi').innerHTML = 'You’re invited <em>to play ludo</em>'; $('sub').textContent = 'Type your name and take a seat. Everyone at the table is on a video call.'; $('go').textContent = 'Join the table'; }
+if (room) { $('hi').innerHTML = 'You’re invited <em>to play ludo</em>'; $('sub').textContent = 'Type your name and take a seat. Everyone at the table is on a video call.'; $('go').textContent = 'Join the table'; } else $('go').textContent = 'Start a table';
+$('go').disabled = false;
 $('enter').addEventListener('submit', async e => {
   e.preventDefault(); const n = $('name').value.trim(); if (!n) return $('name').focus(); store.set('name', n); audio(); $('go').disabled = true; const was = $('go').textContent; $('go').textContent = 'Opening your camera';
   const note = await call.open(); $('go').textContent = 'Taking a seat';

@@ -35,10 +35,10 @@
 </header>
 
 <main id="panel">
- <form id="enter"><h1><span class="sr">Ludo. </span><span id="hi">A ludo table, <em>and your faces around it</em></span></h1>
+ <form id="enter" onsubmit="return false"><h1><span class="sr">Ludo. </span><span id="hi">A ludo table, <em>and your faces around it</em></span></h1>
   <p id="sub">Start a table and send the link. Two to four people play on a video call that stays on after the game.</p>
   <label for="name">Your name</label><input id="name" name="name" maxlength="18" autocomplete="given-name" enterkeyhint="go" required>
-  <button class="btn f" id="go">Start a table</button>
+  <button class="btn f" id="go" disabled>Loading the table</button>
   <small>Your browser will ask to use your camera and microphone.</small></form>
  <div id="lobby" hidden><h2 id="lt" tabindex="-1">Your table is ready</h2>
   <div class="seats" id="seats"></div>
@@ -56,4 +56,4 @@
  <ul><li>Roll a six to bring a piece out. A six also gives you another roll.</li><li>Three sixes in a row and the turn is lost.</li><li>Land on a single piece to send it back, and roll again. Starred squares are safe.</li><li>Two pieces of one colour on a square guard it. You can pass them, but not land there.</li><li>Get home on the exact number, and roll again. All four pieces home wins.</li><li>If someone drops off the call, their turns are played for them until they are back.</li></ul>
  <p class="keys">On a keyboard: Space rolls, and 1 to 4 choose a piece.</p>
  <div class="row"><button class="btn f" autofocus>Close</button><button class="btn" type="button" data-do="sound" id="snd">Sound is on</button><button class="btn quiet" type="button" data-do="leave">Leave the call</button></div></form></dialog>
-<script type="module" src="/assets/ludo/main.js?v=1"></script></body></html>
+<script type="module" src="/assets/ludo/main.js?v=2" onerror="document.getElementById('go').textContent='Didn’t load. Refresh the page'"></script></body></html>

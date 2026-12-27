@@ -11,6 +11,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url), origin = req.headers.get('Origin');
     const cors = { 'Access-Control-Allow-Origin': allowed(origin, env) ? origin : env.SITE, 'Vary': 'Origin' };
+    if (!origin && url.pathname === '/') return Response.redirect(env.SITE + '/ludo', 302); // someone typed this address in
     if (!allowed(origin, env)) return new Response('Not allowed', { status: 403, headers: cors });
     if (req.method === 'OPTIONS') return new Response(null, { headers: { ...cors, 'Access-Control-Allow-Methods': 'POST' } });
     if (url.pathname === '/rooms' && req.method === 'POST') {
