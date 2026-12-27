@@ -385,3 +385,79 @@ body[data-p="gallery"] #grid{width:100%;min-width:0;margin-left:auto;margin-righ
 *::-webkit-scrollbar-thumb{background:#80643e;border:2px solid #171512;border-radius:10px}
 *::-webkit-scrollbar-thumb:hover{background:#c9a46a}
 *::-webkit-scrollbar-corner{background:#171512}
+
+/* ===== Ivory & maroon look. Public pages only (body.jplook). Private client galleries, the enquiry form and quotations keep their own look. ===== */
+@font-face{font-family:'JP Bodoni';src:url(/assets/fonts/bodoni.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'JP Bodoni';src:url(/assets/fonts/bodoni-italic.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
+html:has(body.jplook){background:#f8f3ee}
+body.jplook{--bg:#f8f3ee;--bg2:#f1e8e1;--deep:#ecddd5;--fg:#2d1218;--mute:#6f5054;--acc:var(--uacc,#8f2740);--line:#dccbc4;--shade:#1d0b10;--d:var(--ud,'JP Bodoni'),'Cormorant Garamond',serif;background:var(--bg);color:var(--fg);font-weight:400}
+body.jplook[data-p=offbeat]{--bg:#1a090e;--bg2:#270f17;--deep:#3f1422;--fg:#f8ece5;--mute:#c3a5a2;--acc:var(--uacc,#e3ab8c);--line:#4a2430}
+/* dark surfaces keep light text */
+body.jplook :is(.nf,#lb,#gcov,.cd,.svc>div,.hx-in,.t figcaption){--fg:#fff;--acc:#f0b7a4;--bg:#1d0b10;--bg2:#2a1218;--line:#ffffff2e;--mute:#e6d3cc}
+body.jplook :is(h1,h2,h3,.stats b,.cd h3){font-optical-sizing:none;font-variation-settings:"opsz" 22}
+body.jplook h2{font-size:calc(clamp(2.2rem,5.2vw,4.7rem)*var(--ds,1));letter-spacing:-.025em;line-height:1.04}
+body.jplook .sec{padding:clamp(66px,8.2vw,116px) 0}
+body.jplook .eb{font-size:.8rem;letter-spacing:.16em;font-weight:500}
+body.jplook .btn{font-size:.8rem;letter-spacing:.1em;padding:17px 32px;border-radius:2px}
+body.jplook .btn.f,body.jplook .btn:hover{color:#fff6f0}body.jplook .btn.f:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+body.jplook .lead{font-size:1.13rem;line-height:1.75;max-width:600px}
+body.jplook header#hd.s,body.jplook.hs-solid header#hd{background:color-mix(in srgb,var(--bg) 94%,transparent);border-color:var(--line)}
+body.jplook header#hd nav a{font-size:.8rem;letter-spacing:.1em}
+@media(max-width:860px){body.jplook header#hd nav{background:var(--bg)}body.jplook header#hd nav a{font-size:1rem}}
+body.jplook .t,body.jplook .mas .t,body.jplook .mas .t:has(img.l){background:var(--bg2)}
+body.jplook .cd::after{background:linear-gradient(transparent 42%,#1d0b1099 70%,#1d0b10f0)}
+body.jplook .cd h3{color:#fff;font-size:clamp(1.35rem,2.1vw,2rem);letter-spacing:-.02em;line-height:1.08}body.jplook .cd small{color:#ffd9cc;font-size:.82rem}
+body.jplook .frame::before{border-color:#ffffff66}
+body.jplook .svc h3{color:#fff}body.jplook .svc p{color:#f1e6de}
+/* numbers that roll up from zero */
+body.jplook .stats b{font-size:clamp(2.9rem,6.2vw,5.4rem);letter-spacing:-.04em;line-height:1.05;padding-bottom:.12em;color:var(--acc);font-family:var(--d)}
+body.jplook .stats span:not(.od,.od *){font-size:.84rem;letter-spacing:.12em}
+.od{position:relative;display:inline-flex;height:1.05em;overflow:hidden;vertical-align:bottom;letter-spacing:0;font:inherit;color:inherit;text-transform:none}
+body.jplook .stats .od,body.jplook .stats .od span{font:inherit;letter-spacing:0;color:inherit;text-transform:none}
+.od i{display:block;height:1.05em;overflow:hidden;font-style:normal;text-align:center;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.od i s{display:block;text-decoration:none;will-change:transform;transition:transform var(--t,2s) cubic-bezier(.16,.78,.2,1) var(--w,0s)}.od i s q{display:block;height:1.05em;line-height:1.05em;quotes:none}
+.od .sx{line-height:1.05em}.od.inf i{transition:opacity .5s .1s}.od.inf .big{position:absolute;inset:0;text-align:center;line-height:1.05em;opacity:0;transform:scale(.4);transition:opacity .6s,transform .9s cubic-bezier(.2,1.5,.4,1)}.od.inf.end i{opacity:0}.od.inf.end .big{opacity:1;transform:none}
+body.jplook [data-sec=pts]{padding:clamp(66px,8.2vw,116px) 0!important;background:var(--deep)}
+body.jplook .pts h3{font-size:clamp(1.35rem,1.75vw,1.7rem);letter-spacing:-.02em;margin:10px 0 12px}body.jplook .pts p{font-size:1.02rem;line-height:1.65;color:color-mix(in srgb,var(--fg) 82%,var(--deep))}body.jplook .pts b{font-size:2.1rem}
+/* ending: the couple in the grass melts into the page */
+body.jplook .cta{position:relative;isolation:isolate;padding:clamp(90px,9vw,140px) 0 min(50vw,760px)!important;overflow:hidden}
+body.jplook .cta::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:min(64vw,980px);background:url(/assets/ending.webp) 50% 100%/cover no-repeat;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(transparent,#000 42%);mask-image:linear-gradient(transparent,#000 42%)}
+body.jplook .cta h2{font-size:calc(clamp(2.6rem,7.6vw,7.4rem)*var(--ds,1))}
+@media(max-width:700px){body.jplook .cta{padding-bottom:92vw!important}body.jplook .cta::before{height:112vw;background-position:46% 100%}}
+body.jplook footer#ft{font-size:.95rem;border:0}body.jplook footer#ft a:not(.logo),body.jplook footer#ft .cp{font-size:.95rem}body.jplook footer#ft .logo{font-size:2.2rem}
+body.jplook summary{font-size:1.35rem}
+body.jplook{scrollbar-color:#b98b90 #f1e8e1}body.jplook *{scrollbar-color:#b98b90 #f1e8e1}
+
+/* first screen: an arched doorway. The name changes colour where it crosses the photograph, and the doorway opens as you scroll */
+.hx{position:relative;height:175svh;display:block;min-height:0;overflow:visible}.hx::after{display:none}.hx .sd{display:none!important}
+.hx-s{--p:0;--q:calc(1 - var(--p));--L:calc(var(--q)*29cqw);--T:calc(var(--q)*13cqh);--B:0cqh;--Y:max(26cqh,calc(100cqh - var(--nf,14.6cqw) - 176px));position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;container-type:size}
+.hx h1.hx-n,.hx-c{position:absolute;margin:0;white-space:nowrap;font-family:var(--d);font-weight:400;font-size:var(--nf,14.6cqw);line-height:1;letter-spacing:-.045em;font-variation-settings:"opsz" 22;font-optical-sizing:none;width:100cqw;text-align:center}
+.hx h1.hx-n{left:0;top:var(--Y);color:var(--acc)}.hx .hx-n b,.hx-c b{font-weight:400;display:inline;transform:none;animation:none}.hx .hx-n span{display:inline;overflow:visible;padding:0;margin:0}.hx h1.hx-n em,.hx-c em{font-style:italic;color:inherit}
+.hx-w{position:absolute;left:var(--L);right:var(--L);top:var(--T);bottom:var(--B);overflow:hidden;border-radius:calc(var(--q)*50cqw) calc(var(--q)*50cqw) 0 0;background:#1d0b10;animation:hxo 1.5s cubic-bezier(.7,0,.15,1) both}
+@keyframes hxo{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.hx-w .slides{background:none}.hx-w .sl{position:absolute;inset:0;width:auto;clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:none}.hx-w .sl.was{clip-path:inset(0);z-index:1;transform:none}.hx-w .sl.on{z-index:2;clip-path:inset(0);transform:none;transition:clip-path 1.5s cubic-bezier(.7,0,.15,1),transform 7s cubic-bezier(.2,.6,.3,1)}
+.hx-w::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(#1d0b1026,#1d0b1000 30%,#1d0b1033 48%,#1d0b1073 72%,#1d0b10a6)}
+.hx-c{z-index:4;left:calc(-1*var(--L));top:calc(var(--Y) - var(--T));color:#fff8f2;pointer-events:none}
+.hx .hx-n,.hx-c{animation:hxn 1.3s cubic-bezier(.2,.8,.2,1) .55s both}@keyframes hxn{from{transform:translateY(38%);opacity:0}to{transform:none;opacity:1}}
+.hx-k,.hx .hx-r{position:absolute;z-index:5;width:calc(29cqw - clamp(20px,5vw,64px) - 28px);opacity:calc(1 - var(--p)*3);animation:cgfd 1s ease 1.2s backwards}@keyframes cgfd{from{opacity:0}}
+.hx .hx-k{left:clamp(20px,5vw,64px);top:19cqh;font:400 clamp(1.25rem,2vw,2rem)/1.25 var(--d);font-variation-settings:"opsz" 16;letter-spacing:-.015em;text-transform:none;color:var(--fg)}
+.hx .hx-r{right:clamp(20px,5vw,64px);bottom:34px;text-align:right}.hx .hx-r p{color:var(--mute);max-width:none;margin:0 0 14px;font-size:1rem;line-height:1.5}
+.hx .dots{z-index:6;bottom:26px;left:50%}.hx .dots button{width:26px;height:20px;border:0;border-radius:0;background:linear-gradient(#ffffff80,#ffffff80) 50%/100% 2px no-repeat;transform:none}.hx .dots button.on{background:linear-gradient(#fff,#fff) 50%/100% 2px no-repeat;transform:none}
+body.pv .hx{height:100svh}
+@media(max-width:860px){.hx{height:150svh}.hx-s{--L:calc(var(--q)*10cqw);--T:calc(76px + 13cqh - var(--p)*(76px + 13cqh));--B:calc(var(--q)*23cqh);--Y:56cqh}
+ .hx-k,.hx .hx-r{width:auto}.hx .hx-k{left:10cqw;right:10cqw;top:84px;text-align:center;font-size:1.3rem}.hx .hx-r{left:10cqw;right:10cqw;bottom:auto;top:79cqh;text-align:center}.hx .hx-r p{margin-bottom:14px}.hx .dots{bottom:14px}}
+@media(prefers-reduced-motion:reduce){.hx{height:100svh}.hx-w,.hx .hx-n,.hx-c,.hx-k,.hx .hx-r{animation:none}.hx-w .sl.on{transition:none}}
+
+/* gallery opening: the couple's names right across the photograph */
+body.jplook #gcov{background:#1d0b10;display:block;text-align:left}
+body.jplook #gcov::after{background:linear-gradient(#1d0b1080,#1d0b1000 26%,#1d0b1000 48%,#1d0b1059 72%,#1d0b10c4)}
+body.jplook #gcov .gct{position:absolute;inset:auto 0 0;padding:0 2.2vw calc(var(--nf,13vw)*.15 + 10px)}
+body.jplook #gcov h1{margin:0;font-size:var(--nf,13vw);line-height:.98;letter-spacing:-.045em;color:#fff8f2;text-shadow:0 2px 60px #1d0b1066;will-change:transform}
+body.jplook #gcov h1 .ln{display:block;white-space:nowrap;overflow:hidden;padding:.02em .03em .17em;margin:0 -.03em -.17em}body.jplook #gcov h1 .ln>span{display:inline-block;animation:gnu 1.25s cubic-bezier(.2,.8,.2,1) calc(.25s + var(--i)*.14s) both}@keyframes gnu{from{transform:translateY(112%)}to{transform:none}}
+body.jplook #gcov .eb{position:absolute;left:clamp(20px,5vw,64px);bottom:calc(100% + 4px);color:#fff8f2;font-size:1rem;letter-spacing:.04em}
+body.jplook #gcov .gdn{position:absolute;right:clamp(20px,5vw,64px);bottom:calc(100% + 0px);margin:0;background:#1d0b1055}
+body.jplook:has(#gcov) header#hd:not(.s){--fg:#fff8f2;--acc:#fff8f2;color:#fff8f2}
+@media(prefers-reduced-motion:reduce){body.jplook #gcov h1 .ln>span{animation:none}}
+body.jplook .nf{color:var(--fg)}
+body.jplook .nf{--d:'Cormorant Garamond',serif;font-variation-settings:normal}body.jplook .nf .btn.f,body.jplook .nf .btn:hover{color:#2d1218}
+body.jplook:has(.nf) header#hd:not(.s){--fg:#fff8f2;--acc:#fff8f2;color:#fff8f2}

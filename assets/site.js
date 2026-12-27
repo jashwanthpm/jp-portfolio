@@ -382,7 +382,7 @@ function shell(){
 }
 function common(){
  txt('about',C.about);txt('stat-intro',C.intro);
- const st=$('#stats');if(st)st.innerHTML=shown(C.stats).map(([s,i])=>`<div${at('stats',i,s)}><b>${s.n}</b><span>${s.l}</span></div>`).join('');
+ const st=$('#stats');if(st)st.innerHTML=shown(C.stats).map(([s,i])=>`<div${at('stats',i,s)}><b>${s.n}</b><span>${s.l}</span></div>`).join('');rollStats(st);
  const pt=$('#pts');if(pt)pt.innerHTML=shown(C.points).map(([p,i],n)=>`<div${at('points',i,p)}><b>0${n+1}</b><h3>${p.t}</h3><p>${p.d}</p></div>`).join('');
  const mq=$('#mq');if(mq){const h=(C.brands||[]).map(b=>`<span>${b.name}</span><b>✦</b>`).join('');mq.innerHTML=h+h+h+h;
   /* steady reading pace: the loop time follows the length of the text, so more names never means faster */
@@ -412,9 +412,9 @@ home(){
  {const nm=(C.name||'').trim().split(/\s+/).filter(Boolean),bs=$$('.hero h1 b');if(nm.length&&bs.length>1){bs[0].textContent=nm.length>1?nm.slice(0,-1).join(' '):nm[0];bs[1].innerHTML=nm.length>1?`<em>${nm[nm.length-1]}</em>`:''}}
 const hp=(C.heroPics||[]).filter(Boolean);
  if(hp[0]&&!document.querySelector(`link[rel=preload][href="${hp[0]}"]`)){const l=document.createElement('link');l.rel='preload';l.as='image';l.href=hp[0];document.head.appendChild(l)}
- $('#slides').innerHTML=`<div class="trk">${(hp.length?hp:[null]).map(s=>`<div class="sl" style="${s?`background-image:url('${s}');background-position:${pos(s)}`:'background:radial-gradient(90% 80% at 30% 20%,#4a3426,#0d0c0b)'}"></div>`).join('')}</div>${hp.length>1?`<div class="dots">${hp.map((_,i)=>`<button aria-label="Slide ${i+1}" data-i="${i}"></button>`).join('')}</div>`:''}`;
- let k=0,dir=1;const trk=$('#slides .trk'),go=n=>{k=n;trk.style.transform=`translateX(-${k*100}%)`;$$('#slides .dots button').forEach((b,i)=>b.classList.toggle('on',i==k))};go(0);
- clearInterval(window.SL);if(hp.length>1){window.SL=setInterval(()=>{if(k+dir>=hp.length||k+dir<0)dir=-dir;go(k+dir)},5500);$$('#slides .dots button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+ $('#slides').innerHTML=`${(hp.length?hp:[null]).map(s=>`<div class="sl" style="${s?`background-image:url('${s}');background-position:${pos(s)}`:'background:radial-gradient(90% 80% at 30% 20%,#4a3426,#0d0c0b)'}"></div>`).join('')}${hp.length>1?`<div class="dots">${hp.map((_,i)=>`<button aria-label="Slide ${i+1}" data-i="${i}"></button>`).join('')}</div>`:''}`;
+ let k=0;const sls=$$('#slides .sl'),go=n=>{const was=k;k=n;sls.forEach((x,i)=>{x.classList.toggle('was',i==was&&was!=k);x.classList.toggle('on',i==k)});$$('#slides .dots button').forEach((b,i)=>b.classList.toggle('on',i==k))};go(0);heroDoor();
+ clearInterval(window.SL);if(hp.length>1){window.SL=setInterval(()=>document.hidden||go((k+1)%hp.length),5500);$$('#slides .dots button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
  const gp=()=>{const cap=2,pool=[...(C.portfolio||[]).map(s=>({src:s,g:'pf'})),...(C.clients||[]).filter(c=>!c.private&&!c.pinHash).flatMap(c=>shuf(c.photos||[]).slice(0,cap).map(s=>({src:s,g:c.slug})))],out=[],cnt={};
   shuf(pool).forEach(p=>{if(out.length<6&&(cnt[p.g]||0)<(p.g=='pf'?6:cap)){out.push(p);cnt[p.g]=(cnt[p.g]||0)+1}});return out.length?out:demo(6)};
  const dims=ps=>Promise.all(ps.map(p=>new Promise(r=>{if(!p.src){p.r=.8;return r()}const i=new Image();i.onload=()=>{p.r=i.naturalWidth/i.naturalHeight||.8;r()};i.onerror=()=>{p.r=.8;r()};i.src=p.src})));
@@ -463,7 +463,7 @@ gallery(){
   const galleryBack=$('.pg .wrap > a.eb, #gbar > a.eb');if(galleryBack)galleryBack.style.display=c.private?'none':'';
   let bar=$('#gbar');if(!bar){const back=$('.pg .wrap > a.eb');if(back){bar=document.createElement('div');bar.id='gbar';back.parentNode.insertBefore(bar,back);bar.appendChild(back)}}
   if(bar&&ga&&ga.parentNode!==bar)bar.appendChild(ga);
-  applyDesign(c);clientMode(c);gcover(c)};
+  document.body.classList.toggle('jplook',c.type!=='client'&&!c.private);applyDesign(c);clientMode(c);gcover(c);bigName(c)};
  let ok=false;try{ok=sessionStorage.getItem('pin_'+c.slug)==c.pinHash}catch{}
  /* Galleries on Cloudflare are also opened on the file server, which checks the PIN itself. */
  const start=pin=>{if(!c.r2)return run();r2Open(c,pin?{pin}:{}).then(r=>{if(r.pin&&!pin&&!PV){$('#gt').textContent='';gate(c,start)}else run()})};
@@ -567,11 +567,34 @@ contact(){
 }
 
 };
+/* first screen: size the name to the page and open the doorway while scrolling */
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function heroDoor(){const s=$('.hx-s');if(!s)return;const h=$('.hx-n'),c=$('.hx-c');
+ const copy=()=>{c.innerHTML=h.innerHTML;c.querySelectorAll('[data-f],[data-edit]').forEach(x=>{x.removeAttribute('data-f');x.removeAttribute('data-edit')})};copy();
+ const fit=()=>{const r=document.createRange();s.style.setProperty('--nf','100px');r.selectNodeContents(h);const w=r.getBoundingClientRect().width;if(w)s.style.setProperty('--nf',Math.min(100*s.clientWidth*(innerWidth<861?.95:.945)/w*Math.min(1,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hs'))||1),s.clientHeight*.42)+'px')};
+ fit();document.fonts&&document.fonts.ready.then(fit);
+ const move=()=>{const hero=$('.hx');if(!hero)return;const d=hero.offsetHeight-innerHeight;s.style.setProperty('--p',d>40&&!PV&&!calm()?Math.min(1,Math.max(0,scrollY/(d*.92))).toFixed(4):0)};move();
+ if(!window.__hx){window.__hx=1;addEventListener('scroll',()=>requestAnimationFrame(()=>window.__hxm()),{passive:true});addEventListener('resize',()=>{window.__hxf();window.__hxm()})}window.__hxm=move;window.__hxf=fit}
+/* gallery opening: the names fill the width; on a phone each name takes its own line */
+function bigName(c){const h=$('#gcov h1');if(!h||!document.body.classList.contains('jplook')||coverOf(c)!=='center')return;const esc=t=>t.replace(/&(?!amp;)/g,'&amp;').replace(/</g,'&lt;'),n=String(c.name||'').trim();
+ const lay=()=>{const m=innerWidth<760&&/\s(&|and|\+)\s/i.test(n),L=m?n.replace(/\s(&|and|\+)\s/i,' $1\n').split('\n'):[n];if(h.dataset.l!==String(m)){h.dataset.l=m;h.innerHTML=L.map((t,i)=>`<span class="ln"><span style="--i:${i}">${esc(t)}</span></span>`).join('')}
+  const cov=$('#gcov');cov.style.setProperty('--nf','100px');const w=Math.max(...$$('#gcov h1 .ln>span').map(x=>x.offsetWidth));if(w)cov.style.setProperty('--nf',Math.min(100*cov.clientWidth*.95/w,cov.clientHeight*(L.length>1?.2:.36))+'px')};
+ lay();document.fonts&&document.fonts.ready.then(lay);window.__bn=lay;
+ if(!window.__bnr){window.__bnr=1;addEventListener('resize',()=>$('#gcov h1')&&window.__bn());if(!PV&&!calm())addEventListener('scroll',()=>requestAnimationFrame(()=>{const x=$('#gcov h1');if(x&&scrollY<innerHeight)x.style.transform=`translateY(${(scrollY*.16).toFixed(1)}px)`}),{passive:true})}}
+/* numbers: every digit rolls up from zero when the row comes into view */
+function rollStats(st){if(PV||calm()||window.__rolled||!document.body.classList.contains('jplook')||!window.IntersectionObserver)return;
+ const cv=document.createElement('canvas').getContext('2d');
+ const go=()=>{$$('#stats b').forEach((b,k)=>{const t=b.textContent.trim(),inf=t==='∞',m=inf?['','','999','']:t.match(/^(\D*)([\d,]+)(.*)$/);if(!m)return;const cs=getComputedStyle(b);cv.font=`${cs.fontSize} ${cs.fontFamily}`;const fs=parseFloat(cs.fontSize);
+  b.setAttribute('aria-label',inf?'Endless':t);let h=`<span class="sx">${m[1]||''}</span>`,i=0;const ds=m[2];
+  for(const d of ds){if(d===','){h+='<span class="sx">,</span>';continue}const turns=inf?3+i:1+i,n=turns*10+ +d,w=cv.measureText(d).width/fs-.03;h+=`<i style="width:${Math.max(.3,w).toFixed(3)}em"><s data-n="${n}" style="--t:${(1.7+i*.35).toFixed(2)}s;--w:${(k*.12).toFixed(2)}s">${Array.from({length:n+1},(_,j)=>`<q>${j%10}</q>`).join('')}</s></i>`;i++}
+  b.innerHTML=`<span class="od${inf?' inf':''}" aria-hidden="true">${h}<span class="sx">${m[3]||''}</span>${inf?'<span class="big">∞</span>':''}</span>`})};
+ const start=()=>{if(window.__rolled)return;go();const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();window.__rolled=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{$$('#stats .od s').forEach(s=>s.style.transform=`translateY(${-s.dataset.n*1.05}em)`);$$('#stats .od.inf').forEach(o=>setTimeout(()=>o.classList.add('end'),2350))}))},{threshold:.55});io.observe(st)};
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(start)}
 const PV=new URLSearchParams(location.search).has('preview'),NOSITE=/^\/admin(\/|$)/.test(location.pathname);
 const obs=()=>{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('on'),io.unobserve(e.target))),{threshold:.1});$$('.rv').forEach(x=>io.observe(x))};
 function theme(){const t=C.theme||{},s=document.documentElement.style,set=(k,v)=>v?s.setProperty(k,v):s.removeProperty(k);const studio=t.interface==='studio'||t.interface==='equipment';document.body.classList.remove('ui-equipment','ui-studio','ui-original');document.body.classList.add(studio?'ui-studio':'ui-original');
- set('--acc',t.accent);set('--hs',t.heroScale&&t.heroScale/100);set('--ds',t.headScale&&t.headScale/100);set('--bs',t.bodyScale&&t.bodyScale/100);
- set('--d',t.headFont&&`'${t.headFont}',serif`);set('--bf',t.bodyFont&&`'${t.bodyFont}',sans-serif`);
+ set('--acc',t.accent);set('--uacc',t.accent);set('--hs',t.heroScale&&t.heroScale/100);set('--ds',t.headScale&&t.headScale/100);set('--bs',t.bodyScale&&t.bodyScale/100);
+ set('--d',t.headFont&&`'${t.headFont}',serif`);set('--ud',t.headFont&&`'${t.headFont}'`);set('--bf',t.bodyFont&&`'${t.bodyFont}',sans-serif`);
  [t.headFont,t.bodyFont].filter(Boolean).forEach(n=>{const id='gf-'+n.replace(/\W/g,'');if(!document.getElementById(id)){const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+n.replace(/ /g,'+')+':ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap';document.head.appendChild(l)}})}
 function boot(c){C=c;theme();const bc=document.body.classList;[...bc].filter(x=>/^(x|hs)-/.test(x)).forEach(x=>bc.remove(x));bc.add('hs-'+((C.hdr||{}).style||'classic'));Object.entries(C.vis||{}).forEach(([k,v])=>v===false&&bc.add('x-'+k));
  $$('#hd,#ft,#lb').forEach(e=>e.remove());shell();common();INIT[P]&&INIT[P]();obs();favicon();track();if(PV){markItems();markText()}
