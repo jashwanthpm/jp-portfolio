@@ -429,22 +429,22 @@ body.jplook summary{font-size:1.35rem}
 body.jplook{scrollbar-color:#b98b90 #f1e8e1}body.jplook *{scrollbar-color:#b98b90 #f1e8e1}
 
 /* first screen: an arched doorway. The name changes colour where it crosses the photograph, and the doorway opens as you scroll */
-.hx{position:relative;height:175svh;display:block;min-height:0;overflow:visible}.hx::after{display:none}.hx .sd{display:none!important}
+.hx{position:relative;height:150svh;display:block;min-height:0;overflow:visible}.hx::after{display:none}.hx .sd{display:none!important}
 .hx-s{--p:0;--q:calc(1 - var(--p));--L:calc(var(--q)*29cqw);--T:calc(var(--q)*13cqh);--B:0cqh;--Y:max(26cqh,calc(100cqh - var(--nf,14.6cqw) - 176px));position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;container-type:size}
 .hx h1.hx-n,.hx-c{position:absolute;margin:0;white-space:nowrap;font-family:var(--d);font-weight:400;font-size:var(--nf,14.6cqw);line-height:1;letter-spacing:-.045em;font-variation-settings:"opsz" 22;font-optical-sizing:none;width:100cqw;text-align:center}
 .hx h1.hx-n{left:0;top:var(--Y);color:var(--acc)}.hx .hx-n b,.hx-c b{font-weight:400;display:inline;transform:none;animation:none}.hx .hx-n span{display:inline;overflow:visible;padding:0;margin:0}.hx h1.hx-n em,.hx-c em{font-style:italic;color:inherit}
-.hx-w{position:absolute;left:var(--L);right:var(--L);top:var(--T);bottom:var(--B);overflow:hidden;border-radius:calc(var(--q)*50cqw) calc(var(--q)*50cqw) 0 0;background:#1d0b10;animation:hxo 1.5s cubic-bezier(.7,0,.15,1) both}
+.hx-w{position:absolute;left:var(--L);right:var(--L);top:var(--T);bottom:var(--B);overflow:hidden;border-radius:calc(var(--q)*50cqw) calc(var(--q)*50cqw) 0 0;background:#1d0b10;animation:hxo .75s cubic-bezier(.3,0,.1,1) both}
 @keyframes hxo{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
-.hx-w .slides{background:none}.hx-w .sl{position:absolute;inset:0;width:auto;clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:none}.hx-w .sl.was{clip-path:inset(0);z-index:1;transform:none}.hx-w .sl.on{z-index:2;clip-path:inset(0);transform:none;transition:clip-path 1.5s cubic-bezier(.7,0,.15,1),transform 7s cubic-bezier(.2,.6,.3,1)}
+.hx-w .slides{background:none}.hx-w .sl{background-size:cover;background-repeat:no-repeat;position:absolute;inset:0;width:auto;clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:none}.hx-w .sl.was{clip-path:inset(0);z-index:1;transform:none}.hx-w .sl.on{z-index:2;clip-path:inset(0);transform:none;transition:clip-path .9s cubic-bezier(.6,0,.15,1),transform 5s cubic-bezier(.2,.6,.3,1)}
 .hx-w::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(#1d0b1026,#1d0b1000 30%,#1d0b1033 48%,#1d0b1073 72%,#1d0b10a6)}
 .hx-c{z-index:4;left:calc(-1*var(--L));top:calc(var(--Y) - var(--T));color:#fff8f2;pointer-events:none}
-.hx .hx-n,.hx-c{animation:hxn 1.3s cubic-bezier(.2,.8,.2,1) .55s both}@keyframes hxn{from{transform:translateY(38%);opacity:0}to{transform:none;opacity:1}}
-.hx-k,.hx .hx-r{position:absolute;z-index:5;width:calc(29cqw - clamp(20px,5vw,64px) - 28px);opacity:calc(1 - var(--p)*3);animation:cgfd 1s ease 1.2s backwards}@keyframes cgfd{from{opacity:0}}
+.hx .hx-n,.hx-c{animation:hxn .6s cubic-bezier(.2,.8,.2,1) .1s both}@keyframes hxn{from{transform:translateY(38%);opacity:0}to{transform:none;opacity:1}}
+.hx-k,.hx .hx-r{position:absolute;z-index:5;width:calc(29cqw - clamp(20px,5vw,64px) - 28px);opacity:calc(1 - var(--p)*3);animation:cgfd .5s ease .35s backwards}@keyframes cgfd{from{opacity:0}}
 .hx .hx-k{left:clamp(20px,5vw,64px);top:19cqh;font:400 clamp(1.25rem,2vw,2rem)/1.25 var(--d);font-variation-settings:"opsz" 16;letter-spacing:-.015em;text-transform:none;color:var(--fg)}
 .hx .hx-r{right:clamp(20px,5vw,64px);bottom:34px;text-align:right}.hx .hx-r p{color:var(--mute);max-width:none;margin:0 0 14px;font-size:1rem;line-height:1.5}
 .hx .dots{z-index:6;bottom:26px;left:50%}.hx .dots button{width:26px;height:20px;border:0;border-radius:0;background:linear-gradient(#ffffff80,#ffffff80) 50%/100% 2px no-repeat;transform:none}.hx .dots button.on{background:linear-gradient(#fff,#fff) 50%/100% 2px no-repeat;transform:none}
 body.pv .hx{height:100svh}
-@media(max-width:860px){.hx{height:150svh}.hx-s{--L:calc(var(--q)*10cqw);--T:calc(76px + 13cqh - var(--p)*(76px + 13cqh));--B:calc(var(--q)*23cqh);--Y:56cqh}
+@media(max-width:860px){.hx{height:132svh}.hx-s{--L:calc(var(--q)*10cqw);--T:calc(76px + 13cqh - var(--p)*(76px + 13cqh));--B:calc(var(--q)*23cqh);--Y:56cqh}
  .hx .hx-k,.hx .hx-r{width:auto;max-width:none}.hx .hx-k{left:10cqw;right:10cqw;top:84px;text-align:center;font-size:1.3rem}.hx .hx-r{left:10cqw;right:10cqw;bottom:auto;top:79cqh;text-align:center}.hx .hx-r p{margin-bottom:14px}.hx .dots{bottom:14px}}
 @media(prefers-reduced-motion:reduce){.hx{height:100svh}.hx-w,.hx .hx-n,.hx-c,.hx-k,.hx .hx-r{animation:none}.hx-w .sl.on{transition:none}}
 
@@ -453,7 +453,7 @@ body.jplook #gcov{background:#1d0b10;display:block;text-align:left}
 body.jplook #gcov::after{background:linear-gradient(#1d0b1080,#1d0b1000 26%,#1d0b1000 48%,#1d0b1059 72%,#1d0b10c4)}
 body.jplook #gcov .gct{position:absolute;inset:auto 0 0;padding:0 2.2vw calc(var(--nf,13vw)*.15 + 10px)}
 body.jplook #gcov h1{margin:0;font-size:var(--nf,13vw);line-height:.98;letter-spacing:-.045em;color:#fff8f2;text-shadow:0 2px 60px #1d0b1066;will-change:transform}
-body.jplook #gcov h1 .ln{display:block;white-space:nowrap;overflow:hidden;padding:.02em .03em .17em;margin:0 -.03em -.17em}body.jplook #gcov h1 .ln>span{display:inline-block;animation:gnu 1.25s cubic-bezier(.2,.8,.2,1) calc(.25s + var(--i)*.14s) both}@keyframes gnu{from{transform:translateY(112%)}to{transform:none}}
+body.jplook #gcov h1 .ln{display:block;white-space:nowrap;overflow:hidden;padding:.02em .03em .17em;margin:0 -.03em -.17em}body.jplook #gcov h1 .ln>span{display:inline-block;animation:gnu .8s cubic-bezier(.2,.8,.2,1) calc(.08s + var(--i)*.09s) both}@keyframes gnu{from{transform:translateY(112%)}to{transform:none}}
 body.jplook #gcov .eb{position:absolute;left:clamp(20px,5vw,64px);bottom:calc(100% + 4px);color:#fff8f2;font-size:1rem;letter-spacing:.04em}
 body.jplook #gcov .gdn{position:absolute;right:clamp(20px,5vw,64px);bottom:calc(100% + 0px);margin:0;background:#1d0b1055}
 body.jplook:has(#gcov) header#hd:not(.s){--fg:#fff8f2;--acc:#fff8f2;color:#fff8f2}
@@ -461,3 +461,13 @@ body.jplook:has(#gcov) header#hd:not(.s){--fg:#fff8f2;--acc:#fff8f2;color:#fff8f
 body.jplook .nf{color:var(--fg)}
 body.jplook .nf{--d:'Cormorant Garamond',serif;font-variation-settings:normal}body.jplook .nf .btn.f,body.jplook .nf .btn:hover{color:#2d1218}
 body.jplook:has(.nf) header#hd:not(.s){--fg:#fff8f2;--acc:#fff8f2;color:#fff8f2}
+/* album cards with full-width names */
+body.jplook .cd{container-type:inline-size;border-radius:0}body.jplook .cd .cd-info,body.jplook #gallery-nav .cd .cd-info{padding:0 4.6cqw 5cqw!important;gap:0!important}
+body.jplook .cd h3{font-size:var(--cf,15cqw)!important;line-height:.96!important;letter-spacing:-.045em;text-shadow:0 1px 40px #1d0b1080!important;overflow-wrap:normal!important;transition:transform .6s cubic-bezier(.2,.8,.2,1)}body.jplook .cd h3 span{display:block;white-space:nowrap;padding-bottom:.06em}
+body.jplook .cd small{margin-bottom:1.6cqw;font-size:max(.78rem,3cqw)!important;letter-spacing:.02em!important;color:#fff8f2!important}
+body.jplook .cd::after{background:linear-gradient(transparent 38%,#1d0b1073 64%,#1d0b10e0)!important}
+@media(min-width:861px){body.jplook[data-p=clients] .cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(380px,39vw,640px);gap:14px}body.jplook[data-p=clients] .cards .cd{aspect-ratio:auto;height:100%}body.jplook[data-p=clients] .cards .cd:nth-child(5n+1){grid-column:span 2}body.jplook[data-p=clients] .cards .cd:nth-child(5n+1) h3{font-size:min(var(--cf),14.5cqw)!important}
+ body.jplook[data-p=clients] .cards .cd:nth-child(5n+1) :is(.cd-info){padding:0 2.6cqw 3cqw!important}body.jplook[data-p=clients] .cards .cd:nth-child(5n+1) small{font-size:1rem!important}}
+.hx-s.wait .hx-n,.hx-s.wait .hx-c{animation-name:none!important;opacity:0}.hx-w{background-color:#3f1422!important}.hx-w .slides{background:none}
+@media(max-width:860px){body.jplook .cd:not(#_) h3{font-size:var(--cf,15cqw)!important}body.jplook .cd:not(#_) small{color:#fff8f2!important;font-size:max(.72rem,5.4cqw)!important;letter-spacing:.02em!important}body.jplook .cd:not(#_) .cd-info{padding:0 5cqw 5.5cqw!important}}
+.hx-w .sl{background-color:#3f1422}
