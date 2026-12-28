@@ -118,25 +118,33 @@
       "story": "",
       "cover": "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000",
       "photos": [
-        "https://lh3.googleusercontent.com/d/1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7=w2000",
-        "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000"
+        "https://lh3.googleusercontent.com/d/1C__lcZey6TAwx-5q7HfbZfzXvv_3v547=w2000",
+        "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000",
+        "https://lh3.googleusercontent.com/d/1Nx3fCb1lQIp7WIbEANooqi_5nIK9-JL_=w2000",
+        "https://lh3.googleusercontent.com/d/1iTWaMtXRzA6Wd075HMs0soWUOLJqfUJw=w2000",
+        "https://lh3.googleusercontent.com/d/11qGA5gmLZM9oqtuOQudEXe09i9RXImUr=w2000",
+        "https://lh3.googleusercontent.com/d/1aVJWXQs8HZV3IzQfI2pPUAiOcHBUQL7z=w2000"
       ],
       "private": true,
       "onHome": false,
       "ogOn": true,
       "showCover": true,
       "coverSize": "full",
-      "download": "off",
+      "download": "orig",
       "lay": {
         "style": "masonry"
       },
       "sets": [
         {
-          "id": "smy7n3u4h",
+          "id": "smy7nw1gn",
           "name": "all",
           "photos": [
-            "https://lh3.googleusercontent.com/d/1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7=w2000",
-            "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000"
+            "https://lh3.googleusercontent.com/d/1C__lcZey6TAwx-5q7HfbZfzXvv_3v547=w2000",
+            "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000",
+            "https://lh3.googleusercontent.com/d/1Nx3fCb1lQIp7WIbEANooqi_5nIK9-JL_=w2000",
+            "https://lh3.googleusercontent.com/d/1iTWaMtXRzA6Wd075HMs0soWUOLJqfUJw=w2000",
+            "https://lh3.googleusercontent.com/d/11qGA5gmLZM9oqtuOQudEXe09i9RXImUr=w2000",
+            "https://lh3.googleusercontent.com/d/1aVJWXQs8HZV3IzQfI2pPUAiOcHBUQL7z=w2000"
           ]
         }
       ],
@@ -2929,7 +2937,8 @@
     "https://lh3.googleusercontent.com/d/1rXw9vi3k1fsyfcAIMce0E8d_QB9VVlpf=w2000": "47% 25%",
     "https://lh3.googleusercontent.com/d/1TfFe20hBvQ-WYAIAYfk2ipQNgBIArdl7=w2000": "51% 44%",
     "https://lh3.googleusercontent.com/d/1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7=w2000": "51% 23%",
-    "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000": "49% 15%"
+    "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000": "50% 14%",
+    "https://lh3.googleusercontent.com/d/1iTWaMtXRzA6Wd075HMs0soWUOLJqfUJw=w2000": "44% 37%"
   },
   "favicon": "/images/favicon-1791284648615.png",
   "dims": {
@@ -9168,6 +9177,26 @@
     "https://lh3.googleusercontent.com/d/1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7=w2000": [
       1080,
       1920
+    ],
+    "https://lh3.googleusercontent.com/d/1C__lcZey6TAwx-5q7HfbZfzXvv_3v547=w2000": [
+      1080,
+      1920
+    ],
+    "https://lh3.googleusercontent.com/d/1Nx3fCb1lQIp7WIbEANooqi_5nIK9-JL_=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1iTWaMtXRzA6Wd075HMs0soWUOLJqfUJw=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/11qGA5gmLZM9oqtuOQudEXe09i9RXImUr=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1aVJWXQs8HZV3IzQfI2pPUAiOcHBUQL7z=w2000": [
+      4672,
+      7008
     ]
   },
   "hi": {
@@ -10279,7 +10308,12 @@
     "https://lh3.googleusercontent.com/d/1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45=w2000": "https://drive.google.com/uc?export=download&id=1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45",
     "https://lh3.googleusercontent.com/d/18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv=w2000": "https://drive.google.com/uc?export=download&id=18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv",
     "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000": "https://drive.google.com/uc?export=download&id=1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb",
-    "https://lh3.googleusercontent.com/d/1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7=w2000": "https://drive.google.com/uc?export=download&id=1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7"
+    "https://lh3.googleusercontent.com/d/1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7=w2000": "https://drive.google.com/uc?export=download&id=1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7",
+    "https://lh3.googleusercontent.com/d/1C__lcZey6TAwx-5q7HfbZfzXvv_3v547=w2000": "https://drive.google.com/uc?export=download&id=1C__lcZey6TAwx-5q7HfbZfzXvv_3v547",
+    "https://lh3.googleusercontent.com/d/1Nx3fCb1lQIp7WIbEANooqi_5nIK9-JL_=w2000": "https://drive.google.com/uc?export=download&id=1Nx3fCb1lQIp7WIbEANooqi_5nIK9-JL_",
+    "https://lh3.googleusercontent.com/d/1iTWaMtXRzA6Wd075HMs0soWUOLJqfUJw=w2000": "https://drive.google.com/uc?export=download&id=1iTWaMtXRzA6Wd075HMs0soWUOLJqfUJw",
+    "https://lh3.googleusercontent.com/d/11qGA5gmLZM9oqtuOQudEXe09i9RXImUr=w2000": "https://drive.google.com/uc?export=download&id=11qGA5gmLZM9oqtuOQudEXe09i9RXImUr",
+    "https://lh3.googleusercontent.com/d/1aVJWXQs8HZV3IzQfI2pPUAiOcHBUQL7z=w2000": "https://drive.google.com/uc?export=download&id=1aVJWXQs8HZV3IzQfI2pPUAiOcHBUQL7z"
   },
   "hdr": {
     "style": "classic"
@@ -11815,7 +11849,12 @@
     "https://lh3.googleusercontent.com/d/1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45=w2000": "JPM09998.jpg",
     "https://lh3.googleusercontent.com/d/18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv=w2000": "Deepika_Reel_v11_graded_v2.mp4",
     "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000": "JPM05037.jpg",
-    "https://lh3.googleusercontent.com/d/1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7=w2000": "Deepika_Reel_v11_graded_v2_2.mp4"
+    "https://lh3.googleusercontent.com/d/1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7=w2000": "Deepika_Reel_v11_graded_v2_2.mp4",
+    "https://lh3.googleusercontent.com/d/1C__lcZey6TAwx-5q7HfbZfzXvv_3v547=w2000": "Deepika_Reel_v11_graded_v2.mp4",
+    "https://lh3.googleusercontent.com/d/1Nx3fCb1lQIp7WIbEANooqi_5nIK9-JL_=w2000": "JPM05040.jpg",
+    "https://lh3.googleusercontent.com/d/1iTWaMtXRzA6Wd075HMs0soWUOLJqfUJw=w2000": "JPM05045.jpg",
+    "https://lh3.googleusercontent.com/d/11qGA5gmLZM9oqtuOQudEXe09i9RXImUr=w2000": "JPM05047.jpg",
+    "https://lh3.googleusercontent.com/d/1aVJWXQs8HZV3IzQfI2pPUAiOcHBUQL7z=w2000": "JPM05059.jpg"
   },
   "galleryBrand": {
     "logo": "/images/studio-logo-1795875272517.png",
@@ -11869,9 +11908,10 @@
   "obNoteHeading": "Let's make something\n*unordinary.*",
   "obNoteText": "Open to thoughtful creative collaborations, expressive portraits and ideas that feel a little different. If it speaks to both of us, let's make it happen.",
   "obIgLabel": "Explore Offbeat on Instagram ↗",
-  "_rev": 1798484400764,
+  "_rev": 1798485741724,
   "videos": {
     "https://lh3.googleusercontent.com/d/18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv=w2000": "18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv",
-    "https://lh3.googleusercontent.com/d/1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7=w2000": "1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7"
+    "https://lh3.googleusercontent.com/d/1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7=w2000": "1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7",
+    "https://lh3.googleusercontent.com/d/1C__lcZey6TAwx-5q7HfbZfzXvv_3v547=w2000": "1C__lcZey6TAwx-5q7HfbZfzXvv_3v547"
   }
 }
