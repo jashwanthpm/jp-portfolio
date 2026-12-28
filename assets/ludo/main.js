@@ -1,6 +1,6 @@
-import { createTable } from './scene.js?v=2';
+import { createBoard } from './board.js?v=1';
 import { Call } from './call.js?v=1';
-import { SEATS } from './rules.js';
+import { SEATS, HOME } from './rules.js';
 
 const $ = id => document.getElementById(id), body = document.body;
 const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = local ? 'http://localhost:8787' : 'https://ludo.sakkhi.co.in';
@@ -26,21 +26,24 @@ function sound(k, v = 1) {
   const knock = (f, len, g) => { const n = ac.createBufferSource(), b = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), D = b.getChannelData(0); for (let i = 0; i < D.length; i++) D[i] = (Math.random() * 2 - 1) * (1 - i / D.length) ** 4; n.buffer = b; const q = ac.createBiquadFilter(), a = ac.createGain(); q.type = 'bandpass'; q.frequency.value = f; q.Q.value = 1.4; a.gain.value = g; n.connect(q).connect(a).connect(ac.destination); n.start(t); };
   if (k === 'die') { knock(1700, .07, .5 * v); tone(240, 0, .07, .09 * v, 'triangle', 120); }
   else if (k === 'tap') { knock(1100, .04, .22); tone(520, 0, .06, .05, 'triangle', 380); }
+  else if (k === 'turn') [587, 784].forEach((f, i) => tone(f, i * .1, .32, .045));
   else if (k === 'cut') tone(620, 0, .5, .09, 'triangle', 110);
   else if (k === 'home') [660, 880, 1320].forEach((f, i) => tone(f, i * .09, .5, .06));
   else if (k === 'start') [392, 523, 659].forEach((f, i) => tone(f, i * .1, .45, .05));
   else if (k === 'win') [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .13, .9, .06));
 }
 
-const table = await createTable($('table'), sound).catch(e => { console.error(e); toast('This browser can’t draw the 3D board. Update it, or open the link in Chrome or Safari.', 1e6); return null; });
+const board = createBoard($('board'), $('die'), sound), touch = matchMedia('(pointer:coarse)').matches;
 
 /* ---------- people ---------- */
 const call = new Call({ send: m => post(m), onchange: () => { paintFaces(); media(); } });
 const faces = new Map();
 function face(p) {
   let f = faces.get(p.id); if (f) return f;
-  const el = document.createElement('div'), v = document.createElement('video'), i = document.createElement('span'), n = document.createElement('p'), s = document.createElement('p');
-  v.autoplay = v.playsInline = true; v.muted = p.id === me; i.className = 'ini'; s.className = 'st'; el.append(i, v, n, s); f = { el, v, i, n, s }; faces.set(p.id, f); return f;
+  const el = document.createElement('div'), v = document.createElement('video'), i = document.createElement('span'), n = document.createElement('p'), s = document.createElement('p'), h = document.createElement('span');
+  v.autoplay = v.playsInline = true; v.muted = p.id === me; i.className = 'ini'; n.className = 'nm'; s.className = 'st'; h.className = 'hm'; n.append(document.createElement('b'), h); el.append(i, v, n, s);
+  if (p.id === me && touch) { const b = document.createElement('button'); b.className = 'flip'; b.dataset.do = 'flip'; b.setAttribute('aria-label', 'Switch between front and back camera'); b.innerHTML = '<svg><use href="#i-flip"/></svg>'; el.append(b); }
+  f = { el, v, i, n: n.firstChild, s, h }; faces.set(p.id, f); return f;
 }
 const play = v => v.srcObject && v.paused && v.play().catch(() => {});
 addEventListener('pointerdown', () => { audio(); for (const f of faces.values()) play(f.v); });
@@ -52,43 +55,41 @@ function paintFaces() {
     const f = face(p), own = p.id === me, peer = call.peers.get(p.id); let live;
     if (own) { const t = call.local.video; if (f.track !== t) { f.track = t; myStream = t ? new MediaStream([t]) : null; f.v.srcObject = myStream; } live = !!t; }
     else { if (peer && f.v.srcObject !== peer.stream) f.v.srcObject = peer.stream; live = p.cam && p.on && !!peer && ['connected', 'disconnected'].includes(peer.state); }
-    f.el.className = `face ${SEATS[p.seat]}${live ? ' on' : ''}${own ? ' me' : ''}${call.side === 'user' ? ' front' : ''}`;
+    f.el.className = `face ${SEATS[p.seat]}${live ? ' on' : ''}${own ? ' me' : ''}${call.side === 'user' ? ' front' : ''}${shown && !shown.over && shown.turn === p.seat ? ' turn' : ''}`;
     f.i.textContent = [...p.name][0].toUpperCase(); f.n.textContent = own ? 'You' : p.name;
     f.s.textContent = own ? '' : !p.on ? 'Away' : peer?.state === 'failed' ? 'Trying to reconnect' : peer?.state !== 'connected' ? 'Connecting' : !p.mic ? 'Muted' : '';
     play(f.v);
   }
-  $('ctl').querySelector('[data-do=audio]').setAttribute('aria-pressed', !!call.local.audio); $('ctl').querySelector('[data-do=video]').setAttribute('aria-pressed', !!call.local.video);
+  for (const [k, w] of [['audio', 'Mic'], ['video', 'Camera']]) { const b = $('ctl').querySelector(`[data-do=${k}]`), up = !!call.local[k]; b.setAttribute('aria-pressed', up); b.lastElementChild.textContent = up ? w : w + ' off'; }
 }
 /* Each face is one element that moves to wherever it is being shown. */
 const put = (el, to) => { if (el.parentNode !== to) { to.append(el); play(el.querySelector('video')); } };
+let seated = '';
 function arrange() {
-  if (!S || !me) return; const P = S.people;
-  if (view === 'hero') $('seats').replaceChildren(...[0, 1, 3, 2].map(s => {
-    const p = P.find(p => p.seat === s), c = document.createElement(p ? 'div' : 'button'); c.className = 'seat ' + SEATS[s];
-    if (p) c.append(faces.get(p.id).el); else { c.type = 'button'; c.textContent = `Sit at ${SEATS[s]}`; c.onclick = () => post({ t: 'seat', seat: s }); } return c;
+  if (!S || !me) return; const P = S.people, my = mine().seat, others = P.filter(p => p.id !== me).sort((a, b) => (a.seat - my + 4) % 4 - (b.seat - my + 4) % 4), key = view + P.map(p => p.id + p.seat).join();
+  if (view === 'lobby' && key !== seated) $('seats').replaceChildren(...[0, 1, 2, 3].map(s => {
+    const p = P.find(p => p.seat === s), c = document.createElement(p ? 'div' : 'button'); c.className = `seat y${s} ${SEATS[s]}`;
+    if (p) c.append(faces.get(p.id).el); else { c.type = 'button'; c.textContent = 'Sit here'; c.setAttribute('aria-label', `Sit at ${SEATS[s]}`); c.onclick = () => post({ t: 'seat', seat: s }); } return c;
   }));
-  if (view === 'hero') for (const f of faces.values()) play(f.v);
-  if (view === 'call') { const l = [...P.filter(p => p.id !== me), mine()]; $('grid').dataset.n = l.length; l.forEach(p => { const el = faces.get(p.id).el; put(el, $('grid')); $('grid').append(el); play(faces.get(p.id).v); }); }
-  if (view === 'board') for (const p of P) put(faces.get(p.id).el, p.id === me ? $('pip') : $('stash'));
-  table?.setPeople(P.filter(p => p.id !== me).map(p => ({ ...p, video: faces.get(p.id).v })), mine().seat);
+  seated = key;
+  if (view === 'call') { $('grid').dataset.n = P.length; [...others, mine()].forEach((p, i) => { const el = faces.get(p.id).el; el.style.order = el.dataset.k = i; put(el, $('grid')); }); }
+  if (view === 'board') { $('stage').style.setProperty('--o', Math.max(1, others.length)); $('others').dataset.n = others.length; others.forEach((p, i) => { const el = faces.get(p.id).el; el.style.order = i; put(el, $('others')); }); put(faces.get(me).el, $('me')); }
+  for (const f of faces.values()) play(f.v);
+  const who = {}; if (shown && view !== 'lobby') for (const s of shown.seats) who[s] = names[s] || ''; for (const p of P) who[p.seat] = p.name; board.setPeople(who, view === 'lobby' ? 0 : my);
 }
 let sentMedia = '';
 function media() { const m = { mic: !!call.local.audio, cam: !!call.local.video }, k = JSON.stringify(m); if (joined && k !== sentMedia && ws?.readyState === 1) { sentMedia = k; post({ t: 'media', ...m }); } }
 
 /* ---------- which screen ---------- */
 function show(v) {
-  const was = view; view = v; body.dataset.view = v;
-  $('viewb').hidden = v === 'hero' || !shown; $('viewb').querySelector('use').setAttribute('href', v === 'call' ? '#i-board' : '#i-faces'); $('viewb').querySelector('span').textContent = v === 'call' ? 'Board' : 'Faces'; $('viewb').setAttribute('aria-label', v === 'call' ? 'Show the board' : 'Show everyone’s faces');
-  if (was !== v || v === 'hero') insets(); arrange(); table?.pause(v === 'call');
+  view = v; body.dataset.view = v; $('lobby').hidden = v !== 'lobby'; $('enter').hidden = v !== 'hero';
+  board.setView(v); arrange(); viewButton();
 }
-function insets() {
-  if (!table) return; const w = innerWidth, h = innerHeight; let i;
-  if (view === 'hero') { const b = $('panel').getBoundingClientRect(), side = b.right < w * .7; i = side ? { l: b.right + 24, r: 24, t: 56, b: 24 } : { l: 14, r: 14, t: 60, b: Math.min(h * .7, h - b.top - 10) }; }
-  else i = w < 700 && h > w ? { l: 4, r: 4, t: 66, b: 112 } : h > w ? { l: 14, r: 14, t: 64, b: 30 } : { l: 14, r: 14, t: h < 520 ? 34 : 24, b: h < 520 ? 10 : 20 };
-  table.setView(view === 'hero' ? 'hero' : 'board', i);
+/* From the faces, the way back to the board also says when it is your turn. */
+function viewButton() {
+  const b = $('viewb'), c = view === 'call', now = c && !!shown && !shown.over && shown.turn === mine()?.seat && shown.seats.includes(mine()?.seat); b.hidden = !shown || (view !== 'board' && !c); b.classList.toggle('now', now);
+  b.querySelector('use').setAttribute('href', c ? '#i-board' : '#i-faces'); b.querySelector('span').textContent = now ? 'Your turn' : c ? 'Board' : 'Faces'; b.setAttribute('aria-label', now ? 'Your turn. Show the board' : c ? 'Show the board' : 'Show everyone’s faces');
 }
-addEventListener('resize', insets);
-if ('ResizeObserver' in window) new ResizeObserver(() => view === 'hero' && insets()).observe($('panel'));
 
 /* ---------- the room ---------- */
 const post = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
@@ -105,20 +106,20 @@ let hadDrop = false;
 addEventListener('online', () => { if (joined && ws?.readyState > 1) connect(); });
 function refuse(why) {
   gone = true; call.close(); joined = false; clearInterval(beat);
-  const s = { gone: ['This table has <em>closed</em>', 'Tables close after a day with nobody at them. Start a new one and send the new link.'], full: ['This table is <em>full</em>', 'Four people is the most a table can take. Start another one, or ask someone to give up their place.'], elsewhere: ['You’re at the table <em>in another tab</em>', 'This table moved to the tab you opened last. Come back here to move it again.'], down: ['Can’t reach <em>the table</em>', 'Check your internet connection, then try again.'] }[why] || ['Can’t join', 'Try again.'];
-  $('hi').innerHTML = s[0]; $('sub').textContent = s[1]; $('enter').hidden = false; $('lobby').hidden = true; $('ctl').hidden = true; $('bar').hidden = true;
-  if (why === 'gone' || why === 'full') { room = ''; history.replaceState(null, '', location.pathname); $('go').textContent = 'Start a new table'; } else $('go').textContent = 'Try again';
-  $('go').disabled = false; shown = null; S = null; queue.length = 0; table?.sync(null); table?.setPeople([], 0); show('hero');
+  const s = { gone: ['This game has <em>closed</em>', 'Games close after a day with nobody in them. Start a new one and send the new link.'], full: ['This game is <em>full</em>', 'Four people is the most that can play. Start another game, or ask someone to give up their place.'], elsewhere: ['You’re playing <em>in another tab</em>', 'The game moved to the tab you opened last. Press the button to bring it back here.'], down: ['Can’t reach <em>the game</em>', 'Check your internet connection, then try again.'] }[why] || ['Can’t join', 'Try again.'];
+  $('hi').innerHTML = s[0]; $('sub').textContent = s[1]; $('ctl').hidden = true; $('bar').hidden = true;
+  if (why === 'gone' || why === 'full') { room = ''; history.replaceState(null, '', location.pathname); $('go').textContent = 'Start a new game'; } else $('go').textContent = 'Try again';
+  $('go').disabled = false; shown = null; S = null; queue.length = 0; board.setTurn(-1); board.setPeople({}, 0); board.sync(null); show('hero');
 }
 
 const queue = []; let busy = false;
 function state(m) {
   const first = !S; S = m; if (!mine()) return;
   m.people.forEach(p => { names[p.seat] = p.name; }); call.sync(me, m.people);
-  if (first && !joined) { joined = true; $('enter').hidden = true; $('ctl').hidden = false; $('lobby').hidden = false; $('lt').focus(); media(); lockScreen(); }
+  if (first && !joined) { joined = true; $('ctl').hidden = false; paintFaces(); show('lobby'); $('lt').focus(); media(); lockScreen(); }
   paintFaces(); lobby();
   const jump = first || document.hidden || queue.length > 3 || (shown && m.game && !m.ev.length && busy === false && JSON.stringify(shown) !== JSON.stringify(m.game));
-  if (jump) { queue.length = 0; table?.flush(); }
+  if (jump) { queue.length = 0; board.flush(); }
   queue.push(jump ? { ...m, ev: m.ev.filter(e => e.t === 'over' || e.t === 'start') } : m);
   arrange(); run();
 }
@@ -127,28 +128,37 @@ async function run() {
   while (queue.length) {
     const { ev, game } = queue.shift(); if (!game) continue;
     waiting = false; const start = ev.some(e => e.t === 'start');
-    if (!shown || start) { shown = game; table?.sync(game); $('res').hidden = true; if (!game.over || start) { show('board'); if (start) await sleep(700); } else { results(game); show('call'); } }
-    table?.setReady(false); table?.setCan(0, []); $('roll').disabled = true;
-    for (const e of ev) { tell(e, game); await table?.play(e); if (e.t === 'over') await finale(game); }
-    if (!queue.length) { shown = game; table?.sync(game); }
+    if (!shown || start) { shown = game; $('res').hidden = true; if (!game.over || start) { show('board'); board.sync(game); pips(); if (start) { board.setTurn(-1); await opening(game); } } else { board.sync(game); results(game); show('call'); } }
+    board.setCan(0, []); $('roll').disabled = true;
+    for (const e of ev) { tell(e); await board.play(e); if (e.t === 'roll') { $('who').textContent = `${nameAt(e.seat)} rolled ${e.die}`; if (!document.hidden) await sleep(420); } if (e.t === 'over') await finale(game); }
+    shown = game; pips(); if (!queue.length) board.sync(game);
     turn();
   }
   busy = false; turn();
 }
+/* Before the first roll, say which pieces are yours. */
+async function opening(g) {
+  const my = mine().seat, inIt = g.seats.includes(my); bar(my); $('bar').hidden = false; $('roll').hidden = true; $('who').textContent = inIt ? `You’re ${SEATS[my]}` : 'Game on';
+  $('what').textContent = inIt ? 'Your pieces are bottom left.' : 'You’re in the next game.'; say($('who').textContent + '. ' + $('what').textContent); if (!document.hidden) await sleep(1900);
+}
+const bar = seat => { $('bar').className = SEATS[seat] || ''; };
+/* The four dots beside each name: pieces that are home. */
+function pips() { for (const p of S?.people || []) { const f = faces.get(p.id), l = shown?.pieces[p.seat]; if (!f) continue; const n = l ? l.filter(q => q === HOME).length : 0; f.h.hidden = !l || shown.over; f.h.dataset.n = n; f.h.title = `${n} of 4 home`; } }
 /* Whose turn it is and what they can do now. */
+let mineBefore = false;
 function turn() {
   const g = shown; if (!g || !S || !mine()) return; $('bar').hidden = false; const my = mine().seat, on = g.turn === my && !g.over && g.seats.includes(my), who = at(g.turn);
-  const idle = !busy && !waiting; table?.setTurn(g.over ? -1 : g.turn);
-  $('roll').hidden = !on || g.stage !== 'roll'; $('roll').disabled = !idle; table?.setReady(on && idle && g.stage === 'roll'); table?.setCan(my, on && idle && g.stage === 'move' ? g.can : []);
-  if (busy) return;
-  $('who').textContent = g.over ? 'Game over' : on ? 'Your turn' : `${who?.name || 'Someone'}’s turn`;
-  $('what').textContent = g.over ? '' : on ? g.stage === 'move' ? `You rolled ${g.die}. Tap a piece to move.` : g.sixes ? 'Six! Roll again.' : 'Tap the die or press Roll.' : who && !who.on ? 'They dropped off. We’ll play this turn for them.' : g.seats.includes(my) ? '' : 'You’re in the next game.';
+  const idle = !busy && !waiting; board.setTurn(g.over ? -1 : g.turn); bar(g.over ? -1 : g.turn); paintFaces(); viewButton();
+  $('roll').hidden = !on || g.stage !== 'roll'; $('roll').disabled = !idle; $('bar').classList.toggle('ready', on && idle && g.stage === 'roll'); board.setCan(my, on && idle && g.stage === 'move' ? g.can : [], g.die);
+  if (busy) return; if (on && !mineBefore) { sound('turn'); try { navigator.vibrate?.(40); } catch {} } mineBefore = on;
+  $('who').textContent = g.over ? 'Game over' : on ? g.stage === 'move' ? `You rolled ${g.die}` : 'Your turn' : `${who?.name || 'Someone'}’s turn`;
+  $('what').textContent = g.over ? '' : on ? g.stage === 'move' ? 'Choose a piece with a ring.' : g.sixes ? 'A six! Roll again.' : 'Roll the dice.' : who && !who.on ? 'They dropped off, so this turn is played for them.' : g.seats.includes(my) ? '' : 'You’re in the next game.';
   if (on && idle) say($('who').textContent + '. ' + $('what').textContent);
 }
 function tell(e) {
   const n = nameAt(e.seat), you = n === 'You', w = $('who'), t = $('what'); if (!['roll', 'three', 'stuck', 'cut', 'home', 'rank', 'left'].includes(e.t)) return;
-  $('bar').hidden = false; if (e.t === 'roll') { lastDie = e.die; table?.setTurn(e.seat); }
-  const by = e.t === 'cut' && nameAt(e.by), line = { roll: [you ? 'Your roll' : `${n}’s roll`, ''], three: ['Three sixes', `${you ? 'You lose' : n + ' loses'} the turn.`], stuck: [`${n} rolled ${lastDie}`, 'No piece can move.'],
+  $('bar').hidden = false; if (e.t === 'roll') { lastDie = e.die; board.setTurn(e.seat); bar(e.seat); }
+  const by = e.t === 'cut' && nameAt(e.by), line = { roll: [you ? 'Rolling' : `${n} is rolling`, ''], three: ['Three sixes', `${you ? 'You lose' : n + ' loses'} the turn.`], stuck: [`${n} rolled ${lastDie}`, 'No piece can move.'],
     cut: [`${by} sent ${you ? 'you' : n} back`, `${by} ${by === 'You' ? 'get' : 'gets'} another roll.`], home: [`${n} got a piece home`, ''], rank: [`${n} finished ${['', 'first', 'second', 'third'][e.place]}`, ''], left: [`${n} left the game`, ''] }[e.t];
   w.textContent = line[0]; t.textContent = line[1]; if (e.t !== 'roll') say(line.join('. '));
 }
@@ -156,7 +166,7 @@ let lastDie = 0;
 async function finale(g) {
   const w = g.ranks[0], you = w === mine()?.seat; $('banner').textContent = you ? 'You win' : `${nameAt(w)} wins`; $('banner').classList.add('on'); say($('banner').textContent); $('bar').hidden = true;
   if (view === 'call') show('board');
-  await sleep(document.hidden ? 0 : 5200); $('banner').classList.remove('on'); shown = g; results(g); show('call');
+  await sleep(document.hidden ? 0 : 4600); $('banner').classList.remove('on'); shown = g; results(g); show('call');
 }
 function results(g) {
   const r = $('res'), h = document.createElement('div'), t = document.createElement('h2'), p = document.createElement('p'), w = nameAt(g.ranks[0]);
@@ -169,13 +179,13 @@ function again() {
 }
 function lobby() {
   const n = S.people.filter(p => p.on).length, host = S.people.find(p => p.id === S.host), h = S.host === me; $('url').value = location.href;
-  $('lt').textContent = n < 2 ? 'Your table is ready' : n < 4 ? `${n} at the table` : 'The table is full'; $('start').disabled = !h || n < 2; $('start').textContent = h ? n < 2 ? 'Waiting for someone to join' : 'Start game' : `Waiting for ${host?.name || 'the host'} to start`; again();
+  $('lt').textContent = n < 2 ? 'Your game is ready' : n < 4 ? `${n < 3 ? 'Two' : 'Three'} of you are here` : 'All four are here'; $('start').disabled = !h || n < 2; $('start').textContent = h ? n < 2 ? 'Waiting for someone to join' : 'Start game' : `Waiting for ${host?.name || 'the host'} to start`; again();
 }
 
 /* ---------- what people press ---------- */
 const roll = () => { const g = shown; if (!g || busy || waiting || g.over || g.stage !== 'roll' || g.turn !== mine()?.seat || ws?.readyState !== 1) return; waiting = true; turn(); post({ t: 'roll' }); setTimeout(() => { if (waiting && !busy) { waiting = false; turn(); } }, 4000); };
 const choose = i => { const g = shown; if (!g || busy || waiting || g.stage !== 'move' || g.turn !== mine()?.seat || !g.can.includes(i) || ws?.readyState !== 1) return; waiting = true; turn(); post({ t: 'move', i }); setTimeout(() => { if (waiting && !busy) { waiting = false; turn(); } }, 4000); };
-if (table) { table.on.die = roll; table.on.piece = choose; }
+board.on.piece = choose; board.on.blocked = () => toast('That piece can’t move this time. Choose one with a ring.', 2600);
 async function share() {
   const url = location.href; if (navigator.share && matchMedia('(pointer:coarse)').matches) try { return await navigator.share({ title: 'Ludo', text: 'Come play ludo with me', url }); } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(url); toast('Link copied.', 2200); } catch { $('url').select(); toast('Press and hold the link to copy it.'); }
@@ -193,13 +203,12 @@ let lock; async function lockScreen() { try { lock = await navigator.wakeLock?.r
 document.addEventListener('visibilitychange', () => { if (!document.hidden && joined) { lockScreen(); for (const f of faces.values()) play(f.v); if (ws?.readyState > 1) connect(); else post({ t: 'media', mic: !!call.local.audio, cam: !!call.local.video }); } });
 
 $('snd').textContent = `Sound is ${soundOn ? 'on' : 'off'}`; if (navigator.share && matchMedia('(pointer:coarse)').matches) document.querySelector('[data-do=share]').textContent = 'Share';
-$('flip').hidden = !matchMedia('(pointer:coarse)').matches; $('name').value = store.get('name') || '';
-if (room) { $('hi').innerHTML = 'You’re invited <em>to play ludo</em>'; $('sub').textContent = 'Type your name and take a seat. Everyone at the table is on a video call.'; $('go').textContent = 'Join the table'; } else $('go').textContent = 'Start a table';
+$('name').value = store.get('name') || '';
+if (room) { $('hi').innerHTML = 'You’re invited <em>to play ludo</em>'; $('sub').textContent = 'Type your name to join. Everyone playing is on a video call.'; $('go').textContent = 'Join the game'; } else $('go').textContent = 'Start a game';
 $('go').disabled = false;
 $('enter').addEventListener('submit', async e => {
   e.preventDefault(); const n = $('name').value.trim(); if (!n) return $('name').focus(); store.set('name', n); audio(); $('go').disabled = true; const was = $('go').textContent; $('go').textContent = 'Opening your camera';
-  const note = await call.open(); $('go').textContent = 'Taking a seat';
-  try { if (!room) { const r = await fetch(API + '/rooms', { method: 'POST' }); if (!r.ok) throw r; room = (await r.json()).room; history.replaceState(null, '', '#' + room); } } catch { call.close(); $('go').disabled = false; $('go').textContent = was; return toast('Can’t reach the table. Check your internet connection, then try again.'); }
+  const note = await call.open(); $('go').textContent = 'Joining';
+  try { if (!room) { const r = await fetch(API + '/rooms', { method: 'POST' }); if (!r.ok) throw r; room = (await r.json()).room; history.replaceState(null, '', '#' + room); } } catch { call.close(); $('go').disabled = false; $('go').textContent = was; return toast('Can’t reach the game. Check your internet connection, then try again.'); }
   gone = false; tries = 0; connect(); toast(note, 9000);
 });
-insets();

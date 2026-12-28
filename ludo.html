@@ -1,20 +1,19 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ludo, face to face | Jashwanth JP</title>
-<meta name="description" content="A 3D ludo table with a video call built in, for two to four people.">
+<meta name="description" content="Ludo with a video call built in, for two to four people.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0d0c0b">
+<meta name="theme-color" content="#131110">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jashwanth JP">
 <meta property="og:title" content="Come play ludo with me">
-<meta property="og:description" content="Open the link, type your name, and we're at the table on a video call.">
+<meta property="og:description" content="Open the link, type your name, and we're playing on a video call.">
 <meta property="og:url" content="https://jp.sakkhi.co.in/ludo">
-<meta property="og:image" content="https://jp.sakkhi.co.in/assets/ludo/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The word LUDO in 3D letters standing on a ludo board">
+<meta property="og:image" content="https://jp.sakkhi.co.in/assets/ludo/share-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A ludo board in soft colours beside the words Ludo, face to face">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/ludo/ludo.css?v=2"><link rel="modulepreload" href="/assets/vendor/three/three.js">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/ludo/ludo.css?v=3"><link rel="modulepreload" href="/assets/ludo/board.js?v=1">
 <link rel="icon" type="image/png" sizes="256x256" href="/images/favicon-1791284648615.png"><link rel="apple-touch-icon" href="/images/favicon-1791284648615.png"></head>
 <body data-view="hero">
-<canvas id="table" aria-label="The ludo board"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
 <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="m15.5 11 5.5-3.2v8.4L15.5 13"/></symbol>
@@ -26,34 +25,38 @@
 
 <header id="top"><a class="logo" href="/" aria-label="Jashwanth JP, home">JP<i>.</i></a>
  <div class="ctl" id="ctl" hidden>
-  <button data-do="audio" aria-pressed="true" aria-label="Microphone"><svg><use href="#i-mic"/></svg></button>
-  <button data-do="video" aria-pressed="true" aria-label="Camera"><svg><use href="#i-cam"/></svg></button>
-  <button data-do="flip" id="flip" hidden aria-label="Switch between front and back camera"><svg><use href="#i-flip"/></svg></button>
+  <button data-do="audio" aria-pressed="true" aria-label="Microphone"><svg><use href="#i-mic"/></svg><span>Mic</span></button>
+  <button data-do="video" aria-pressed="true" aria-label="Camera"><svg><use href="#i-cam"/></svg><span>Camera</span></button>
   <button data-do="view" id="viewb" hidden><svg><use href="#i-faces"/></svg><span></span></button>
-  <button data-do="menu" aria-label="Rules, sound and leaving"><svg><use href="#i-more"/></svg></button>
+  <button data-do="menu" aria-label="Rules, sound and leaving"><svg><use href="#i-more"/></svg><span>Menu</span></button>
  </div>
 </header>
 
-<main id="panel">
- <form id="enter" onsubmit="return false"><h1><span class="sr">Ludo. </span><span id="hi">A ludo table, <em>and your faces around it</em></span></h1>
-  <p id="sub">Start a table and send the link. Two to four people play on a video call that stays on after the game.</p>
+<main id="stage">
+ <form id="enter" onsubmit="return false"><h1><span class="sr">Ludo. </span><span id="hi">Ludo, <em>face to face</em></span></h1>
+  <p id="sub">Start a game and send the link. Two to four people play on a video call that stays on after the game.</p>
   <label for="name">Your name</label><input id="name" name="name" maxlength="18" autocomplete="given-name" enterkeyhint="go" required>
-  <button class="btn f" id="go" disabled>Loading the table</button>
+  <button class="btn f" id="go" disabled>Loading</button>
   <small>Your browser will ask to use your camera and microphone.</small></form>
- <div id="lobby" hidden><h2 id="lt" tabindex="-1">Your table is ready</h2>
-  <div class="seats" id="seats"></div>
+
+ <div id="lobby" hidden><h2 id="lt" tabindex="-1">Your game is ready</h2>
   <div class="link"><label for="url">Send this link to play</label><div><input id="url" readonly><button class="btn" data-do="share">Copy link</button></div></div>
   <button class="btn f" data-do="start" id="start" disabled>Start game</button></div>
+
+ <div id="others"></div>
+ <div id="wrap"><svg id="board" role="group" aria-label="The ludo board"></svg><div id="seats"></div></div>
+ <div id="me"></div>
+ <div id="bar" hidden><button id="die" data-do="roll" tabindex="-1" aria-hidden="true"></button><div class="say"><b id="who"></b><span id="what"></span></div><button class="btn f" id="roll" data-do="roll">Roll</button></div>
 </main>
 
 <section id="call" aria-label="Video call"><div class="res" id="res" hidden></div><div class="grid" id="grid"></div></section>
-<div id="bar" hidden><div id="pip"></div><div class="say"><b id="who"></b><span id="what"></span></div><button class="btn f" id="roll" data-do="roll">Roll</button></div>
 <div id="banner" aria-hidden="true"></div>
 <div id="toast" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
-<div id="stash" aria-hidden="true"></div>
 
-<dialog id="menu"><form method="dialog"><h2>How we play</h2>
- <ul><li>Roll a six to bring a piece out. A six also gives you another roll.</li><li>Three sixes in a row and the turn is lost.</li><li>Land on a single piece to send it back, and roll again. Starred squares are safe.</li><li>Two pieces of one colour on a square guard it. You can pass them, but not land there.</li><li>Get home on the exact number, and roll again. All four pieces home wins.</li><li>If someone drops off the call, their turns are played for them until they are back.</li></ul>
- <p class="keys">On a keyboard: Space rolls, and 1 to 4 choose a piece.</p>
- <div class="row"><button class="btn f" autofocus>Close</button><button class="btn" type="button" data-do="sound" id="snd">Sound is on</button><button class="btn quiet" type="button" data-do="leave">Leave the call</button></div></form></dialog>
-<script type="module" src="/assets/ludo/main.js?v=3" onerror="document.getElementById('go').textContent='Didn’t load. Refresh the page'"></script></body></html>
+<dialog id="menu"><form method="dialog"><div class="mt"><h2>Menu</h2><button class="btn f" autofocus>Close</button></div>
+ <div class="row"><button class="btn quiet" type="button" data-do="sound" id="snd">Sound is on</button><button class="btn quiet" type="button" data-do="leave">Leave the call</button></div>
+ <h3>How to play</h3>
+ <ul><li>Roll a six to bring a piece out. A six also gives you another roll.</li><li>When you can choose, the pieces that can move have a ring around them. The dashed circle shows where each one will land.</li><li>Land on a single piece to send it back, and roll again. Squares with a star are safe.</li><li>Two pieces of one colour on a square guard it. You can pass them, but not land there.</li><li>Three sixes in a row and you lose the turn.</li><li>Get home on the exact number, and roll again. All four pieces home wins.</li><li>If someone drops off the call, their turns are played for them until they are back.</li></ul>
+ <p class="keys">On a keyboard, Space rolls, and the number on a piece moves it.</p>
+ </form></dialog>
+<script type="module" src="/assets/ludo/main.js?v=4" onerror="document.getElementById('go').textContent='Didn’t load. Refresh the page'"></script></body></html>
