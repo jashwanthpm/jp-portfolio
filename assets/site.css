@@ -492,3 +492,4 @@ body.cg.bigcov #cghead button{font:400 clamp(22px,2vw,30px)/1.2 var(--d)!importa
 /* galleries: neutral shading on the photos, so it suits every colour */
 body.jplook[data-p=gallery] #gcov{background:#0d0c0b}body.jplook[data-p=gallery] #gcov::after{background:linear-gradient(#0009,#0000 26%,#0000 48%,#0005 72%,#000b)}body.jplook[data-p=gallery] .cd::after{background:linear-gradient(transparent 38%,#0007 64%,#000d)!important}
 body.cg.bigcov #gcov .bnrow .eb{animation-delay:.35s!important;animation-duration:.6s!important}body.cg.bigcov #gcov #gbrand .gbrandlogo{filter:drop-shadow(0 1px 8px #0008)}
+#emg .btn{display:flex!important;align-items:center;justify-content:center;text-align:center;color:#17120b!important}

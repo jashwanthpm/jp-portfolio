@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Client gallery — Jashwanth JP</title>
-<link rel="stylesheet" href="/assets/site.css?v=20261228-nudge"><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2">
+<link rel="stylesheet" href="/assets/site.css?v=20261228-save"><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@ body.cg{background:var(--bg);color:var(--fg);min-height:100vh}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#211d18;border:1px solid var(--acc);border-radius:30px;padding:10px 17px;z-index:110;display:none;max-width:90vw}
 @media(max-width:700px){#cgbar{padding:8px 10px;gap:8px;flex-wrap:wrap}#cgbar .cgn b{font-size:17px}#cgbar .cgn small{font-size:8px}#cgbar .cgi button{padding:7px 11px;font-size:11px}.fav-page{padding-top:115px}.fav-heading{padding:22px 12px}.fav-heading h1{font-size:42px}#grid.mas{gap:7px;padding:0 3px}#grid.mas .mc{gap:7px}#grid.mas.rowsl .fr2{gap:7px;margin-bottom:7px}#grid.mas.gridl,#grid.mas.portl{grid-template-columns:repeat(var(--mn,2),minmax(0,1fr))}}
 </style>
-<script src="/assets/live.js?v=20261228"></script></head>
+<script src="/assets/save-photos.js?v=20261228"></script><script src="/assets/live.js?v=20261228"></script></head>
 <body class="cg" data-p="gallery">
 <section class="pg fav-page"><div class="wrap">
 <div id="cgbar"><div class="cgn"><b id="clientName">Client gallery</b><small id="companyName">Off beat by JP</small></div><div class="cgi"><button id="download" disabled>Download all</button></div></div>
@@ -115,7 +115,9 @@ function move(n){if(!items.length)return;index=(index+n+items.length)%items.leng
 $('#grid').onclick=e=>{const f=e.target.closest('figure[data-i]');if(f)open(+f.dataset.i)};
 $('#lbclose').onclick=()=>$('#lightbox').classList.remove('on');$('#lbprev').onclick=()=>move(-1);$('#lbnext').onclick=()=>move(1);
 document.addEventListener('keydown',e=>{if(!$('#lightbox').classList.contains('on'))return;if(e.key==='Escape')$('#lightbox').classList.remove('on');if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
-$('#download').onclick=async()=>{if(busy||!items.length)return;busy=true;const b=$('#download');b.disabled=true;b.textContent='Preparing…';$('#status').textContent='Loading ZIP tools…';
+$('#download').onclick=async()=>{if(busy||!items.length)return;
+ if(window.JPSave&&JPSave.phone)return JPSave.many(items.map(x=>async()=>({blob:await getBlob(x),name:zipFilename(x)})),new URLSearchParams(location.search).get('name')||'favorites');
+ busy=true;const b=$('#download');b.disabled=true;b.textContent='Preparing…';$('#status').textContent='Loading ZIP tools…';
  try{if(!window.JSZip)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=()=>no(Error('ZIP library could not be loaded'));document.head.appendChild(s)});
  const zip=new JSZip(),used=new Set(),names=items.map(x=>{let name=zipFilename(x),base=name.replace(/\.[^.]+$/,''),ext=(name.match(/\.[^.]+$/)||['.jpg'])[0],n=1;while(used.has(name.toLowerCase()))name=base+' ('+(n++)+')'+ext;used.add(name.toLowerCase());return name});let cursor=0,done=0;await Promise.all(Array.from({length:Math.min(6,items.length)},async()=>{while(true){const i=cursor++;if(i>=items.length)return;const blob=await getBlob(items[i]);zip.file(names[i],blob);done++;$('#status').textContent='Preparing '+done+' of '+items.length+' photos…'}}));
  $('#status').textContent='Creating ZIP…';const blob=await zip.generateAsync({type:'blob',compression:'STORE',streamFiles:true});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(new URLSearchParams(location.search).get('name')||'favorites')+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),180000);say('Favorites ZIP is ready');$('#status').textContent=done+' photos included.';
