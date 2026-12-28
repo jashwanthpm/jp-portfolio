@@ -235,11 +235,7 @@
       "coverSize": "full",
       "download": "orig",
       "lay": {
-        "style": "masonry",
-        "gap": 6,
-        "cols": 3,
-        "mcols": 2,
-        "round": 0
+        "style": "masonry"
       },
       "sets": [
         {
@@ -11670,5 +11666,5 @@
   "obNoteHeading": "Let's make something\n*unordinary.*",
   "obNoteText": "Open to thoughtful creative collaborations, expressive portraits and ideas that feel a little different. If it speaks to both of us, let's make it happen.",
   "obIgLabel": "Explore Offbeat on Instagram ↗",
-  "_rev": 1798437389734
+  "_rev": 1798437983202
 }
