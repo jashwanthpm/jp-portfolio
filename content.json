@@ -148,10 +148,7 @@
       ],
       "type": "client",
       "emailGate": true,
-      "dz": {
-        "cover": "big",
-        "scheme": "gold"
-      },
+      "dz": {},
       "r2On": true,
       "r2": {
         "id": "d429181d97ce9867b4f8a02b"
@@ -323,10 +320,7 @@
       "type": "client",
       "emailGate": true,
       "ogs": "",
-      "dz": {
-        "cover": "big",
-        "scheme": "gold"
-      },
+      "dz": {},
       "wmOn": true,
       "wmDl": false,
       "stubSig": "[\"Chandana\",\"\",true,false,true,\"https://lh3.googleusercontent.com/d/1rXw9vi3k1fsyfcAIMce0E8d_QB9VVlpf=w2000\",\"47% 25%\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]"
@@ -749,10 +743,7 @@
       "askPhone": true,
       "showFileNames": true,
       "stubSig": "[\"Gagan vihari\",\"\",true,false,true,\"https://lh3.googleusercontent.com/d/1TBMax9Vb5QiP5q6p6sQEEDq7HsoKLj-Q=w2000\",\"63% 62%\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]",
-      "dz": {
-        "cover": "big",
-        "scheme": "gold"
-      }
+      "dz": {}
     },
     {
       "name": "Divya",
@@ -1905,10 +1896,7 @@
       "ogv": 1796387793875,
       "ogs": "/images/1795690550959-hksb.jpg|",
       "stubSig": "[\"Divya\",\"\",true,false,true,\"/images/1795690550959-hksb.jpg\",\"\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]",
-      "dz": {
-        "cover": "big",
-        "scheme": "gold"
-      }
+      "dz": {}
     },
     {
       "name": "Abhay & Sanjivani",
@@ -11666,5 +11654,5 @@
   "obNoteHeading": "Let's make something\n*unordinary.*",
   "obNoteText": "Open to thoughtful creative collaborations, expressive portraits and ideas that feel a little different. If it speaks to both of us, let's make it happen.",
   "obIgLabel": "Explore Offbeat on Instagram ↗",
-  "_rev": 1798437983202
+  "_rev": 1798438144579
 }

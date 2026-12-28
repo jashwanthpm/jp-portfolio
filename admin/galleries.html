@@ -235,6 +235,7 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 
 .typ{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
 .typ button{text-align:left;padding:12px;border-radius:12px;background:var(--p2)}.typ button b{display:block;font-size:13.5px;margin-bottom:3px}.typ button small{margin:0}
+.newg{width:min(560px,94vw);max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding-bottom:0}.newg .actions{position:sticky;bottom:0;z-index:3;background:var(--p);margin:14px -22px 0;padding:14px 22px;border-top:1px solid var(--line)}.nth{display:block;font:500 19px var(--serif);margin-top:12px}#nct>small{display:block;margin:0 0 10px}.newg .lookcol{padding:4px 0 8px}.newg .lkv.story .lkc em{white-space:normal;overflow-wrap:anywhere;font-size:15px}.newg .lkv.big .lkc{height:118px}.newg .lkv.story{padding:6px}.newg .lkv.big .lkc em{font-size:27px}
 .typ button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .covph{margin-top:12px;aspect-ratio:16/9;border:1px dashed #4a3f33;border-radius:10px;display:grid;place-content:center;text-align:center;gap:4px;color:var(--muted);background:linear-gradient(135deg,var(--p2),var(--p))}
 .covph b{color:var(--fg);font:500 20px var(--serif)}
@@ -1307,19 +1308,27 @@ function viewSettings(){
   return `<div class="page"><div class="pagehead"><div><h1 class="big">Settings</h1><p class="muted">Everything that applies to all your galleries.</p></div></div><div class="setpage"><nav class="setnav">${rows.map(([k,t,d])=>`<button class="snrow ${stSec===k?'on':''}" data-act="stsec" data-s="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}</nav><section class="setbody">${stSec==='brand'?brandPanel():stSec==='watermark'?wmPanel():stSec==='drive'?drivePanel():stSec==='r2'?JPR2.panel():emailsPanel()}</section></div></div>`;
 }
 function newClient(){
-  const d=$('#dlg');let type='web';
-  d.innerHTML=`<div class="dbox" style="width:min(520px,94vw)"><h2>New gallery</h2>
+  const d=$('#dlg');let type='web',look='default',sch='gold';
+  d.innerHTML=`<div class="dbox newg"><h2>New gallery</h2>
   <div class="typ"><button data-t="web" class="on"><b>Website gallery</b><small>Shown on your website. Visitors can browse it from your Galleries page.</small></button><button data-t="client"><b>Client sharing</b><small>Private link only, never on your website. Folders, email before download and original-quality downloads.</small></button></div>
-  <div class="field"><label>Client or gallery name</label><input id="ncn" placeholder="For example, Priya and Arjun"></div><div class="field"><label>Date</label><input id="ncd" placeholder="For example, March 2026"></div><div class="actions"><button class="ghost" id="ncx">Cancel</button><button class="primary" id="ncc">Create gallery</button></div></div>`;
+  <div class="field"><label>Client or gallery name</label><input id="ncn" placeholder="For example, Priya and Arjun"></div><div class="field"><label>Date</label><input id="ncd" placeholder="For example, March 2026"></div><div id="nct" hidden></div><div class="actions"><button class="ghost" id="ncx">Cancel</button><button class="primary" id="ncc">Create gallery</button></div></div>`;
   d.classList.add('on');$('#ncn').focus();
   const close=()=>d.classList.remove('on');
-  d.querySelector('.typ').onclick=e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;$$('.typ button',d).forEach(x=>x.classList.toggle('on',x===b))};
+  d.querySelector('.typ').onclick=e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;$$('.typ button',d).forEach(x=>x.classList.toggle('on',x===b));themes()};
+  /* client galleries pick their theme here, before any photo is added */
+  const sample=(D.clients.find(c=>c.type!=='client'&&(c.cover||c.photos[0]))||{}),pic=sample.cover||(sample.photos||[])[0];
+  const colours=()=>`${look==='big'?`<div class="lookcol"><b>Colour</b><div>${BIGC.map(k=>{const c=SCHEMES[k];return `<button type="button" data-sch="${k}" class="${k===sch?'on':''}" aria-pressed="${k===sch}"><i style="background:linear-gradient(90deg,${c.bg} 50%,${c.acc} 50%)"></i>${c.n}</button>`}).join('')}</div></div>`:''}`;
+  const themes=()=>{const b=$('#nct');b.hidden=type!=='client';if(b.hidden)return;ensureFonts();const nm=esc($('#ncn').value.trim()||'Priya & Arjun');
+    b.innerHTML=`<b class="nth">Theme</b><small>You can change it any time in Design.</small><div class="looks">${LOOKS_CLIENT().map(([k,n,t,dz])=>{const big=k==='big',sc=SCHEMES[big?sch:dz.scheme]||SCHEMES.dark,f=FONTS[dz.font],on=k===look;return `<button type="button" class="lookc ${on?'on':''}" data-look="${k}" aria-pressed="${on}" style="--lb:${sc.bg};--lf:${sc.fg}"><span class="lkv ${big?'big':'story'}"><span class="lkc">${pic?`<img src="${esc(tsrc(pic,420))}" style="object-position:${focusOf(pic)}" alt="">`:''}<em style="${f?`font-family:'${f[0]}',${f[1]};`:''}${dz.tsize==='s'?'font-size:12px':''}">${big?nm.replace(/\s(&amp;|and|\+)\s/i,' $1<br>'):nm}</em></span></span><span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>${big?colours():''}`}).join('')}</div>`};
+  $('#nct').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.look||b.dataset.sch,q=b.dataset.look?'look':'sch';if(b.dataset.look)look=k;else sch=k;themes();const n=$(`#nct [data-${q}="${k}"]`);n&&n.focus({preventScroll:true});if(q==='look'&&k==='big')$('#nct .lookcol').scrollIntoView({block:'nearest',behavior:'smooth'})};
+  $('#ncn').oninput=()=>{if(type==='client'){const nm=esc($('#ncn').value.trim()||'Priya & Arjun');$$('#nct .lkc em').forEach(x=>x.innerHTML=x.closest('.big')?nm.replace(/\s(&amp;|and|\+)\s/i,' $1<br>'):nm)}};
   const make=()=>{
     const name=$('#ncn').value.trim();if(!name){toast('Enter a name for the gallery');return}
     const base=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'gallery';let slug=base,i=2;
     while(D.clients.some(c=>c.slug===slug))slug=base+'-'+i++;
     const g={name,slug,date:$('#ncd').value.trim(),story:'',cover:'',photos:[],private:false,onHome:false,ogOn:true,showCover:true,coverSize:'full',download:'off',lay:{style:'masonry',gap:14,cols:3,mcols:2,round:0},sets:[{id:'s1',name:'All photos',photos:[]}]};
-    if(type==='client')Object.assign(g,{type:'client',private:true,emailGate:true,download:'orig',sets:[{id:'s1',name:'Photos',photos:[]}],lay:{style:'rows',gap:6,cols:4,mcols:2,round:0},dz:{cover:'big',scheme:'gold'}});
+    if(type==='client')Object.assign(g,{type:'client',private:true,emailGate:true,download:'orig',sets:[{id:'s1',name:'Photos',photos:[]}],lay:{style:'rows',gap:6,cols:4,mcols:2,round:0}});
+    if(type==='client'){const L=LOOKS.find(x=>x[0]===look);g.dz={...L[3]};if(look==='big')g.dz.scheme=sch;if(look!=='default')g.lay={...g.lay,...L[4]}}
     D.clients.unshift(g);mark();close();go('client/'+encodeURIComponent(slug));
   };
   $('#ncx').onclick=close;$('#ncc').onclick=make;d.onclick=e=>{if(e.target===d)close()};
@@ -1595,12 +1604,13 @@ function ensureFonts(){if(document.getElementById('dzfonts'))return;document.hea
 const COVERS=[['big','Big name'],['story','Signature'],['center','Center'],['left','Left'],['novel','Novel'],['vintage','Vintage'],['frame','Frame'],['stripe','Stripe'],['divider','Divider']];
 const LOOKS=[
  ['big','Big name','The names fill the photo, edge to edge',{cover:'big',scheme:'gold'},{style:'masonry'}],
- ['default','Default','Your website style',{},{}],
+ ['default','Default','Name beside the photo',{},{}],
  ['light','Light','White background',{scheme:'light'},{style:'masonry'}],
  ['warm','Warm','Sand, softer lettering',{font:'elegant',scheme:'sand'},{style:'masonry'}],
  ['minimal','Minimal','Square photos, small title',{font:'minimal',tsize:'s',scheme:'light'},{style:'grid',gap:6,cols:3}]];
+const LOOKS_CLIENT=()=>[LOOKS[1],LOOKS[0],...LOOKS.slice(2)]; /* client galleries: Default comes first */
 const isBig=c=>{const d=c.dz||{};return isCloud?d.cover==='big':(!d.cover||d.cover==='big'||d.cover==='center')&&!d.font};
-const lookOn=(c,L)=>{if(L[0]==='big')return isBig(c)&&((c.lay||{}).style||'masonry')==='masonry'&&!(c.lay||{}).frame;const d=c.dz||{},y=c.lay||{},a=L[3],b=L[4];const def=isCloud?'story':'center';return (d.cover||def)===(a.cover||def)&&(d.font||'default')===(a.font||'default')&&(!isCloud||(d.scheme||'dark')===(a.scheme||'dark'))&&(y.style||'masonry')===(b.style||'masonry')&&!y.frame};
+const lookOn=(c,L)=>{if(L[0]==='big')return isBig(c)&&((c.lay||{}).style||'masonry')==='masonry'&&!(c.lay||{}).frame;const d=c.dz||{},y=c.lay||{},a=L[3],b=L[4];const def=isCloud?'story':'center';return (d.cover||def)===(a.cover||def)&&(d.font||'default')===(a.font||'default')&&(!isCloud||(d.scheme||'dark')===(a.scheme||'dark'))&&((y.style||'masonry')===(b.style||'masonry')||L[0]==='default'&&y.style==='rows')&&!y.frame};
 let lookUndo=null;
 function cvSvg(k){const P='<rect x="2" y="2" width="56" height="40" rx="2" fill="#6b6055"/>',W='fill="#f3ecdf"';
  return `<svg viewBox="0 0 60 44" aria-hidden="true">${({
@@ -1623,7 +1633,7 @@ function designControls(c){
   if(dSec==='looks'){
     const nm=esc(c.name||'Gallery'),th=c.photos.filter(x=>x!==cv).slice(0,3);
     const mineSch=schOf(c,d),card=([k,n,t,dz,lay])=>{const big=k==='big',sc=big?(isBig(c)?mineSch:SCHEMES.gold):isCloud?SCHEMES[dz.scheme]||SCHEMES.dark:SCHEMES.dark,f=FONTS[dz.font],on=lookOn(c,[k,n,t,dz,lay]);return `<button class="lookc ${on?'on':''}${big?' wide':''}" data-act="applylook" data-v="${k}" aria-pressed="${on}" style="--lb:${sc.bg};--lf:${sc.fg}"><span class="lkv ${big?'big':isCloud?'story':''}"><span class="lkc">${cv?`<img src="${esc(tsrc(cv,420))}" style="object-position:${focusOf(cv)}" alt="">`:''}<em style="${f?`font-family:'${f[0]}',${f[1]};`:''}${dz.tsize==='s'?'font-size:14px':''}">${big?nm.replace(/\s(&amp;|and|\+)\s/i,' $1<br>'):nm}</em></span><span class="lkg ${lay.style==='grid'?'sq':''}">${[0,1,2].map(i=>`<i>${th[i]?`<img loading="lazy" src="${esc(tsrc(th[i],200))}" alt="">`:''}</i>`).join('')}</span></span><span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`};
-    return `<h2 class="sh">Looks</h2><p class="hp">Pick a starting style. You can change any part of it in the other sections.</p><div class="looks">${LOOKS.filter(l=>isCloud||!['light','default'].includes(l[0])).map(l=>card(l)+(l[0]==='big'&&isBig(c)?colourRow(c,d):'')).join('')}</div>`+(lookUndo&&lookUndo.slug===c.slug?'<button class="lookundo" data-act="lookundo">↺ Undo</button>':'')}
+    return `<h2 class="sh">Looks</h2><p class="hp">Pick a starting style. You can change any part of it in the other sections.</p><div class="looks">${(isCloud?LOOKS_CLIENT():LOOKS.filter(l=>!['light','default'].includes(l[0]))).map(l=>card(l)+(l[0]==='big'&&isBig(c)?colourRow(c,d):'')).join('')}</div>`+(lookUndo&&lookUndo.slug===c.slug?'<button class="lookundo" data-act="lookundo">↺ Undo</button>':'')}
   if(dSec==='cover'){const sb=dsub.cover;let b;
     if(sb==='style')b=`<p class="hp">How the gallery opens.</p><div class="otiles four2">${COVERS.map(([v,t])=>TL('dz.cover',v,d.cover||(isCloud?'story':'center'),cvSvg(v),t)).join('')}</div>`;
     else if(sb==='photo')b=`${cv?`<img class="dzimg" src="${esc(tsrc(cv,700))}" alt="Cover">`:'<div class="covph2" style="aspect-ratio:3/2;border-radius:8px">No cover yet</div>'}<div class="actions"><button class="primary" data-act="pickcover">${cv?'Change cover':'Choose cover'}</button></div>`+SW('Show large cover','showCover',c.showCover!==false,'Turn off to start straight with the photos.');
