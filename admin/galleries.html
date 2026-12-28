@@ -525,6 +525,9 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 .lkg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:3px;margin-top:5px;height:36px}.lkg.sq{grid-template-columns:repeat(3,36px);justify-content:center}
 .lkg i{display:block;overflow:hidden;background:#6b605555}.lkg img{width:100%;height:100%;object-fit:cover;display:block}
 .lkt{display:block;padding:8px 10px 10px;border-top:1px solid var(--line)}.lkt b{display:flex;justify-content:space-between;font:500 17px var(--serif)}.lkt b u{text-decoration:none;color:var(--gold)}.lkt small{margin:0;font-size:11.5px;white-space:normal}
+.lookc.wide{grid-column:1/-1}.lkv.big{padding:0}.lkv.big .lkc{height:158px}.lkv.big .lkc img{filter:none}.lkv.big .lkc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#000a)}.lkv.big .lkc em{z-index:1;left:12px;right:8px;top:auto;bottom:6px;transform:none;text-align:left;color:#fff;font:400 38px/.94 'JP Bodoni','Cormorant Garamond',serif;letter-spacing:-.045em;white-space:normal;padding-bottom:.1em}.lkv.big .lkg{display:none}
+.lookcol{grid-column:1/-1;padding:2px 0 12px}.lookcol>b{display:block;font:400 19px 'JP Bodoni',serif;margin-bottom:8px}.lookcol>div:nth-child(2){display:grid;grid-template-columns:1fr 1fr;gap:6px}.lookcol button{display:flex;align-items:center;gap:9px;min-height:42px;padding:5px 9px;border:1px solid var(--line);border-radius:3px;background:var(--p);font-size:12.5px;text-align:left}.lookcol button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.lookcol button i{flex:none;width:28px;height:28px;border-radius:99px 99px 0 0;border:1px solid #2d121833}
+.dprow{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.dprow i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--p3);color:var(--fg)}.dprow.ok i{background:#2c7550;color:#fff}.dprow.bad i{background:#a86512;color:#fff}.dprow.run i{background:none;border:2px solid var(--line2);border-top-color:var(--gold);animation:dpsp .8s linear infinite}@keyframes dpsp{to{transform:rotate(1turn)}}.dprow b,.dprow small{display:block}.dprow small{color:var(--muted);line-height:1.45;margin-top:2px}
 .lookundo{margin-top:12px;width:100%}
 
 /* activity: quiet lines and serif figures, like the website */
@@ -579,13 +582,13 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
  .ptool .gsearch{width:100%}.ptool .sp,.keyhint,.ptool .tb span{display:none}.ptool button:not(.tb){flex:1}
  .grid.cell{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.grid.cell .th{border-radius:6px}.grid.cell .th .fn{display:none}
 }
-</style><link rel="stylesheet" href="/assets/studio.css?v=20261228"></head><body>
+</style><link rel="stylesheet" href="/assets/studio.css?v=20261228c"><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228b"></script></head><body>
 
 <header class="top">
   <div class="brand">Gallery manager</div>
   <span class="dot" id="dot"></span><span class="status" id="status">Connect to your Studio</span>
   <span class="repo" id="repo"></span>
-  <div class="sp"></div><button id="bell" class="bellb" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b id="bellc" hidden>0</b></button><button id="deploybtn" title="Check whether the live site has finished updating">Site status</button>
+  <div class="sp"></div><button id="bell" class="bellb" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b id="bellc" hidden>0</b></button><button id="deploybtn" title="See what is live and what is still being copied">Live</button>
   <a class="tlink" href="all/">All tools ↗</a><a class="tlink" href="editor.html">Site editor ↗</a>
   <a class="tlink" href="../" target="_blank">View site ↗</a>
   <button id="save" class="primary" disabled>Publish changes</button>
@@ -601,12 +604,12 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
   <div id="view"></div>
 </div>
 
-<section class="deploypanel" id="deploypanel" aria-live="polite"><div class="deployhead"><h2>Site deployment</h2><button id="deployclose" aria-label="Close">✕</button></div><div class="deploystate"><b id="deploytitle">Checking live site…</b><span class="muted" id="deploydesc">Gallery updates publish to GitHub first, then GitHub Pages deploys in the background.</span></div><div class="deploylist" id="deploylist"></div><div class="deployactions"><button id="deploycheck">Check now</button><button id="deploybackground" class="ghost">Continue in background</button></div></section>
+<section class="deploypanel" id="deploypanel" aria-live="polite"><div class="deployhead"><h2>Publishing</h2><button id="deployclose" aria-label="Close">✕</button></div><div class="deploylist" id="deploylist"></div></section>
 <div class="selbar" id="selbar"></div>
 <div class="modal" id="modal"></div>
 <div class="dlg" id="dlg"></div>
 <div class="prog" id="prog"><div class="progbox"><span class="pdest" id="progdest"></span><h2 id="progtitle">Uploading…</h2><div class="pbar"><b id="progbar"></b></div><small id="progsub"></small></div></div>
-<div class="prog" id="pubov"><div class="progbox"><span class="pdest">Publishing to your site</span><h2 id="pubt">Publishing · 0%</h2><div class="pbar"><b id="pubbar"></b></div><small id="pubsub"></small></div></div>
+
 <div class="dropov" id="dropov">Drop photos to upload</div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -646,7 +649,7 @@ const measure=u=>new Promise(res=>{const i=new Image();i.onload=()=>res([i.natur
 const ratioOf=p=>{const d=D.dims?.[p];return d&&d[0]&&d[1]?d[0]/d[1]:(ratio[p]||1.5)};
 
 const toast=s=>{const t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200)};
-function mark(){D.clients.forEach(c=>{if(c.sets)c.photos=c.sets.flatMap(x=>x.photos)});dirty=true;$('#save').disabled=false;$('#status').textContent='Changes not published';$('#dot').classList.add('dirty')}
+function mark(){D.clients.forEach(c=>{if(c.sets)c.photos=c.sets.flatMap(x=>x.photos)});dirty=true;$('#save').disabled=false;$('#status').textContent='Changes not published';$('#dot').classList.add('dirty');deployDraw()}
 const focusOf=p=>(D.focus||{})[p]||'50% 50%';
 const optim=()=>localStorage.getItem('gm_opt')!=='0';
 function repoText(){$('#repo').textContent=repoKB?'Repo ~'+Math.round(repoKB/1024)+' MB / 1 GB':''}
@@ -1055,7 +1058,7 @@ async function act(a,el){
   }
   else if(a==='favmenu'){const i=el.dataset.i;openPop(el,`<button data-act="favcopy" data-i="${i}">Copy filenames</button><button data-act="favview" data-i="${i}">View list</button><button data-act="favexport" data-i="${i}">Export</button><button data-act="favshare" data-i="${i}">Copy share link</button><button data-act="favopen" data-i="${i}">Open favorites gallery ↗</button>`,'fav'+i,200)}
   else if(a==='feedgo'){pendingTab='activity';go('client/'+encodeURIComponent(el.dataset.s))}
-  else if(a==='setval'){const k=el.dataset.k;let v=el.dataset.v;if(k.startsWith('lay.')&&k!=='lay.style'&&k!=='lay.frame')v=+v;setf(c,k,v);mark();render()}
+  else if(a==='setval'){const k=el.dataset.k;let v=el.dataset.v;if(k.startsWith('lay.')&&k!=='lay.style'&&k!=='lay.frame')v=+v;if(k==='dz.scheme'&&v==='custom'){const d=c.dz=c.dz||{};if(!d.bg)Object.assign(d,(({bg,fg,acc})=>({bg,fg,acc}))(schOf(c,d)))}setf(c,k,v);mark();render()}
   else if(a==='copylr'||a==='copydl'||a==='copyfavall'){const L=a==='copylr'?favGroups[+el.dataset.i].files:a==='copydl'?dlFiles:[...new Set(favGroups.flatMap(g=>g.files))];navigator.clipboard.writeText(L.map(x=>fname(x).replace(/\.[^.]+$/,'')).join(', ')).then(()=>toast(L.length+' names copied for Lightroom'))}
   else if(a==='setmenu'){const i=+el.dataset.i;closePop();setIdx=i;render();const b=$(`.dots[data-act="setmenu"][data-i="${i}"]`);if(b)openPop(b,'<button data-act="upload">Upload to this folder</button><button data-act="drive">Add from Google Drive</button><button data-act="renset">Rename folder</button><button data-act="delset" style="color:var(--red)">Delete folder</button>','setmenu',230)}
   else if(a==='setdrive'){setIdx=+el.dataset.i;render();driveDialog()}
@@ -1460,25 +1463,25 @@ addEventListener('drop',e=>{if(hasFiles(e)){e.preventDefault();dc=0;$('#dropov')
 /* ---------- load / publish ---------- */
 async function load(){
   try{
-    const r=await fetch(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{headers:hdr()});
-    if(!r.ok)throw Error('Could not read content.json ('+r.status+'). Check token permissions.');
-    const j=await r.json();sha=j.sha;
-    D=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
-    D.clients=D.clients||[];D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});D.clients.forEach(c=>{c.sets=c.sets&&c.sets.length?c.sets:[{id:'s1',name:c.type==='client'?'Photos':'All photos',photos:c.photos||[]}];c.photos=c.sets.flatMap(x=>x.photos)});D.cloudSettings=D.cloudSettings||{};deployExpectedClients=JSON.stringify(D.clients);
+    const now=await JPStore.latest();sha=now.sha;D=now.data;
+    D.clients=D.clients||[];D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});D.clients.forEach(c=>{c.sets=c.sets&&c.sets.length?c.sets:[{id:'s1',name:c.type==='client'?'Photos':'All photos',photos:c.photos||[]}];c.photos=c.sets.flatMap(x=>x.photos)});D.cloudSettings=D.cloudSettings||{};baseClients=JSON.parse(JSON.stringify(D.clients));
     $('#login').hidden=true;$('#status').textContent='All changes saved';
     fetch(API,{headers:hdr()}).then(r=>r.ok?r.json():null).then(j=>{if(j){repoKB=j.size;repoText()}}).catch(()=>{});
     route();window.JPR2&&JPR2.ready();loadFeed();if(!window.__feedT){window.__feedT=setInterval(()=>{if(!document.hidden)loadFeed()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-feedAt>300000)loadFeed()})}
     // Background self-heal: if a client has a slug but its public page is missing
     // or stale, regenerate it without requiring a manual publish.
-    setTimeout(()=>syncPublicGalleryPages(D,{repairOnly:true}).then(()=>{if(!dirty)$('#status').textContent='Gallery pages checked'}).catch(e=>{if(!dirty)$('#status').textContent='Gallery link repair pending';console.warn('Gallery auto-repair:',e)}),0);
+    // Changes that are live but not copied to GitHub yet (the tab was closed too soon) are copied now.
+    if(now.pending)copyToGit(D);
+    else setTimeout(async()=>{try{const files=await galleryPageFiles(D,{repairOnly:true});if(Object.keys(files).length)await JPStore.commit(files,'Repair gallery pages');if(!dirty)$('#status').textContent='Gallery pages checked'}catch(e){if(!dirty)$('#status').textContent='Gallery link repair pending';console.warn('Gallery auto-repair:',e)}},0);
   }catch(e){$('#login').hidden=false;$('#err').textContent=e.message}
 }
-async function syncPublicGalleryPages(data,options={}){
+/* The small page each gallery has at /g/<name>/ (WhatsApp reads it for the link preview).
+   Returns only the pages that changed, so they can be saved together. */
+async function galleryPageFiles(data,options={}){const out={};
   const repairOnly=!!options.repairOnly;
   const apiPath=p=>API+'/contents/'+p.split('/').map(encodeURIComponent).join('/')+'?ref='+BR+'&t='+Date.now();
   const get=async p=>{const r=await fetch(apiPath(p),{headers:hdr(),cache:'no-store'});if(r.status===404)return null;if(!r.ok)throw Error('Could not read '+p+' ('+r.status+')');return r.json()};
-  const put=async(p,content,sha0)=>{const body={message:'Publish client gallery page: '+p,content:btoa(unescape(encodeURIComponent(content))),branch:BR};if(sha0)body.sha=sha0;const r=await fetch(API+'/contents/'+p.split('/').map(encodeURIComponent).join('/'),{method:'PUT',headers:hdr(),body:JSON.stringify(body)});if(!r.ok){let m='';try{m=(await r.json()).message||''}catch{}throw Error('Could not publish '+p+' ('+r.status+')'+(m?': '+m:''))}};
-  const del=async(p,sha0)=>{const r=await fetch(API+'/contents/'+p.split('/').map(encodeURIComponent).join('/'),{method:'DELETE',headers:hdr(),body:JSON.stringify({message:'Remove old client gallery URL: '+p,sha:sha0,branch:BR})});if(!r.ok&&r.status!==404)throw Error('Could not remove old gallery page '+p+' ('+r.status+')')};
+  const put=(p,content)=>{out[p]={text:content}},del=p=>{out[p]={del:true}};
   const templateRes=await get('gallery.html');if(!templateRes)throw Error('Could not read gallery.html template');
   const template=decodeURIComponent(escape(atob((templateRes.content||'').replace(/\n/g,''))));
   if(!template.includes('<!--og-->'))throw Error('Gallery page template is missing its SEO markers');
@@ -1486,10 +1489,10 @@ async function syncPublicGalleryPages(data,options={}){
   if(!repairOnly)for(const item of existing){
     if(item.type!=='dir'||keep.has(item.name))continue;
     const children=await get('g/'+item.name);if(!Array.isArray(children))continue;
-    const page=children.find(x=>x.type==='file'&&x.name==='index.html');if(page)await del('g/'+item.name+'/index.html',page.sha);
+    const page=children.find(x=>x.type==='file'&&x.name==='index.html');if(page)del('g/'+item.name+'/index.html');
   }
-  const name=data.name||'Jashwanth JP',share=data.share||{};let pi=0;const pn=data.clients.length||1;
-  for(const c of data.clients){options.progress&&options.progress(pi,pn);pi++;
+  const name=data.name||'Jashwanth JP',share=data.share||{};
+  for(const c of data.clients){
     const slug=String(c.slug||'').trim();if(!slug)continue;
     const locked=!!(c.private||c.pinHash),title=(c.name||'Gallery');
     const desc=(!locked&&c.story)?c.story.replace(/\s+/g,' ').trim().slice(0,160):'View the pictures from this session.';
@@ -1508,53 +1511,43 @@ async function syncPublicGalleryPages(data,options={}){
       if(current.includes('window.GSLUG='+JSON.stringify(slug))&&current.includes('content="'+expected+'"')&&(!expectedImage||current.includes('property="og:image" content="'+esc(expectedImage)+'"')))continue;
     }
     if(old&&decodeURIComponent(escape(atob((old.content||'').replace(/\n/g,''))))===html)continue;
-    await put(path,html,old?.sha);
+    put(path,html);
   }
-  options.progress&&options.progress(pn,pn);
+  return out;
 }
-const pubStep=(p,t)=>{$('#pubov').classList.add('on');$('#pubbar').style.width=p+'%';$('#pubt').textContent='Publishing · '+Math.round(p)+'%';$('#pubsub').textContent=t||''};
+const copyToGit=(data,note)=>JPStore.copy({data,message:note||'Update galleries and portfolio',files:()=>galleryPageFiles(data)});
+let baseClients=null;
 async function publish(){
   if(!dirty)return;
   const slugs=D.clients.map(c=>String(c.slug||'').trim());
   if(slugs.some(x=>!x)){toast('Every gallery needs a URL slug.');return}
   if(new Set(slugs).size!==slugs.length){toast('Two galleries have the same URL. Please make each one unique.');return}
-  $('#save').disabled=true;$('#status').textContent='Publishing…';
-  try{pubStep(3,'Checking the latest version…');
-    // Fetch the current file version immediately before publishing. Studio or
-    // direct image uploads may have advanced content.json since this page loaded.
-    const latestRes=await fetch(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{headers:hdr(),cache:'no-store'});
-    if(!latestRes.ok)throw Error('Could not refresh content.json ('+latestRes.status+'). Check the token has repository Contents access.');
-    const latestJson=await latestRes.json();
-    const latest=JSON.parse(decodeURIComponent(escape(atob((latestJson.content||'').replace(/\\n/g,'')))));
-    pubStep(12,'Preparing your changes…');const key=pKey();
-
-    // Gallery Manager owns client galleries and the selected portfolio image
-    // collection. Preserve other fields updated through the main Studio editor.
-    latest.clients=D.clients;latest.cloudSettings=JSON.parse(JSON.stringify(D.cloudSettings||{}));if(latest.cloudSettings.watermark)delete latest.cloudSettings.watermark.previewSrc;latest.galleryBrand=D.galleryBrand||latest.galleryBrand||{};
-    latest[key]=D[key]||[];
-    for(const field of ['dims','focus','hi','names']){
-      latest[field]=Object.assign({},latest[field]||{},D[field]||{});
-    }
-
-    // Generate each public /g/<slug>/ page from the shared gallery template,
-    // and remove old generated pages when a client URL slug has changed.
-    await syncPublicGalleryPages(latest,{progress:(i,n)=>pubStep(15+Math.round(i/n*68),'Updating gallery pages, '+i+' of '+n)});pubStep(90,'Saving your gallery data…');
-
-    const body={message:'Update galleries and portfolio',content:btoa(unescape(encodeURIComponent(JSON.stringify(latest,null,2)))),sha:latestJson.sha,branch:BR};
-    const r=await fetch(API+'/contents/content.json',{method:'PUT',headers:hdr(),body:JSON.stringify(body)});
-    if(!r.ok){
-      let detail='';try{const j=await r.json();detail=j.message||''}catch{}
-      throw Error('GitHub publish failed ('+r.status+')'+(detail?': '+detail:'')+'.');
-    }
-    const saved=await r.json();
-    sha=saved.content.sha;const wmPreview=D.cloudSettings?.watermark?.previewSrc;D=latest;if(wmPreview&&D.cloudSettings?.watermark)D.cloudSettings.watermark.previewSrc=wmPreview;dirty=false;deployExpectedClients=JSON.stringify(D.clients||[]);
-    if(view==='client'&&cur>=0)history.replaceState(null,'',location.pathname+location.search+'#client/'+encodeURIComponent(CUR().slug));
-    $('#dot').classList.remove('dirty');$('#status').textContent='Published to GitHub. Site deployment is running in the background.';
-    pubStep(100,'Published');setTimeout(()=>$('#pubov').classList.remove('on'),800);toast('Published to GitHub');render();
-    startDeploymentCheck();
-  }catch(e){
-    $('#pubov').classList.remove('on');$('#status').textContent='Publish failed';$('#save').disabled=false;toast(e.message);
-  }
+  $('#save').disabled=true;$('#save').classList.add('busy');$('#save').textContent='Publishing…';$('#status').textContent='Publishing…';
+  const mine=JSON.stringify(D),t0=performance.now();
+  try{
+    const key=pKey(),src=JSON.parse(mine);
+    const {data,instant}=await JPStore.publish(newest=>{
+      // Gallery Manager owns client galleries and the selected portfolio image
+      // collection. Everything else keeps what the site editor last saved.
+      newest.clients=JPStore.mergeClients(src.clients,baseClients,newest.clients);
+      newest.cloudSettings=JSON.parse(JSON.stringify(src.cloudSettings||{}));if(newest.cloudSettings.watermark)delete newest.cloudSettings.watermark.previewSrc;
+      newest.galleryBrand=src.galleryBrand||newest.galleryBrand||{};newest[key]=src[key]||[];
+      for(const field of ['dims','focus','hi','names'])newest[field]=Object.assign({},newest[field]||{},src[field]||{});
+      return newest;
+    });
+    if(!instant){$('#status').textContent='Saving through GitHub…';await JPStore.commit({...(await galleryPageFiles(data)),'content.json':{text:JSON.stringify(data,null,2)}},'Update galleries and portfolio')}
+    /* edits made while it was publishing stay marked as not published */
+    const typed=JSON.stringify(D)!==mine,prev=D.cloudSettings?.watermark?.previewSrc;
+    if(typed){D._rev=data._rev;baseClients=JSON.parse(JSON.stringify(data.clients))}
+    else{D=data;if(prev&&D.cloudSettings?.watermark)D.cloudSettings.watermark.previewSrc=prev;baseClients=JSON.parse(JSON.stringify(D.clients));dirty=false}
+    if(view==='client'&&cur>=0){const sl=slugs[cur],i=D.clients.findIndex(c=>c.slug===sl);if(i>=0)cur=i;if(CUR())history.replaceState(null,'',location.pathname+location.search+'#client/'+encodeURIComponent(CUR().slug))}
+    if(!dirty)$('#dot').classList.remove('dirty');
+    liveAt=Date.now();liveSecs=((performance.now()-t0)/1000).toFixed(1);
+    if(instant){$('#status').textContent=dirty?'Published. New changes not published yet':'Live now';toast('Live now, in '+liveSecs+' seconds');copyToGit(data)}
+    else{$('#status').textContent=dirty?'Changes not published':'Saved. Live in about a minute';toast('Supabase could not be reached, so this went through GitHub. It will be live in about a minute.')}
+    render();deployDraw();
+  }catch(e){$('#status').textContent='Publish failed';toast(e.message)}
+  finally{$('#save').disabled=!dirty;$('#save').classList.remove('busy');$('#save').textContent='Publish changes'}
 }
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 addEventListener('keydown',e=>{
@@ -1574,56 +1567,36 @@ addEventListener('keydown',e=>{
 $('#connect').onclick=()=>{token=$('#token').value.trim();localStorage.setItem('jp_tok',token);load()};
 
 /* ---------- live deployment status ---------- */
-let deployTimer=null,deployBusy=false,deployShown=false,deployExpectedClients=null;
-const deploySet=(title,desc,rows='')=>{$('#deploytitle').textContent=title;$('#deploydesc').textContent=desc;$('#deploylist').innerHTML=rows};
-async function checkLiveGalleryPages(){
-  if(deployBusy||!D)return;deployBusy=true;$('#deploybtn').textContent='Checking…';
-  if(dirty){deploySet('Changes not published','Publish your edits first. After publishing, this panel will track the live deployment.');deployBusy=false;$('#deploybtn').textContent='Deployment status';return}
-  const clients=(D.clients||[]).filter(c=>c.slug),rows=[];
-  try{
-    let contentReady=false;
-    try{const cr=await fetch(location.origin+'/content.json?deploycheck='+Date.now(),{cache:'no-store'});if(cr.ok){const live=await cr.json();contentReady=JSON.stringify(live.clients||[])===deployExpectedClients}}catch{}
-    if(!contentReady)rows.push('<div>… Gallery data — waiting for the latest content.json</div>');
-    for(const c of clients){
-      const slug=String(c.slug),url=location.origin+'/g/'+slug+'/?deploycheck='+Date.now();
-      try{
-        const r=await fetch(url,{cache:'no-store'});
-        const html=await r.text(),expected=location.origin+'/g/'+slug+'/';
-        const ok=r.ok&&html.includes('content="'+expected+'"');
-        rows.push('<div>'+(ok?'✓ ':'… ')+esc(c.name||slug)+' — '+(ok?'live':'waiting for Pages')+'</div>');
-      }catch{rows.push('<div>… '+esc(c.name||slug)+' — checking again</div>')}
-    }
-    const done=contentReady&&rows.length===clients.length&&rows.every(x=>x.startsWith('<div>✓'));
-    const okc=rows.filter(x=>x.startsWith('<div>✓')).length+(contentReady?1:0),pc=Math.round(okc/(clients.length+1)*100);deploySet(done?'Fully deployed':'Deployment in progress · '+pc+'%',done?'All client gallery URLs are responding with the published page.':'Published to GitHub. GitHub Pages is still updating; this check will continue in the background.',rows.join(''));
-    if(done){if(deployTimer){clearInterval(deployTimer);deployTimer=null}$('#deploybtn').textContent='● Live';$('#status').textContent='All gallery pages live'}
-    else $('#deploybtn').textContent='Deploying '+pc+'%';
-  }finally{deployBusy=false}
-}
-function startDeploymentCheck(){
-  checkLiveGalleryPages();
-  if(deployTimer)clearInterval(deployTimer);
-  deployTimer=setInterval(checkLiveGalleryPages,15000);
-}
-$('#deploybtn').onclick=()=>{$('#deploypanel').classList.add('on');deployShown=true;checkLiveGalleryPages()};
-$('#deployclose').onclick=()=>{$('#deploypanel').classList.remove('on');deployShown=false};
-$('#deploybackground').onclick=()=>{$('#deploypanel').classList.remove('on');deployShown=false};
-$('#deploycheck').onclick=checkLiveGalleryPages;
+let liveAt=0,liveSecs='';
+function deployDraw(){const s=JPStore.state,row=(ok,t,d)=>`<div class="dprow ${ok}"><i>${ok==='ok'?'✓':ok==='bad'?'!':''}</i><span><b>${t}</b><small>${d}</small></span></div>`;
+  const wait=dirty?row('wait','Changes not published yet','Press Publish changes. They go live in about a second.'):row('ok',liveAt?'Live on your website':'Your website is up to date',liveAt?'Published at '+new Date(liveAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(liveSecs?', in '+liveSecs+' seconds':''):'Everything you saved is live.');
+  const copy={copying:row('run','Saving a copy in GitHub','This runs by itself. You can keep working or close this.'),failed:row('bad','The GitHub copy is waiting','Your changes are live. The copy will be tried again by itself.'),done:row('ok','Copy saved in GitHub','WhatsApp link previews for new galleries follow in about a minute.')}[s]||row('ok','Copy saved in GitHub','Nothing is waiting.');
+  $('#deploylist').innerHTML=wait+copy;
+  $('#deploybtn').textContent=dirty?'Not published':s==='copying'?'Live, saving copy…':s==='failed'?'Live, copy waiting':'Live'}
+JPStore.on(deployDraw);
+$('#deploybtn').onclick=()=>{$('#deploypanel').classList.add('on');deployDraw()};
+$('#deployclose').onclick=()=>$('#deploypanel').classList.remove('on');
 
 
 /* ===== gallery pro (admin): watermark, download PIN, cover styles, typography, colour ===== */
 const FONTS={elegant:['Cormorant Garamond','Elegant'],classic:['Playfair Display','Classic'],modern:['Montserrat','Modern'],minimal:['Jost','Minimal'],editorial:['DM Serif Display','Editorial'],script:['Pinyon Script','Script']};
-const SCHEMES={dark:{n:'Dark',bg:'#0d0c0b',fg:'#efe9df',acc:'#c9a46a'},light:{n:'Light',bg:'#faf8f5',fg:'#1b1a18',acc:'#a8793f'},sand:{n:'Sand',bg:'#efe6d9',fg:'#33281e',acc:'#9b5a34'},midnight:{n:'Midnight',bg:'#0b1220',fg:'#e8eef9',acc:'#8fb3ff'},forest:{n:'Forest',bg:'#0f1a14',fg:'#e6efe4',acc:'#9cc59a'},rose:{n:'Rose',bg:'#1a1113',fg:'#f6e9ec',acc:'#e59ab0'},wine:{n:'Wine',bg:'#241015',fg:'#f4e8e1',acc:'#d3a567'},olive:{n:'Olive',bg:'#eceadd',fg:'#2b2d20',acc:'#6f7443'}};
+const SCHEMES={dark:{n:'Dark',bg:'#0d0c0b',fg:'#efe9df',acc:'#c9a46a'},light:{n:'Light',bg:'#faf8f5',fg:'#1b1a18',acc:'#a8793f'},sand:{n:'Sand',bg:'#efe6d9',fg:'#33281e',acc:'#9b5a34'},midnight:{n:'Midnight',bg:'#0b1220',fg:'#e8eef9',acc:'#8fb3ff'},forest:{n:'Forest',bg:'#0f1a14',fg:'#e6efe4',acc:'#9cc59a'},rose:{n:'Rose',bg:'#1a1113',fg:'#f6e9ec',acc:'#e59ab0'},wine:{n:'Wine',bg:'#241015',fg:'#f4e8e1',acc:'#d3a567'},olive:{n:'Olive',bg:'#eceadd',fg:'#2b2d20',acc:'#6f7443'},ivory:{n:'Ivory & maroon',bg:'#f8f3ee',fg:'#2d1218',acc:'#8f2740'},blush:{n:'Blush & wine',bg:'#f3dfda',fg:'#3a1420',acc:'#7d1f3c'},sage:{n:'Sage & forest',bg:'#e9ede2',fg:'#1d2a20',acc:'#3f6447'},powder:{n:'Powder & navy',bg:'#e8eef3',fg:'#14233a',acc:'#2b4c7e'},marigold:{n:'Cream & marigold',bg:'#fbf3e2',fg:'#2f1f0c',acc:'#a4560f'},espresso:{n:'Stone & espresso',bg:'#ece6df',fg:'#2a201a',acc:'#7a4e33'},nightwine:{n:'Night wine',bg:'#1a090e',fg:'#f8ece5',acc:'#e3ab8c'},ink:{n:'Black & ivory',bg:'#101010',fg:'#f8f3ee',acc:'#d9b48f'}};
+/* colours made for the Big name look */
+const BIGC=['ivory','blush','sage','powder','marigold','espresso','nightwine','ink'];
 function ensureFonts(){if(document.getElementById('dzfonts'))return;document.head.insertAdjacentHTML('beforeend','<link id="dzfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@400;500&family=Jost:wght@400;500&family=DM+Serif+Display&family=Pinyon+Script&display=swap">')}
-const COVERS=[['story','Signature'],['center','Center'],['left','Left'],['novel','Novel'],['vintage','Vintage'],['frame','Frame'],['stripe','Stripe'],['divider','Divider']];
+const COVERS=[['big','Big name'],['story','Signature'],['center','Center'],['left','Left'],['novel','Novel'],['vintage','Vintage'],['frame','Frame'],['stripe','Stripe'],['divider','Divider']];
 const LOOKS=[
+ ['big','Big name','The names fill the photo, edge to edge',{cover:'big',scheme:'ivory'},{style:'masonry'}],
  ['default','Default','Your website style',{},{}],
  ['light','Light','White background',{scheme:'light'},{style:'masonry'}],
  ['warm','Warm','Sand, softer lettering',{font:'elegant',scheme:'sand'},{style:'masonry'}],
  ['minimal','Minimal','Square photos, small title',{font:'minimal',tsize:'s',scheme:'light'},{style:'grid',gap:6,cols:3}]];
-const lookOn=(c,L)=>{const d=c.dz||{},y=c.lay||{},a=L[3],b=L[4];const def=isCloud?'story':'center';return (d.cover||def)===(a.cover||def)&&(d.font||'default')===(a.font||'default')&&(!isCloud||(d.scheme||'dark')===(a.scheme||'dark'))&&(y.style||'masonry')===(b.style||'masonry')&&!y.frame};
+const isBig=c=>{const d=c.dz||{};return isCloud?d.cover==='big':(!d.cover||d.cover==='big'||d.cover==='center')&&!d.font};
+const lookOn=(c,L)=>{if(L[0]==='big')return isBig(c)&&((c.lay||{}).style||'masonry')==='masonry'&&!(c.lay||{}).frame;const d=c.dz||{},y=c.lay||{},a=L[3],b=L[4];const def=isCloud?'story':'center';return (d.cover||def)===(a.cover||def)&&(d.font||'default')===(a.font||'default')&&(!isCloud||(d.scheme||'dark')===(a.scheme||'dark'))&&(y.style||'masonry')===(b.style||'masonry')&&!y.frame};
 let lookUndo=null;
 function cvSvg(k){const P='<rect x="2" y="2" width="56" height="40" rx="2" fill="#6b6055"/>',W='fill="#f3ecdf"';
  return `<svg viewBox="0 0 60 44" aria-hidden="true">${({
+ big:P+`<rect ${W} x="5" y="30" width="50" height="8" rx="1"/>`,
  center:P+`<rect ${W} x="20" y="19" width="20" height="3" rx="1.5"/>`,
  left:P+`<rect ${W} x="6" y="31" width="20" height="3" rx="1.5"/><rect x="43" y="31" width="12" height="4" fill="none" stroke="#f3ecdf" stroke-width=".8"/>`,
  novel:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#2a251f"/><rect x="31" y="2" width="27" height="40" rx="2" fill="#6b6055"/><rect ${W} x="7" y="19" width="17" height="3" rx="1.5"/>`,
@@ -1632,16 +1605,17 @@ function cvSvg(k){const P='<rect x="2" y="2" width="56" height="40" rx="2" fill=
  stripe:P+`<rect ${W} x="14" y="14" width="32" height=".9"/><rect ${W} x="20" y="21" width="20" height="3" rx="1.5"/><rect ${W} x="14" y="30" width="32" height=".9"/>`,
  story:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#2a251f"/><rect x="28" y="2" width="30" height="40" fill="#6b6055"/><rect ${W} x="7" y="12" width="17" height="4" rx="1"/><path d="M7 23h16M7 28h16M7 33h16" stroke="#f3ecdf" stroke-opacity=".5"/>`,
  divider:P+`<rect ${W} x="29.5" y="8" width=".9" height="9"/><rect ${W} x="20" y="20" width="20" height="3" rx="1.5"/><rect ${W} x="29.5" y="26" width=".9" height="9"/>`})[k]}</svg>`}
-const schOf=(c,d)=>d.scheme&&d.scheme!=='dark'&&c.type==='client'?(d.scheme==='custom'?{bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'}:SCHEMES[d.scheme]):SCHEMES.dark;
+const schOf=(c,d)=>c.type!=='client'&&(!d.scheme||d.scheme==='dark')?SCHEMES.ivory:d.scheme&&d.scheme!=='dark'?(d.scheme==='custom'?{bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'}:SCHEMES[d.scheme]):SCHEMES.dark;
 const swHtml=s=>`<span class="sws"><i style="background:${s.bg}"></i><i style="background:${s.fg}"></i><i style="background:${s.acc}"></i></span>`;
 const dsub={cover:'style',type:'font',look:'layout'};
 const SUBT=(sec,list)=>`<div class="subtabs">${list.map(([k,t])=>`<button data-act="dsub" data-sec="${sec}" data-k="${k}" class="${dsub[sec]===k?'on':''}">${t}</button>`).join('')}</div>`;
+const colourRow=(c,d)=>{const now=isCloud?d.scheme||'dark':d.scheme&&d.scheme!=='dark'?d.scheme:'ivory';return `<div class="lookcol"><b>Colour</b><div>${[...BIGC,'custom'].map(k=>{const s=k==='custom'?{n:'Your own',bg:d.bg||'#f8f3ee',fg:d.fg||'#2d1218',acc:d.acc||'#8f2740'}:SCHEMES[k];return `<button data-act="setval" data-k="dz.scheme" data-v="${k}" class="${now===k?'on':''}" aria-pressed="${now===k}"><i style="background:linear-gradient(90deg,${s.bg} 50%,${s.acc} 50%)"></i>${s.n}</button>`}).join('')}</div>${now==='custom'?`<div class="three3"><div class="field"><label>Background</label><input type="color" class="clr" data-f="dz.bg" value="${d.bg||'#f8f3ee'}"></div><div class="field"><label>Text</label><input type="color" class="clr" data-f="dz.fg" value="${d.fg||'#2d1218'}"></div><div class="field"><label>Buttons</label><input type="color" class="clr" data-f="dz.acc" value="${d.acc||'#8f2740'}"></div></div>`:''}</div>`};
 function designControls(c){
   const d=c.dz=c.dz||{},cv=c.cover||c.photos[0],L=c.lay=c.lay||{};ensureFonts();
   if(dSec==='looks'){
     const nm=esc(c.name||'Gallery'),th=c.photos.filter(x=>x!==cv).slice(0,3);
-    const card=([k,n,t,dz,lay])=>{const sc=isCloud?SCHEMES[dz.scheme]||SCHEMES.dark:SCHEMES.dark,f=FONTS[dz.font],on=lookOn(c,[k,n,t,dz,lay]);return `<button class="lookc ${on?'on':''}" data-act="applylook" data-v="${k}" aria-pressed="${on}" style="--lb:${sc.bg};--lf:${sc.fg}"><span class="lkv ${isCloud?'story':''}"><span class="lkc">${cv?`<img src="${esc(tsrc(cv,420))}" style="object-position:${focusOf(cv)}" alt="">`:''}<em style="${f?`font-family:'${f[0]}',${f[1]};`:''}${dz.tsize==='s'?'font-size:14px':''}">${nm}</em></span><span class="lkg ${lay.style==='grid'?'sq':''}">${[0,1,2].map(i=>`<i>${th[i]?`<img loading="lazy" src="${esc(tsrc(th[i],200))}" alt="">`:''}</i>`).join('')}</span></span><span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`};
-    return `<h2 class="sh">Looks</h2><p class="hp">Pick a starting style. You can change any part of it in the other sections.</p><div class="looks">${LOOKS.filter(l=>isCloud||l[0]!=='light').map(card).join('')}</div>`+(lookUndo&&lookUndo.slug===c.slug?'<button class="lookundo" data-act="lookundo">↺ Undo</button>':'')}
+    const mineSch=schOf(c,d),card=([k,n,t,dz,lay])=>{const big=k==='big',sc=big?(isBig(c)?mineSch:SCHEMES.ivory):isCloud?SCHEMES[dz.scheme]||SCHEMES.dark:SCHEMES.dark,f=FONTS[dz.font],on=lookOn(c,[k,n,t,dz,lay]);return `<button class="lookc ${on?'on':''}${big?' wide':''}" data-act="applylook" data-v="${k}" aria-pressed="${on}" style="--lb:${sc.bg};--lf:${sc.fg}"><span class="lkv ${big?'big':isCloud?'story':''}"><span class="lkc">${cv?`<img src="${esc(tsrc(cv,420))}" style="object-position:${focusOf(cv)}" alt="">`:''}<em style="${f?`font-family:'${f[0]}',${f[1]};`:''}${dz.tsize==='s'?'font-size:14px':''}">${big?nm.replace(/\s(&amp;|and|\+)\s/i,' $1<br>'):nm}</em></span><span class="lkg ${lay.style==='grid'?'sq':''}">${[0,1,2].map(i=>`<i>${th[i]?`<img loading="lazy" src="${esc(tsrc(th[i],200))}" alt="">`:''}</i>`).join('')}</span></span><span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`};
+    return `<h2 class="sh">Looks</h2><p class="hp">Pick a starting style. You can change any part of it in the other sections.</p><div class="looks">${LOOKS.filter(l=>isCloud||!['light','default'].includes(l[0])).map(l=>card(l)+(l[0]==='big'&&isBig(c)?colourRow(c,d):'')).join('')}</div>`+(lookUndo&&lookUndo.slug===c.slug?'<button class="lookundo" data-act="lookundo">↺ Undo</button>':'')}
   if(dSec==='cover'){const sb=dsub.cover;let b;
     if(sb==='style')b=`<p class="hp">How the gallery opens.</p><div class="otiles four2">${COVERS.map(([v,t])=>TL('dz.cover',v,d.cover||(isCloud?'story':'center'),cvSvg(v),t)).join('')}</div>`;
     else if(sb==='photo')b=`${cv?`<img class="dzimg" src="${esc(tsrc(cv,700))}" alt="Cover">`:'<div class="covph2" style="aspect-ratio:3/2;border-radius:8px">No cover yet</div>'}<div class="actions"><button class="primary" data-act="pickcover">${cv?'Change cover':'Choose cover'}</button></div>`+SW('Show large cover','showCover',c.showCover!==false,'Turn off to start straight with the photos.');
@@ -1651,8 +1625,8 @@ function designControls(c){
     if(dsub.type==='font')b=`<p class="hp">The font for the gallery title and name.</p><div class="otiles four2">${TL('dz.font','',d.font||'','<span class="fsamp">Aa</span>','Default')}${Object.entries(FONTS).map(([k,[f,n]])=>TL('dz.font',k,d.font||'',`<span class="fsamp" style="font-family:'${f}',serif">Aa</span>`,n)).join('')}</div>`;
     else b=`<div class="lbl">Title case</div><div class="otiles">${TL('dz.tcase','normal',d.tcase||'normal','','Normal')}${TL('dz.tcase','upper',d.tcase||'normal','','UPPERCASE')}</div><div class="lbl">Title size</div><div class="otiles three">${[['s','Small'],['m','Medium'],['l','Large']].map(([v,t])=>TL('dz.tsize',v,d.tsize||'m','',t)).join('')}</div>`;
     return `<h2 class="sh">Typography</h2>`+SUBT('type',[['font','Font'],['style','Case and size']])+b}
-  if(dSec==='color'){const cur=d.scheme||'dark';
-    return `<h2 class="sh">Color</h2><p class="hp">${isCloud?'Colors for the client gallery page.':'Colors apply to client sharing galleries.'}</p><div class="otiles four2">${Object.entries(SCHEMES).map(([k,s])=>TL('dz.scheme',k,cur,swHtml(s),s.n)).join('')}${TL('dz.scheme','custom',cur,swHtml({bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'}),'Custom')}</div>`
+  if(dSec==='color'){const cur=isCloud?d.scheme||'dark':d.scheme&&d.scheme!=='dark'?d.scheme:'ivory';
+    return `<h2 class="sh">Color</h2><p class="hp">${isCloud?'Colors for the client gallery page.':'Colors for this gallery page.'}</p><div class="otiles four2">${Object.entries(SCHEMES).filter(([k])=>isCloud||k!=='dark').map(([k,s])=>TL('dz.scheme',k,cur,swHtml(s),s.n)).join('')}${TL('dz.scheme','custom',cur,swHtml({bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'}),'Custom')}</div>`
     +(cur==='custom'?`<div class="three3"><div class="field"><label>Background</label><input type="color" class="clr" data-f="dz.bg" value="${d.bg||'#0d0c0b'}"></div><div class="field"><label>Text</label><input type="color" class="clr" data-f="dz.fg" value="${d.fg||'#efe9df'}"></div><div class="field"><label>Accent</label><input type="color" class="clr" data-f="dz.acc" value="${d.acc||'#c9a46a'}"></div></div>`:'')}
   if(dSec==='look'){const sb=dsub.look;let b;
     if(sb==='layout')b=`<div class="otiles four2">${[['masonry','Masonry'],['rows','Rows'],['grid','Square'],['pair','Pair'],['story','Story'],['portrait','Portrait'],['stack','Stack'],['strip','Strip']].map(([v,t])=>TL('lay.style',v,L.style||'masonry',MSVG(MINI[v]),t)).join('')}</div>`;
@@ -1687,28 +1661,11 @@ async function persistWatermarkSettings(){
   const snapshot=current?JSON.parse(JSON.stringify(current)):null;
   if(snapshot)delete snapshot.previewSrc;
   wmSaving=(async()=>{
-    for(let attempt=0;attempt<4;attempt++){
-      const latestRes=await fetch(API+'/contents/content.json?ref='+BR+'&t='+Date.now(),{headers:hdr(),cache:'no-store'});
-      if(!latestRes.ok)throw Error('Could not load saved gallery settings ('+latestRes.status+').');
-      const latestJson=await latestRes.json();
-      const latest=JSON.parse(decodeURIComponent(escape(atob((latestJson.content||'').replace(/\\n/g,'')))));
-      latest.cloudSettings=latest.cloudSettings||{};
-      if(snapshot)latest.cloudSettings.watermark=snapshot;
-      else delete latest.cloudSettings.watermark;
-      const body={message:'Save persistent gallery watermark settings',content:btoa(unescape(encodeURIComponent(JSON.stringify(latest,null,2)))),sha:latestJson.sha,branch:BR};
-      const response=await fetch(API+'/contents/content.json',{method:'PUT',headers:hdr(),body:JSON.stringify(body)});
-      if(response.ok){
-        const saved=await response.json();sha=saved.content.sha;
-        if(revision!==wmRevision){clearTimeout(wmSaveTimer);wmSaveTimer=setTimeout(()=>{wmSaveTimer=null;persistWatermarkSettings()},250)}
-        else toast(snapshot?'Watermark settings saved permanently.':'Watermark removed and saved.');
-        return;
-      }
-      if(response.status!==409&&response.status!==422){
-        let detail='';try{detail=(await response.json()).message||''}catch{}
-        throw Error('Could not save watermark settings ('+response.status+')'+(detail?': '+detail:'')+'.');
-      }
-    }
-    throw Error('Gallery data changed repeatedly. Please try saving the watermark again.');
+    const {data,instant}=await JPStore.publish(newest=>{newest.cloudSettings=newest.cloudSettings||{};if(snapshot)newest.cloudSettings.watermark=snapshot;else delete newest.cloudSettings.watermark;return newest});
+    if(instant){D._rev=data._rev;copyToGit(data,'Save gallery watermark settings')}
+    else await JPStore.commit({'content.json':{text:JSON.stringify(data,null,2)}},'Save gallery watermark settings');
+    if(revision!==wmRevision){clearTimeout(wmSaveTimer);wmSaveTimer=setTimeout(()=>{wmSaveTimer=null;persistWatermarkSettings()},250)}
+    else toast(snapshot?'Watermark saved and live.':'Watermark removed.');
   })();
   try{await wmSaving}catch(e){toast(e.message);$('#status').textContent='Watermark save failed';$('#dot').classList.add('dirty')}
   finally{wmSaving=null}

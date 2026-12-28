@@ -216,8 +216,8 @@ input[type=text],input[type=password],textarea,#side select,.vbar select{backgro
 .hcb .seg button.on{background:var(--a);color:#fff8f2;font-weight:600}.hcempty{padding:60px 20px;text-align:center;color:var(--m)}
 @media(max-width:700px){.hcs{padding:14px 10px 220px}.hcb{width:calc(100vw - 20px);padding:12px}.hcb .seg,.hcrg{flex:1 1 100%}.hcrg input{flex:1;width:auto;min-width:0;height:32px}.hcb .seg button{flex:1;min-height:42px;padding:0 4px}.hcb>button{flex:1;min-height:42px}#hc .pmh{display:none}#hc .pmt{gap:8px}#hc .pmti{flex:1 1 auto;min-width:0}#hc .pmti b{font-size:18px}#hcv{order:5;flex:1}#hcv button{flex:1;min-height:40px}#hc .pmt [data-hc="reset"]{order:6}#hc .pmt .sp{display:none}}
 @media(prefers-reduced-motion:reduce){.hct{transition:none}}
-</style><link rel="stylesheet" href="/assets/studio.css?v=20261228">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></head><body>
+</style><link rel="stylesheet" href="/assets/studio.css?v=20261228c">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><script src="/assets/live-store.js?v=20261228b"></script></head><body>
 <div id="login" hidden><div><h1>Site Editor</h1><p style="margin-bottom:14px"><a id="teamlink" href="/admin/team-login.html" style="display:block;text-align:center;border:1px solid #cdb7ae;border-radius:10px;padding:12px;color:inherit;text-decoration:none">Team member? Sign in here →</a></p><script>(function(){var r=new URLSearchParams(location.search).get('return');if(r)document.getElementById('teamlink').href+='?return='+encodeURIComponent(r)})()</script><p>Paste your GitHub token to sign in. It stays only in this browser.</p><input type="password" id="tk" autocomplete="current-password" placeholder="GitHub access token" style="margin-bottom:12px"><button class="pri" id="go" style="width:100%">Connect</button><p id="le" style="color:#b3372b;margin-top:12px"></p></div></div>
 <div class="top"><div class="brand"><b>Website<span class="bw"> editor</span></b></div><a class="ghost" href="all/" style="text-decoration:none;border:1px solid var(--l);border-radius:9px;padding:7px 11px;white-space:nowrap">All tools ↗</a><div id="chip"><i></i><span>All changes saved</span></div><div id="storage" title="Estimated repository usage; GitHub Pages has a separate published-site size guideline" style="font-size:11px;color:var(--m);white-space:nowrap;min-width:120px">Storage: checking…</div><div class="sp"></div><div class="seg"><button id="dk" class="on">Desktop</button><button id="mb">Phone</button></div><button class="ghost" id="help">How it works</button><a href="galleries.html" target="_blank" rel="noopener">Gallery manager ↗</a><a href="culling-master.html" target="_blank" rel="noopener">Culling Master ↗</a><a href="enquiries.html" target="_blank" rel="noopener">Enquiries ↗</a><a href="quote.html" target="_blank" rel="noopener">Quotes ↗</a><a href=".." target="_blank" rel="noopener">View site ↗</a><button class="ghost" id="mm" aria-label="More options" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button><button class="pri" id="save" disabled>Publish changes</button></div>
 <div id="mpop" hidden><small id="mst"></small><a href="all/" style="display:block;padding:9px 12px;color:var(--a)">All tools dashboard ↗</a><button id="mh" type="button">How it works</button><a href="galleries.html" target="_blank" rel="noopener">Gallery manager ↗</a><a href="culling-master.html" target="_blank" rel="noopener">Culling Master ↗</a><a href="enquiries.html" target="_blank" rel="noopener">Enquiry dashboard ↗</a><a href="quote.html" target="_blank" rel="noopener">Quotation studio ↗</a><a href=".." target="_blank" rel="noopener">View site ↗</a></div>
@@ -242,7 +242,7 @@ input[type=text],input[type=password],textarea,#side select,.vbar select{backgro
 <li><b>Pictures:</b> press <i>Add pictures</i>, then <i>Arrange pictures</i> to drag, select, set a cover or delete.</li>
 <li><b>Galleries:</b> each one can be hidden, locked with a PIN, and allow downloads.</li>
 <li><b>Style and Layout:</b> change fonts, colours, logo, and choose a header and footer look.</li>
-<li><b>Publish changes</b> sends everything to GitHub. You will see each step, and your site updates in about a minute. (Shortcut: Cmd/Ctrl + S)</li></ol><div class="btns" style="margin-top:20px"><button class="pri" id="helpx">Got it</button></div></div></div>
+<li><b>Publish changes</b> makes your changes live in about a second. New pictures take a few seconds more. A copy is saved in GitHub by itself. (Shortcut: Cmd/Ctrl + S)</li></ol><div class="btns" style="margin-top:20px"><button class="pri" id="helpx">Got it</button></div></div></div>
 <div id="toast"></div>
 <input type="file" id="fi" accept="image/*" hidden>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@500;600&display=swap"><script src="../assets/share-card.js?v=20261214-card"></script><script src="../assets/dialog.js?v=20261228b"></script><script src="../assets/photo-fit.js?v=20261226-fit"></script>
@@ -294,7 +294,7 @@ const tsrc=v=>blobs[v]||(v&&v.startsWith('/images/')&&!v.startsWith('/images/t/'
 const timg=v=>`<img src="${esc(tsrc(v))}" loading="lazy" onerror="this.onerror=null;this.src='${esc(src(v))}'">`;
 /* ---------- progress window (steps) ---------- */
 const P={t0:0,iv:null,steps:[],st:{},f:0},fmt=ms=>(ms/1000).toFixed(1)+'s';
-const SAVE_STEPS=[{k:'prep',t:'Collecting your changes'},{k:'up',t:'Uploading to GitHub'},{k:'ver',t:'Creating a new version'},{k:'send',t:'Sending it to your website'},{k:'build',t:'GitHub is building your site'},{k:'live',t:'Your site is live'}];
+const PIC_STEPS=[{k:'prep',t:'Collecting your changes'},{k:'up',t:'Uploading your new pictures'},{k:'live',t:'Making it live'}],LIVE_STEPS=[{k:'live',t:'Making it live'}];
 function pOpen(t,steps){P.steps=steps||[];P.st={};P.f=0;P.t0=Date.now();$('#prog').hidden=false;$('#pt').textContent=t;$('#ps').className='';$('#ps').textContent='';$('#pfoot').innerHTML='';clearInterval(P.iv);P.iv=setInterval(pDraw,250);pDraw()}
 function pStep(k,s,d){if(!P.steps.some(x=>x.k==k))return;const o=P.st[k]=P.st[k]||{};if(s=='run'&&!o.a)o.a=Date.now();if(s=='done'||s=='fail'){o.a=o.a||Date.now();o.b=Date.now();P.f=0}o.s=s;if(d!=null)o.d=d;pDraw()}
 function pSet(f,t){P.f=f;if(t!=null)$('#ps').textContent=t;pDraw()}
@@ -392,7 +392,7 @@ async function ingest(files,t){files=[...files].filter(x=>x.type.startsWith('ima
  try{for(let n=0;n<files.length;n++){pSet(n/files.length,`Picture ${n+1} of ${files.length}…`);ps.push(await (t.icon?prepIcon(files[n]):prep(files[n],t.g=='c'&&D.clients[t.i]?D.clients[t.i].download:null)))}}catch(e){pFail('One picture could not be read: '+e.message);return}
  if(t.p!=null)st(D,t.p,ps[0]);else arr(t.g,t.i).push(...ps);pSet(1,'Done');pClose(350);render();touch();writeDraft();push();if(PM)pmDraw();toast(ps.length+' picture'+(ps.length>1?'s':'')+' added. Publish when you are ready.')}
 fi.onchange=()=>{const x=[...fi.files];fi.value='';ingest(x,tgt)};
-async function optimize(){const ps=[...allPaths()].filter(p=>!D.dims[p]);if(!ps.length)return;pOpen('Optimizing pictures',[{k:'prep',t:'Making small, fast versions'},...SAVE_STEPS.slice(1)]);pStep('prep','run','Starting…');let n=0,fail=0;
+async function optimize(){const ps=[...allPaths()].filter(p=>!D.dims[p]);if(!ps.length)return;pOpen('Optimizing pictures',[{k:'prep',t:'Making small, fast versions'},...PIC_STEPS.slice(1)]);pStep('prep','run','Starting…');let n=0,fail=0;
  for(const p of ps){n++;pSet(n/ps.length,'');pStep('prep','run',`Picture ${n} of ${ps.length}`);
   try{const r=await fetch('..'+p+'?v='+Date.now());if(!r.ok)throw 0;const bm=await createImageBitmap(await r.blob()),name=p.slice(8),big=Math.max(bm.width,bm.height)>2200?mkc(bm,2000):null;
    if(big)pend[p]={b:big.toDataURL('image/jpeg',.85).split(',')[1]};
@@ -707,9 +707,9 @@ function hcEnd(cancel){const d=HC.drag;if(!d)return;HC.drag=null;cancelAnimation
  $('#hc').addEventListener('click',e=>{const b=e.target.closest('[data-hc]');if(!b)return;const a=b.dataset.hc;if(a=='done')hcClose();else if(a=='reset')hcReset();else if(a=='undo')hcStep(HC.undo,HC.redo);else if(a=='redo')hcStep(HC.redo,HC.undo)});
  addEventListener('resize',()=>{if(!$('#hc').hidden)hcDraw()})})();
 /* ---------- GitHub: load, step-by-step save, live check ---------- */
-async function load(){const r=await fetch(API+'content.json?ref='+BR+'&t='+Date.now(),{headers:hd()});
- if(!r.ok){$('#login').hidden=false;$('#le').textContent=r.status==401?'That token was not accepted.':'Could not load content ('+r.status+'). Check the token has Contents access to '+REPO+'.';return}
- $('#login').hidden=true;D=JSON.parse(dec((await r.json()).content));if(!D.igItems)D.igItems=(D.igHighlights||[]).filter(h=>h.url).map(h=>({url:h.url,cover:h.cover||''}));delete D.igPosts;delete D.igHighlights;
+let baseD=null; /* what this tab loaded or last published, to keep other people's changes safe */
+async function load(){let now;try{now=await JPStore.latest()}catch(x){$('#login').hidden=false;$('#le').textContent=x.status==401?'That token was not accepted.':'Could not load content. '+x.message+' Check the token has Contents access to '+REPO+'.';return}
+ $('#login').hidden=true;D=now.data;if(!D.igItems)D.igItems=(D.igHighlights||[]).filter(h=>h.url).map(h=>({url:h.url,cover:h.cover||''}));delete D.igPosts;delete D.igHighlights;
  ['stats','points','brands','clients','faq','igItems'].forEach(k=>D[k]=D[k]||[]);D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});D.pfLay=D.pfLay||{};D.igItems.forEach(x=>{x.covers=x.covers||(x.cover?[x.cover]:[]);delete x.cover});
  delete D.look;
  D.quote=Object.assign({},QUOTE_DEF,D.quote||{});if(!Array.isArray(D.qRates))D.qRates=QRATES_DEF.map(t=>({t,r:''}));
@@ -718,32 +718,38 @@ async function load(){const r=await fetch(API+'content.json?ref='+BR+'&t='+Date.
  if(D.logoMark===undefined)D.logoMark=ini(D.name);if(D.logoText===undefined)D.logoText=D.name||'';D.svcEyebrow=D.svcEyebrow||'What I shoot';D.svcHeading=D.svcHeading||'What I *shoot*';
  const cur=(D.home||[]).filter(h=>HOME.some(x=>x[0]==h.id));HOME.forEach((x,i)=>{if(!cur.some(h=>h.id==x[0])){const pi=cur.findIndex(h=>h.id==(HOME[i-1]||[])[0]);cur.splice(pi+1,0,{id:x[0],show:true})}});D.home=cur;
  try{if(LS.get('jp_ownset')!='1'){LS.set('jp_notrack','1');LS.set('jp_ownset','1')}}catch{}
- render();pages();go();chip('saved');storageMeter();await recoverDraft();try{if(!LS.get('jp_seen'))$('#helpm').hidden=false}catch{}const ret=new URLSearchParams(location.search).get('return');if(ret&&ret.startsWith('/admin/')&&!ret.startsWith('/admin/editor')&&!ret.includes('culling-master')){location.replace(ret);return}}
+ baseD=JSON.parse(JSON.stringify(D));render();pages();go();chip('saved');storageMeter();if(now.pending)copyToGit(D,{});await recoverDraft();try{if(!LS.get('jp_seen'))$('#helpm').hidden=false}catch{}const ret=new URLSearchParams(location.search).get('return');if(ret&&ret.startsWith('/admin/')&&!ret.startsWith('/admin/editor')&&!ret.includes('culling-master')){location.replace(ret);return}}
 const sizeOf=f=>f.del?0:f.text!=null?f.text.length:f.b64?f.b64.length*.75:(f.blob?f.blob.size:0),mb=n=>(n/1048576).toFixed(1)+' MB';
-async function commit(files,message){const H={...hd(),'Content-Type':'application/json'},J=async(u,o)=>{const r=await fetch(GIT+u,o?{...o,headers:H}:{headers:H});if(!r.ok)throw new Error('GitHub said '+r.status+'. Check your token has “Contents: Read and write”.');return r.json()};
- const ents=Object.entries(files),total=ents.reduce((s,[,v])=>s+sizeOf(v),0),tree=[],q=[...ents];let done=0;
- pStep('up','run','Connecting to GitHub…');const ref=await J('ref/heads/'+BR),head=ref.object.sha,cm=await J('commits/'+head);
- await Promise.all(Array.from({length:4},async()=>{while(q.length){const [p,fl]=q.shift();if(fl.del){tree.push({path:p,mode:'100644',type:'blob',sha:null});done++;continue}const b64=fl.text!=null?null:(fl.b64||await b2b(fl.blob));const b=await J('blobs',{method:'POST',body:JSON.stringify(fl.text!=null?{content:fl.text,encoding:'utf-8'}:{content:b64,encoding:'base64'})});tree.push({path:p,mode:'100644',type:'blob',sha:b.sha});done++;pSet(done/ents.length,'');pStep('up','run',`File ${done} of ${ents.length}`)}}));
- pStep('up','done',`${ents.length} file${ents.length>1?'s':''} · ${mb(total)}`);
- pStep('ver','run','Bundling your changes…');const t=await J('trees',{method:'POST',body:JSON.stringify({base_tree:cm.tree.sha,tree})}),nc=await J('commits',{method:'POST',body:JSON.stringify({message,tree:t.sha,parents:[head]})});pStep('ver','done','Version '+nc.sha.slice(0,7));
- pStep('send','run','Updating your main branch…');await J('refs/heads/'+BR,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});pStep('send','done','Received by GitHub');return nc.sha}
-async function waitLive(sha){pStep('build','run','Waiting for GitHub…');const t0=Date.now(),el=()=>Math.round((Date.now()-t0)/1000);
- for(let i=0;i<40;i++){await sleep(3000);let b;try{const r=await fetch(`https://api.github.com/repos/${REPO}/pages/builds/latest`,{headers:hd()});if(!r.ok){pStep('build','done','Could not check progress. It usually takes 30 to 60 seconds.');pStep('live','done','Should be live within a minute');return 'unknown'}b=await r.json()}catch{pStep('build','done','Could not check progress. It usually takes 30 to 60 seconds.');pStep('live','done','Should be live within a minute');return 'unknown'}
-  if(b.commit==sha){if(b.status=='built'){pStep('build','done',`Built in ${el()}s`);pStep('live','done','Hard-refresh your site (Cmd+Shift+R) to see it');return 'live'}if(b.status=='errored'){pStep('build','fail','GitHub reported a problem. Open GitHub Actions to see why.');return 'error'}pStep('build','run',`GitHub is ${b.status||'working'}… ${el()}s`)}else pStep('build','run',`In the queue… ${el()}s`)}
- pStep('build','done','Taking longer than usual. It should still finish shortly.');pStep('live','done','Check your site in a minute');return 'slow'}
-async function save(fromOpt){if(!D||(!dirty&&!Object.keys(pend).length&&!fromOpt&&!forceStubs))return;chip('saving');$('#save').disabled=true;
- if(!fromOpt){pOpen('Publishing your changes',SAVE_STEPS);pStep('prep','run','Looking at what changed…')}
+/* Publishing: pictures go to the repository, everything else goes live through Supabase at once.
+   The copy in GitHub and the small link-preview pages follow by themselves in the background. */
+function copyToGit(data,o){return JPStore.copy({data,message:'Update site content',files:async out=>{
+  const keep={...pend},gs=await galleryShares(o.force),stale=await staleStubs(),files={...gs,...stale};
+  out.clients.forEach(c=>{const m=D.clients.find(x=>x.slug===c.slug);if(m)['ogImg','ogv','ogs','stubSig'].forEach(k=>{if(m[k]!==undefined)c[k]=m[k]})});
+  for(const [p,v] of Object.entries(pend))if(!keep[p]&&p.startsWith('/images/og/')){files[p.slice(1)]={b64:v.b};delete pend[p]}
+  if(o.share){try{Object.assign(files,await ogFiles())}catch(e){}}else{try{Object.assign(files,await heroFile())}catch(e){}}
+  return files}})}
+async function save(fromOpt){if(!D||(!dirty&&!Object.keys(pend).length&&!fromOpt&&!forceStubs))return;chip('saving');$('#save').disabled=true;const t0=Date.now();
  try{
-  if(!D.share.image&&!D.share.noAuto&&D.heroPics[0]){pStep('prep','run','Making your link preview picture…');try{await makeShare(await imgBlob(D.heroPics[0]),(D.focus||{})[D.heroPics[0]])}catch{}}
-  pStep('prep','run','Updating gallery link previews…');const gs=await galleryShares(forceStubs),stale=await staleStubs();
-  const used=JSON.stringify(D),files={};for(const [p,o] of Object.entries(pend))if(used.includes(o.u||p))files[p.slice(1)]=o.blob?{blob:o.blob}:{b64:o.b};
-  const siteData={...D};delete siteData.equipment;files['content.json']={text:JSON.stringify(siteData,null,2)};Object.assign(files,gs,stale);
-  if(shareDirty){pStep('prep','run','Updating link previews…');Object.assign(files,await ogFiles())}else{try{Object.assign(files,await heroFile())}catch{}}
-  if(!fromOpt){const pics=Object.keys(files).filter(k=>/^images\/(?!t\/|hi\/|og\/)/.test(k)).length,gl=Object.keys(gs).length;pStep('prep','done',`Page content${pics?` + ${pics} new picture${pics>1?'s':''}`:''}${gl?` + ${gl} gallery link preview${gl>1?'s':''}`:''}`)}
-  const sha=await commit(files,fromOpt?'Optimize pictures':'Update site content');pend={};dirty=false;shareDirty=false;forceStubs=false;await clearDraft();chip('saved');storageMeter();
-  const r=await waitLive(sha);clearInterval(P.iv);pDraw();$('#ps').className='';$('#ps').textContent=r=='error'?'Saved, but the build had a problem.':'All done in '+fmt(Date.now()-P.t0)+'.';
-  $('#pfoot').innerHTML=`<a href="https://github.com/${REPO}/commit/${sha}" target="_blank" rel="noopener">View this version ↗</a><a href="https://github.com/${REPO}/actions" target="_blank" rel="noopener">GitHub Actions ↗</a><button class="pri" id="pcl">Close</button>`;$('#pcl').onclick=()=>pClose();render()}
+  if(!D.share.image&&!D.share.noAuto&&D.heroPics[0]){try{await makeShare(await imgBlob(D.heroPics[0]),(D.focus||{})[D.heroPics[0]])}catch{}}
+  const used=JSON.stringify(D),files={},sent=[];for(const [p,o] of Object.entries(pend))if(used.includes(o.u||p)){files[p.slice(1)]=o.blob?{blob:o.blob}:{b64:o.b};sent.push(p)}
+  const n=Object.keys(files).length,pics=Object.keys(files).filter(k=>/^images\/(?!t\/|hi\/|og\/)/.test(k)).length;
+  if(!fromOpt)pOpen('Publishing your changes',n?PIC_STEPS:LIVE_STEPS);
+  if(n){pStep('prep','done',pics?`${pics} new picture${pics>1?'s':''}`:`${n} picture file${n>1?'s':''}`);const total=Object.values(files).reduce((a,f)=>a+sizeOf(f),0);pStep('up','run',mb(total));
+   await JPStore.commit(files,fromOpt?'Optimize pictures':'Upload pictures',(i,m)=>{pSet(i/m,'');pStep('up','run',`File ${i} of ${m}`)});pStep('up','done',`${n} file${n>1?'s':''} · ${mb(total)}`)}
+  pStep('live','run','');
+  const mine={...D};delete mine.equipment;const src=JSON.parse(JSON.stringify(mine)),{data,instant}=await JPStore.publish(newest=>JPStore.merge(src,baseD,newest));
+  const share=shareDirty,force=forceStubs;
+  if(!instant){pStep('live','run','Supabase could not be reached, so this goes through GitHub');await JPStore.commit({...(await heroFile().catch(()=>({}))),'content.json':{text:JSON.stringify(data,null,2)}},'Update site content')}
+  /* anything typed while it was publishing stays marked as not published */
+  const typed=JSON.stringify({...D,equipment:undefined})!==JSON.stringify({...src,equipment:undefined});
+  baseD=JSON.parse(JSON.stringify(data));sent.forEach(p=>delete pend[p]);if(!typed){D=JSON.parse(JSON.stringify(data));for(const p in pend)delete pend[p];dirty=false}else D._rev=data._rev;
+  shareDirty=false;forceStubs=false;if(!dirty)await clearDraft();chip(dirty?'dirty':'saved');$('#save').disabled=!dirty;storageMeter();
+  const secs=((Date.now()-t0)/1000).toFixed(1);pStep('live','done',instant?'Open your site to see it':'Live in about a minute');clearInterval(P.iv);pDraw();
+  if(fromOpt||P.steps.length>1){$('#ps').className='';$('#ps').textContent=instant?'Live now, in '+secs+' seconds.':'Saved. Live in about a minute.';$('#pfoot').innerHTML='<a href="/" target="_blank" rel="noopener">Open my site ↗</a><button class="pri" id="pcl">Close</button>';$('#pcl').onclick=()=>pClose()}else pClose(700);
+  toast(instant?'Live now, in '+secs+' seconds':'Supabase could not be reached, so this went through GitHub. It will be live in about a minute.');
+  if(instant)copyToGit(data,{share,force});if(!typed)render()}
  catch(x){toast(x.message,1);$('#save').disabled=false;chip('dirty');pFail(x.message)}}
+JPStore.on((st,x)=>{if(st==='failed')toast('Your changes are live. The GitHub copy will be tried again by itself.')});
 $('#save').onclick=()=>save();
 $('#go').onclick=()=>{tok=$('#tk').value.trim();LS.set('jp_tok',tok);load()};
 addEventListener('pagehide',()=>{if(dirty)writeDraft()});addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty)writeDraft()});addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});

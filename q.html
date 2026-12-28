@@ -170,7 +170,7 @@ body.hasbar .wrap{padding-bottom:96px}
  .bks{grid-template-columns:1fr 1fr;gap:12px 10px}
 }
 @media print{.bk{background:#fff}.seal{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2"></head><body data-theme="noir"><div class="wrap" id="qp"></div>
+</style><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2"><script src="/assets/live.js?v=20261228"></script></head><body data-theme="noir"><div class="wrap" id="qp"></div>
 <script src="assets/quote.js?v=20261108-revision-state"></script>
 <script>
 (()=>{
@@ -291,7 +291,7 @@ function draw(){
  const p=$('#qpdf');if(p)p.onclick=()=>window.print();const uc=$('#qupicopy');if(uc)uc.onclick=async()=>{try{await navigator.clipboard.writeText(upi)}catch{const t=document.createElement('textarea');t.value=upi;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}uc.textContent='UPI ID copied';uc.disabled=true};
 }
 async function load(){
- try{const r=await fetch('content.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();if(!live)C=d}}catch(e){}
+ try{const d=await JPLive();if(!live)C=d}catch(e){}
  const shortId=new URLSearchParams(location.search).get('c');
  if(shortId){
   try{const res=await fetch('https://q.sakkhi.co.in/api/'+encodeURIComponent(shortId),{cache:'no-store'});if(res.status===410)throw new Error('inactive');if(!res.ok)throw new Error('Quotation link not found');const data=await res.json();cur=data.quote;if(!cur||!Array.isArray(cur.i))throw new Error('Invalid quotation');}
@@ -304,4 +304,4 @@ addEventListener('hashchange',async()=>{try{cur=await QCODEC.dec(location.hash);
 if(PV)addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='content'||!e.data.data)return;live=true;C=e.data.data;if(!location.hash||location.hash==='#')cur=DEMOK?SAMPLE_C:SAMPLE;draw()});
 load();
 })();
-</script><script src="/assets/interface.js?v=20261124-studio"></script></body></html>
+</script><script src="/assets/interface.js?v=20261228"></script></body></html>

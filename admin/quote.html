@@ -250,7 +250,7 @@ html.jpm .jphead #lib{flex:none!important;width:auto!important;height:38px!impor
 html.jpm .jphead #lib .t{display:none!important}
 html.jpm .jphead #wa{flex:none!important;width:auto!important;height:38px!important;min-width:0!important;padding:0 11px!important}
 @media(max-width:380px){html.jpm .jphead .modes button{font-size:10.5px!important}html.jpm .jphead #wa{padding:0 9px!important}html.jpm .jphead #lib{padding:0 7px!important}}
-</style><link rel="stylesheet" href="/assets/studio.css?v=20261228"></head><body>
+</style><link rel="stylesheet" href="/assets/studio.css?v=20261228c"><script src="/assets/live.js?v=20261228"></script></head><body>
 <header class="top">
  <div class="brand"><div><b>Quotation Studio</b><small>Create &amp; send quotes</small></div></div><a class="btn ghost" id="allToolsLink" href="all/" title="All tools dashboard">All tools</a>
  <div class="modes" id="modes" role="tablist" aria-label="Studio section"><button type="button" data-m="q" class="on" role="tab">Quotes</button><button type="button" data-m="p" role="tab">Package links</button></div>
@@ -702,7 +702,7 @@ $('#rv').onclick=async()=>{const r=st.rev||0,c=calc();
  setTimeout(()=>{const f=$('#f_ag');f.scrollIntoView({behavior:'smooth',block:'center'});f.focus({preventScroll:true})},200)};
 /* boot */
 
-(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),2500);const r=await fetch('/content.json?t='+Date.now(),{cache:'no-store',signal:c.signal});if(r.ok){const d=await r.json();QC={quote:d.quote||{},qRates:Array.isArray(d.qRates)?d.qRates:[]};drawQuick();drawIncludedQuick()}}catch(e){}
+(async()=>{try{const d=await Promise.race([JPLive(),new Promise(r=>setTimeout(r,2500))]);if(d){QC={quote:d.quote||{},qRates:Array.isArray(d.qRates)?d.qRates:[]};drawQuick();drawIncludedQuick()}}catch(e){}
  $('#lc').textContent=J('q_lib',[]).length;
  await pullQuoteCloud();
   $('#lc').textContent=J('q_lib',[]).length;

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261227-ivory4">
+<link rel="stylesheet" href="/assets/site.css?v=20261228-live">
 <link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2">
 <link rel="icon" type="image/png" sizes="256x256" href="/images/favicon-1791284648615.png">
 <style>
@@ -220,8 +220,8 @@ section.ob-hero{background:#1a090e!important;overflow:hidden}
  <div class="wrap"><div class="ob-line"></div><div class="ob-label">Have an idea?</div><h2>Let's make something<br><em>unordinary.</em></h2><p>Open to thoughtful creative collaborations, expressive portraits and ideas that feel a little different. If it speaks to both of us, let's make it happen.</p><a class="ob-ig" href="https://www.instagram.com/offbeat_by_jp/" target="_blank" rel="noopener">Explore Offbeat on Instagram ↗</a></div>
 </section>
 </main>
-<script src="/assets/site.js?v=20261227-ivory4"></script>
-<script src="/assets/interface.js?v=20261124-studio"></script>
+<script src="/assets/live.js?v=20261228"></script><script src="/assets/site.js?v=20261228-live"></script>
+<script src="/assets/interface.js?v=20261228"></script>
 <script>
 (()=>{
  const root=document.getElementById('ob-grid'),$q=s=>document.querySelector(s);
@@ -256,7 +256,7 @@ section.ob-hero{background:#1a090e!important;overflow:hidden}
   if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('ob-in');io.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});reveal.forEach(el=>io.observe(el))}else reveal.forEach(el=>el.classList.add('ob-in'));
  }
  addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='content')draw(e.data.data)});
- fetch('/content.json',{cache:'no-store'}).then(r=>r.json()).then(draw).catch(()=>{root.textContent='Please refresh in a little while.'});
+ JPLive().then(draw).catch(()=>{root.textContent='Please refresh in a little while.'});
 })();
 </script>
 </body>

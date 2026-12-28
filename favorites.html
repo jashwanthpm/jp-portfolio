@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Client gallery — Jashwanth JP</title>
-<link rel="stylesheet" href="/assets/site.css?v=20261227-ivory4"><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2">
+<link rel="stylesheet" href="/assets/site.css?v=20261228-live"><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@ body.cg{background:var(--bg);color:var(--fg);min-height:100vh}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#211d18;border:1px solid var(--acc);border-radius:30px;padding:10px 17px;z-index:110;display:none;max-width:90vw}
 @media(max-width:700px){#cgbar{padding:8px 10px;gap:8px;flex-wrap:wrap}#cgbar .cgn b{font-size:17px}#cgbar .cgn small{font-size:8px}#cgbar .cgi button{padding:7px 11px;font-size:11px}.fav-page{padding-top:115px}.fav-heading{padding:22px 12px}.fav-heading h1{font-size:42px}#grid.mas{gap:7px;padding:0 3px}#grid.mas .mc{gap:7px}#grid.mas.rowsl .fr2{gap:7px;margin-bottom:7px}#grid.mas.gridl,#grid.mas.portl{grid-template-columns:repeat(var(--mn,2),minmax(0,1fr))}}
 </style>
-</head>
+<script src="/assets/live.js?v=20261228"></script></head>
 <body class="cg" data-p="gallery">
 <section class="pg fav-page"><div class="wrap">
 <div id="cgbar"><div class="cgn"><b id="clientName">Client gallery</b><small id="companyName">Off beat by JP</small></div><div class="cgi"><button id="download" disabled>Download all</button></div></div>
@@ -77,7 +77,7 @@ async function signR2(){const ids=[...new Set(items.map(x=>(x.file.match(R2)||[]
   items=items.map(x=>{const m=x.file.match(R2);return m&&m[1]===id&&j.sigs[m[2]]?{...x,file:x.file+'?e='+j.exp+'&s='+j.sigs[m[2]]}:x})}catch(_){}}}
 /* Older favourites were saved with a Drive ID or the gallery's name. Show the photo's real file name instead. */
 async function fixNames(gallery){const bad=x=>!/\.[a-z0-9]{2,5}$/i.test(x.name||'')||x.name===gallery;if(!items.some(bad))return;
- try{const r=await fetch('/content.json');if(!r.ok)return;const n=(await r.json()).names||{};items=items.map(x=>bad(x)&&n[x.file]?{...x,name:String(n[x.file]).split(/[\\/]/).pop()}:x)}catch(_){}}
+ try{const n=(await JPLive()).names||{};items=items.map(x=>bad(x)&&n[x.file]?{...x,name:String(n[x.file]).split(/[\\/]/).pop()}:x)}catch(_){}}
 const zipFilename=x=>filename(x).replace(/[\\/:*?"<>|]/g,'_');
 async function call(body){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Error(j.error||('Request failed ('+r.status+')'));return j}
 async function imageRatio(url){return new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:1);im.onerror=()=>resolve(1);im.src=url})}

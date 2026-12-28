@@ -202,7 +202,7 @@ select option{background:#fbf6f1}
  .bar select{flex:0 0 128px;width:128px}
  .card .ft .chip,.acts .btn{min-height:40px}
 }
-</style><link rel="stylesheet" href="/assets/studio.css?v=20261228"></head><body>
+</style><link rel="stylesheet" href="/assets/studio.css?v=20261228c"><script src="/assets/live.js?v=20261228"></script></head><body>
 <header class="top">
  <div class="brand"><div><b>Enquiries</b><small>Track every lead to a booking</small></div></div>
  <button class="btn ic ghost notifbtn" id="notifBtn" aria-label="Notifications" title="Notifications"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="newBadge" class="newbadge" hidden>0</span></button>
@@ -476,6 +476,6 @@ function start(){$('#login').hidden=true;$('#app').hidden=false;setTop(true);fir
 /* Keep checking while the dashboard is open, even in a background tab. */
 setInterval(()=>{if(!$('#app').hidden)load(false,true)},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('#app').hidden)load(false,true)});
-(async()=>{try{const r=await fetch('/content.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const c=await r.json();ownerName=String(c.name||'').split(' ')[0]}}catch(e){}
+(async()=>{try{const c=await JPLive();ownerName=String(c.name||'').split(' ')[0]}catch(e){}
  if(ENQDB.session())start();else showLogin('Open Studio Admin first. This dashboard reuses its GitHub access.')})();
 </script><script src="/assets/studio.js?v=20261228"></script></body></html>
