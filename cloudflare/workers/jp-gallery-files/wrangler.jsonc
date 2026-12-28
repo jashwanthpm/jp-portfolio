@@ -1,5 +1,5 @@
 {
-  // Not deployed yet. Needs: R2 enabled, bucket jp-gallery-manager created, SESSION_SECRET set.
+  // Not deployed yet. R2 is enabled. Needs: bucket jp-gallery-manager created, SESSION_SECRET set.
   "name": "jp-gallery-files",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
@@ -12,6 +12,8 @@
     "SITE": "https://jp.sakkhi.co.in",
     "REPO": "jashwanthpm/jp-portfolio",
     "CONTENT_URL": "https://jp.sakkhi.co.in/content.json",
+    "LIVE_URL": "https://kcihpkcpmklzytbsekhy.supabase.co/rest/v1/rpc",
+    "LIVE_KEY": "sb_publishable_nM8A5AzPXGZn_7phEIEy5Q_WommbEkU", // public key, the same one the website uses
     "TEAM_FN": "https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/team",
     "FAVOURITES_FN": "https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/gallery"
   },

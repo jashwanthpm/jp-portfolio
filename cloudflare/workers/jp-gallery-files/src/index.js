@@ -65,13 +65,28 @@ async function isStaff(req, env) {
 }
 async function needStaff(req, env) { if (!(await isStaff(req, env))) throw new Stop(401, "Sign in to Studio Admin first."); }
 
-/* The published content.json stays the one place where gallery settings live. */
-let content = { at: 0, list: [] };
+/* Gallery settings come from the newest published content: Supabase right after a publish, content.json otherwise.
+   An older version never replaces a newer one, so a changed PIN cannot fall back to the old one. */
+let content = { at: 0, rev: 0, list: [] };
+async function live(env, fn) {
+  const r = await fetch(`${env.LIVE_URL}/${fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: env.LIVE_KEY }, body: "{}", signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw Error("live " + r.status);
+  return r.json();
+}
 async function settings(env) {
-  const r = await fetch(env.CONTENT_URL + "?v=" + now(), { cf: { cacheTtl: 0 } });
-  if (!r.ok) { if (!content.at) throw new Stop(503, "Gallery settings could not be loaded."); return; }
-  const list = ((await r.json()).clients || []).filter((c) => c.r2?.id).map((c) => ({ id: c.r2.id, pinHash: c.pinHash || "", pinSalt: c.pinSalt || "", dlHash: c.dlPinHash || "", dlSalt: c.dlPinSalt || "", dl: !!c.download && c.download !== "off" && c.download !== "std" }));
-  content = { at: now(), list };
+  const page = fetch(env.CONTENT_URL + "?v=" + now(), { cf: { cacheTtl: 0 } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const head = live(env, "jp_live_head").then(Number).catch(() => 0);
+  let [d, rev] = await Promise.all([page, head]);
+  if (rev > Math.max(d?._rev || 0, content.rev)) {
+    const n = await live(env, "jp_live_content").catch(() => null);
+    if (Array.isArray(n?.clients)) d = n;
+  }
+  if (!Array.isArray(d?.clients) || (d._rev || 0) < content.rev) {
+    if (!content.at) throw new Stop(503, "Gallery settings could not be loaded.");
+    content.at = now(); return;
+  }
+  const list = d.clients.filter((c) => c.r2?.id).map((c) => ({ id: c.r2.id, pinHash: c.pinHash || "", pinSalt: c.pinSalt || "", dlHash: c.dlPinHash || "", dlSalt: c.dlPinSalt || "", dl: !!c.download && c.download !== "off" && c.download !== "std" }));
+  content = { at: now(), rev: d._rev || 0, list };
 }
 async function gallery(env, gid) {
   const find = () => content.list.find((x) => x.id === gid);

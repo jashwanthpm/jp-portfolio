@@ -100,3 +100,16 @@ test("the studio owner sees every gallery", async () => {
 test("a renamed photo still downloads", async () => {
   const c = jar(await open(G.open)); assert.equal((await call(`/g/${G.open}/originals/${id}/New%20name.jpg`, { headers: { Cookie: c } })).status, 200);
 });
+
+test("a PIN changed by instant publishing applies before GitHub catches up, and never falls back", async () => {
+  const g = (pin) => ({ slug: "x", r2: { id: G.pin }, pinSalt: "s", pinHash: sha("s" + pin) });
+  let l = { _rev: 5, clients: [g("2222")] };
+  const m = await start(() => [g("1111")], () => null, undefined, () => l);
+  const go = async (gid, pin) => (await m.dispatchFetch(`${HOST}/g/${gid}/session`, { method: "POST", body: JSON.stringify({ pin }), headers: { Origin: SITE } })).status;
+  try {
+    assert.equal(await go(G.pin, "1111"), 401); assert.equal(await go(G.pin, "2222"), 200);
+    l = null; await new Promise((ok) => setTimeout(ok, 7000));
+    assert.equal(await go(G.open, "x"), 404, "an unknown gallery forces a refresh while Supabase is down");
+    assert.equal(await go(G.pin, "1111"), 401); assert.equal(await go(G.pin, "2222"), 200);
+  } finally { await m.dispose(); }
+});
