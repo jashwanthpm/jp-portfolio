@@ -112,49 +112,6 @@
   ],
   "clients": [
     {
-      "name": "R2 test",
-      "slug": "r2-test",
-      "date": "",
-      "story": "",
-      "cover": "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/bd3e65c5223f162abba3d024de280937.jpg",
-      "photos": [
-        "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/bd3e65c5223f162abba3d024de280937.jpg",
-        "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/2762c14a0b1a125fb2d97c75ff36e87b.jpg",
-        "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/a14bee1a85eeb67a34be9fa4cd6fa28a.jpg"
-      ],
-      "private": true,
-      "onHome": false,
-      "ogOn": true,
-      "showCover": true,
-      "coverSize": "full",
-      "download": "orig",
-      "lay": {
-        "style": "rows",
-        "gap": 6,
-        "cols": 4,
-        "mcols": 2,
-        "round": 0
-      },
-      "sets": [
-        {
-          "id": "s1",
-          "name": "Photos",
-          "photos": [
-            "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/bd3e65c5223f162abba3d024de280937.jpg",
-            "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/2762c14a0b1a125fb2d97c75ff36e87b.jpg",
-            "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/a14bee1a85eeb67a34be9fa4cd6fa28a.jpg"
-          ]
-        }
-      ],
-      "type": "client",
-      "emailGate": true,
-      "dz": {},
-      "r2On": true,
-      "r2": {
-        "id": "d429181d97ce9867b4f8a02b"
-      }
-    },
-    {
       "name": "Chandana",
       "slug": "chandana",
       "date": "",
@@ -11654,5 +11611,5 @@
   "obNoteHeading": "Let's make something\n*unordinary.*",
   "obNoteText": "Open to thoughtful creative collaborations, expressive portraits and ideas that feel a little different. If it speaks to both of us, let's make it happen.",
   "obIgLabel": "Explore Offbeat on Instagram ↗",
-  "_rev": 1798438144579
+  "_rev": 1798440028216
 }
