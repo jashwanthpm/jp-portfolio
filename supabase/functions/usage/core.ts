@@ -27,7 +27,8 @@ export function grade(i: Item, now: Date, start?: Date): Item {
 
 async function json(get: Get, url: string, init: RequestInit) {
   const r = await get(url, { ...init, signal: AbortSignal.timeout(15000) }), b = await r.json().catch(() => null);
-  if (!r.ok) throw Object.assign(new Error(r.status === 401 ? "The key was not accepted. It may have expired." : r.status === 403 ? "The key is missing a permission." : r.status === 429 ? "Asked too often. Try again in a minute." : "It answered with error " + r.status + "."), { status: r.status });
+  const said = String(b?.message || b?.error?.message || b?.errors?.[0]?.message || "").replace(/[^\w\s.,:;'()_-]/g, " ").replace(/\b\w{25,}\b/g, "…").slice(0, 160);
+  if (!r.ok) throw Object.assign(new Error(r.status === 401 ? "The key was not accepted. It may have expired." : r.status === 403 ? "The key is missing a permission." + (said ? " It said: " + said : "") : r.status === 429 ? "Asked too often. Try again in a minute." : "It answered with error " + r.status + "."), { status: r.status });
   return b;
 }
 
@@ -71,8 +72,8 @@ export function supabaseLocal(l: { db: number; files: number } | null, now: Date
 const FREE_OPS = /^(Delete|Abort)/, READS = /^(Head|Get|UsageSummary)/;
 export async function cloudflare(get: Get, key: string, now: Date) {
   const d = now.toISOString().slice(0, 10), month = d.slice(0, 8) + "01", tomorrow = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)).toISOString(), next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString();
-  const query = "query($a:String!,$d:Date!,$m:Date!){viewer{accounts(filter:{accountTag:$a}){day:workersInvocationsAdaptive(limit:1000,filter:{date_geq:$d}){sum{requests}} ops:r2OperationsAdaptiveGroups(limit:1000,filter:{date_geq:$m}){sum{requests}dimensions{actionType}} store:r2StorageAdaptiveGroups(limit:1000,filter:{date_geq:$m},orderBy:[datetime_DESC]){max{payloadSize metadataSize}dimensions{bucketName datetime}}}}}";
-  const b = await json(get, "https://api.cloudflare.com/client/v4/graphql", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ query, variables: { a: CF_ACCOUNT, d, m: month } }) });
+  const query = "query($a:String!,$d:Date!,$m:Date!,$y:Date!){viewer{accounts(filter:{accountTag:$a}){day:workersInvocationsAdaptive(limit:1000,filter:{date_geq:$d}){sum{requests}} ops:r2OperationsAdaptiveGroups(limit:1000,filter:{date_geq:$m}){sum{requests}dimensions{actionType}} store:r2StorageAdaptiveGroups(limit:1000,filter:{date_geq:$y},orderBy:[datetime_DESC]){max{payloadSize metadataSize}dimensions{bucketName datetime}}}}}";
+  const b = await json(get, "https://api.cloudflare.com/client/v4/graphql", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ query, variables: { a: CF_ACCOUNT, d, m: month, y: new Date(+now - DAY).toISOString().slice(0, 10) } }) });
   const a = b?.data?.viewer?.accounts?.[0];
   if (!a) throw new Error(b?.errors?.length ? "The key is missing the Account Analytics permission." : "It sent no numbers for this account.");
   const seen = new Set<string>(); let size = 0;
