@@ -213,7 +213,7 @@ const FF=(()=>{const BASE='/assets/vendor/face',KEY='jpff2',live=new Map(),wait=
 /* ===== client gallery: the day told in chapters ===== */
 const coverOf=c=>(c.dz||{}).cover||(c.type==='client'?'story':'center');
 /* the six drawn openings live in their own small files, loaded only by galleries that use one */
-const LKS=['whisper','overlap','duet','three','chapters','wide'],LKV='20261229d';let lkJs=null;
+const LKS=['whisper','overlap','duet','three','chapters','wide'],LKV='20261229e';let lkJs=null;
 const looksLoad=()=>lkJs||(lkJs=Promise.all([new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/assets/looks.css?v='+LKV;l.onload=ok;l.onerror=no;document.head.appendChild(l)}),new Promise((ok,no)=>{const s=document.createElement('script');s.src='/assets/looks.js?v='+LKV;s.onload=ok;s.onerror=no;document.head.appendChild(s)})]));
 const schemeOf=c=>{const d=c.dz||{},own={bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'};return d.scheme==='custom'?own:SCHEMES[d.scheme]||SCHEMES.dark};
 function lookCover(c,im){const k=coverOf(c),sec=$('#gcov'),d=c.dz||{},own=$('#gbrand'),sc=schemeOf(c),f=FONTS[d.font],pg=$('.pg');sec.classList.add('lk','lk-'+k);sec.classList.toggle('lkday',lum(sc.bg)>.4);
