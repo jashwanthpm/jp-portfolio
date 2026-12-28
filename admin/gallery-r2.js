@@ -71,16 +71,31 @@
     const yes=await JPDialog.confirm(m,{title:'Delete '+name+'?',confirmText:has?'Delete permanently':'Delete gallery',danger:true,safe:true});
     if(yes&&has)gone.set(c.r2.id,c.name||'Untitled');return yes}
   const deleteNote=c=>c.r2&&c.r2.id?'Its photos in Cloudflare are permanently deleted too. Photos in Google Drive stay safe.':'Your photo files are not deleted.';
+  /* Removing single photos, a selection or a folder: same promise, same order. */
+  const PHOTOS='jp_r2_purge_photos',goneP=new Set(),drivePic=p=>/googleusercontent\.com|drive\.google\.com/.test(p),partsOf=p=>(String(p).match(/\/g\/([a-z0-9]+)\/previews\/([a-f0-9]{32})\.jpg$/)||[]).slice(1);
+  const readP=()=>{try{return JSON.parse(localStorage.getItem(PHOTOS)||'{}')}catch{return{}}},keepP=w=>localStorage.setItem(PHOTOS,JSON.stringify(w));
+  async function askRemove(list,where,folder){const all=[...new Set(list)],cloud=all.filter(is),drive=all.filter(drivePic).length,rest=all.length-cloud.length-drive;
+    const m=(cloud.length?n(cloud.length)+' stored in Cloudflare will be permanently deleted. This cannot be undone.\n\n':'')+(drive?n(drive)+' in Google Drive will stay safe there.\n\n':'')+(rest?n(rest)+' saved with your website will not be deleted from its storage.\n\n':'')+'This happens when you press Publish changes.';
+    const yes=await JPDialog.confirm(m,{title:folder?'Delete the folder “'+folder+'”?':'Remove '+(all.length===1?'this photo':n(all.length))+' from '+where+'?',confirmText:cloud.length?'Delete permanently':folder?'Delete folder':'Remove',danger:true,safe:true});
+    if(yes)cloud.forEach(p=>goneP.add(p));return yes}
+  const removeNote=p=>is(p)?'Removing this photo also deletes it permanently from Cloudflare.':drivePic(p)?'The photo stays safe in Google Drive.':'The image file stays in your repository storage.';
+  async function del(path,body){const r=await fetch(HOST+'/g/'+path,{method:'DELETE',headers:{Authorization:'Bearer '+token(),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Error '+r.status);return j}
   let purging=false;
-  async function purge(clients){const live=new Set((clients||[]).map(c=>c.r2&&c.r2.id).filter(Boolean)),w=waiting();
+  /* data: the content that is published now. Anything still used in it is left alone. */
+  async function purge(data){const {hi,names,dims,focus,...shown}=data||{},used=JSON.stringify(shown),live=new Set((shown.clients||[]).map(c=>c.r2&&c.r2.id).filter(Boolean)),w=waiting(),wp=readP();
     for(const [id,name] of gone)if(!live.has(id)){w[id]=name;gone.delete(id)}
     for(const id in w)if(live.has(id))delete w[id];
-    keepWaiting(w);if(purging||!Object.keys(w).length)return;purging=true;let photos=0,failed='';
-    try{for(const id of Object.keys(w)){try{let j;do{const r=await fetch(HOST+'/g/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+token()}});j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Error '+r.status);photos+=j.photos}while(j.more);const now=waiting();delete now[id];keepWaiting(now)}catch(e){failed=e instanceof TypeError?'Cloudflare could not be reached.':e.message}}}
+    for(const p of goneP){const [g,id]=partsOf(p);if(!id)goneP.delete(p);else if(!used.includes(id)){wp[g]=[...new Set([...(wp[g]||[]),id])];goneP.delete(p)}}
+    for(const g in wp){wp[g]=w[g]?[]:wp[g].filter(id=>!used.includes(id));if(!wp[g].length)delete wp[g]}
+    keepWaiting(w);keepP(wp);const G=Object.keys(w),P=Object.keys(wp);if(purging||!G.length&&!P.length)return;purging=true;let photos=0,failed='';
+    const why=e=>{failed=e instanceof TypeError?'Cloudflare could not be reached.':e.message};
+    try{for(const id of G){try{let j;do{j=await del(id);photos+=j.photos}while(j.more);const now=waiting();delete now[id];keepWaiting(now)}catch(e){why(e)}}
+      for(const g of P)for(let i=0;i<wp[g].length;i+=40){const ids=wp[g].slice(i,i+40);try{const j=await del(g+'/photos',{ids});photos+=j.deleted.length;const now=readP();now[g]=(now[g]||[]).filter(x=>!j.deleted.includes(x));if(!now[g].length)delete now[g];keepP(now);if(j.kept.length)failed='Some are still on the published website.'}catch(e){why(e)}}}
     finally{purging=false}
-    if(failed)say('The gallery is deleted, but its Cloudflare photos are not yet. '+failed+' It will be tried again when you next open Gallery Manager.');
-    else say('Gallery deleted. '+(photos?n(photos)+' permanently removed from Cloudflare.':'Nothing was left in Cloudflare.'))}
+    const what=G.length?'Gallery deleted. ':'';
+    if(failed)say((what||'Removed from the gallery. ')+'Some Cloudflare photos are not deleted yet. '+failed+' It will be tried again when you next open Gallery Manager.');
+    else say(what+(photos?n(photos)+' permanently removed from Cloudflare.':'Nothing was left in Cloudflare.'))}
   /* Studio pages need the owner cookie before private photos can show. */
-  function ready(){const D=B()?.data();if(D&&D.clients)purge(D.clients);if(D&&(D.clients||[]).some(c=>c.r2)&&!opened)owner().then(()=>B().render()).catch(e=>say(e instanceof TypeError?'Cloudflare storage could not be reached.':e.message))}
-  window.JPR2={HOST,is,size,pilot,panel,upload,ready,clean,wants,askDelete,deleteNote,purge,on:c=>wants(c)&&pilot()};
+  function ready(){const D=B()?.data();if(D&&D.clients)purge(D);if(D&&(D.clients||[]).some(c=>c.r2)&&!opened)owner().then(()=>B().render()).catch(e=>say(e instanceof TypeError?'Cloudflare storage could not be reached.':e.message))}
+  window.JPR2={HOST,is,size,pilot,panel,upload,ready,clean,wants,askDelete,deleteNote,askRemove,removeNote,purge,on:c=>wants(c)&&pilot()};
 })();

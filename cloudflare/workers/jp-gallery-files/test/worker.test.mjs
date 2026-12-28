@@ -147,3 +147,23 @@ test("photos are deleted only after their gallery is gone from the published sit
     assert.equal((await (await del(G.open)).json()).files, 0, "doing it twice is harmless");
   } finally { await m.dispose(); }
 });
+
+test("single photos are deleted only once they are off the published site", async () => {
+  const [A, B, D2] = ["a", "b", "c"].map((x) => x.repeat(32)), src = (p) => `${HOST}/g/${G.open}/previews/${p}.jpg`;
+  let l = { _rev: 5, clients: [{ slug: "x", r2: { id: G.open }, cover: src(B), sets: [{ photos: [src(A), src(D2)] }] }] };
+  const m = await start(() => [], () => null, undefined, () => l), bucket = await m.getR2Bucket("BUCKET");
+  const del = (ids, t = TOKEN.owner) => m.dispatchFetch(`${HOST}/g/${G.open}/photos`, { method: "DELETE", headers: { Origin: SITE, Authorization: "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify({ ids }) });
+  const left = async () => (await bucket.list()).objects.length;
+  try {
+    for (const g of [G.open, G.pin]) for (const p of [A, B, D2]) for (const k of [`originals/${p}/IMG 1.jpg`, `previews/${p}.jpg`, `thumbnails/${p}.jpg`]) await bucket.put(`galleries/${g}/${k}`, "p");
+    assert.deepEqual((await (await del([A])).json()).kept, [A], "still published"); assert.equal(await left(), 18);
+    l = { ...l, _rev: 6, clients: [{ ...l.clients[0], sets: [{ photos: [src(D2)] }] }], hi: { [src(A)]: "x" } };
+    const now = l; l = null; assert.equal((await del([A])).status, 503); l = now;
+    assert.equal((await del([A], "nope")).status, 401); assert.equal((await del([A], TOKEN.quotes)).status, 401);
+    for (const bad of [[], ["../x"], [""], Array.from({ length: 41 }, (_, i) => String(i).padStart(32, "0")), "a"]) assert.equal((await del(bad)).status, 400);
+    assert.equal(await left(), 18);
+    assert.deepEqual(await (await del([A, B])).json(), { ok: true, deleted: [A], kept: [B] }, "the cover is kept");
+    assert.equal(await left(), 15); assert.equal((await bucket.list({ prefix: `galleries/${G.pin}/` })).objects.length, 9, "other galleries are untouched");
+    assert.equal((await del([A])).status, 200, "doing it twice is harmless");
+  } finally { await m.dispose(); }
+});

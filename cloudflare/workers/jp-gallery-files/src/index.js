@@ -1,8 +1,8 @@
 /* JP Gallery files: private delivery of client photographs from R2.
    - The bucket is never public. Every read needs a signed cookie or a signed link.
    - Uploads need the studio owner, or a team member who has gallery access.
-   - Nothing here overwrites a file. Photos are deleted only with their whole gallery,
-     and only once no published page uses that gallery any more. Google Drive is never touched. */
+   - Nothing here overwrites a file. A photo or a whole gallery is deleted only once no
+     published page uses it any more. Google Drive is never touched. */
 const GID = /^[a-z0-9]{12,40}$/, PID = /^[a-f0-9]{32}$/, HEX64 = /^[a-f0-9]{64}$/;
 const VIEW_HOURS = 6, OWNER_HOURS = 12, LINK_HOURS = 24, MAX_UPLOAD = 95 * 1024 * 1024;
 const KINDS = ["originals", "previews", "thumbnails"];
@@ -226,10 +226,23 @@ async function newest(env) {
   if (!Array.isArray(d?.clients)) throw new Stop(503, "The published galleries could not be checked, so no photos were deleted.");
   return d;
 }
+async function inUse(env) { const { hi, names, dims, focus, ...used } = await newest(env); return JSON.stringify(used); } // these four only describe photos, they do not show them
+/* Single photos. One that is still shown anywhere is kept and reported back. */
+async function purgePhotos(req, env, gid) {
+  await needStaff(req, env);
+  const b = await req.json().catch(() => ({})), ids = Array.isArray(b?.ids) ? [...new Set(b.ids)] : [];
+  if (!ids.length || ids.length > 40 || !ids.every((x) => typeof x === "string" && PID.test(x))) throw new Stop(400, "Those photos could not be read.");
+  const used = await inUse(env), go = ids.filter((x) => !used.includes(x)), keys = [];
+  for (const id of go) {
+    const l = await env.BUCKET.list({ prefix: `galleries/${gid}/originals/${id}/`, limit: 100 });
+    keys.push(...l.objects.map((o) => o.key), `galleries/${gid}/previews/${id}.jpg`, `galleries/${gid}/thumbnails/${id}.jpg`);
+  }
+  for (let i = 0; i < keys.length; i += 1000) await env.BUCKET.delete(keys.slice(i, i + 1000));
+  return json(env, { ok: true, deleted: go, kept: ids.filter((x) => used.includes(x)) });
+}
 async function purge(req, env, gid) {
   await needStaff(req, env);
-  const { hi, names, dims, focus, ...used } = await newest(env); // these four only describe photos, they do not show them
-  if (JSON.stringify(used).includes(gid)) throw new Stop(409, "This gallery is still published, so its photos were kept.");
+  if ((await inUse(env)).includes(gid)) throw new Stop(409, "This gallery is still published, so its photos were kept.");
   let photos = 0, files = 0, more = true;
   for (let i = 0; i < 20 && more; i++) {
     const l = await env.BUCKET.list({ prefix: `galleries/${gid}/`, limit: 1000 }), keys = l.objects.map((o) => o.key);
@@ -257,7 +270,8 @@ async function route(req, env) {
   if (url.pathname === "/drive" && m === "POST" && origin === env.SITE) return pass(req, env);
   const p = url.pathname.split("/").slice(1), gid = p[1];
   if (p[0] !== "g" || !GID.test(gid || "")) throw new Stop(404, "Not found.");
-  if (p.length === 2 && m === "DELETE") return purge(req, env, gid);
+  if (m === "DELETE" && p.length === 2) return purge(req, env, gid);
+  if (m === "DELETE" && p.length === 3 && p[2] === "photos") return purgePhotos(req, env, gid);
   // Browsers always send Origin on POST, so a missing one means another site or a script.
   if (p.length === 3 && m === "POST" && origin === env.SITE) { if (p[2] === "session") return session(req, env, gid); if (p[2] === "share") return share(req, env, gid); }
   if (p.length === 3 && m === "GET" && p[2] === "inventory") return inventory(req, env, url, gid);

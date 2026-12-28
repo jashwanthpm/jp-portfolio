@@ -1087,7 +1087,7 @@ async function act(a,el){
   else if(a==='addset'){const n=prompt('Folder name, for example Wedding highlights');if(n){c.sets.push({id:'s'+Date.now().toString(36),name:n.trim(),photos:[]});setIdx=c.sets.length-1;mark();render()}}
   else if(a==='set'){setIdx=+el.dataset.i;picked.clear();render()}
   else if(a==='renset'){const n=prompt('Rename folder',c.sets[setIdx].name);if(n){c.sets[setIdx].name=n.trim();mark();render()}}
-  else if(a==='delset'){if(c.sets.length<2){toast('A gallery needs at least one folder');return}if(confirm('Delete the folder “'+c.sets[setIdx].name+'” and remove its photos from this gallery?')){c.sets.splice(setIdx,1);setIdx=0;mark();render()}}
+  else if(a==='delset'){if(c.sets.length<2){toast('A gallery needs at least one folder');return}const fold=c.sets[setIdx];if(await JPR2.askRemove(fold.photos,'this gallery',fold.name)){const i=c.sets.indexOf(fold);if(i>=0){c.sets.splice(i,1);setIdx=0;mark();if(fold.photos.includes(c.cover)&&!c.photos.includes(c.cover))c.cover=c.photos[0]||'';render()}}}
   else if(a==='dlsel'){[...picked].forEach((k,i)=>setTimeout(()=>dlOne(cx.list[k]),i*700))}
   else if(a==='dlone')dlOne(cx.list[photoIdx]);
   else if(a==='copyshare'){navigator.clipboard.writeText(shareUrl(c)).then(()=>toast('Client link copied'))}
@@ -1102,10 +1102,11 @@ async function act(a,el){
   else if(a==='selectall'){cx.list.forEach((_,i)=>picked.add(i));render()}
   else if(a==='bulkcover'){c.cover=cx.list[[...picked][0]];c.ogs='';picked.clear();mark();render();toast('Cover updated. Publish to apply.')}
   else if(a==='bulkremove'){
-    if(!confirm('Remove '+picked.size+' photo(s) from '+(cx.kind==='client'?'this gallery':'your portfolio')+'? The files stay in your repository storage.'))return;
-    [...picked].sort((x,y)=>y-x).forEach(i=>cx.arr.splice(i,1));
-    if(cx.kind==='client'&&!cx.c.photos.includes(cx.c.cover))cx.c.cover=cx.c.photos[0]||'';
-    picked.clear();mark();tree=null;render();
+    const rm=[...picked].map(i=>cx.list[i]);
+    if(!await JPR2.askRemove(rm,cx.kind==='client'?'this gallery':'your portfolio'))return;
+    [...picked].sort((x,y)=>y-x).forEach(i=>cx.arr.splice(i,1));mark();
+    if(cx.kind==='client'&&rm.includes(cx.c.cover)&&!cx.c.photos.includes(cx.c.cover))cx.c.cover=cx.c.photos[0]||'';
+    picked.clear();tree=null;render();
   }
   else if(a==='setpin'){
     const v=$('#pin').value.trim();if(v.length<4||v.length>10){toast('PIN must be 4–10 characters');return}
@@ -1229,9 +1230,9 @@ function renderModal(){
   ${isC?`<button class="primary" data-m="cover" style="width:100%" ${cov?'disabled':''}>${cov?'This is the cover':'Set as cover'}</button><small>Adjust the crop from Cover and thumbnail in the gallery settings.</small>`:''}
   <button data-act="dlone" style="width:100%;margin-top:12px">Download original</button><div class="actions"><button data-m="earlier" ${photoIdx===0?'disabled':''}>Move earlier</button><button data-m="later" ${photoIdx===n-1?'disabled':''}>Move later</button></div><hr>
   <button class="danger" data-m="remove" style="width:100%">Remove from ${isC?'gallery':'portfolio'}</button>
-  <small>The image file stays in your repository storage.</small></aside>`;
+  <small>${JPR2.removeNote(cx.list[photoIdx])}</small></aside>`;
 }
-$('#modal').addEventListener('click',e=>{
+$('#modal').addEventListener('click',async e=>{
   const b=e.target.closest('[data-m]');if(!b)return;const a=b.dataset.m,cx=ctx();
   if(a==='close'){photoIdx=-1;renderModal();return}
   if(a==='prev'&&photoIdx>0)photoIdx--;
@@ -1240,10 +1241,10 @@ $('#modal').addEventListener('click',e=>{
   else if(a==='earlier'&&photoIdx>0){const x=cx.arr.splice(photoIdx,1)[0];photoIdx--;cx.arr.splice(photoIdx,0,x);mark();render()}
   else if(a==='later'&&photoIdx<cx.arr.length-1){const x=cx.arr.splice(photoIdx,1)[0];photoIdx++;cx.arr.splice(photoIdx,0,x);mark();render()}
   else if(a==='remove'){
-    if(!confirm('Remove this photo? The image file stays in your repository storage.'))return;
-    const gone=cx.list[photoIdx];cx.arr.splice(photoIdx,1);
-    if(cx.kind==='client'&&cx.c.cover===gone)cx.c.cover=cx.c.photos[0]||'';
-    photoIdx=Math.min(photoIdx,cx.arr.length-1);mark();tree=null;render();
+    const gone=cx.list[photoIdx];if(!await JPR2.askRemove([gone],cx.kind==='client'?'this gallery':'your portfolio'))return;
+    const at=cx.kind==='client'?cx.arr.indexOf(gone):cx.arr.map(srcOf).indexOf(gone);if(at<0)return;cx.arr.splice(at,1);mark();
+    if(cx.kind==='client'&&cx.c.cover===gone&&!cx.c.photos.includes(gone))cx.c.cover=cx.c.photos[0]||'';
+    photoIdx=Math.min(at,cx.arr.length-1);tree=null;render();
   }
   renderModal();
 });
@@ -1562,12 +1563,13 @@ async function publish(){
     liveAt=Date.now();liveSecs=((performance.now()-t0)/1000).toFixed(1);
     if(instant){$('#status').textContent=dirty?'Published. New changes not published yet':'Live now';toast('Live now, in '+liveSecs+' seconds');copyToGit(data)}
     else{$('#status').textContent=dirty?'Changes not published':'Saved. Live in about a minute';toast('Supabase could not be reached, so this went through GitHub. It will be live in about a minute.')}
-    render();deployDraw();JPR2.purge(data.clients);
+    render();deployDraw();JPR2.purge(data);
   }catch(e){$('#status').textContent='Publish failed';toast(e.message)}
   finally{$('#save').disabled=!dirty;$('#save').classList.remove('busy');$('#save').textContent='Publish changes'}
 }
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 addEventListener('keydown',e=>{
+  if($('.jpdlg-backdrop'))return; /* a pop-up is open: its keys are its own */
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='a'&&['client','portfolio'].includes(view)&&photoIdx<0&&!$('#dlg.on')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&gTab==='photos'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='a'&&view==='portfolio'&&photoIdx<0&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){e.preventDefault();$$('.th').forEach(th=>{if(!th.hidden)picked.add(+th.dataset.k)});render();toast(picked.size+' selected')}
   if(e.key==='Escape'){
     closePop();
@@ -1738,4 +1740,4 @@ window.__jpDriveV2Bridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,drive
 $('#token').value=token;$('#save').onclick=publish;
 load();
 document.addEventListener('click',async e=>{const a=e.target.closest('#waShareBtn,a[href^="mailto:?subject"]');if(!a||!dirty)return;e.preventDefault();if(await ensurePublished())window.open(a.href,'_blank','noopener')},true);
-</script><script src="gallery-drive-v2.js"></script><script src="/assets/dialog.js?v=2"></script><script src="gallery-r2.js?v=3"></script></body></html>
+</script><script src="gallery-drive-v2.js"></script><script src="/assets/dialog.js?v=2"></script><script src="gallery-r2.js?v=4"></script></body></html>
