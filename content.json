@@ -281,7 +281,10 @@
       "type": "client",
       "emailGate": true,
       "ogs": "",
-      "dz": {},
+      "dz": {
+        "cover": "big",
+        "scheme": "ivory"
+      },
       "wmOn": true,
       "wmDl": false,
       "stubSig": "[\"Chandana\",\"\",true,false,true,\"https://lh3.googleusercontent.com/d/1rXw9vi3k1fsyfcAIMce0E8d_QB9VVlpf=w2000\",\"47% 25%\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]"
@@ -703,7 +706,11 @@
       "askEmail": false,
       "askPhone": true,
       "showFileNames": true,
-      "stubSig": "[\"Gagan vihari\",\"\",true,false,true,\"https://lh3.googleusercontent.com/d/1TBMax9Vb5QiP5q6p6sQEEDq7HsoKLj-Q=w2000\",\"63% 62%\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]"
+      "stubSig": "[\"Gagan vihari\",\"\",true,false,true,\"https://lh3.googleusercontent.com/d/1TBMax9Vb5QiP5q6p6sQEEDq7HsoKLj-Q=w2000\",\"63% 62%\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]",
+      "dz": {
+        "cover": "big",
+        "scheme": "ivory"
+      }
     },
     {
       "name": "Divya",
@@ -1855,7 +1862,11 @@
       "ogImg": "/images/og/divya.jpg",
       "ogv": 1796387793875,
       "ogs": "/images/1795690550959-hksb.jpg|",
-      "stubSig": "[\"Divya\",\"\",true,false,true,\"/images/1795690550959-hksb.jpg\",\"\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]"
+      "stubSig": "[\"Divya\",\"\",true,false,true,\"/images/1795690550959-hksb.jpg\",\"\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]",
+      "dz": {
+        "cover": "big",
+        "scheme": "ivory"
+      }
     },
     {
       "name": "Abhay & Sanjivani",
@@ -2775,11 +2786,11 @@
   "svcEyebrow": " ",
   "svcHeading": "What I *shoot*",
   "heroPics": [
-    "/images/1791362921368-7rvr.jpg",
-    "/images/1796400943306-vako.jpg",
+    "/images/1791355238038-e3zu.jpg",
     "/images/1791355333015-yz3b.jpg",
+    "/images/1791362921368-7rvr.jpg",
     "/images/1791559880232-m5xb.jpg",
-    "/images/1791355238038-e3zu.jpg"
+    "/images/1796400943306-vako.jpg"
   ],
   "focus": {
     "/images/1791272321262-xmf3.jpg": "46% 36%",

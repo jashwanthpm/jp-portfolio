@@ -413,14 +413,10 @@ home(){
  {const nm=(C.name||'').trim().split(/\s+/).filter(Boolean),bs=$$('.hero h1 b');if(nm.length&&bs.length>1){bs[0].textContent=nm.length>1?nm.slice(0,-1).join(' '):nm[0];bs[1].innerHTML=nm.length>1?`<em>${nm[nm.length-1]}</em>`:''}}
 const hp=(C.heroPics||[]).filter(Boolean);
  if(hp[0]&&!document.querySelector(`link[rel=preload][href="${hp[0]}"]`)){const l=document.createElement('link');l.rel='preload';l.as='image';l.href=hp[0];document.head.appendChild(l)}
- const box=$('#slides'),mk=(q,k)=>{const d=document.createElement('div');d.className='sl';if(!q){d.style.background='radial-gradient(90% 80% at 30% 20%,#4a3426,#0d0c0b)';return d}d.dataset.s=q;d.style.backgroundPosition=pos(q);if(!k||PV)d.style.backgroundImage=`url('${fr(q)===q?th(q):fr(q)}')`;return d},old=box.querySelector('.sl'),same=old&&!PV&&hp[0]&&old.style.backgroundImage.includes(th(hp[0]));
- [...box.children].forEach(x=>{if(!(same&&x===old))x.remove()});if(same)old.dataset.s=hp[0];(hp.length?hp:[null]).forEach((q,k)=>{if(!(k===0&&same))box.appendChild(mk(q,k))});
- if(hp.length>1)box.insertAdjacentHTML('beforeend',`<div class="dots">${hp.map((_,i)=>`<button aria-label="Slide ${i+1}" data-i="${i}"></button>`).join('')}</div>`);
- /* small picture first, the full one replaces it once it has arrived; later slides load after the page */
- const full=e=>new Promise(r=>{const q=e&&e.dataset.s;if(!q||e.dataset.f)return r();e.dataset.f=1;if(!e.style.backgroundImage)e.style.backgroundImage=`url('${th(q)}')`;const m=new Image;m.onload=()=>{(m.decode?m.decode():Promise.resolve()).catch(()=>{}).then(()=>{e.style.backgroundImage=`url('${fr(q)}'),url('${th(q)}')`;r()})};m.onerror=r;m.src=fr(q)});
- (async()=>{for(const e of $$('#slides .sl'))await full(e)})();
- let k=0;const sls=$$('#slides .sl'),go=n=>{const was=k;k=n;sls.forEach((x,i)=>{x.classList.toggle('was',i==was&&was!=k);x.classList.toggle('on',i==k)});$$('#slides .dots button').forEach((b,i)=>b.classList.toggle('on',i==k))};go(0);heroDoor();
- clearInterval(window.SL);if(hp.length>1){window.SL=setInterval(()=>{const n=(k+1)%hp.length,e=$$('#slides .sl')[n];if(!document.hidden&&e&&e.style.backgroundImage)go(n)},4500);$$('#slides .dots button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+ /* the small picture shows first and the full one covers it once it has arrived */
+ $('#slides').innerHTML=`<div class="trk">${(hp.length?hp:[null]).map(s=>`<div class="sl" style="${s?`background-image:url('${fr(s)}'),url('${th(s)}');background-position:${pos(s)}`:'background:radial-gradient(90% 80% at 30% 20%,#4a3426,#0d0c0b)'}"></div>`).join('')}</div>${hp.length>1?`<div class="dots">${hp.map((_,i)=>`<button aria-label="Slide ${i+1}" data-i="${i}"></button>`).join('')}</div>`:''}`;
+ let k=0,dir=1;const trk=$('#slides .trk'),go=n=>{k=n;trk.style.transform=`translateX(-${k*100}%)`;$$('#slides .dots button').forEach((b,i)=>b.classList.toggle('on',i==k))};go(0);
+ clearInterval(window.SL);if(hp.length>1){window.SL=setInterval(()=>{if(k+dir>=hp.length||k+dir<0)dir=-dir;go(k+dir)},5500);$$('#slides .dots button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
  const gp=()=>{const cap=2,pool=[...(C.portfolio||[]).map(s=>({src:s,g:'pf'})),...(C.clients||[]).filter(c=>!c.private&&!c.pinHash).flatMap(c=>shuf(c.photos||[]).slice(0,cap).map(s=>({src:s,g:c.slug})))],out=[],cnt={};
   shuf(pool).forEach(p=>{if(out.length<6&&(cnt[p.g]||0)<(p.g=='pf'?6:cap)){out.push(p);cnt[p.g]=(cnt[p.g]||0)+1}});return out.length?out:demo(6)};
  const dims=ps=>Promise.all(ps.map(p=>new Promise(r=>{if(!p.src){p.r=.8;return r()}const i=new Image();i.onload=()=>{p.r=i.naturalWidth/i.naturalHeight||.8;r()};i.onerror=()=>{p.r=.8;r()};i.src=p.src})));

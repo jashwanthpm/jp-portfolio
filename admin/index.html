@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f8f3ee">
+<meta name="theme-color" content="#0c0b0a">
 <title>JP Studio</title>
 <link rel="manifest" href="/admin/app.webmanifest">
 <link rel="icon" href="/images/favicon-1791284648615.png">
@@ -13,7 +13,7 @@
 <style>
 /* same sidebar as All tools; the chosen tool opens beside it */
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-:root{color-scheme:light;--bg:#f8f3ee;--side:#f8f3ee;--panel:#fdf9f5;--panel2:#f3eae3;--panel3:#ecddd5;--line:#e2d3cb;--line2:#cdb7ae;--fg:#2d1218;--muted:#6f5054;--faint:#82625f;--gold:#8f2740;--gold2:#74203a;--serif:'JP Bodoni','Cormorant Garamond',Georgia,serif;--sans:Inter,-apple-system,system-ui,sans-serif;--w:272px}
+:root{color-scheme:dark;--bg:#0c0b0a;--side:#100e0c;--panel:#161310;--panel2:#1c1814;--panel3:#241f19;--line:#2a251f;--line2:#3a3228;--fg:#f1ece4;--muted:#a1978a;--faint:#6f665b;--gold:#c9a46a;--gold2:#e4c791;--serif:'JP Bodoni','Cormorant Garamond',Georgia,serif;--sans:Inter,-apple-system,system-ui,sans-serif;--w:272px}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:8px}
@@ -26,15 +26,15 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .top div{min-width:0;flex:1}.top b{display:block;font:600 21px/1.1 var(--serif);white-space:nowrap}.top small{display:block;font:italic 500 14px var(--serif);color:var(--gold2)}
 .ib{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;color:var(--muted)}.ib:hover{color:var(--gold2);border-color:var(--line2)}
 .act{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:42px;padding:0 14px;border-radius:99px;font-size:13px;margin-bottom:8px}
-.act.gold{background:var(--gold);color:#fff8f2;font-weight:600}.act.ghost{justify-content:flex-start;background:var(--bg);border:1px solid var(--line);color:var(--muted)}.act.ghost:hover{border-color:var(--gold)}
-nav{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8f2740 transparent}
+.act.gold{background:var(--gold);color:#1a140c;font-weight:600}.act.ghost{justify-content:flex-start;background:var(--bg);border:1px solid var(--line);color:var(--muted)}.act.ghost:hover{border-color:var(--gold)}
+nav{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#80643e transparent}
 nav h6{font:italic 500 16px var(--serif);color:var(--gold);padding:12px 10px 4px;display:flex;align-items:center;gap:10px}nav h6::after{content:'';flex:1;height:1px;background:var(--line)}
-.ni{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 8px;border-radius:13px;border:1px solid transparent;color:#4b2831;font-size:13.5px;white-space:nowrap;margin-bottom:2px}
+.ni{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 8px;border-radius:13px;border:1px solid transparent;color:#d4cabc;font-size:13.5px;white-space:nowrap;margin-bottom:2px}
 .ni span:not(.n):not(.ext){overflow:hidden;text-overflow:ellipsis}
 .ni:hover{background:var(--panel);border-color:var(--line);color:var(--fg)}
-.ni.on{background:linear-gradient(135deg,#ecddd5,#fbf6f1);border-color:#8f274066;color:var(--fg)}
+.ni.on{background:linear-gradient(135deg,#2a2218,#1a1612);border-color:#c9a46a66;color:var(--fg)}
 .ni svg{width:30px;height:30px;padding:6px;border-radius:9px;background:var(--bg);border:1px solid var(--line);color:var(--gold)}
-.ni.on svg{background:var(--gold);border-color:var(--gold);color:#fff8f2}
+.ni.on svg{background:var(--gold);border-color:var(--gold);color:#1a140c}
 .ni .n{display:none}.ni .ext{margin-left:auto;margin-right:4px;font-size:11px;color:var(--faint)}
 .foot{display:flex;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
 .foot button{flex:1;height:40px;display:grid;place-items:center;border-radius:11px;color:var(--muted)}.foot button:hover{background:var(--panel2);color:var(--gold2)}
@@ -42,7 +42,7 @@ nav h6{font:italic 500 16px var(--serif);color:var(--gold);padding:12px 10px 4px
 .bar{display:none;height:60px;flex:none}
 #load{height:2px;flex:none;background:var(--gold);visibility:hidden}.busy #load{visibility:visible;animation:p 1s ease-in-out infinite alternate}@keyframes p{from{opacity:.2}}
 #view{flex:1;width:100%;border:0;min-height:0;background:var(--bg)}
-#scrim{display:none;position:fixed;inset:0;z-index:2;background:#1d0b1088}
+#scrim{display:none;position:fixed;inset:0;z-index:2;background:#000a}
 /* folded: icons only, more room to work */
 @media(min-width:900px){
  .mini{--w:80px}.mini .side{padding-left:8px;padding-right:8px}
@@ -79,10 +79,10 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
 @media(min-width:900px){.mini .ni,.mini .act{justify-content:center;padding:0}.mini .ni svg{width:18px;height:18px;padding:0}}
 @media(max-width:899px){.ni{min-height:44px}.act{min-height:42px}}
 #set{width:min(380px,calc(100vw - 32px));margin:auto;padding:22px;border:1px solid var(--line2);border-radius:18px;background:var(--panel);color:var(--fg)}
-#set::backdrop{background:#1d0b1096;backdrop-filter:blur(3px)}
+#set::backdrop{background:#000b;backdrop-filter:blur(3px)}
 #set h3{font:500 28px var(--serif);margin-bottom:4px}#set p{color:var(--muted);font-size:13px}
 #set button{display:block;width:100%;min-height:46px;margin-top:10px;border:1px solid var(--line2);border-radius:11px}
-</style><link rel="stylesheet" href="/assets/studio.css?v=20261228c"></head>
+</style><link rel="stylesheet" href="/assets/studio.css?v=20261228-bg"></head>
 <body>
 <div class="shell" id="shell">
  <aside class="side">
@@ -186,10 +186,10 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
   /* A tool with its own header uses it as the only header: same height and colour as the menu,
      with the menu button inside it on phones. */
   var narrow=matchMedia('(max-width:899px)');
-  var HEAD='html,body{background-color:#f8f3ee!important}'
-   +'.jphead{box-sizing:border-box!important;height:72px!important;min-height:72px!important;padding-top:0!important;padding-bottom:0!important;background:#f8f3ee!important;border-bottom:1px solid #e2d3cb!important}'
+  var HEAD='html,body{background-color:#0c0b0a!important}'
+   +'.jphead{box-sizing:border-box!important;height:72px!important;min-height:72px!important;padding-top:0!important;padding-bottom:0!important;background:#0c0b0a!important;border-bottom:1px solid #2a251f!important}'
    +'.jphead .brand,.jphead .brand b{font-family:"JP Bodoni","Cormorant Garamond",Georgia,serif;white-space:nowrap}'
-   +'#jpmenu{display:none;width:38px;height:38px;flex:none;place-items:center;padding:0;border:1px solid #cdb7ae;border-radius:3px;background:none;color:#8f2740;cursor:pointer}'
+   +'#jpmenu{display:none;width:38px;height:38px;flex:none;place-items:center;padding:0;border:1px solid #2a251f;border-radius:11px;background:none;color:#a1978a;cursor:pointer}'
    +'#jpmenu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}'
    +'html.jpm #jpmenu{display:grid}html.jpm .jphead{gap:8px!important;padding-left:10px!important;padding-right:10px!important}html.jpm .jphead{height:62px!important;min-height:62px!important}html.jpm[data-st] .jphead .brand b{font-size:25px!important}'
    /* narrow phones: the title gives way so Publish is never cut off */
