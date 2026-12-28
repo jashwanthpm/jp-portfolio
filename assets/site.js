@@ -213,19 +213,20 @@ const FF=(()=>{const BASE='/assets/vendor/face',KEY='jpff2',live=new Map(),wait=
 /* ===== client gallery: the day told in chapters ===== */
 const coverOf=c=>(c.dz||{}).cover||(c.type==='client'?'story':'center');
 /* the six drawn openings live in their own small files, loaded only by galleries that use one */
-const LKS=['arch','front','film','prints','ring','cut'],LKV='20261229a';let lkJs=null;
+const LKS=['whisper','overlap','duet','three','chapters','wide'],LKV='20261229c';let lkJs=null;
 const looksLoad=()=>lkJs||(lkJs=Promise.all([new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/assets/looks.css?v='+LKV;l.onload=ok;l.onerror=no;document.head.appendChild(l)}),new Promise((ok,no)=>{const s=document.createElement('script');s.src='/assets/looks.js?v='+LKV;s.onload=ok;s.onerror=no;document.head.appendChild(s)})]));
 const schemeOf=c=>{const d=c.dz||{},own={bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'};return d.scheme==='custom'?own:SCHEMES[d.scheme]||SCHEMES.dark};
 function lookCover(c,im){const k=coverOf(c),sec=$('#gcov'),d=c.dz||{},own=$('#gbrand'),sc=schemeOf(c),f=FONTS[d.font],pg=$('.pg');sec.classList.add('lk','lk-'+k);sec.classList.toggle('lkday',lum(sc.bg)>.4);
- const st=(e,o)=>Object.entries(o).forEach(([a,b])=>e.style.setProperty(a,b)),top=k==='cut'||k==='film'||k==='ring'||k==='arch'||k==='front'||k==='prints';
- sec.innerHTML='';st(sec,{'--cvbg':sc.bg,'--cvfg':sc.fg,'--cvacc':sc.acc,'--cvon':lum(sc.acc)>.35?'#17120b':'#fff','--ts':{s:.72,l:1.25}[d.tsize]||1,'--tc':d.tcase==='upper'?'uppercase':'none'});if(top)document.body.style.setProperty('--lkh',sc.fg);
+ const st=(e,o)=>Object.entries(o).forEach(([a,b])=>e.style.setProperty(a,b));
+ sec.innerHTML='';st(sec,{'--cvbg':sc.bg,'--cvfg':sc.fg,'--cvacc':sc.acc,'--cvon':lum(sc.acc)>.35?'#17120b':'#fff','--ts':{s:.72,l:1.25}[d.tsize]||1,'--tc':d.tcase==='upper'?'uppercase':'none'});document.body.style.setProperty('--lkh',sc.fg);
  looksLoad().then(()=>{if(!sec.isConnected)return;const L=JPLooks.LIST[k];JPLooks.fonts(k);const fam=f?`'${f[0]}',${f[1]}`:L.font;st(sec,{'--lkf':fam});document.body.style.setProperty('--lkf',fam);
   const pics=(c.photos||[]).filter(s=>s&&!vidId(s)&&s!==im);sec.innerHTML='<div class="lkin">'+JPLooks.html(k,{name:c.name||'',date:c.date||'',count:(c.photos||[]).length,story:c.story||'',cover:im,pics:pics.slice(0,6),sets:chapters(c).map(x=>x.name),img:(s,big)=>big?fr(im):fr(th(s))})+'</div>';
   const slot=sec.querySelector('.lkbrand');if(own&&slot)slot.append(own);
-  sec.querySelectorAll('img[data-src]').forEach(i=>FF.watch(i,i.dataset.src,i.hasAttribute('data-big')?{cut:.7,ring:.36,arch:.42}[k]||.42:.4));
+  sec.querySelectorAll('img[data-src]').forEach(i=>FF.watch(i,i.dataset.src,i.hasAttribute('data-big')?{overlap:.32,whisper:.4}[k]||.38:.38));
   const go=sec.querySelector('.lkgo');if(go)go.onclick=()=>($('#cghead')||pg).scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'});
-  const lay=()=>{const e=$('#gcov.lk');if(e)JPLooks.fit(e,c.name||'')};lay();window.__lkfit=lay;const nm=(fam.match(/'([^']+)'/)||[])[1];if(nm&&document.fonts)document.fonts.load((k==='front'?'900 ':'')+`40px '${nm}'`).then(lay,lay);document.fonts&&document.fonts.ready.then(lay);
-  if(!window.__lkr){window.__lkr=1;let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>window.__lkfit(),80)})}}).catch(()=>{sec.innerHTML=`<div style="position:absolute;inset:0;background:url('${fr(im)}') center/cover"></div><h1 style="position:absolute;left:5vw;bottom:5vw;margin:0">${esc2(c.name)}</h1>`})}
+  sec.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const t=document.querySelectorAll('#cghead button')[+b.dataset.ch];if(t)t.click();($('#cghead')||pg).scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})});
+  const lay=()=>{const e=$('#gcov.lk');if(e)JPLooks.fit(e)};lay();window.__lkfit=lay;const nm=(fam.match(/'([^']+)'/)||[])[1];if(nm&&document.fonts)document.fonts.load((k==='wide'?'300 ':'')+`40px '${nm}'`).then(lay,lay);document.fonts&&document.fonts.ready.then(lay);
+  if(!window.__lkr){window.__lkr=1;if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>window.__lkfit());let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>window.__lkfit(),80)})}}).catch(()=>{sec.innerHTML=`<div style="position:absolute;inset:0;background:url('${fr(im)}') center/cover"></div><h1 style="position:absolute;left:5vw;bottom:5vw;margin:0">${esc2(c.name)}</h1>`})}
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'];
 const chapters=c=>(c.sets||[]).filter(x=>x.photos&&x.photos.length);
 const esc2=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
