@@ -1,7 +1,8 @@
 /* JP Gallery files: private delivery of client photographs from R2.
    - The bucket is never public. Every read needs a signed cookie or a signed link.
    - Uploads need the studio owner, or a team member who has gallery access.
-   - Nothing here deletes or overwrites a file. */
+   - Nothing here overwrites a file. Photos are deleted only with their whole gallery,
+     and only once no published page uses that gallery any more. Google Drive is never touched. */
 const GID = /^[a-z0-9]{12,40}$/, PID = /^[a-f0-9]{32}$/, HEX64 = /^[a-f0-9]{64}$/;
 const VIEW_HOURS = 6, OWNER_HOURS = 12, LINK_HOURS = 24, MAX_UPLOAD = 95 * 1024 * 1024;
 const KINDS = ["originals", "previews", "thumbnails"];
@@ -216,6 +217,28 @@ async function save(req, env, gid, kind, pid, file) {
   return json(env, { ok: true, existed: !o, size: o ? o.size : size, key: k }, o ? 201 : 200);
 }
 
+/* ---------- delete the stored photos of a gallery that has been deleted ---------- */
+async function newest(env) {
+  // Strict on purpose: if the newest published version cannot be confirmed, nothing is deleted.
+  const page = await fetch(env.CONTENT_URL + "?v=" + Date.now(), { cf: { cacheTtl: 0 } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  let d = page;
+  try { const rev = Number(await live(env, "jp_live_head")) || 0; if (rev > (page?._rev || 0)) d = await live(env, "jp_live_content"); } catch { d = null; }
+  if (!Array.isArray(d?.clients)) throw new Stop(503, "The published galleries could not be checked, so no photos were deleted.");
+  return d;
+}
+async function purge(req, env, gid) {
+  await needStaff(req, env);
+  const { hi, names, dims, focus, ...used } = await newest(env); // these four only describe photos, they do not show them
+  if (JSON.stringify(used).includes(gid)) throw new Stop(409, "This gallery is still published, so its photos were kept.");
+  let photos = 0, files = 0, more = true;
+  for (let i = 0; i < 20 && more; i++) {
+    const l = await env.BUCKET.list({ prefix: `galleries/${gid}/`, limit: 1000 }), keys = l.objects.map((o) => o.key);
+    if (keys.length) await env.BUCKET.delete(keys);
+    files += keys.length; photos += keys.filter((k) => k.includes("/originals/")).length; more = l.truncated;
+  }
+  return json(env, { ok: true, photos, files, more });
+}
+
 async function inventory(req, env, url, gid) {
   await needStaff(req, env);
   const l = await env.BUCKET.list({ prefix: `galleries/${gid}/`, cursor: url.searchParams.get("cursor") || undefined, limit: 1000 });
@@ -225,7 +248,7 @@ async function inventory(req, env, url, gid) {
 async function route(req, env) {
   const url = new URL(req.url), origin = req.headers.get("Origin"), m = req.method;
   if (origin && origin !== env.SITE) throw new Stop(403, "Origin not allowed.");
-  if (m === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors(env), "Access-Control-Allow-Methods": "GET, HEAD, POST, PUT, OPTIONS", "Access-Control-Allow-Headers": "Authorization, Content-Type, X-Content-SHA256", "Access-Control-Max-Age": "86400" } });
+  if (m === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors(env), "Access-Control-Allow-Methods": "GET, HEAD, POST, PUT, DELETE, OPTIONS", "Access-Control-Allow-Headers": "Authorization, Content-Type, X-Content-SHA256", "Access-Control-Max-Age": "86400" } });
   if (url.pathname === "/health") return json(env, { ok: true, storage: !!env.BUCKET, signing: (env.SESSION_SECRET || "").length >= 32 });
   if (url.pathname === "/owner" && m === "POST") {
     await needStaff(req, env);
@@ -234,6 +257,7 @@ async function route(req, env) {
   if (url.pathname === "/drive" && m === "POST" && origin === env.SITE) return pass(req, env);
   const p = url.pathname.split("/").slice(1), gid = p[1];
   if (p[0] !== "g" || !GID.test(gid || "")) throw new Stop(404, "Not found.");
+  if (p.length === 2 && m === "DELETE") return purge(req, env, gid);
   // Browsers always send Origin on POST, so a missing one means another site or a script.
   if (p.length === 3 && m === "POST" && origin === env.SITE) { if (p[2] === "session") return session(req, env, gid); if (p[2] === "share") return share(req, env, gid); }
   if (p.length === 3 && m === "GET" && p[2] === "inventory") return inventory(req, env, url, gid);

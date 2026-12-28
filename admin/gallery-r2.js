@@ -61,7 +61,26 @@
   document.addEventListener('click',async e=>{
     if(e.target.id==='r2check'){const s=$('#r2state');s.textContent='Checking…';s.textContent=await check()}
     if(e.target.id==='r2toggle'){localStorage.setItem(PILOT,pilot()?'0':'1');B()?.render()}});
+  /* Deleting a gallery. The pop-up says exactly what is lost. The stored photos go only after the
+     deletion is published, and the server checks again that no published page uses them. */
+  const PURGE='jp_r2_purge',gone=new Map(),waiting=()=>{try{return JSON.parse(localStorage.getItem(PURGE)||'{}')}catch{return{}}},keepWaiting=w=>localStorage.setItem(PURGE,JSON.stringify(w));
+  const n=(x,w='photo')=>x+' '+w+(x===1?'':'s');
+  const stored=c=>{const all=[...new Set((c.sets||[{photos:c.photos||[]}]).flatMap(s=>s.photos||[]))];return{cloud:all.filter(is).length+Object.keys((c.r2||{}).map||{}).length,drive:all.filter(p=>/googleusercontent\.com|drive\.google\.com/.test(p)).length}};
+  async function askDelete(c){const k=stored(c),name='“'+(c.name||'Untitled')+'”',has=!!(c.r2&&c.r2.id);
+    const m=(has?(k.cloud?n(k.cloud)+' stored in Cloudflare':'Any photos this gallery stored in Cloudflare')+' will be permanently deleted. This cannot be undone.\n\n':'')+(k.drive?'Your '+n(k.drive)+' in Google Drive will stay safe.\n\n':'')+'The gallery link will stop working for your client. This happens when you press Publish changes.';
+    const yes=await JPDialog.confirm(m,{title:'Delete '+name+'?',confirmText:has?'Delete permanently':'Delete gallery',danger:true,safe:true});
+    if(yes&&has)gone.set(c.r2.id,c.name||'Untitled');return yes}
+  const deleteNote=c=>c.r2&&c.r2.id?'Its photos in Cloudflare are permanently deleted too. Photos in Google Drive stay safe.':'Your photo files are not deleted.';
+  let purging=false;
+  async function purge(clients){const live=new Set((clients||[]).map(c=>c.r2&&c.r2.id).filter(Boolean)),w=waiting();
+    for(const [id,name] of gone)if(!live.has(id)){w[id]=name;gone.delete(id)}
+    for(const id in w)if(live.has(id))delete w[id];
+    keepWaiting(w);if(purging||!Object.keys(w).length)return;purging=true;let photos=0,failed='';
+    try{for(const id of Object.keys(w)){try{let j;do{const r=await fetch(HOST+'/g/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+token()}});j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Error '+r.status);photos+=j.photos}while(j.more);const now=waiting();delete now[id];keepWaiting(now)}catch(e){failed=e instanceof TypeError?'Cloudflare could not be reached.':e.message}}}
+    finally{purging=false}
+    if(failed)say('The gallery is deleted, but its Cloudflare photos are not yet. '+failed+' It will be tried again when you next open Gallery Manager.');
+    else say('Gallery deleted. '+(photos?n(photos)+' permanently removed from Cloudflare.':'Nothing was left in Cloudflare.'))}
   /* Studio pages need the owner cookie before private photos can show. */
-  function ready(){const D=B()?.data();if(D&&(D.clients||[]).some(c=>c.r2)&&!opened)owner().then(()=>B().render()).catch(e=>say(e instanceof TypeError?'Cloudflare storage could not be reached.':e.message))}
-  window.JPR2={HOST,is,size,pilot,panel,upload,ready,clean,wants,on:c=>wants(c)&&pilot()};
+  function ready(){const D=B()?.data();if(D&&D.clients)purge(D.clients);if(D&&(D.clients||[]).some(c=>c.r2)&&!opened)owner().then(()=>B().render()).catch(e=>say(e instanceof TypeError?'Cloudflare storage could not be reached.':e.message))}
+  window.JPR2={HOST,is,size,pilot,panel,upload,ready,clean,wants,askDelete,deleteNote,purge,on:c=>wants(c)&&pilot()};
 })();

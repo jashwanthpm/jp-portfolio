@@ -822,7 +822,7 @@ function settingsForm(c){
     +(isCloud?card(SW('Show file names','showFileNames',!!c.showFileNames,'Display each photo’s original file name below it in the shared gallery.')):'')
     +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><a class="btn2" id="waShareBtn" data-act="sharewa" href="https://wa.me/?text=${encodeURIComponent(galleryShareText(c,url))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="mailto:?subject=${encodeURIComponent(c.name||'Gallery')}&body=${encodeURIComponent(url)}">Email</a><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
     +(isCloud?card(`<div class="field"><label>Logo link</label><input data-f="homeUrl" value="${esc(c.homeUrl||'')}" placeholder="https://jp.sakkhi.co.in"><small>Visitors who click your JP. logo on the client gallery go to this page. Leave empty to use your website home.</small></div>`):'')
-    +card(`<div class="swrow"><span><b>Delete this gallery</b><small>Photo files stay in your repository storage.</small></span><button class="ghost danger" data-act="delclient">Delete</button></div>`);
+    +card(`<div class="swrow"><span><b>Delete this gallery</b><small>${JPR2.deleteNote(c)}</small></span><button class="ghost danger" data-act="delclient">Delete</button></div>`);
   if(sec==='privacy')return H('Privacy','Control who can open this gallery.')+card(`<div class="swrow"><span><b>PIN protection</b><small>${c.pinHash?'Visitors must enter a PIN to open this gallery.':'Anyone with the link can open this gallery.'}</small></span><span class="pill ${c.pinHash?'g':''}">${c.pinHash?'Protected':'Open'}</span></div><div class="field"><label>${c.pinHash?'Set a new PIN':'Choose a PIN'}</label><div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="4–10 characters"><button class="primary" data-act="setpin">${c.pinHash?'Change':'Set'} PIN</button></div></div>${c.pinHash?'<button class="ghost danger" data-act="rmpin">Remove PIN protection</button>':''}`)
     +(isCloud?'':card(SW('Hide from the public galleries page','private',c.private,'The direct link keeps working.')+SW('Show on the home page','onHome',c.onHome)));
   if(sec==='download'){const cur=c.download||'off',on=cur!=='off',o=isCloud?[['std','Standard','Web size'],['orig','Original','Full quality']]:[['std','Standard','Web size'],['high','High','High resolution'],['orig','Original','Original files']];
@@ -1039,7 +1039,7 @@ async function act(a,el){
     else if(a==='cardshare'){if(navigator.share)navigator.share({title:g.name,url:shareUrl(g)}).catch(()=>{});else navigator.clipboard.writeText(shareUrl(g)).then(()=>toast('Link copied'))}
     else if(a==='cardview')window.open(shareUrl(g),'_blank');
     else if(a==='cardopen')go('client/'+encodeURIComponent(g.slug));
-    else if(confirm('Delete the gallery “'+(g.name||'Untitled')+'”? This takes effect when you publish.')){D.clients.splice(D.clients.indexOf(g),1);mark();render()}}
+    else if(await JPR2.askDelete(g)){const i=D.clients.findIndex(x=>x.slug===g.slug);if(i>=0){D.clients.splice(i,1);mark();render();toast('Gallery removed. Press Publish changes to finish.')}}}
   else if(a==='fixshapes'){toast('Checking photo shapes…');const L=[...new Set(c?c.photos:cx.list)].filter(isDrive);let n=0;D.dims=D.dims||{};
     for(let i=0;i<L.length;i+=6){await Promise.all(L.slice(i,i+6).map(async p=>{const wh=await measure(tsrc(p,320));if(!wh)return;const r=wh[0]/wh[1],o=D.dims[p];if(!o||Math.abs(o[0]/o[1]-r)/r>.03){D.dims[p]=[Math.round(r*1000),1000];n++}}))}
     if(n){mark();render()}toast(n?n+' photo shapes fixed. Publish to apply.':'All photo shapes already look right.')}
@@ -1116,7 +1116,7 @@ async function act(a,el){
     mark();toast('PIN set. Publish to apply.');render();
   }
   else if(a==='rmpin'){if(confirm('Remove PIN protection from this gallery?')){delete c.pinHash;delete c.pinSalt;localStorage.removeItem(pinKey(c));mark();render()}}
-  else if(a==='delclient'){if(confirm('Delete the gallery “'+(c.name||'Untitled')+'”? This takes effect when you publish.')){D.clients.splice(cur,1);mark();go('clients')}}
+  else if(a==='delclient'){if(await JPR2.askDelete(c)){const i=D.clients.findIndex(x=>x.slug===c.slug);if(i>=0){D.clients.splice(i,1);mark();go('clients');toast('Gallery removed. Press Publish changes to finish.')}}}
 }
 const V=$('#view');
 V.addEventListener('click',e=>{
@@ -1562,7 +1562,7 @@ async function publish(){
     liveAt=Date.now();liveSecs=((performance.now()-t0)/1000).toFixed(1);
     if(instant){$('#status').textContent=dirty?'Published. New changes not published yet':'Live now';toast('Live now, in '+liveSecs+' seconds');copyToGit(data)}
     else{$('#status').textContent=dirty?'Changes not published':'Saved. Live in about a minute';toast('Supabase could not be reached, so this went through GitHub. It will be live in about a minute.')}
-    render();deployDraw();
+    render();deployDraw();JPR2.purge(data.clients);
   }catch(e){$('#status').textContent='Publish failed';toast(e.message)}
   finally{$('#save').disabled=!dirty;$('#save').classList.remove('busy');$('#save').textContent='Publish changes'}
 }
@@ -1738,4 +1738,4 @@ window.__jpDriveV2Bridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,drive
 $('#token').value=token;$('#save').onclick=publish;
 load();
 document.addEventListener('click',async e=>{const a=e.target.closest('#waShareBtn,a[href^="mailto:?subject"]');if(!a||!dirty)return;e.preventDefault();if(await ensurePublished())window.open(a.href,'_blank','noopener')},true);
-</script><script src="gallery-drive-v2.js"></script><script src="gallery-r2.js?v=2"></script></body></html>
+</script><script src="gallery-drive-v2.js"></script><script src="/assets/dialog.js?v=2"></script><script src="gallery-r2.js?v=3"></script></body></html>

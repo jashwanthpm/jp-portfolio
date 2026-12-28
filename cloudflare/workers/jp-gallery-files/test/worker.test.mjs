@@ -127,3 +127,23 @@ test("a Drive photo in a favourites list passes through and is never saved", asy
     assert.equal((await (await m.getR2Bucket("BUCKET")).list()).objects.length, 0);
   } finally { await m.dispose(); }
 });
+
+test("photos are deleted only after their gallery is gone from the published site", async () => {
+  const c = (id) => ({ slug: id.slice(0, 3), r2: { id } });
+  let l = { _rev: 5, clients: [c(G.open), c(G.pin)], hi: { ["x/" + G.open]: "y" } };
+  const m = await start(() => [c(G.open), c(G.pin)], () => null, undefined, () => l);
+  const auth = (t) => ({ Authorization: "Bearer " + t }), del = (gid, t = TOKEN.owner) => m.dispatchFetch(`${HOST}/g/${gid}`, { method: "DELETE", headers: { Origin: SITE, ...auth(t) } });
+  const bucket = await m.getR2Bucket("BUCKET"), left = async () => (await bucket.list()).objects.map((o) => o.key.split("/")[1]);
+  try {
+    for (const g of [G.open, G.pin]) for (const k of ["originals/a/x.jpg", "previews/a.jpg", "thumbnails/a.jpg"]) await bucket.put(`galleries/${g}/${k}`, "p");
+    assert.equal((await del(G.open)).status, 409, "still published"); assert.equal((await left()).length, 6);
+    l = { ...l, _rev: 6, clients: [c(G.pin)], portfolio: [`${HOST}/g/${G.open}/previews/a.jpg`] };
+    assert.equal((await del(G.open)).status, 409, "still used elsewhere on the site");
+    const ok = { _rev: 7, clients: [c(G.pin)], hi: l.hi };
+    l = null; assert.equal((await del(G.open)).status, 503, "cannot confirm, so keep"); assert.equal((await left()).length, 6);
+    l = ok; assert.equal((await del(G.open, "nope")).status, 401); assert.equal((await del(G.open, TOKEN.quotes)).status, 401); assert.equal((await left()).length, 6);
+    const r = await del(G.open); assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true, photos: 1, files: 3, more: false });
+    assert.deepEqual([...new Set(await left())], [G.pin], "other galleries are untouched");
+    assert.equal((await (await del(G.open)).json()).files, 0, "doing it twice is harmless");
+  } finally { await m.dispose(); }
+});
