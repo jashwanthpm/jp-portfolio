@@ -131,6 +131,37 @@ async function share(req, env, gid) {
   return json(env, { exp, sigs });
 }
 
+/* ---------- pass a Google Drive photo through, for a shared favourites link ----------
+   Nothing is saved here. It only opens photos that are in that favourites list. */
+const lists = new Map();
+async function favourites(env, token) {
+  const had = lists.get(token); if (had && had.e > now()) return had.files;
+  const r = await fetch(env.FAVOURITES_FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "getfavshare", token }) });
+  if (!r.ok) throw new Stop(404, "This favourites link is unavailable.");
+  const files = new Set(((await r.json()).items || []).map((x) => String(x.file || "")));
+  if (lists.size > 50) lists.clear(); lists.set(token, { e: now() + 120, files });
+  return files;
+}
+const google = (u) => u.protocol === "https:" && u.hostname.endsWith(".googleusercontent.com");
+async function pass(req, env) {
+  const b = await req.json().catch(() => ({})), source = String(b?.source || "");
+  if (!/^[a-f0-9]{48}$/.test(b?.token || "")) throw new Stop(400, "This favourites link is invalid.");
+  let u; try { u = new URL(source); } catch { throw new Stop(400, "That photo address is not valid."); }
+  if (!google(u)) throw new Stop(400, "That photo is not in Google Drive.");
+  if (!(await favourites(env, b.token)).has(source)) throw new Stop(403, "That photo is not in this list.");
+  let r;
+  for (let i = 0; i < 4; i++) {
+    r = await fetch(u, { redirect: "manual" });
+    const to = r.status >= 300 && r.status < 400 && r.headers.get("Location"); if (!to) break;
+    u = new URL(to, u); if (!google(u)) throw new Stop(502, "Google Drive sent an unexpected address.");
+  }
+  const type = r.headers.get("Content-Type") || "";
+  if (!r.ok || !type.startsWith("image/") || /svg/i.test(type)) throw new Stop(502, "Google Drive did not send this photo. Please try again.");
+  const h = new Headers(cors(env)); h.set("Content-Type", type); h.set("Cache-Control", "private, no-store");
+  if (r.headers.get("Content-Length") && !r.headers.get("Content-Encoding")) h.set("Content-Length", r.headers.get("Content-Length"));
+  return new Response(r.body, { headers: h });
+}
+
 /* ---------- read a photo ---------- */
 async function allowed(req, env, url, gid, kind, pid) {
   const c = cookies(req), own = await unseal(env, c.jpo);
@@ -200,6 +231,7 @@ async function route(req, env) {
     await needStaff(req, env);
     return json(env, { ok: true }, 200, { "Set-Cookie": cookie("jpo", await seal(env, { o: 1, e: now() + OWNER_HOURS * 3600 }), "/", OWNER_HOURS) });
   }
+  if (url.pathname === "/drive" && m === "POST" && origin === env.SITE) return pass(req, env);
   const p = url.pathname.split("/").slice(1), gid = p[1];
   if (p[0] !== "g" || !GID.test(gid || "")) throw new Stop(404, "Not found.");
   // Browsers always send Origin on POST, so a missing one means another site or a script.

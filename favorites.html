@@ -108,7 +108,8 @@ async function render(layout={}){
 async function getBlob(item){
  /* Straight from the photo host first. The server copy is only a fallback, because it uses the monthly data allowance. */
  try{const d=await fetch(item.file,{credentials:'omit'});if(d.ok){const b=await d.blob();if(b.size)return b}}catch(_){}
- const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'photo',token,source:item.file})});if(!r.ok){const j=await r.json().catch(()=>({}));throw Error(j.error||'Could not retrieve '+filename(item))}const b=await r.blob();if(!b.size)throw Error('Empty file: '+filename(item));return b}
+ /* Cloudflare passes the photo through from Google Drive, so it never uses the Supabase allowance. */
+ const r=await fetch('https://files.sakkhi.co.in/drive',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,source:item.file})});if(!r.ok){const j=await r.json().catch(()=>({}));throw Error(j.error||'Could not retrieve '+filename(item))}const b=await r.blob();if(!b.size)throw Error('Empty file: '+filename(item));return b}
 function open(i){index=i;const x=items[index];$('#lbimg').src=x.file;$('#lbname').textContent=(index+1)+' / '+items.length+' · '+filename(x);$('#lightbox').classList.add('on')}
 function move(n){if(!items.length)return;index=(index+n+items.length)%items.length;const x=items[index];$('#lbimg').src=x.file;$('#lbname').textContent=(index+1)+' / '+items.length+' · '+filename(x)}
 $('#grid').onclick=e=>{const f=e.target.closest('figure[data-i]');if(f)open(+f.dataset.i)};

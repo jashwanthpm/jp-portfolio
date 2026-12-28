@@ -113,3 +113,17 @@ test("a PIN changed by instant publishing applies before GitHub catches up, and 
     assert.equal(await go(G.pin, "1111"), 401); assert.equal(await go(G.pin, "2222"), 200);
   } finally { await m.dispose(); }
 });
+
+test("a Drive photo in a favourites list passes through and is never saved", async () => {
+  const D = "https://lh3.googleusercontent.com/d/", ok = "a".repeat(48);
+  const m = await start(() => [], (t) => t === ok ? { items: ["ok=w2400", "away", "page"].map((x) => ({ file: D + x })).concat({ file: "https://evil.example/x" }) } : null);
+  const go = (source, token = ok, h = { Origin: SITE }) => m.dispatchFetch(HOST + "/drive", { method: "POST", headers: h, body: JSON.stringify({ token, source }) });
+  try {
+    const r = await go(D + "ok=w2400"); assert.equal(r.status, 200); assert.equal(await r.text(), "drive photo"); assert.equal(r.headers.get("access-control-allow-origin"), SITE);
+    assert.equal((await go(D + "other")).status, 403); assert.equal((await go("https://evil.example/x")).status, 400);
+    assert.equal((await go(D + "ok=w2400", "b".repeat(48))).status, 404); assert.equal((await go(D + "ok=w2400", "x")).status, 400);
+    assert.equal((await go(D + "away")).status, 502); assert.equal((await go(D + "page")).status, 502);
+    assert.equal((await go(D + "ok=w2400", ok, {})).status, 404); assert.equal((await go(D + "ok=w2400", ok, { Origin: "https://evil.example" })).status, 403);
+    assert.equal((await (await m.getR2Bucket("BUCKET")).list()).objects.length, 0);
+  } finally { await m.dispose(); }
+});

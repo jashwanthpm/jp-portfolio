@@ -13,6 +13,7 @@ export async function start(clients, favourites = () => null, port, live = () =>
     async outboundService(req) {
       const u = new URL(req.url), a = req.headers.get("Authorization") || "";
       if (u.host === "api.github.com") return Response.json({ permissions: { push: a.endsWith(TOKEN.owner) } }, { status: a.includes("github_pat") ? 200 : 401 });
+      if (u.host === "lh3.googleusercontent.com") return u.pathname === "/d/away" ? new Response(null, { status: 302, headers: { Location: "https://evil.example/x" } }) : u.pathname === "/d/page" ? new Response("<html>", { headers: { "Content-Type": "text/html" } }) : new Response("drive photo", { headers: { "Content-Type": "image/jpeg" } });
       if (u.pathname === "/content.json") return Response.json({ clients: clients() });
       if (u.pathname.startsWith("/rpc/")) { const l = live(); return l === null ? new Response("down", { status: 500 }) : Response.json(u.pathname.endsWith("head") ? l._rev : l); }
       if (u.pathname === "/team") { const t = req.headers.get("x-team-token"); return Response.json({ me: { perms: t === TOKEN.team ? ["gallery"] : ["quotes"], must_change: false } }); }
