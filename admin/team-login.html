@@ -1,49 +1,26 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Team sign in | JP Studio</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b0a09"><title>Team sign in | JP Studio</title>
 <link rel="icon" href="/images/favicon-1791284648615.png"><link rel="manifest" href="/admin/app.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-:root{color-scheme:dark;--bg:#0c0b0a;--p:#141210;--p2:#1a1714;--l:#2a2521;--l2:#38312b;--fg:#f0eae0;--m:#9a8f82;--a:#c9a46a}
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--a);outline-offset:2px}
-.top{display:flex;align-items:center;gap:11px;min-height:58px;padding:env(safe-area-inset-top,0px) 16px 0;background:var(--p);border-bottom:1px solid var(--l)}
-.top img{width:32px;height:32px;border-radius:9px}.top b{display:block;font:500 22px/1.1 'Cormorant Garamond',serif}.top small{display:block;font-size:11px;color:var(--m)}
-main{width:min(420px,100%);margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom,0px))}
-.card{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:22px 18px}
-h1{font:500 32px/1.15 'Cormorant Garamond',serif}#s{color:var(--m);font-size:13px;margin:2px 0 18px}
-label{display:block;font-size:12px;color:var(--m);margin-bottom:6px}
-.f{margin-bottom:14px}
-input{width:100%;min-height:48px;padding:0 14px;border-radius:11px;border:1px solid var(--l2);background:var(--p2);color:var(--fg);font:16px Inter,system-ui,sans-serif}
-input:focus{outline:0;border-color:var(--a)}
-.pw{position:relative}.pw input{padding-right:66px}
-.pw button{position:absolute;right:4px;top:4px;height:40px;padding:0 12px;border:0;background:none;color:var(--a);font:500 12px Inter,sans-serif;cursor:pointer}
-.go{width:100%;min-height:48px;margin-top:4px;border:1px solid var(--a);border-radius:11px;background:var(--a);color:#17120b;font:600 14px Inter,sans-serif;cursor:pointer}
-.go:disabled{opacity:.55}
-.msg{border:1px solid var(--l2);border-radius:11px;background:var(--p2);padding:11px 14px;margin-bottom:14px;font-size:13px}
-.msg.bad{border-color:#7a3f34;color:#ffb4a4}.msg.good{border-color:#3f6b52;color:#a9e0c0}
-.alt{display:block;width:100%;min-height:44px;margin-top:10px;border:1px solid var(--l2);border-radius:11px;background:none;color:var(--m);font:13px Inter,sans-serif;cursor:pointer}
-.alt b{color:var(--fg);font-weight:600}
-.foot{margin-top:16px;text-align:center;font-size:12.5px;color:var(--m)}.foot a{color:var(--a)}
-</style></head><body>
-<header class="top"><img src="/images/favicon-1791284648615.png" alt=""><span><b>JP Studio</b><small>Team workspace</small></span></header>
-<main>
- <div class="card">
-  <h1 id="h">Team sign in</h1><p id="s"></p>
+<link rel="stylesheet" href="/admin/signin.css?v=1">
+<style>body{margin:0;background:#0b0a09;color-scheme:dark}.msg{margin:0 0 20px;padding:0;color:#a59b8e;font-size:14px}.msg.bad{color:#ffab9d}.msg.good{color:#a9e0c0}.jsi-alt{margin:18px 0 0}</style></head><body>
+<main class="jsi"><figure class="jsi-ph"><img src="/admin/signin.webp" width="1197" height="1800" alt=""></figure><div class="jsi-c"><div class="jsi-b"><b>JP<i>.</i></b><span>Team workspace</span></div>
+ <div class="jsi-m">
+  <h1 id="h">Team sign in</h1><p class="jsi-s" id="s"></p>
   <div class="msg" id="msg" role="status" hidden></div>
   <form id="form" novalidate>
-   <div class="f" id="fn" hidden><label for="name">Your name</label><input id="name" autocomplete="name" maxlength="60"></div>
-   <div class="f" id="fe"><label for="email">Email</label><input id="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></div>
-   <div class="f" id="fc" hidden><label for="cur">Temporary or current password</label><div class="pw"><input id="cur" type="password" autocomplete="current-password"><button type="button" data-show="cur">Show</button></div></div>
-   <div class="f"><label for="pass" id="pl">Password</label><div class="pw"><input id="pass" type="password" autocomplete="current-password"><button type="button" data-show="pass">Show</button></div></div>
-   <button class="go" id="go" type="submit">Sign in</button>
+   <div id="fn" hidden><label for="name">Your name</label><div class="jsi-i"><input id="name" autocomplete="name" maxlength="60"></div></div>
+   <div id="fe"><label for="email">Email</label><div class="jsi-i"><input id="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></div></div>
+   <div id="fc" hidden><label for="cur">Temporary or current password</label><div class="jsi-i"><input id="cur" type="password" autocomplete="current-password"><button type="button" class="jsi-v" data-show="cur">Show</button></div></div>
+   <div><label for="pass" id="pl">Password</label><div class="jsi-i"><input id="pass" type="password" autocomplete="current-password"><button type="button" class="jsi-v" data-show="pass">Show</button></div></div>
+   <button class="jsi-g" id="go" type="submit">Sign in</button>
   </form>
-  <button class="alt" id="alt" type="button"></button>
+  <p class="jsi-alt jsi-h"><button class="jsi-l" id="alt" type="button"></button></p>
  </div>
- <p class="foot">Studio owner? <a href="/admin/editor.html?return=%2Fadmin%2F">Sign in here</a></p>
+ <p class="jsi-t">Studio owner? <a href="/admin/editor.html?return=%2Fadmin%2F">Sign in here</a></p></div>
 </main>
 <script>
 (function(){
@@ -53,7 +30,7 @@ input:focus{outline:0;border-color:var(--a)}
  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
  function next(){var r=q.get('return')||'';location.replace(/^\/admin\/(?!team-login)[\w\-./?=&%]*$/.test(r)&&r.indexOf('/admin/editor')!==0?r:'/admin/')}
  function say(t,c){var m=$('msg');m.textContent=t||'';m.className='msg '+(c||'');m.hidden=!t}
- var T={login:['Team sign in','Welcome back. Your studio tools are waiting.','Sign in','New here? <b>Ask for access</b>'],signup:['Ask for access','Jashwanth approves every new person.','Send request','Already approved? <b>Sign in</b>'],change:['Set your password','Choose one that only you know.','Save password','']};
+ var T={login:['Team sign in','Welcome back. Your studio tools are waiting.','Sign in','New here? Ask for access'],signup:['Ask for access','Jashwanth approves every new person.','Send request','Already approved? Sign in'],change:['Set your password','Choose one that only you know.','Save password','']};
  function draw(){
   var t=T[mode];$('h').innerHTML=t[0];$('s').textContent=t[1];$('go').textContent=t[2];$('alt').innerHTML=t[3];$('alt').hidden=!t[3];
   $('fn').hidden=mode!=='signup';$('fe').hidden=mode==='change';$('fc').hidden=mode!=='change';
