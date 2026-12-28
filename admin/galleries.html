@@ -536,9 +536,9 @@ i.vbd{position:absolute;left:50%;top:50%;width:42px;height:42px;display:grid;pla
 .lkg i{display:block;overflow:hidden;background:#6b605555}.lkg img{width:100%;height:100%;object-fit:cover;display:block}
 .lkt{display:block;padding:8px 10px 10px;border-top:1px solid var(--line)}.lkt b{display:flex;justify-content:space-between;font:500 17px var(--serif)}.lkt b u{text-decoration:none;color:var(--gold)}.lkt small{margin:0;font-size:11.5px;white-space:normal}
 @font-face{font-family:'JP Bodoni';src:url(/assets/fonts/bodoni.woff2) format('woff2');font-display:swap}#save{white-space:nowrap}@media(max-width:560px){#deploybtn{display:none}}.lookc.wide{grid-column:1/-1}.lkv.big{padding:0}.lkv.big .lkc{height:158px}.lkv.big .lkc img{filter:none}.lkv.big .lkc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#000a)}.lkv.big .lkc em{z-index:1;left:12px;right:8px;top:auto;bottom:6px;transform:none;text-align:left;color:#fff;font:400 38px/.94 'JP Bodoni','Cormorant Garamond',serif;letter-spacing:-.045em;white-space:normal;padding-bottom:.1em}.lkv.big .lkg{display:none}
-.lookcol{grid-column:1/-1;padding:2px 0 12px}.lookcol>b{display:block;font:500 17px var(--serif);margin-bottom:8px}.lookcol>div:nth-child(2){display:grid;grid-template-columns:1fr 1fr;gap:6px}.lookcol button{display:flex;align-items:center;gap:9px;min-height:42px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--p);font-size:12.5px;text-align:left}.lookcol button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.lookcol button i{flex:none;width:28px;height:28px;border-radius:99px 99px 0 0;border:1px solid #ffffff2e}
+
 .dprow{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.dprow i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--p3);color:var(--fg)}.dprow.ok i{background:#2c7550;color:#fff}.dprow.bad i{background:#a86512;color:#fff}.dprow.run i{background:none;border:2px solid var(--line2);border-top-color:var(--gold);animation:dpsp .8s linear infinite}@keyframes dpsp{to{transform:rotate(1turn)}}.dprow b,.dprow small{display:block}.dprow small{color:var(--muted);line-height:1.45;margin-top:2px}
-.lookundo{margin-top:12px;width:100%}
+.lookundo{margin-top:12px;width:100%}.looks .lkv{padding:0!important}.looks .lkv .lkc{height:auto!important;aspect-ratio:16/10}.looks .lkv.story .lkc em{left:10px;font-size:16px}.looks .lkv.big .lkc em{font-size:30px;left:9px;bottom:3px}.looks .lkg{display:none!important}.lookc:last-child:nth-child(odd){grid-column:1/-1}.lkmini{width:100%;aspect-ratio:16/10;text-align:left}.lkmini .lkin{--s:max(4px,1.62cqh)}.lkmini .lkgo{min-height:0}
 
 /* activity */
 .act{max-width:760px;margin:0 auto;padding-top:8px}
@@ -758,7 +758,7 @@ input[type=file]{padding:6px 10px;color:var(--muted)}input[type=file]::file-sele
 }
 @media(max-width:899px){.split{grid-template-columns:1fr}.split .secnav .nrow{min-height:0;padding:10px 4px;border-color:var(--line2)}.splitmain{max-width:none}}
 @media(max-width:700px){.page{padding:18px 14px 90px}.page h1.big{font-size:34px}.scard,.panel{padding:16px}.srow{grid-template-columns:48px minmax(0,1fr) 70px}.sth{width:48px;height:48px}.page:not(.glist) .pagehead .sp{display:none}.page:not(.glist) .pagehead>button{flex:1 1 auto;padding:0 10px;white-space:nowrap}.page:not(.glist) .pagehead>div:first-child{flex:1 0 100%}}
-</style><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
+</style><link rel="stylesheet" href="/assets/looks.css?v=20261229a"><script src="/assets/looks.js?v=20261229a"></script><script src="gallery-people.js?v=20261229a"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
 
 <header class="top">
   <div class="brand">Gallery manager</div>
@@ -943,7 +943,7 @@ function panelHTML(c){
     +SEL('Desktop columns','lay.cols',L.cols??3,[[2,'2'],[3,'3'],[4,'4'],[5,'5']])
     +SEL('Phone columns','lay.mcols',L.mcols??2,[[1,'1 (large)'],[2,'2']])
     +SEL('Photo corners','lay.round',L.round??0,[[0,'Square'],[8,'Soft'],[18,'Round']])
-    +`<div class="field"><label>Space between photos: <span id="gapval">${L.gap??14}</span> px</label><input type="range" min="0" max="48" data-f="lay.gap" value="${L.gap??14}" style="accent-color:var(--gold)"></div>`
+    +`<div class="field"><label>Space between photos: <span id="gapval">${gapOf(L)}</span> px</label><input type="range" min="0" max="48" data-f="lay.gap" value="${gapOf(L)}" style="accent-color:var(--gold)"></div>`
     +SEL('Visitor downloads','download',c.download||'off',[['off','Off'],['std','Standard size'],['high','High resolution'],['orig','Original files']]))
   +(gTab==='settings'?`<button class="ghost danger" data-act="delclient" style="width:100%;margin-top:6px">Delete this gallery</button>`:'');
 }
@@ -981,7 +981,7 @@ function designControlsOld(c){
     <div class="otiles">${[['masonry','Masonry'],['rows','Even rows'],['grid','Square grid'],['pair','Side by side'],['story','Left and right'],['portrait','Portrait'],['stack','One by one'],['strip','Film strip']].map(([v,t])=>TL('lay.style',v,L.style||'masonry',MSVG(MINI[v]),t)).join('')}</div>
     <div class="lbl">Columns on desktop</div>${CHIPS('lay.cols',L.cols??3,[2,3,4,5])}<div class="lbl">Columns on phone</div>${CHIPS('lay.mcols',L.mcols??2,[1,2])}
     <div class="lbl">Photo corners</div><div class="otiles three">${[[0,'Square',0],[8,'Soft',4],[18,'Round',9]].map(([v,t,rx])=>TL('lay.round',v,L.round??0,MSVG([[10,6,40,32]],rx),t)).join('')}</div>
-    <div class="field"><label>Space between photos: <span id="gapval">${L.gap??14}</span> px</label><input type="range" min="0" max="48" data-f="lay.gap" value="${L.gap??14}" style="accent-color:var(--gold)"></div>`;
+    <div class="field"><label>Space between photos: <span id="gapval">${gapOf(L)}</span> px</label><input type="range" min="0" max="48" data-f="lay.gap" value="${gapOf(L)}" style="accent-color:var(--gold)"></div>`;
   return `<h2 class="sh">Link preview</h2><p class="hp">How the link looks when it is shared.</p>`+SW('Use the cover for link previews','ogOn',c.ogOn!==false,'Shown on WhatsApp, Instagram and in messages.')+`<div class="lp">${cv?`<img src="${esc(tsrc(cv,700))}" style="object-position:${focusOf(cv)}" alt="">`:''}<div><b>${esc(c.name||'Gallery')}</b><small style="margin:0">${esc(location.host)}</small></div></div>`;
 }
 function settingsForm(c){
@@ -990,7 +990,7 @@ function settingsForm(c){
   if(sec==='general')return H('General Settings','Name, event date and links.')+card(`<div class="two">${F('Gallery name','name',c.name||'')}${F('Event date','date',c.date||'')}</div>${F('Short story','story',c.story||'',true)}${F('WhatsApp message','shareMessage',c.shareMessage||defaultGalleryShare,true)}<small>Personalize the message before sharing. Use {gallery} for the gallery name, {url} for its link, {pin} for the client PIN and {downloadPin} for the download PIN. PIN lines are included only when that protection is enabled.</small>`)
     +(isCloud&&window.JPR2&&JPR2.pilot()?card(SW('Store new photos in Cloudflare','r2On',JPR2.wants(c),'Photos already in this gallery stay where they are.')):'')
     +(isCloud?card(SW('Show file names','showFileNames',!!c.showFileNames,'Display each photo’s original file name below it in the shared gallery.')):'')
-    +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><a class="btn2" id="waShareBtn" data-act="sharewa" href="https://wa.me/?text=${encodeURIComponent(galleryShareText(c,url))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="mailto:?subject=${encodeURIComponent(c.name||'Gallery')}&body=${encodeURIComponent(url)}">Email</a><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
+    +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><button data-act="pop" data-p="share">Send as a message</button><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
     +(isCloud?card(`<div class="field"><label>Logo link</label><input data-f="homeUrl" value="${esc(c.homeUrl||'')}" placeholder="https://jp.sakkhi.co.in"><small>Visitors who click your JP. logo on the client gallery go to this page. Leave empty to use your website home.</small></div>`):'')
     +card(`<div class="swrow"><span><b>Delete this gallery</b><small>${JPR2.deleteNote(c)}</small></span><button class="ghost danger" data-act="delclient">Delete</button></div>`);
   if(sec==='privacy')return H('Privacy','Control who can open this gallery.')+card(`<div class="swrow"><span><b>PIN protection</b><small>${c.pinHash?'Visitors must enter a PIN to open this gallery.':'Anyone with the link can open this gallery.'}</small></span><span class="pill ${c.pinHash?'g':''}">${c.pinHash?'Protected':'Open'}</span></div><div class="field"><label>${c.pinHash?'Set a new PIN':'Choose a PIN'}</label><div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="4–10 characters"><button class="primary" data-act="setpin">${c.pinHash?'Change':'Set'} PIN</button></div></div>${c.pinHash?'<button class="ghost danger" data-act="rmpin">Remove PIN protection</button>':''}`)
@@ -1103,7 +1103,6 @@ function popFor(el){
     sort:'<button data-act="sortaz">Name A to Z</button><button data-act="sortza">Name Z to A</button><button data-act="sortrev">Reverse order</button>',
     grid:`<label class="size" style="padding:10px 12px">Size<input type="range" id="size" min="1" max="5" value="${size}" aria-label="Thumbnail size"></label>`,
     more:`<button data-act="selectall">Select all photos</button><button data-act="copyall">Copy all file names</button><button data-act="fixshapes">Fix photo shapes</button><label class="opt"><input type="checkbox" id="optim" ${optim()?'checked':''}> Resize big photos on upload</label><button data-act="delclient" style="color:var(--red)">Delete gallery</button>`,
-    share:c&&dirty?`<div class="field" style="padding:12px"><label>Publish before sharing</label><small style="margin:0 0 10px">You have unpublished changes. Publish them so your client sees the latest photos and settings.</small><button class="primary" data-act="pubshare" style="width:100%">Publish now</button></div>`:c?`<div class="field" style="padding:10px 12px"><label>${isCloud?'Client link':'Gallery link'}</label><div class="row"><input readonly value="${esc(shareUrl(c))}"><button data-act="copyshare" data-keep="1">Copy</button></div><small>${isCloud?'Not listed on your website. Anyone with the link can open it.':'This gallery is public on your website.'}</small></div>`:''
   }[p];
   if(H)openPop(el,H,p,p==='share'?330:p==='grid'?200:240);
 }
@@ -1264,11 +1263,12 @@ async function act(a,el){
   else if(a==='bigname')copyNames([cx.list[bigAt(cx)]]);
   else if(a==='bigremove'){const was=cx.list.length,at=await removePhoto(bigAt(cx));if(ctx().list.length!==was){big=at;picked.clear();render()}}
   else if(a==='panel'){panelOpen=!panelOpen;$('.cpanel')?.classList.toggle('open',panelOpen)}
+  else if(a==='pop'&&el.dataset.p==='share'){closePop();shareBox(CUR())}
   else if(a==='pop')popFor(el);
-  else if(a==='cardmenu'){const sl=esc(el.dataset.slug);openPop(el,`<button data-act="cardcopy" data-slug="${sl}">Copy link</button><button data-act="cardshare" data-slug="${sl}">Share…</button><button data-act="cardview" data-slug="${sl}">Preview ↗</button><button data-act="cardopen" data-slug="${sl}">Open gallery</button><button data-act="carddel" data-slug="${sl}" style="color:var(--red)">Delete</button>`,'card'+sl,200)}
+  else if(a==='cardmenu'){const sl=esc(el.dataset.slug);openPop(el,`<button data-act="cardcopy" data-slug="${sl}">Copy link</button><button data-act="cardshare" data-slug="${sl}">Share</button><button data-act="cardview" data-slug="${sl}">Preview ↗</button><button data-act="cardopen" data-slug="${sl}">Open gallery</button><button data-act="carddel" data-slug="${sl}" style="color:var(--red)">Delete</button>`,'card'+sl,200)}
   else if(['cardcopy','cardshare','cardview','cardopen','carddel'].includes(a)){const g=D.clients.find(x=>x.slug===el.dataset.slug);if(!g)return;
     if(a==='cardcopy')navigator.clipboard.writeText(shareUrl(g)).then(()=>toast('Link copied'));
-    else if(a==='cardshare'){if(navigator.share)navigator.share({title:g.name,url:shareUrl(g)}).catch(()=>{});else navigator.clipboard.writeText(shareUrl(g)).then(()=>toast('Link copied'))}
+    else if(a==='cardshare'){closePop();shareBox(g)}
     else if(a==='cardview')window.open(shareUrl(g),'_blank');
     else if(a==='cardopen')go('client/'+encodeURIComponent(g.slug));
     else if(await JPR2.askDelete(g)){const i=D.clients.findIndex(x=>x.slug===g.slug);if(i>=0){D.clients.splice(i,1);mark();render();toast('Gallery removed. Press Publish changes to finish.')}}}
@@ -1323,7 +1323,6 @@ async function act(a,el){
   else if(a==='dlsel'){[...picked].forEach((k,i)=>setTimeout(()=>dlOne(cx.list[k]),i*700))}
   else if(a==='dlone')dlOne(cx.list[photoIdx]);
   else if(a==='copyshare'){navigator.clipboard.writeText(shareUrl(c)).then(()=>toast('Client link copied'))}
-  else if(a==='sharewa'){let pin=c.pinHash?(localStorage.getItem(pinKey(c))||''):'';let downloadPin=c.dlPinHash?(localStorage.getItem(downloadPinKey(c))||''):'';if(c.pinHash&&!pin){pin=prompt('Enter the current client PIN to include it in the WhatsApp message:')||'';if(!pin)return;if(pin.length<4||pin.length>10){toast('Client PIN must be 4–10 characters');return}localStorage.setItem(pinKey(c),pin)}if(c.dlPinHash&&!downloadPin){downloadPin=prompt('Enter the current download PIN to include it in the WhatsApp message:')||'';if(!downloadPin)return;if(downloadPin.length<4||downloadPin.length>10){toast('Download PIN must be 4–10 characters');return}localStorage.setItem(downloadPinKey(c),downloadPin)}const message=galleryShareText(c,shareUrl(c),pin,downloadPin);window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener');}
   else if(a==='pickcover')pickCover();
   else if(a==='laystyle'){c.lay=c.lay||{};c.lay.style=el.dataset.v;mark();render()}
   else if(a==='copylink')navigator.clipboard.writeText(location.origin+'/g/'+c.slug+'/').then(()=>toast('Gallery link copied'));
@@ -1380,7 +1379,7 @@ V.addEventListener('input',e=>{
     return;
   }
   let v=t.value;if(f.startsWith('lay.')&&f!=='lay.style')v=+v;if(f==='favLimit')v=Math.max(0,parseInt(v)||0);setf(c,f,v);
-  if(f==='lay.gap')$('#gapval').textContent=v;if(f==='shareMessage'){const wa=$('#waShareBtn');if(wa)wa.href='https://wa.me/?text='+encodeURIComponent(galleryShareText(c,shareUrl(c)));}
+  if(f==='lay.gap'){$('#gapval').textContent=v;if(isCloud&&c&&c.lay)c.lay.gapOn=true}
   if(f==='name'){const i=$('#nameIn');if(i)i.value=v}
   if(f==='date'){const i=$('#dateIn');if(i)i.value=v}
   mark();refreshPv();
@@ -1535,13 +1534,12 @@ function cloudPanel(c){
 let stSec=localStorage.getItem('gm_stsec')||'brand';
 const brandPanel=()=>`<div class="panel"><h2>Client gallery branding</h2><p class="muted" style="margin:0 0 14px">Your logo, studio name and the link clients open when they tap your branding.</p><div class="field"><label>Company name</label><input id="brandName" value="${esc((D.galleryBrand||{}).companyName||'')}" placeholder="Offbeat by JP"></div><div class="field"><label>Instagram or website link</label><input id="brandLink" type="url" value="${esc((D.galleryBrand||{}).link||'')}" placeholder="https://www.instagram.com/yourstudio/"><small>When provided, the logo and company name become clickable.</small></div><div class="field"><label>Company logo</label><input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><img id="brandLogoPreview" src="${esc((D.galleryBrand||{}).logo||'')}" alt="Current company logo" style="display:${(D.galleryBrand||{}).logo?'block':'none'};max-width:100px;max-height:56px;object-fit:contain;margin-top:12px;background:#28231e;border-radius:8px;padding:8px"><button class="ghost danger" data-act="brandLogoRemove" style="display:${(D.galleryBrand||{}).logo?'inline-flex':'none'};margin-top:8px">Remove logo</button><small>Transparent PNG or SVG works best.</small></div></div>`;
 const drivePanel=()=>`<div class="panel"><h2>Google Drive</h2><p class="muted" style="margin:0 0 12px">Connect once to upload full-quality photos straight to your Drive. It stays connected on this browser.</p><div id="jpDriveSlot"></div></div><div class="panel"><h2>Folder import key</h2><div class="field"><label>Google API key</label><input id="skey" value="${esc(localStorage.getItem('gm_gkey')||'')}" placeholder="Paste your API key"><small>Used to import Drive folders and for clients to download ZIPs of originals. Limit it to your site address, then publish.</small></div></div>`;
-const emailsPanel=()=>`<div class="panel"><h2>Client emails</h2><p class="muted" style="margin:0">Registrations are saved in your Supabase project “jp-portfolio”, in the table <b>gallery_emails</b>. Open it from the Supabase dashboard under Table Editor.</p></div>`;
 function viewSettings(){
-  const rows=[['brand','Branding','Logo, name and link'],['watermark','Watermark','Landscape and portrait placement'],['drive','Google Drive','Connect and import key'],['r2','Cloudflare','Private photo storage (pilot)'],['emails','Client emails','Where registrations are saved']];
-  return `<div class="page"><div class="pagehead"><div><h1 class="big">Gallery <em>settings</em></h1><p class="muted">Everything that applies to all your galleries.</p></div></div><div class="setpage"><nav class="setnav">${rows.map(([k,t,d])=>`<button class="snrow ${stSec===k?'on':''}" data-act="stsec" data-s="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}</nav><section class="setbody">${stSec==='brand'?brandPanel():stSec==='watermark'?wmPanel():stSec==='drive'?drivePanel():stSec==='r2'?JPR2.panel():emailsPanel()}</section></div></div>`;
+  const rows=[['brand','Branding','Logo, name and link'],['watermark','Watermark','Landscape and portrait placement'],['drive','Google Drive','Connect and import key'],['r2','Cloudflare','Private photo storage (pilot)'],['emails','Client emails','Who left an email, and where'],['contacts','Client contacts','Names and numbers, kept for good']];
+  return `<div class="page"><div class="pagehead"><div><h1 class="big">Gallery <em>settings</em></h1><p class="muted">Everything that applies to all your galleries.</p></div></div><div class="setpage"><nav class="setnav">${rows.map(([k,t,d])=>`<button class="snrow ${stSec===k?'on':''}" data-act="stsec" data-s="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}</nav><section class="setbody">${stSec==='brand'?brandPanel():stSec==='watermark'?wmPanel():stSec==='drive'?drivePanel():stSec==='r2'?JPR2.panel():bookPanel(stSec)}</section></div></div>`;
 }
 function newClient(){
-  const d=$('#dlg');let type='web',look='default',sch='gold';
+  const d=$('#dlg');let type='web',look='default';
   d.innerHTML=`<div class="dbox newg"><h2>New gallery</h2>
   <div class="typ"><button data-t="web" class="on"><b>Website gallery</b><small>Shown on your website. Visitors can browse it from your Galleries page.</small></button><button data-t="client"><b>Client sharing</b><small>Private link only, never on your website. Folders, email before download and original-quality downloads.</small></button></div>
   <div class="field"><label>Client or gallery name</label><input id="ncn" placeholder="For example, Priya and Arjun"></div><div class="field"><label>Date</label><input id="ncd" placeholder="For example, March 2026"></div><div id="nct" hidden></div><div class="actions"><button class="ghost" id="ncx">Cancel</button><button class="primary" id="ncc">Create gallery</button></div></div>`;
@@ -1550,18 +1548,17 @@ function newClient(){
   d.querySelector('.typ').onclick=e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;$$('.typ button',d).forEach(x=>x.classList.toggle('on',x===b));themes()};
   /* client galleries pick their theme here, before any photo is added */
   const sample=(D.clients.find(c=>c.type!=='client'&&(c.cover||c.photos[0]))||{}),pic=sample.cover||(sample.photos||[])[0];
-  const colours=()=>`${look==='big'?`<div class="lookcol"><b>Colour</b><div>${BIGC.map(k=>{const c=SCHEMES[k];return `<button type="button" data-sch="${k}" class="${k===sch?'on':''}" aria-pressed="${k===sch}"><i style="background:linear-gradient(90deg,${c.bg} 50%,${c.acc} 50%)"></i>${c.n}</button>`}).join('')}</div></div>`:''}`;
   const themes=()=>{const b=$('#nct');b.hidden=type!=='client';if(b.hidden)return;ensureFonts();const nm=esc($('#ncn').value.trim()||'Priya & Arjun');
-    b.innerHTML=`<b class="nth">Theme</b><small>You can change it any time in Design.</small><div class="looks">${LOOKS_CLIENT().map(([k,n,t,dz])=>{const big=k==='big',sc=SCHEMES[big?sch:dz.scheme]||SCHEMES.dark,f=FONTS[dz.font],on=k===look;return `<button type="button" class="lookc ${on?'on':''}" data-look="${k}" aria-pressed="${on}" style="--lb:${sc.bg};--lf:${sc.fg}"><span class="lkv ${big?'big':'story'}"><span class="lkc">${pic?`<img src="${esc(tsrc(pic,420))}" style="object-position:${focusOf(pic)}" alt="">`:''}<em style="${f?`font-family:'${f[0]}',${f[1]};`:''}${dz.tsize==='s'?'font-size:12px':''}">${big?nm.replace(/\s(&amp;|and|\+)\s/i,' $1<br>'):nm}</em></span></span><span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>${big?colours():''}`}).join('')}</div>`};
-  $('#nct').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.look||b.dataset.sch,q=b.dataset.look?'look':'sch';if(b.dataset.look)look=k;else sch=k;themes();const n=$(`#nct [data-${q}="${k}"]`);n&&n.focus({preventScroll:true});if(q==='look'&&k==='big')$('#nct .lookcol').scrollIntoView({block:'nearest',behavior:'smooth'})};
-  $('#ncn').oninput=()=>{if(type==='client'){const nm=esc($('#ncn').value.trim()||'Priya & Arjun');$$('#nct .lkc em').forEach(x=>x.innerHTML=x.closest('.big')?nm.replace(/\s(&amp;|and|\+)\s/i,' $1<br>'):nm)}};
+    b.innerHTML=`<b class="nth">Theme</b><small>You can change it any time in Design.</small><div class="looks">${LOOKS_CLIENT().map(([k,n,t,dz])=>{if(LKS.includes(k)){const on=k===look;return `<button type="button" class="lookc ${on?'on':''}" data-look="${k}" aria-pressed="${on}" aria-label="${n}. ${t}">${lookMini(k,{...sample,dz:{},date:$('#ncd').value||'December 2026'},SCHEMES[dz.scheme],$('#ncn').value.trim()||'Priya & Arjun')}<span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`}const big=k==='big',sc=SCHEMES[dz.scheme]||SCHEMES.dark,f=FONTS[dz.font],on=k===look;return `<button type="button" class="lookc ${on?'on':''}" data-look="${k}" aria-pressed="${on}" style="--lb:${sc.bg};--lf:${sc.fg}"><span class="lkv ${big?'big':'story'}"><span class="lkc">${pic?`<img src="${esc(tsrc(pic,420))}" style="object-position:${focusOf(pic)}" alt="">`:''}<em style="${f?`font-family:'${f[0]}',${f[1]};`:''}${dz.tsize==='s'?'font-size:12px':''}">${big?nm.replace(/\s(&amp;|and|\+)\s/i,' $1<br>'):nm}</em></span></span><span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`}).join('')}</div>`};
+  $('#nct').onclick=e=>{const b=e.target.closest('[data-look]');if(!b)return;look=b.dataset.look;themes();const n=$(`#nct [data-look="${look}"]`);n&&n.focus({preventScroll:true})};
+  let nt;$('#ncn').oninput=()=>{if(type==='client'){clearTimeout(nt);nt=setTimeout(()=>{const y=d.querySelector('.newg').scrollTop;themes();d.querySelector('.newg').scrollTop=y},250)}};
   const make=()=>{
     const name=$('#ncn').value.trim();if(!name){toast('Enter a name for the gallery');return}
     const base=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'gallery';let slug=base,i=2;
     while(D.clients.some(c=>c.slug===slug))slug=base+'-'+i++;
     const g={name,slug,date:$('#ncd').value.trim(),story:'',cover:'',photos:[],private:false,onHome:false,ogOn:true,showCover:true,coverSize:'full',download:'off',lay:{style:'masonry',gap:14,cols:3,mcols:2,round:0},sets:[{id:'s1',name:'All photos',photos:[]}]};
     if(type==='client')Object.assign(g,{type:'client',private:true,emailGate:true,download:'orig',sets:[{id:'s1',name:'Photos',photos:[]}],lay:{style:'rows',gap:6,cols:4,mcols:2,round:0}});
-    if(type==='client'){const L=LOOKS.find(x=>x[0]===look);g.dz={...L[3]};if(look==='big')g.dz.scheme=sch;if(look!=='default')g.lay={...g.lay,...L[4]}}
+    if(type==='client'){const L=LOOKS.find(x=>x[0]===look);g.dz={...L[3]};if(look!=='default')g.lay={...g.lay,...L[4]}}
     D.clients.unshift(g);mark();close();go('client/'+encodeURIComponent(slug));
   };
   $('#ncx').onclick=close;$('#ncc').onclick=make;d.onclick=e=>{if(e.target===d)close()};
@@ -1841,16 +1838,27 @@ const SCHEMES={dark:{n:'Dark',bg:'#0d0c0b',fg:'#efe9df',acc:'#c9a46a'},light:{n:
 /* colours made for the Big name look */
 const BIGC=['gold','ivory','blush','sage','powder','marigold','espresso','nightwine','ink'];
 function ensureFonts(){if(document.getElementById('dzfonts'))return;document.head.insertAdjacentHTML('beforeend','<link id="dzfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@400;500&family=Jost:wght@400;500&family=DM+Serif+Display&family=Pinyon+Script&display=swap">')}
-const COVERS=[['big','Big name'],['story','Signature'],['center','Center'],['left','Left'],['novel','Novel'],['vintage','Vintage'],['frame','Frame'],['stripe','Stripe'],['divider','Divider']];
+const COVERS=[['big','Big name'],['story','Signature'],['center','Center'],['left','Left'],['novel','Novel'],['vintage','Vintage'],['frame','Frame'],['stripe','Stripe'],['divider','Divider'],['arch','Royal arch'],['front','Front page'],['film','Film roll'],['prints','Prints'],['ring','Ring'],['cut','Cut-out']];
 const LOOKS=[
  ['big','Big name','The names fill the photo, edge to edge',{cover:'big',scheme:'gold'},{style:'masonry'}],
  ['default','Default','Name beside the photo',{},{}],
- ['light','Light','White background',{scheme:'light'},{style:'masonry'}],
- ['warm','Warm','Sand, softer lettering',{font:'elegant',scheme:'sand'},{style:'masonry'}],
- ['minimal','Minimal','Square photos, small title',{font:'minimal',tsize:'s',scheme:'light'},{style:'grid',gap:6,cols:3}]];
+ ['minimal','Minimal','Square photos, small title',{font:'minimal',tsize:'s',scheme:'light'},{style:'grid',gap:6,cols:3}],
+ ['arch','Royal arch','A palace arch, a name on each side',{cover:'arch',scheme:'wine'},{style:'masonry'}],
+ ['front','Front page','Their day as a newspaper',{cover:'front',scheme:'light'},{style:'pair'}],
+ ['film','Film roll','A strip of film that slowly rolls',{cover:'film',scheme:'dark'},{style:'rows'}],
+ ['prints','Prints','Photo prints dropped on a table',{cover:'prints',scheme:'sage'},{style:'masonry',gap:22,gapOn:true,frame:'print'}],
+ ['ring','Ring','A round photo with words turning around it',{cover:'ring',scheme:'nightwine'},{style:'masonry',gap:12,gapOn:true,round:18}],
+ ['cut','Cut-out','Giant letters cut out of the photo',{cover:'cut',scheme:'marigold'},{style:'grid',cols:3}]];
+const gapOf=L=>isCloud&&!L.gapOn?4:L.gap??14;
+const LKS=['arch','front','film','prints','ring','cut'],lumOf=h=>{const n=parseInt(String(h).slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+/* the small drawing on a look card is the real opening, made small */
+function lookMini(k,c,sc,name){const cv=c.cover||(c.photos||[])[0]||'',on=(c.dz||{}).cover===k,f=on&&FONTS[c.dz.font],L=JPLooks.LIST[k];JPLooks.fonts(k);const ph=(c.photos||[]).filter(x=>x&&!(D.videos||{})[x]);
+ return `<span class="lk lkmini lk-${k}" data-n="${esc(name)}" style="--cvbg:${sc.bg};--cvfg:${sc.fg};--cvacc:${sc.acc};--cvon:${lumOf(sc.acc)>.35?'#17120b':'#fff'};--lkf:${esc(f?`'${f[0]}',${f[1]}`:L.font)};--tc:${on&&c.dz.tcase==='upper'?'uppercase':'none'}"><span class="lkin">${JPLooks.html(k,{name,date:c.date||'',count:ph.length,cover:cv,pics:ph.filter(x=>x!==cv).slice(0,6),sets:(c.sets||[]).map(x=>x.name),img:(x,b)=>tsrc(x,b?600:240)},true).replace(/data-src="([^"]*)"/g,(m,u)=>`style="object-position:${focusOf(u.replace(/&amp;/g,'&'))}"`)}</span></span>`}
+const fitLooks=()=>document.querySelectorAll('.lkmini').forEach(e=>{const w=e.clientWidth;if(w&&e._w!==w){e._w=w;const go=()=>{if(e.isConnected)JPLooks.fit(e,e.dataset.n)};go();const n=(getComputedStyle(e).getPropertyValue('--lkf').match(/'([^']+)'/)||[])[1];if(n)document.fonts.load("40px '"+n+"'").then(go,go)}});
+{let q=0;const run=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fitLooks()})};new MutationObserver(run).observe(document.body,{childList:true,subtree:true});addEventListener('resize',run)}
 const LOOKS_CLIENT=()=>[LOOKS[1],LOOKS[0],...LOOKS.slice(2)]; /* client galleries: Default comes first */
 const isBig=c=>{const d=c.dz||{};return isCloud?d.cover==='big':(!d.cover||d.cover==='big'||d.cover==='center')&&!d.font};
-const lookOn=(c,L)=>{if(L[0]==='big')return isBig(c)&&((c.lay||{}).style||'masonry')==='masonry'&&!(c.lay||{}).frame;const d=c.dz||{},y=c.lay||{},a=L[3],b=L[4];const def=isCloud?'story':'center';return (d.cover||def)===(a.cover||def)&&(d.font||'default')===(a.font||'default')&&(!isCloud||(d.scheme||'dark')===(a.scheme||'dark'))&&((y.style||'masonry')===(b.style||'masonry')||L[0]==='default'&&y.style==='rows')&&!y.frame};
+const lookOn=(c,L)=>{if(LKS.includes(L[0]))return (c.dz||{}).cover===L[0];if(L[0]==='big')return isBig(c)&&((c.lay||{}).style||'masonry')==='masonry'&&!(c.lay||{}).frame;const d=c.dz||{},y=c.lay||{},a=L[3],b=L[4];const def=isCloud?'story':'center';return (d.cover||def)===(a.cover||def)&&(d.font||'default')===(a.font||'default')&&(!isCloud||(d.scheme||'dark')===(a.scheme||'dark'))&&((y.style||'masonry')===(b.style||'masonry')||L[0]==='default'&&y.style==='rows')&&!y.frame};
 let lookUndo=null;
 function cvSvg(k){const P='<rect x="2" y="2" width="56" height="40" rx="2" fill="#6b6055"/>',W='fill="#f3ecdf"';
  return `<svg viewBox="0 0 60 44" aria-hidden="true">${({
@@ -1862,18 +1870,23 @@ function cvSvg(k){const P='<rect x="2" y="2" width="56" height="40" rx="2" fill=
  frame:P+`<rect x="7" y="7" width="46" height="30" fill="none" stroke="#f3ecdf" stroke-width=".9"/><rect ${W} x="21" y="20" width="18" height="3" rx="1.5"/>`,
  stripe:P+`<rect ${W} x="14" y="14" width="32" height=".9"/><rect ${W} x="20" y="21" width="20" height="3" rx="1.5"/><rect ${W} x="14" y="30" width="32" height=".9"/>`,
  story:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#2a251f"/><rect x="28" y="2" width="30" height="40" fill="#6b6055"/><rect ${W} x="7" y="12" width="17" height="4" rx="1"/><path d="M7 23h16M7 28h16M7 33h16" stroke="#f3ecdf" stroke-opacity=".5"/>`,
+  arch:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#2a251f"/><path d="M21 40V20c0-4 2-6 4-7 1-3 3-4 5-7 2 3 4 4 5 7 2 1 4 3 4 7v20z" fill="#6b6055" stroke="#c9a46a"/><rect ${W} x="6" y="25" width="11" height="3" rx="1.5"/><rect ${W} x="43" y="25" width="11" height="3" rx="1.5"/>`,
+ front:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#f3ecdf"/><rect fill="#2a251f" x="6" y="6" width="48" height="8" rx="1"/><rect fill="#6b6055" x="6" y="17" width="25" height="21"/><rect fill="#6b6055" x="33" y="17" width="12" height="21"/><path d="M48 19h6M48 23h6M48 27h6" stroke="#2a251f" stroke-width=".9"/>`,
+ film:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#2a251f"/><rect ${W} x="6" y="6" width="22" height="4" rx="1"/><rect x="2" y="13" width="56" height="21" fill="#0b0807"/><path d="M4 15.500h52M4 31.500h52" stroke="#c9a46a" stroke-width="1.6" stroke-dasharray="2 2.500"/><rect x="2" y="18" width="13" height="11" fill="#6b6055"/><rect x="17" y="18" width="26" height="11" fill="#8a7c6d"/><rect x="45" y="18" width="13" height="11" fill="#6b6055"/>`,
+ prints:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#3a352d"/><g ${W}><rect x="8" y="9" width="14" height="19" transform="rotate(-10 15 18)"/><rect x="38" y="10" width="14" height="19" transform="rotate(9 45 19)"/><rect x="20" y="6" width="20" height="30" transform="rotate(-2 30 21)"/></g><rect x="22" y="8" width="16" height="20" fill="#6b6055" transform="rotate(-2 30 21)"/>`,
+ ring:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#2a251f"/><circle cx="30" cy="21" r="12" fill="#6b6055"/><circle cx="30" cy="21" r="16" fill="none" stroke="#c9a46a" stroke-width="1.6" stroke-dasharray="1.500 2"/><rect ${W} x="12" y="24" width="36" height="4" rx="1"/>`,
+ cut:P+`<path fill="#f3ecdf" fill-rule="evenodd" d="M2 4a2 2 0 0 1 2-2h52a2 2 0 0 1 2 2v17H2zM8 7v14h8V7zm12 0v14h8V7zm12 0v14h8V7zm12 0v14h8V7z"/>`,
  divider:P+`<rect ${W} x="29.5" y="8" width=".9" height="9"/><rect ${W} x="20" y="20" width="20" height="3" rx="1.5"/><rect ${W} x="29.5" y="26" width=".9" height="9"/>`})[k]}</svg>`}
 const schOf=(c,d)=>c.type!=='client'&&(!d.scheme||d.scheme==='dark')?SCHEMES.gold:d.scheme&&d.scheme!=='dark'?(d.scheme==='custom'?{bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'}:SCHEMES[d.scheme]):SCHEMES.dark;
 const swHtml=s=>`<span class="sws"><i style="background:${s.bg}"></i><i style="background:${s.fg}"></i><i style="background:${s.acc}"></i></span>`;
 const dsub={cover:'style',type:'font',look:'layout'};
 const SUBT=(sec,list)=>`<div class="subtabs">${list.map(([k,t])=>`<button data-act="dsub" data-sec="${sec}" data-k="${k}" class="${dsub[sec]===k?'on':''}">${t}</button>`).join('')}</div>`;
-const colourRow=(c,d)=>{const now=isCloud?d.scheme||'dark':d.scheme&&d.scheme!=='dark'?d.scheme:'gold';return `<div class="lookcol"><b>Colour</b><div>${[...BIGC,'custom'].map(k=>{const s=k==='custom'?{n:'Your own',bg:d.bg||'#f8f3ee',fg:d.fg||'#2d1218',acc:d.acc||'#8f2740'}:SCHEMES[k];return `<button data-act="setval" data-k="dz.scheme" data-v="${k}" class="${now===k?'on':''}" aria-pressed="${now===k}"><i style="background:linear-gradient(90deg,${s.bg} 50%,${s.acc} 50%)"></i>${s.n}</button>`}).join('')}</div>${now==='custom'?`<div class="three3"><div class="field"><label>Background</label><input type="color" class="clr" data-f="dz.bg" value="${d.bg||'#f8f3ee'}"></div><div class="field"><label>Text</label><input type="color" class="clr" data-f="dz.fg" value="${d.fg||'#2d1218'}"></div><div class="field"><label>Buttons</label><input type="color" class="clr" data-f="dz.acc" value="${d.acc||'#8f2740'}"></div></div>`:''}</div>`};
 function designControls(c){
   const d=c.dz=c.dz||{},cv=c.cover||c.photos[0],L=c.lay=c.lay||{};ensureFonts();
   if(dSec==='looks'){
     const nm=esc(c.name||'Gallery'),th=c.photos.filter(x=>x!==cv).slice(0,3);
-    const mineSch=schOf(c,d),card=([k,n,t,dz,lay])=>{const big=k==='big',sc=big?(isBig(c)?mineSch:SCHEMES.gold):isCloud?SCHEMES[dz.scheme]||SCHEMES.dark:SCHEMES.dark,f=FONTS[dz.font],on=lookOn(c,[k,n,t,dz,lay]);return `<button class="lookc ${on?'on':''}${big?' wide':''}" data-act="applylook" data-v="${k}" aria-pressed="${on}" style="--lb:${sc.bg};--lf:${sc.fg}"><span class="lkv ${big?'big':isCloud?'story':''}"><span class="lkc">${cv?`<img src="${esc(tsrc(cv,420))}" style="object-position:${focusOf(cv)}" alt="">`:''}<em style="${f?`font-family:'${f[0]}',${f[1]};`:''}${dz.tsize==='s'?'font-size:14px':''}">${big?nm.replace(/\s(&amp;|and|\+)\s/i,' $1<br>'):nm}</em></span><span class="lkg ${lay.style==='grid'?'sq':''}">${[0,1,2].map(i=>`<i>${th[i]?`<img loading="lazy" src="${esc(tsrc(th[i],200))}" alt="">`:''}</i>`).join('')}</span></span><span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`};
-    return `<h2 class="sh">Looks</h2><p class="hp">Pick a starting style. You can change any part of it in the other sections.</p><div class="looks">${(isCloud?LOOKS_CLIENT():LOOKS.filter(l=>!['light','default'].includes(l[0]))).map(l=>card(l)+(l[0]==='big'&&isBig(c)?colourRow(c,d):'')).join('')}</div>`+(lookUndo&&lookUndo.slug===c.slug?'<button class="lookundo" data-act="lookundo">↺ Undo</button>':'')}
+    const mineSch=schOf(c,d),card=([k,n,t,dz,lay])=>{if(LKS.includes(k)){const on=lookOn(c,[k]);return `<button class="lookc ${on?'on':''}" data-act="applylook" data-v="${k}" aria-pressed="${on}" aria-label="${n}. ${t}">${lookMini(k,c,on?schOf(c,d):SCHEMES[dz.scheme],c.name||'Gallery')}<span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`}const big=k==='big',sc=big?(isBig(c)?mineSch:SCHEMES.gold):isCloud?SCHEMES[dz.scheme]||SCHEMES.dark:SCHEMES.dark,f=FONTS[dz.font],on=lookOn(c,[k,n,t,dz,lay]);return `<button class="lookc ${on?'on':''}" data-act="applylook" data-v="${k}" aria-pressed="${on}" style="--lb:${sc.bg};--lf:${sc.fg}"><span class="lkv ${big?'big':isCloud?'story':''}"><span class="lkc">${cv?`<img src="${esc(tsrc(cv,420))}" style="object-position:${focusOf(cv)}" alt="">`:''}<em style="${f?`font-family:'${f[0]}',${f[1]};`:''}${dz.tsize==='s'?'font-size:14px':''}">${big?nm.replace(/\s(&amp;|and|\+)\s/i,' $1<br>'):nm}</em></span><span class="lkg ${lay.style==='grid'?'sq':''}">${[0,1,2].map(i=>`<i>${th[i]?`<img loading="lazy" src="${esc(tsrc(th[i],200))}" alt="">`:''}</i>`).join('')}</span></span><span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`};
+    return `<h2 class="sh">Looks</h2><p class="hp">Pick a starting style. You can change any part of it in the other sections.</p><div class="looks">${(isCloud?LOOKS_CLIENT():LOOKS.filter(l=>l[0]!=='default')).map(l=>card(l)).join('')}</div>`+(lookUndo&&lookUndo.slug===c.slug?'<button class="lookundo" data-act="lookundo">↺ Undo</button>':'')}
   if(dSec==='cover'){const sb=dsub.cover;let b;
     if(sb==='style')b=`<p class="hp">How the gallery opens.</p><div class="otiles four2">${COVERS.map(([v,t])=>TL('dz.cover',v,d.cover||(isCloud?'story':'center'),cvSvg(v),t)).join('')}</div>`;
     else if(sb==='photo')b=`${cv?`<img class="dzimg" src="${esc(tsrc(cv,700))}" alt="Cover">`:'<div class="covph2" style="aspect-ratio:3/2;border-radius:8px">No cover yet</div>'}<div class="actions"><button class="primary" data-act="pickcover">${cv?'Change cover':'Choose cover'}</button></div>`+SW('Show large cover','showCover',c.showCover!==false,'Turn off to start straight with the photos.');
@@ -1889,7 +1902,7 @@ function designControls(c){
   if(dSec==='look'){const sb=dsub.look;let b;
     if(sb==='layout')b=`<div class="otiles four2">${[['masonry','Masonry'],['rows','Rows'],['grid','Square'],['pair','Pair'],['story','Story'],['portrait','Portrait'],['stack','Stack'],['strip','Strip']].map(([v,t])=>TL('lay.style',v,L.style||'masonry',MSVG(MINI[v]),t)).join('')}</div>`;
     else if(sb==='cols')b=`<div class="lbl">Columns on desktop</div>${CHIPS('lay.cols',L.cols??3,[2,3,4,5])}<div class="lbl">Columns on phone</div>${CHIPS('lay.mcols',L.mcols??2,[1,2])}`;
-    else b=`<div class="lbl" style="margin-top:0">Photo frames</div><div class="otiles three">${[['','None'],['print','White print'],['line','Fine line']].map(([v,t])=>TL('lay.frame',v,L.frame||'',MSVG([[v?14:10,v?9:6,v?32:40,v?24:32]],0)+'',t)).join('')}</div><div class="lbl">Photo corners</div><div class="otiles three">${[[0,'Square',0],[8,'Soft',4],[18,'Round',9]].map(([v,t,rx])=>TL('lay.round',v,L.round??0,MSVG([[10,6,40,32]],rx),t)).join('')}</div><div class="field"><label>Space between photos: <span id="gapval">${L.gap??14}</span> px</label><input type="range" min="0" max="48" data-f="lay.gap" value="${L.gap??14}" style="accent-color:var(--gold)"></div>`;
+    else b=`<div class="lbl" style="margin-top:0">Photo frames</div><div class="otiles three">${[['','None'],['print','White print'],['line','Fine line']].map(([v,t])=>TL('lay.frame',v,L.frame||'',MSVG([[v?14:10,v?9:6,v?32:40,v?24:32]],0)+'',t)).join('')}</div><div class="lbl">Photo corners</div><div class="otiles three">${[[0,'Square',0],[8,'Soft',4],[18,'Round',9]].map(([v,t,rx])=>TL('lay.round',v,L.round??0,MSVG([[10,6,40,32]],rx),t)).join('')}</div><div class="field"><label>Space between photos: <span id="gapval">${gapOf(L)}</span> px</label><input type="range" min="0" max="48" data-f="lay.gap" value="${gapOf(L)}" style="accent-color:var(--gold)"></div>`;
     return `<h2 class="sh">Grid</h2>`+SUBT('look',[['layout','Layout'],['cols','Columns'],['space','Spacing']])+b}
   return designControlsOld(c);
 }
@@ -1929,13 +1942,13 @@ async function persistWatermarkSettings(){
   finally{wmSaving=null}
 }
 function proAct(a,el){
+ if(peopleAct(a,el))return true;
  if(a==='dev'){pvDev=el.dataset.v;render();return true}
  if(a==='applylook'){const c=CUR(),L=LOOKS.find(x=>x[0]===el.dataset.v);if(!L)return true;
   if(!lookUndo||lookUndo.slug!==c.slug)lookUndo={slug:c.slug,was:JSON.stringify({dz:c.dz||{},lay:c.lay||{},showCover:c.showCover,coverSize:c.coverSize})};
   const keep={};['bg','fg','acc'].forEach(k=>{if(c.dz&&c.dz[k])keep[k]=c.dz[k]});c.dz={...keep,...L[3]};c.lay={...L[4]};c.showCover=true;c.coverSize='full';mark();render();toast(L[1]+' applied. Publish to make it live.');pvFrame()&&pvFrame().contentWindow.scrollTo(0,0);return true}
  if(a==='lookundo'){const c=CUR();if(lookUndo&&lookUndo.slug===c.slug){Object.assign(c,JSON.parse(lookUndo.was));lookUndo=null;mark();render();toast('Previous style is back.')}return true}
- if((a==='copyshare'||a==='cardcopy'||a==='cardshare')&&dirty)return (async()=>!(await ensurePublished()))();
- if(a==='pubshare')return (async()=>{closePop();await publish();if(!dirty){toast('Published. You can share now.');const b=$('[data-act="pop"][data-p="share"]');if(b)popFor(b)}return true})();
+ if((a==='copyshare'||a==='cardcopy')&&dirty)return (async()=>!(await ensurePublished()))();
  if(a==='dsub'){dsub[el.dataset.sec]=el.dataset.k;render();return true}
  if(a==='stsec'){stSec=el.dataset.s;localStorage.setItem('gm_stsec',stSec);render(true);return true}
  if(a==='wmpos'){const w=wmCfg();if(!w)return true;const o=el.dataset.o,k=el.dataset.k,ky=k==='c'?'m':k[0],kx=k==='c'?'c':k[1],h=w[o].size/2+3,X={l:h,c:50,r:100-h},Y={t:7,m:50,b:93};w[o].x=Math.round(X[kx]);w[o].y=Y[ky];mark();scheduleWatermarkSave();render();return true}
@@ -1977,5 +1990,4 @@ V.addEventListener('pointermove',wmMove);V.addEventListener('pointerup',()=>{wmD
 window.__jpDriveV2Bridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,driveSrc:driveSrc,driveDl:driveDl};
 $('#token').value=token;$('#save').onclick=publish;
 load();
-document.addEventListener('click',async e=>{const a=e.target.closest('#waShareBtn,a[href^="mailto:?subject"]');if(!a||!dirty)return;e.preventDefault();if(await ensurePublished())window.open(a.href,'_blank','noopener')},true);
 </script><script src="gallery-drive-v2.js?v=20261228v"></script><script src="/assets/dialog.js?v=2"></script><script src="gallery-r2.js?v=4"></script><script src="gallery-video.js?v=20261228b"></script></body></html>
