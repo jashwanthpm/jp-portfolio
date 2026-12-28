@@ -158,20 +158,20 @@ export async function createTable(canvas, sound) {
   function layout() {
     W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; gl.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
     const wide = (W - inset.l - inset.r) / (H - inset.t - inset.b) > 1.12;
-    if (wide) tray.position.set(11.4, 0, others.length > 1 ? 3.4 : .6); else tray.position.set(0, 0, 11.3);
+    if (wide) tray.position.set(10.9, 0, others.length > 1 ? 3.3 : -.6); else tray.position.set(0, 0, 10.9);
     if (!rolling) die.position.copy(rest());
-    /* Wide screens stand the frames beside the board; tall ones line them up behind it. */
+    /* Wide screens stand the frames beside the board, no taller than it, so the board can fill the height; tall ones line them up behind it. */
     const list = [...others].sort((a, b) => (a.seat - mySeat + 4) % 4 - (b.seat - mySeat + 4) % 4), n = list.length, FULL = 4.44;
-    const spots = !n ? [] : wide ? { 1: [[-13.1, -3.4, .1, 1.74]], 2: [[-12.6, -3.4, .1, 1.45], [12.4, -5.6, -.1, 1.38]], 3: [[-12.4, -3.4, .1, 1.4], [0, -11.6, 0, 1.12], [12.4, -5.6, -.1, 1.38]] }[n]
-      : { 1: [[0, -11.4, 0, 2.2]], 2: [[-4.3, -11.4, .05, 1.86], [4.3, -11.4, -.05, 1.86]], 3: [[-5.75, -11.2, .06, 1.25], [0, -11.4, 0, 1.25], [5.75, -11.2, -.06, 1.25]] }[n];
+    const spots = !n ? [] : wide ? { 1: [[-11.15, 1.2, .1, 1.1]], 2: [[-11, 1.1, .1, 1.04], [10.9, .5, -.1, .94]], 3: [[-10.6, 3.2, .1, .7], [-10.6, -2, .1, .7], [10.8, .4, -.1, .9]] }[n]
+      : { 1: [[0, -10.2, 0, 1.5]], 2: [[-3.8, -10.2, .05, 1.45], [3.8, -10.2, -.05, 1.45]], 3: [[-5.5, -10.2, .06, 1.14], [0, -10.3, 0, 1.14], [5.5, -10.2, -.06, 1.14]] }[n];
     const lean = wide ? -.5 : -.62;
     list.forEach((p, i) => { const { g } = frames.get(p.id), [X, Z, yaw, k] = spots[i]; g.position.set(X, TABLE, Z); g.rotation.set(lean, yaw, 0); g.scale.setScalar(k); g.visible = shown; });
     const pts = []; let el;
     if (view === 'hero') { el = 24; const w = wide || inset.l > 40 ? 8.2 : 7.4; for (const X of [-w, w]) pts.push(V(X, 5.6, 0), V(X, 0, 7)); }
     else {
-      el = wide ? 50 : 56; for (const X of [-8.5, 8.5]) pts.push(V(X, 0, 8.5), V(X, 0, -8.5));
+      el = !wide ? 62 : W / H < 1.7 ? 59 : 54; const w = wide ? 8.5 : 8.1; for (const X of [-w, w]) pts.push(V(X, 0, w), V(X, 0, -w)); if (wide) pts.push(V(11.6, 0, 8.5)); // the Roll button's corner
       const t = tray.position; pts.push(V(t.x + (wide ? 2.2 : 0), TABLE, t.z + (wide ? 0 : 1.9)));
-      for (const [X, Z, , k] of spots) for (const q of [-1, 1]) pts.push(V(X + q * FULL / 2 * k, TABLE + 5.12 * k * Math.cos(lean), Z + 5.12 * k * Math.sin(lean)), V(X + q * FULL / 2 * k, TABLE, Z));
+      for (const [X, Z, , k] of spots) for (const q of [-1, 1]) pts.push(V(X + q * FULL * .54 * k, TABLE + 5.12 * k * Math.cos(lean), Z + 5.12 * k * Math.sin(lean)), V(X + q * FULL / 2 * k, TABLE, Z));
     }
     solve(pts, el);
     if (first) { first = false; eye.copy(eyeTo).add(V(0, 5, 5)); look.copy(lookTo); }

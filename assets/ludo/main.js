@@ -1,4 +1,4 @@
-import { createTable } from './scene.js?v=1';
+import { createTable } from './scene.js?v=2';
 import { Call } from './call.js?v=1';
 import { SEATS } from './rules.js';
 
@@ -84,7 +84,7 @@ function show(v) {
 function insets() {
   if (!table) return; const w = innerWidth, h = innerHeight; let i;
   if (view === 'hero') { const b = $('panel').getBoundingClientRect(), side = b.right < w * .7; i = side ? { l: b.right + 24, r: 24, t: 56, b: 24 } : { l: 14, r: 14, t: 60, b: Math.min(h * .7, h - b.top - 10) }; }
-  else i = w < 700 && h > w ? { l: 6, r: 6, t: 66, b: 124 } : { l: 20, r: 20, t: 60, b: h < 520 ? 14 : 34 };
+  else i = w < 700 && h > w ? { l: 4, r: 4, t: 66, b: 112 } : h > w ? { l: 14, r: 14, t: 64, b: 30 } : { l: 14, r: 14, t: h < 520 ? 34 : 24, b: h < 520 ? 10 : 20 };
   table.setView(view === 'hero' ? 'hero' : 'board', i);
 }
 addEventListener('resize', insets);
