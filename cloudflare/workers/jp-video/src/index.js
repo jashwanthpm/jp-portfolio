@@ -1,10 +1,11 @@
 /* JP gallery videos.
    GET  /v/<driveId>.mp4        plays a video. Quick copy first, then the full copy, then straight from Google Drive.
+   PUT  /quick/<driveId>        a lighter copy, made by the studio admin.
    POST /prepare/<driveId>      makes the copies. Called after Publish, and by the first visitor if that was missed.
    Only videos used in a published gallery are served. Every night, copies of videos no longer used are removed.
    Google Drive is never changed. */
 const ID = /^[\w-]{20,80}$/, MAX_COPY = 1024 ** 3, MAX_QUICK = 100e6, QUICK_SECONDS = 60, HEAVY = 5e6;
-const full = (id) => `full/${id}.mp4`, quick = (id) => `quick/${id}.mp4`;
+const full = (id) => `full/${id}.mp4`, quick = (id) => `quick/${id}.mp4`, tried = (id) => `tried/${id}.mp4`;
 const drive = (id) => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
 const head = (env, more = {}) => ({ "Access-Control-Allow-Origin": env.SITE, "Cross-Origin-Resource-Policy": "same-site", "X-Content-Type-Options": "nosniff", Vary: "Origin", ...more });
 const json = (env, b, status = 200) => new Response(JSON.stringify(b), { status, headers: head(env, { "Content-Type": "application/json", "Cache-Control": "no-store" }) });
@@ -55,11 +56,11 @@ async function copy(env, id) {
     const type = r.headers.get("Content-Type") || "", pipe = new FixedLengthStream(size), done = r.body.pipeTo(pipe.writable);
     o = await env.BUCKET.put(full(id), pipe.readable, { httpMetadata: { contentType: /^video\//.test(type) && !/quicktime/.test(type) ? type : "video/mp4" } }); await done;
   }
-  const out = { ready: "full", size: o.size };
-  if (o.customMetadata?.tried || !env.MEDIA || o.size > MAX_QUICK) return out;
-  /* a lighter copy for phones, only when the video is short enough and heavy enough to need it */
+  const out = { ready: "full", size: o.size, seconds: await seconds(env, full(id), o.size).catch(() => 0) };
+  if (!env.MEDIA || o.size > MAX_QUICK || (await env.BUCKET.head(tried(id)))) return out;
+  /* a lighter copy for phones, only when the video is short enough and heavy enough to need it. Tried once. */
   try {
-    const s = await seconds(env, full(id), o.size); out.seconds = s;
+    const s = out.seconds;
     if (s > 0 && s <= QUICK_SECONDS - 0.5 && (o.size * 8) / s > HEAVY) {
       const src = await env.BUCKET.get(full(id));
       const res = await env.MEDIA.input(src.body).transform({ width: 1920, height: 1920, fit: "scale-down" }).output({ mode: "video", time: "0s", duration: Math.ceil(s) + "s" }).response();
@@ -67,14 +68,33 @@ async function copy(env, id) {
       if (buf && buf.byteLength > 1e4 && buf.byteLength < o.size * 0.8) { await env.BUCKET.put(quick(id), buf, { httpMetadata: { contentType: "video/mp4" } }); out.ready = "quick"; }
     }
   } catch (e) { out.note = String(e.message || e); console.warn("quick copy", id, out.note); }
+  await env.BUCKET.put(tried(id), JSON.stringify(out));
   return out;
+}
+
+/* a lighter copy made by the studio admin. Only the owner, or a team member with gallery access, can send one. */
+async function isStaff(req) {
+  const t = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim(); if (!t || t.length > 300) return false;
+  if (t.startsWith("jpt_")) {
+    const r = await fetch("https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/team", { method: "POST", headers: { "Content-Type": "application/json", "x-team-token": t }, body: '{"action":"me"}' }), me = r.ok ? (await r.json()).me : null;
+    return !!me && !me.must_change && (me.perms || []).includes("gallery");
+  }
+  const r = await fetch("https://api.github.com/repos/jashwanthpm/jp-portfolio", { headers: { Authorization: "Bearer " + t, "User-Agent": "jp-video", Accept: "application/vnd.github+json" } });
+  return r.ok && !!(await r.json()).permissions?.push;
+}
+async function saveQuick(req, env, id) {
+  if (!(await isStaff(req))) return json(env, { error: "Sign in to Studio Admin first." }, 401);
+  const size = Number(req.headers.get("Content-Length") || 0), o = await env.BUCKET.head(full(id));
+  if (req.headers.get("Content-Type") !== "video/mp4" || size < 1e4 || size > 100e6 || !o || size >= o.size) return json(env, { error: "That copy cannot be used." }, 400);
+  await env.BUCKET.put(quick(id), req.body, { httpMetadata: { contentType: "video/mp4" } });
+  return json(env, { ok: true, size });
 }
 
 async function play(req, env, ctx, id) {
   const range = req.headers.get("Range"), opt = range ? { range: req.headers } : {};
   const get = (k) => (req.method === "HEAD" ? env.BUCKET.head(k) : env.BUCKET.get(k, opt).catch(() => null));
   const small = await get(quick(id)), o = small || (await get(full(id)));
-  const h = new Headers(head(env, { "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=86400" }));
+  const h = new Headers(head(env, { "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=3600" }));
   if (o) {
     h.set("Content-Type", o.httpMetadata?.contentType || "video/mp4"); h.set("ETag", o.httpEtag); h.set("X-Copy", small ? "quick" : "full");
     if (range && o.range && req.method !== "HEAD") {
@@ -94,10 +114,11 @@ async function play(req, env, ctx, id) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), [, what, name = ""] = url.pathname.split("/"), id = name.replace(/\.mp4$/, "");
-    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: head(env, { "Access-Control-Allow-Methods": "GET, HEAD, POST", "Access-Control-Allow-Headers": "Range, Content-Type" }) });
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: head(env, { "Access-Control-Allow-Methods": "GET, HEAD, POST, PUT", "Access-Control-Allow-Headers": "Range, Content-Type, Authorization" }) });
     try {
-      if (!ID.test(id) || !["v", "prepare"].includes(what)) return json(env, { error: "Not found." }, 404);
+      if (!ID.test(id) || !["v", "prepare", "quick"].includes(what)) return json(env, { error: "Not found." }, 404);
       if (!(await allowed(env, id))) return json(env, { error: "This video is not in a published gallery." }, 404);
+      if (what === "quick") return req.method === "PUT" ? await saveQuick(req, env, id) : json(env, { error: "Not found." }, 404);
       if (what === "prepare") return req.method === "POST" ? json(env, await prepare(env, id)) : json(env, { error: "Not found." }, 404);
       if (req.method !== "GET" && req.method !== "HEAD") return json(env, { error: "Method not allowed." }, 405);
       return await play(req, env, ctx, id);

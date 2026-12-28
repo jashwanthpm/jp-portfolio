@@ -1484,7 +1484,7 @@ addEventListener('drop',e=>{if(hasFiles(e)){e.preventDefault();dc=0;$('#dropov')
 /* ---------- load / publish ---------- */
 async function load(){
   try{
-    const now=await JPStore.latest();sha=now.sha;D=now.data;
+    const now=await JPStore.latest();sha=now.sha;D=now.data;{const pub=JSON.parse(JSON.stringify({clients:D.clients,videos:D.videos,names:D.names}));setTimeout(()=>window.JPVideo&&JPVideo.run(pub),5000)}
     D.clients=D.clients||[];D.clients.forEach(c=>{c.photos=c.photos||[];c.lay=c.lay||{}});D.clients.forEach(c=>{c.sets=c.sets&&c.sets.length?c.sets:[{id:'s1',name:c.type==='client'?'Photos':'All photos',photos:c.photos||[]}];c.photos=c.sets.flatMap(x=>x.photos)});D.cloudSettings=D.cloudSettings||{};baseClients=JSON.parse(JSON.stringify(D.clients));
     $('#login').hidden=true;$('#status').textContent='All changes saved';
     fetch(API,{headers:hdr()}).then(r=>r.ok?r.json():null).then(j=>{if(j){repoKB=j.size;repoText()}}).catch(()=>{});
@@ -1498,6 +1498,8 @@ async function load(){
 }
 /* The small page each gallery has at /g/<name>/ (WhatsApp reads it for the link preview).
    Returns only the pages that changed, so they can be saved together. */
+/* The picture WhatsApp and Instagram show. They skip big files, so Drive sends a small 1200 by 630 crop of the cover. */
+const ogCover=c=>{const u=c.cover||(c.photos||[])[0]||'';if(!u||isR2(u))return'';if(isDrive(u))return u.replace(/=[\w-]*$/,'')+'=w1200-h630-p';return /^https?:/.test(u)?u:location.origin+'/'+u.replace(/^\/+/,'')};
 async function galleryPageFiles(data,options={}){const out={};
   const repairOnly=!!options.repairOnly;
   const apiPath=p=>API+'/contents/'+p.split('/').map(encodeURIComponent).join('/')+'?ref='+BR+'&t='+Date.now();
@@ -1520,15 +1522,15 @@ async function galleryPageFiles(data,options={}){const out={};
     // Use the gallery's selected cover as the social preview image.
     // Covers may be hosted externally (e.g. Google Photos/Drive), so keep their
     // complete URL unchanged. Fall back to the legacy per-gallery/share image.
-    const image=c.ogOn===false?'':((!isR2(c.cover)&&c.cover)||((c.ogImg)?location.origin+c.ogImg+'?v='+(c.ogv||1):(share.image?location.origin+share.image+'?v='+(share.v||1):'')));
+    const image=c.ogOn===false?'':(ogCover(c)||((c.ogImg)?location.origin+c.ogImg+'?v='+(c.ogv||1):(share.image?location.origin+share.image+'?v='+(share.v||1):'')));
     const canonical=location.origin+'/g/'+slug+'/';
-    const block=['<!--og-->',`<title>${esc(title)}</title>`, `<meta name="description" content="${esc(desc)}">`,locked?'<meta name="robots" content="noindex,nofollow">':'','<meta property="og:type" content="website">',`<meta property="og:site_name" content="${esc(name)}">`,`<meta property="og:title" content="${esc(title)}">`,`<meta property="og:description" content="${esc(desc)}">`,`<meta property="og:url" content="${canonical}">`,image?`<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(c.name)}">`:'',`<meta name="twitter:card" content="${image?'summary_large_image':'summary'}">`,'<!--/og-->'].filter(Boolean).join('\n');
+    const block=['<!--og-->',`<title>${esc(title)}</title>`, `<meta name="description" content="${esc(desc)}">`,locked?'<meta name="robots" content="noindex,nofollow">':'','<meta property="og:type" content="website">',`<meta property="og:site_name" content="${esc(name)}">`,`<meta property="og:title" content="${esc(title)}">`,`<meta property="og:description" content="${esc(desc)}">`,`<meta property="og:url" content="${canonical}">`,image?`<meta property="og:image" content="${image}">${/-h630-p$/.test(image)?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':''}<meta property="og:image:alt" content="${esc(c.name)}">`:'',`<meta name="twitter:card" content="${image?'summary_large_image':'summary'}">`,'<!--/og-->'].filter(Boolean).join('\n');
     const html=template.replace(/<!--og-->[\s\S]*?<!--\/og-->/,()=>block).replace(/(href|src)="assets\//g,'$1="/assets/').replace(/<script\s+src="\/assets\/site\.js(?:\?[^"]*)?"><\/script>/,m=>`<script>window.GSLUG=${JSON.stringify(slug)}<\/script>`+m);
     const path='g/'+slug+'/index.html',old=await get(path);
     if(repairOnly&&old){
       const current=decodeURIComponent(escape(atob((old.content||'').replace(/\n/g,''))));
       const expected=location.origin+'/g/'+slug+'/';
-      const expectedImage=c.ogOn===false?'':((!isR2(c.cover)&&c.cover)||((c.ogImg)?location.origin+c.ogImg+'?v='+(c.ogv||1):(share.image?location.origin+share.image+'?v='+(share.v||1):'')));
+      const expectedImage=c.ogOn===false?'':(ogCover(c)||((c.ogImg)?location.origin+c.ogImg+'?v='+(c.ogv||1):(share.image?location.origin+share.image+'?v='+(share.v||1):'')));
       if(current.includes('window.GSLUG='+JSON.stringify(slug))&&current.includes('content="'+expected+'"')&&(!expectedImage||current.includes('property="og:image" content="'+esc(expectedImage)+'"')))continue;
     }
     if(old&&decodeURIComponent(escape(atob((old.content||'').replace(/\n/g,''))))===html)continue;
@@ -1556,6 +1558,7 @@ async function publish(){
       for(const field of ['dims','focus','hi','names','videos'])newest[field]=Object.assign({},newest[field]||{},src[field]||{});
       return newest;
     });
+    setTimeout(()=>window.JPVideo&&JPVideo.run(data),1500);
     if(!instant){$('#status').textContent='Saving through GitHub…';await JPStore.commit({...(await galleryPageFiles(data)),'content.json':{text:JSON.stringify(data,null,2)}},'Update galleries and portfolio')}
     /* edits made while it was publishing stay marked as not published */
     const typed=JSON.stringify(D)!==mine,prev=D.cloudSettings?.watermark?.previewSrc;
@@ -1743,4 +1746,4 @@ window.__jpDriveV2Bridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,drive
 $('#token').value=token;$('#save').onclick=publish;
 load();
 document.addEventListener('click',async e=>{const a=e.target.closest('#waShareBtn,a[href^="mailto:?subject"]');if(!a||!dirty)return;e.preventDefault();if(await ensurePublished())window.open(a.href,'_blank','noopener')},true);
-</script><script src="gallery-drive-v2.js?v=20261228v"></script><script src="/assets/dialog.js?v=2"></script><script src="gallery-r2.js?v=4"></script></body></html>
+</script><script src="gallery-drive-v2.js?v=20261228v"></script><script src="/assets/dialog.js?v=2"></script><script src="gallery-r2.js?v=4"></script><script src="gallery-video.js?v=20261228"></script></body></html>

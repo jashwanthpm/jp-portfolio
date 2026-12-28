@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Client gallery — Jashwanth JP</title>
-<link rel="stylesheet" href="/assets/site.css?v=20261228-vid"><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2">
+<link rel="stylesheet" href="/assets/site.css?v=20261228-player"><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +47,7 @@ body.cg{background:var(--bg);color:var(--fg);min-height:100vh}
 #empty{max-width:600px;margin:80px auto;text-align:center;color:var(--mute)}
 #empty h2{font:400 34px var(--d);color:var(--fg)}
 #lightbox{position:fixed;inset:0;background:#080706f5;z-index:99;display:none;align-items:center;justify-content:center;padding:24px}
-#lightbox.on{display:flex}#lightbox img[hidden]{display:none}#lbvid{width:min(90vw,1100px);height:min(76dvh,620px);border:0;background:#000}#lightbox img{max-width:90vw;max-height:82vh;object-fit:contain}
+#lightbox.on{display:flex}#lightbox img[hidden]{display:none}#lbvid{width:min(94vw,1100px);height:min(80dvh,900px);object-fit:contain;border:0;background:#000}#lightbox img{max-width:90vw;max-height:82vh;object-fit:contain}
 .lbclose,.lbprev,.lbnext{position:absolute;border-radius:50%;width:42px;height:42px;padding:0;font-size:20px}
 .lbclose{top:18px;right:18px}.lbprev{left:18px;top:50%}.lbnext{right:18px;top:50%}
 .lbname{position:absolute;bottom:18px;left:70px;right:70px;text-align:center;color:#b8ada0;font-size:12px}
@@ -78,7 +78,7 @@ async function signR2(){const ids=[...new Set(items.map(x=>(x.file.match(R2)||[]
 /* Older favourites were saved with a Drive ID or the gallery's name. Show the photo's real file name instead. */
 let V={}; /* videos in this list: address -> Google Drive ID */
 const vDl=x=>'https://drive.usercontent.google.com/download?id='+encodeURIComponent(V[x.file])+'&export=download&confirm=t';
-function look(x){const id=V[x.file],o=$('#lbvid');if(o)o.remove();$('#lbimg').hidden=!!id;if(!id){$('#lbimg').src=x.file;return}const f=document.createElement('iframe');f.id='lbvid';f.title='Video';f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');f.src='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';$('#lbimg').after(f)}
+function look(x){const id=V[x.file],o=$('#lbvid');if(o)o.remove();$('#lbimg').hidden=!!id;if(!id){$('#lbimg').src=x.file;return}const v=document.createElement('video');v.id='lbvid';v.controls=true;v.playsInline=true;v.autoplay=true;v.disablePictureInPicture=true;v.setAttribute('controlslist','nodownload noremoteplayback');v.poster=x.file;v.src='https://video.sakkhi.co.in/v/'+encodeURIComponent(id)+'.mp4';v.onerror=()=>{if(!v.isConnected)return;const f=document.createElement('iframe');f.id='lbvid';f.title='Video';f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');f.src='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';v.replaceWith(f)};$('#lbimg').after(v)}
 const shut=()=>{$('#lightbox').classList.remove('on');const o=$('#lbvid');if(o)o.remove()};
 async function fixNames(gallery){const bad=x=>!/\.[a-z0-9]{2,5}$/i.test(x.name||'')||x.name===gallery;
  try{const L=await JPLive(),n=L.names||{};V=L.videos||{};items=items.map(x=>bad(x)&&n[x.file]?{...x,name:String(n[x.file]).split(/[\\/]/).pop()}:x)}catch(_){}}
