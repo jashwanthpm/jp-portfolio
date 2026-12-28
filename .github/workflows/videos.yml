@@ -1,0 +1,26 @@
+# After each publish: makes a light copy and a short silent clip of every new gallery video, and sends them to video.sakkhi.co.in.
+name: Videos
+on:
+  push:
+    branches: [main]
+    paths: [content.json, scripts/gallery-videos.py, .github/workflows/videos.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: gallery-videos
+  cancel-in-progress: false
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            content.json
+            scripts
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/gallery-videos.py

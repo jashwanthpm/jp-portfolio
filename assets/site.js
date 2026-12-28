@@ -35,7 +35,7 @@ const vidDl=s=>'https://drive.usercontent.google.com/download?id='+encodeURIComp
 /* our own player: tap to pause, thin bar to move, sound button. No picture-in-picture, no outside controls. */
 const VIDH='https://video.sakkhi.co.in/v/';
 function vidPlayer(o,id){const I={play:'<path d="M8 5.5v13l11-6.5z"/>',on:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ln" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/>',off:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ln" d="m15.5 9.5 5 5m0-5-5 5"/>'},svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>',tm=t=>{t=Math.floor(t||0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
- o.classList.add('wait');o.innerHTML=`<video playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback nofullscreen" src="${VIDH+encodeURIComponent(id)}.mp4"></video><button class="vpp" aria-label="Play">${svg('play')}</button><i class="vsp" aria-hidden="true"></i><div class="vc"><input type="range" min="0" max="1000" value="0" step="1" aria-label="Move through the video"><span>0:00</span><button class="vmu" aria-label="Sound">${svg('on')}</button></div>`;
+ o.classList.add('wait');o.innerHTML=`<video playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback nofullscreen" src="${VIDH+encodeURIComponent(id)}.mp4?l=1"></video><button class="vpp" aria-label="Play">${svg('play')}</button><i class="vsp" aria-hidden="true"></i><div class="vc"><input type="range" min="0" max="1000" value="0" step="1" aria-label="Move through the video"><span>0:00</span><button class="vmu" aria-label="Sound">${svg('on')}</button></div>`;
  const v=o.querySelector('video'),b=o.querySelector('.vpp'),r=o.querySelector('input'),t=o.querySelector('.vc span'),m=o.querySelector('.vmu');let drag=false,hide=0,shown=false;
  const awake=()=>{o.classList.add('ui');clearTimeout(hide);if(!v.paused)hide=setTimeout(()=>o.classList.remove('ui'),2200)};
  const start=()=>{const p=v.play();if(p)p.catch(e=>{if(e.name==='NotAllowedError'){o.classList.remove('wait');o.classList.add('stop');awake()}})};
@@ -387,7 +387,15 @@ const tile=(p,cap)=>`<figure class="t" ${p.src?`data-s="${p.src}"`:''}>${p.src?`
 const demo=n=>Array.from({length:n},(_,i)=>({h:i%5,client:'Client'}));
 const img=(s,h=0)=>s?`<img src="${s}" alt="">`:`<span class="ph" style="--h:${h}"></span>`;
 const txt=(id,v)=>{const e=document.getElementById(id);if(e&&v!=null)e.textContent=v};
-function bind(root,list){root.onclick=e=>{if(e.target.closest('.dli'))return;const f=e.target.closest('.t[data-s]');if(!f)return;LB=list.filter(p=>p.src).map(p=>p.src);LI=LB.indexOf(f.dataset.s);show()}}
+/* video tiles move: a few silent seconds play while the tile is on screen. The still picture stays if the phone does not allow it. */
+let clipIO=null;
+function clips(root){const tiles=[...root.querySelectorAll('.t[data-s]')].filter(t=>vidId(t.dataset.s)&&!t.querySelector('.vclip'));if(!tiles.length||calm()||(navigator.connection||{}).saveData)return;
+ const go=v=>{if(!v.src)v.src='https://video.sakkhi.co.in/clip/'+encodeURIComponent(v.dataset.id)+'.mp4';const p=v.play();if(p)p.catch(()=>{})};
+ if(!clipIO){clipIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('.vclip');if(!v)return;v._on=e.isIntersecting;if(v._on&&!$('#lb.o'))go(v);else v.pause()}),{threshold:.25});
+  const l=$('#lb');if(l)new MutationObserver(()=>{const open=l.classList.contains('o');$$('.vclip').forEach(v=>open?v.pause():v._on&&go(v))}).observe(l,{attributes:true,attributeFilter:['class']})}
+ tiles.forEach(t=>{const v=document.createElement('video');v.className='vclip';v.dataset.id=vidId(t.dataset.s);v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.preload='none';v.disablePictureInPicture=true;v.tabIndex=-1;for(const a of ['muted','playsinline','webkit-playsinline','disableremoteplayback'])v.setAttribute(a,'');v.setAttribute('aria-hidden','true');
+  v.onplaying=()=>t.classList.add('live');v.onerror=()=>{t.classList.remove('live');v.remove()};(t.querySelector('.photo-stage')||t).appendChild(v);clipIO.observe(t)})}
+function bind(root,list){clips(root);root.onclick=e=>{if(e.target.closest('.dli'))return;const f=e.target.closest('.t[data-s]');if(!f)return;LB=list.filter(p=>p.src).map(p=>p.src);LI=LB.indexOf(f.dataset.s);show()}}
 const LBPRELOAD=new Map();
 function preloadClientNeighbors(){const c=window.__dlc||{};if(c.type!=='client'||LB.length<2)return;
  const order=[1,2,-1].map(d=>(LI+d+LB.length)%LB.length).filter((n,i,a)=>n!==LI&&a.indexOf(n)===i);
