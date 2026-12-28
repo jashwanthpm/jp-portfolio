@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-st="gal"><head><script src="/assets/team.js?v=20261224f"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Studio — Gallery manager</title>
+<html lang="en"><head><script src="/assets/team.js?v=20261224f"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Studio — Gallery manager</title>
 <link rel="icon" href="../images/favicon-1791284648615.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e0d0c;--rail:#121110;--p:#171513;--p2:#1f1c19;--p3:#27231f;--line:#302a25;--line2:#26221e;--fg:#efe9df;--muted:#9d9387;--gold:#c9a46a;--red:#ff8f80;--serif:'JP Bodoni','Cormorant Garamond',Georgia,'Times New Roman',serif}
+:root{--bg:#0e0d0c;--rail:#121110;--p:#171513;--p2:#1f1c19;--p3:#27231f;--line:#302a25;--line2:#26221e;--fg:#efe9df;--muted:#9d9387;--gold:#c9a46a;--red:#ff8f80;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.5 'Inter',-apple-system,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -269,7 +269,7 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 .gtop{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--bg)}
 .icb{width:34px;height:34px;padding:0;border:0;background:none;font-size:26px;line-height:1;border-radius:50%;color:var(--muted)}
 .gname{display:flex;flex-direction:column;min-width:120px;flex:0 1 250px}
-.gsearch{flex:1;max-width:380px;padding-left:36px;background:#100e0d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a1978a' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") 12px center no-repeat}
+.gsearch{flex:1;max-width:380px;padding-left:36px;background:#100e0d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239d9387' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") 12px center no-repeat}
 .gbodyrow{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:0}
 .gside{border-right:1px solid var(--line);background:var(--rail);overflow:auto;display:flex;flex-direction:column}
 .gcover{position:relative;aspect-ratio:3/2;background:var(--p2);flex:none;overflow:hidden}
@@ -411,6 +411,14 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 .ntx{color:var(--muted);font-size:12.5px;line-height:1.4;padding-right:14px}.ntx b{color:var(--fg);font-weight:600}.ntx em{font-style:normal;color:var(--gold)}.ntx time{display:block;font-size:11px;margin-top:2px;opacity:.8}
 .nempty{display:grid;gap:4px;padding:30px 16px;text-align:center}.nempty b{font:500 20px var(--serif)}
 
+/* JP portfolio — consistent charcoal and champagne-gold scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#8f7044 #171512}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#171512;border-radius:10px}
+*::-webkit-scrollbar-thumb{background:#80643e;border:2px solid #171512;border-radius:10px}
+*::-webkit-scrollbar-thumb:hover{background:#c9a46a}
+*::-webkit-scrollbar-corner{background:#171512}
+
 /* sections sit as tabs under the header, so there is no second sidebar beside the studio menu */
 .shell{flex-direction:column}
 .shell .rail{width:auto;flex-direction:row;justify-content:flex-start;align-items:center;gap:3px;padding:7px 14px 0;background:var(--p);border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
@@ -525,8 +533,8 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 .lkg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:3px;margin-top:5px;height:36px}.lkg.sq{grid-template-columns:repeat(3,36px);justify-content:center}
 .lkg i{display:block;overflow:hidden;background:#6b605555}.lkg img{width:100%;height:100%;object-fit:cover;display:block}
 .lkt{display:block;padding:8px 10px 10px;border-top:1px solid var(--line)}.lkt b{display:flex;justify-content:space-between;font:500 17px var(--serif)}.lkt b u{text-decoration:none;color:var(--gold)}.lkt small{margin:0;font-size:11.5px;white-space:normal}
-.lookc.wide{grid-column:1/-1}.lkv.big{padding:0}.lkv.big .lkc{height:158px}.lkv.big .lkc img{filter:none}.lkv.big .lkc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#000a)}.lkv.big .lkc em{z-index:1;left:12px;right:8px;top:auto;bottom:6px;transform:none;text-align:left;color:#fff;font:400 38px/.94 'JP Bodoni','Cormorant Garamond',serif;letter-spacing:-.045em;white-space:normal;padding-bottom:.1em}.lkv.big .lkg{display:none}
-.lookcol{grid-column:1/-1;padding:2px 0 12px}.lookcol>b{display:block;font:400 19px 'JP Bodoni',serif;margin-bottom:8px}.lookcol>div:nth-child(2){display:grid;grid-template-columns:1fr 1fr;gap:6px}.lookcol button{display:flex;align-items:center;gap:9px;min-height:42px;padding:5px 9px;border:1px solid var(--line);border-radius:3px;background:var(--p);font-size:12.5px;text-align:left}.lookcol button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.lookcol button i{flex:none;width:28px;height:28px;border-radius:99px 99px 0 0;border:1px solid #ffffff2e}
+@font-face{font-family:'JP Bodoni';src:url(/assets/fonts/bodoni.woff2) format('woff2');font-display:swap}#save{white-space:nowrap}@media(max-width:560px){#deploybtn{display:none}}.lookc.wide{grid-column:1/-1}.lkv.big{padding:0}.lkv.big .lkc{height:158px}.lkv.big .lkc img{filter:none}.lkv.big .lkc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#000a)}.lkv.big .lkc em{z-index:1;left:12px;right:8px;top:auto;bottom:6px;transform:none;text-align:left;color:#fff;font:400 38px/.94 'JP Bodoni','Cormorant Garamond',serif;letter-spacing:-.045em;white-space:normal;padding-bottom:.1em}.lkv.big .lkg{display:none}
+.lookcol{grid-column:1/-1;padding:2px 0 12px}.lookcol>b{display:block;font:500 17px var(--serif);margin-bottom:8px}.lookcol>div:nth-child(2){display:grid;grid-template-columns:1fr 1fr;gap:6px}.lookcol button{display:flex;align-items:center;gap:9px;min-height:42px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--p);font-size:12.5px;text-align:left}.lookcol button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.lookcol button i{flex:none;width:28px;height:28px;border-radius:99px 99px 0 0;border:1px solid #ffffff2e}
 .dprow{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.dprow i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--p3);color:var(--fg)}.dprow.ok i{background:#2c7550;color:#fff}.dprow.bad i{background:#a86512;color:#fff}.dprow.run i{background:none;border:2px solid var(--line2);border-top-color:var(--gold);animation:dpsp .8s linear infinite}@keyframes dpsp{to{transform:rotate(1turn)}}.dprow b,.dprow small{display:block}.dprow small{color:var(--muted);line-height:1.45;margin-top:2px}
 .lookundo{margin-top:12px;width:100%}
 
@@ -582,7 +590,7 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
  .ptool .gsearch{width:100%}.ptool .sp,.keyhint,.ptool .tb span{display:none}.ptool button:not(.tb){flex:1}
  .grid.cell{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.grid.cell .th{border-radius:6px}.grid.cell .th .fn{display:none}
 }
-</style><link rel="stylesheet" href="/assets/studio.css?v=20261228-bg"><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228b"></script></head><body>
+</style><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228b"></script></head><body>
 
 <header class="top">
   <div class="brand">Gallery manager</div>
@@ -1311,7 +1319,7 @@ function newClient(){
     const base=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'gallery';let slug=base,i=2;
     while(D.clients.some(c=>c.slug===slug))slug=base+'-'+i++;
     const g={name,slug,date:$('#ncd').value.trim(),story:'',cover:'',photos:[],private:false,onHome:false,ogOn:true,showCover:true,coverSize:'full',download:'off',lay:{style:'masonry',gap:14,cols:3,mcols:2,round:0},sets:[{id:'s1',name:'All photos',photos:[]}]};
-    if(type==='client')Object.assign(g,{type:'client',private:true,emailGate:true,download:'orig',sets:[{id:'s1',name:'Photos',photos:[]}],lay:{style:'rows',gap:6,cols:4,mcols:2,round:0},dz:{cover:'big',scheme:'ivory'}});
+    if(type==='client')Object.assign(g,{type:'client',private:true,emailGate:true,download:'orig',sets:[{id:'s1',name:'Photos',photos:[]}],lay:{style:'rows',gap:6,cols:4,mcols:2,round:0},dz:{cover:'big',scheme:'gold'}});
     D.clients.unshift(g);mark();close();go('client/'+encodeURIComponent(slug));
   };
   $('#ncx').onclick=close;$('#ncc').onclick=make;d.onclick=e=>{if(e.target===d)close()};
@@ -1580,13 +1588,13 @@ $('#deployclose').onclick=()=>$('#deploypanel').classList.remove('on');
 
 /* ===== gallery pro (admin): watermark, download PIN, cover styles, typography, colour ===== */
 const FONTS={elegant:['Cormorant Garamond','Elegant'],classic:['Playfair Display','Classic'],modern:['Montserrat','Modern'],minimal:['Jost','Minimal'],editorial:['DM Serif Display','Editorial'],script:['Pinyon Script','Script']};
-const SCHEMES={dark:{n:'Dark',bg:'#0d0c0b',fg:'#efe9df',acc:'#c9a46a'},light:{n:'Light',bg:'#faf8f5',fg:'#1b1a18',acc:'#a8793f'},sand:{n:'Sand',bg:'#efe6d9',fg:'#33281e',acc:'#9b5a34'},midnight:{n:'Midnight',bg:'#0b1220',fg:'#e8eef9',acc:'#8fb3ff'},forest:{n:'Forest',bg:'#0f1a14',fg:'#e6efe4',acc:'#9cc59a'},rose:{n:'Rose',bg:'#1a1113',fg:'#f6e9ec',acc:'#e59ab0'},wine:{n:'Wine',bg:'#241015',fg:'#f4e8e1',acc:'#d3a567'},olive:{n:'Olive',bg:'#eceadd',fg:'#2b2d20',acc:'#6f7443'},ivory:{n:'Ivory & maroon',bg:'#f8f3ee',fg:'#2d1218',acc:'#8f2740'},blush:{n:'Blush & wine',bg:'#f3dfda',fg:'#3a1420',acc:'#7d1f3c'},sage:{n:'Sage & forest',bg:'#e9ede2',fg:'#1d2a20',acc:'#3f6447'},powder:{n:'Powder & navy',bg:'#e8eef3',fg:'#14233a',acc:'#2b4c7e'},marigold:{n:'Cream & marigold',bg:'#fbf3e2',fg:'#2f1f0c',acc:'#a4560f'},espresso:{n:'Stone & espresso',bg:'#ece6df',fg:'#2a201a',acc:'#7a4e33'},nightwine:{n:'Night wine',bg:'#1a090e',fg:'#f8ece5',acc:'#e3ab8c'},ink:{n:'Black & ivory',bg:'#101010',fg:'#f8f3ee',acc:'#d9b48f'}};
+const SCHEMES={dark:{n:'Dark',bg:'#0d0c0b',fg:'#efe9df',acc:'#c9a46a'},light:{n:'Light',bg:'#faf8f5',fg:'#1b1a18',acc:'#a8793f'},sand:{n:'Sand',bg:'#efe6d9',fg:'#33281e',acc:'#9b5a34'},midnight:{n:'Midnight',bg:'#0b1220',fg:'#e8eef9',acc:'#8fb3ff'},forest:{n:'Forest',bg:'#0f1a14',fg:'#e6efe4',acc:'#9cc59a'},rose:{n:'Rose',bg:'#1a1113',fg:'#f6e9ec',acc:'#e59ab0'},wine:{n:'Wine',bg:'#241015',fg:'#f4e8e1',acc:'#d3a567'},olive:{n:'Olive',bg:'#eceadd',fg:'#2b2d20',acc:'#6f7443'},gold:{n:'Black & gold',bg:'#0d0c0b',fg:'#efe9df',acc:'#c9a46a'},ivory:{n:'Ivory & maroon',bg:'#f8f3ee',fg:'#2d1218',acc:'#8f2740'},blush:{n:'Blush & wine',bg:'#f3dfda',fg:'#3a1420',acc:'#7d1f3c'},sage:{n:'Sage & forest',bg:'#e9ede2',fg:'#1d2a20',acc:'#3f6447'},powder:{n:'Powder & navy',bg:'#e8eef3',fg:'#14233a',acc:'#2b4c7e'},marigold:{n:'Cream & marigold',bg:'#fbf3e2',fg:'#2f1f0c',acc:'#a4560f'},espresso:{n:'Stone & espresso',bg:'#ece6df',fg:'#2a201a',acc:'#7a4e33'},nightwine:{n:'Night wine',bg:'#1a090e',fg:'#f8ece5',acc:'#e3ab8c'},ink:{n:'Black & ivory',bg:'#101010',fg:'#f8f3ee',acc:'#f8f3ee'}};
 /* colours made for the Big name look */
-const BIGC=['ivory','blush','sage','powder','marigold','espresso','nightwine','ink'];
+const BIGC=['gold','ivory','blush','sage','powder','marigold','espresso','nightwine','ink'];
 function ensureFonts(){if(document.getElementById('dzfonts'))return;document.head.insertAdjacentHTML('beforeend','<link id="dzfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@400;500&family=Jost:wght@400;500&family=DM+Serif+Display&family=Pinyon+Script&display=swap">')}
 const COVERS=[['big','Big name'],['story','Signature'],['center','Center'],['left','Left'],['novel','Novel'],['vintage','Vintage'],['frame','Frame'],['stripe','Stripe'],['divider','Divider']];
 const LOOKS=[
- ['big','Big name','The names fill the photo, edge to edge',{cover:'big',scheme:'ivory'},{style:'masonry'}],
+ ['big','Big name','The names fill the photo, edge to edge',{cover:'big',scheme:'gold'},{style:'masonry'}],
  ['default','Default','Your website style',{},{}],
  ['light','Light','White background',{scheme:'light'},{style:'masonry'}],
  ['warm','Warm','Sand, softer lettering',{font:'elegant',scheme:'sand'},{style:'masonry'}],
@@ -1605,16 +1613,16 @@ function cvSvg(k){const P='<rect x="2" y="2" width="56" height="40" rx="2" fill=
  stripe:P+`<rect ${W} x="14" y="14" width="32" height=".9"/><rect ${W} x="20" y="21" width="20" height="3" rx="1.5"/><rect ${W} x="14" y="30" width="32" height=".9"/>`,
  story:`<rect x="2" y="2" width="56" height="40" rx="2" fill="#2a251f"/><rect x="28" y="2" width="30" height="40" fill="#6b6055"/><rect ${W} x="7" y="12" width="17" height="4" rx="1"/><path d="M7 23h16M7 28h16M7 33h16" stroke="#f3ecdf" stroke-opacity=".5"/>`,
  divider:P+`<rect ${W} x="29.5" y="8" width=".9" height="9"/><rect ${W} x="20" y="20" width="20" height="3" rx="1.5"/><rect ${W} x="29.5" y="26" width=".9" height="9"/>`})[k]}</svg>`}
-const schOf=(c,d)=>c.type!=='client'&&(!d.scheme||d.scheme==='dark')?SCHEMES.ivory:d.scheme&&d.scheme!=='dark'?(d.scheme==='custom'?{bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'}:SCHEMES[d.scheme]):SCHEMES.dark;
+const schOf=(c,d)=>c.type!=='client'&&(!d.scheme||d.scheme==='dark')?SCHEMES.gold:d.scheme&&d.scheme!=='dark'?(d.scheme==='custom'?{bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'}:SCHEMES[d.scheme]):SCHEMES.dark;
 const swHtml=s=>`<span class="sws"><i style="background:${s.bg}"></i><i style="background:${s.fg}"></i><i style="background:${s.acc}"></i></span>`;
 const dsub={cover:'style',type:'font',look:'layout'};
 const SUBT=(sec,list)=>`<div class="subtabs">${list.map(([k,t])=>`<button data-act="dsub" data-sec="${sec}" data-k="${k}" class="${dsub[sec]===k?'on':''}">${t}</button>`).join('')}</div>`;
-const colourRow=(c,d)=>{const now=isCloud?d.scheme||'dark':d.scheme&&d.scheme!=='dark'?d.scheme:'ivory';return `<div class="lookcol"><b>Colour</b><div>${[...BIGC,'custom'].map(k=>{const s=k==='custom'?{n:'Your own',bg:d.bg||'#f8f3ee',fg:d.fg||'#2d1218',acc:d.acc||'#8f2740'}:SCHEMES[k];return `<button data-act="setval" data-k="dz.scheme" data-v="${k}" class="${now===k?'on':''}" aria-pressed="${now===k}"><i style="background:linear-gradient(90deg,${s.bg} 50%,${s.acc} 50%)"></i>${s.n}</button>`}).join('')}</div>${now==='custom'?`<div class="three3"><div class="field"><label>Background</label><input type="color" class="clr" data-f="dz.bg" value="${d.bg||'#f8f3ee'}"></div><div class="field"><label>Text</label><input type="color" class="clr" data-f="dz.fg" value="${d.fg||'#2d1218'}"></div><div class="field"><label>Buttons</label><input type="color" class="clr" data-f="dz.acc" value="${d.acc||'#8f2740'}"></div></div>`:''}</div>`};
+const colourRow=(c,d)=>{const now=isCloud?d.scheme||'dark':d.scheme&&d.scheme!=='dark'?d.scheme:'gold';return `<div class="lookcol"><b>Colour</b><div>${[...BIGC,'custom'].map(k=>{const s=k==='custom'?{n:'Your own',bg:d.bg||'#f8f3ee',fg:d.fg||'#2d1218',acc:d.acc||'#8f2740'}:SCHEMES[k];return `<button data-act="setval" data-k="dz.scheme" data-v="${k}" class="${now===k?'on':''}" aria-pressed="${now===k}"><i style="background:linear-gradient(90deg,${s.bg} 50%,${s.acc} 50%)"></i>${s.n}</button>`}).join('')}</div>${now==='custom'?`<div class="three3"><div class="field"><label>Background</label><input type="color" class="clr" data-f="dz.bg" value="${d.bg||'#f8f3ee'}"></div><div class="field"><label>Text</label><input type="color" class="clr" data-f="dz.fg" value="${d.fg||'#2d1218'}"></div><div class="field"><label>Buttons</label><input type="color" class="clr" data-f="dz.acc" value="${d.acc||'#8f2740'}"></div></div>`:''}</div>`};
 function designControls(c){
   const d=c.dz=c.dz||{},cv=c.cover||c.photos[0],L=c.lay=c.lay||{};ensureFonts();
   if(dSec==='looks'){
     const nm=esc(c.name||'Gallery'),th=c.photos.filter(x=>x!==cv).slice(0,3);
-    const mineSch=schOf(c,d),card=([k,n,t,dz,lay])=>{const big=k==='big',sc=big?(isBig(c)?mineSch:SCHEMES.ivory):isCloud?SCHEMES[dz.scheme]||SCHEMES.dark:SCHEMES.dark,f=FONTS[dz.font],on=lookOn(c,[k,n,t,dz,lay]);return `<button class="lookc ${on?'on':''}${big?' wide':''}" data-act="applylook" data-v="${k}" aria-pressed="${on}" style="--lb:${sc.bg};--lf:${sc.fg}"><span class="lkv ${big?'big':isCloud?'story':''}"><span class="lkc">${cv?`<img src="${esc(tsrc(cv,420))}" style="object-position:${focusOf(cv)}" alt="">`:''}<em style="${f?`font-family:'${f[0]}',${f[1]};`:''}${dz.tsize==='s'?'font-size:14px':''}">${big?nm.replace(/\s(&amp;|and|\+)\s/i,' $1<br>'):nm}</em></span><span class="lkg ${lay.style==='grid'?'sq':''}">${[0,1,2].map(i=>`<i>${th[i]?`<img loading="lazy" src="${esc(tsrc(th[i],200))}" alt="">`:''}</i>`).join('')}</span></span><span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`};
+    const mineSch=schOf(c,d),card=([k,n,t,dz,lay])=>{const big=k==='big',sc=big?(isBig(c)?mineSch:SCHEMES.gold):isCloud?SCHEMES[dz.scheme]||SCHEMES.dark:SCHEMES.dark,f=FONTS[dz.font],on=lookOn(c,[k,n,t,dz,lay]);return `<button class="lookc ${on?'on':''}${big?' wide':''}" data-act="applylook" data-v="${k}" aria-pressed="${on}" style="--lb:${sc.bg};--lf:${sc.fg}"><span class="lkv ${big?'big':isCloud?'story':''}"><span class="lkc">${cv?`<img src="${esc(tsrc(cv,420))}" style="object-position:${focusOf(cv)}" alt="">`:''}<em style="${f?`font-family:'${f[0]}',${f[1]};`:''}${dz.tsize==='s'?'font-size:14px':''}">${big?nm.replace(/\s(&amp;|and|\+)\s/i,' $1<br>'):nm}</em></span><span class="lkg ${lay.style==='grid'?'sq':''}">${[0,1,2].map(i=>`<i>${th[i]?`<img loading="lazy" src="${esc(tsrc(th[i],200))}" alt="">`:''}</i>`).join('')}</span></span><span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`};
     return `<h2 class="sh">Looks</h2><p class="hp">Pick a starting style. You can change any part of it in the other sections.</p><div class="looks">${LOOKS.filter(l=>isCloud||!['light','default'].includes(l[0])).map(l=>card(l)+(l[0]==='big'&&isBig(c)?colourRow(c,d):'')).join('')}</div>`+(lookUndo&&lookUndo.slug===c.slug?'<button class="lookundo" data-act="lookundo">↺ Undo</button>':'')}
   if(dSec==='cover'){const sb=dsub.cover;let b;
     if(sb==='style')b=`<p class="hp">How the gallery opens.</p><div class="otiles four2">${COVERS.map(([v,t])=>TL('dz.cover',v,d.cover||(isCloud?'story':'center'),cvSvg(v),t)).join('')}</div>`;
@@ -1625,7 +1633,7 @@ function designControls(c){
     if(dsub.type==='font')b=`<p class="hp">The font for the gallery title and name.</p><div class="otiles four2">${TL('dz.font','',d.font||'','<span class="fsamp">Aa</span>','Default')}${Object.entries(FONTS).map(([k,[f,n]])=>TL('dz.font',k,d.font||'',`<span class="fsamp" style="font-family:'${f}',serif">Aa</span>`,n)).join('')}</div>`;
     else b=`<div class="lbl">Title case</div><div class="otiles">${TL('dz.tcase','normal',d.tcase||'normal','','Normal')}${TL('dz.tcase','upper',d.tcase||'normal','','UPPERCASE')}</div><div class="lbl">Title size</div><div class="otiles three">${[['s','Small'],['m','Medium'],['l','Large']].map(([v,t])=>TL('dz.tsize',v,d.tsize||'m','',t)).join('')}</div>`;
     return `<h2 class="sh">Typography</h2>`+SUBT('type',[['font','Font'],['style','Case and size']])+b}
-  if(dSec==='color'){const cur=isCloud?d.scheme||'dark':d.scheme&&d.scheme!=='dark'?d.scheme:'ivory';
+  if(dSec==='color'){const cur=isCloud?d.scheme||'dark':d.scheme&&d.scheme!=='dark'?d.scheme:'gold';
     return `<h2 class="sh">Color</h2><p class="hp">${isCloud?'Colors for the client gallery page.':'Colors for this gallery page.'}</p><div class="otiles four2">${Object.entries(SCHEMES).filter(([k])=>isCloud||k!=='dark').map(([k,s])=>TL('dz.scheme',k,cur,swHtml(s),s.n)).join('')}${TL('dz.scheme','custom',cur,swHtml({bg:d.bg||'#0d0c0b',fg:d.fg||'#efe9df',acc:d.acc||'#c9a46a'}),'Custom')}</div>`
     +(cur==='custom'?`<div class="three3"><div class="field"><label>Background</label><input type="color" class="clr" data-f="dz.bg" value="${d.bg||'#0d0c0b'}"></div><div class="field"><label>Text</label><input type="color" class="clr" data-f="dz.fg" value="${d.fg||'#efe9df'}"></div><div class="field"><label>Accent</label><input type="color" class="clr" data-f="dz.acc" value="${d.acc||'#c9a46a'}"></div></div>`:'')}
   if(dSec==='look'){const sb=dsub.look;let b;
@@ -1720,4 +1728,4 @@ window.__jpDriveV2Bridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,drive
 $('#token').value=token;$('#save').onclick=publish;
 load();
 document.addEventListener('click',async e=>{const a=e.target.closest('#waShareBtn,a[href^="mailto:?subject"]');if(!a||!dirty)return;e.preventDefault();if(await ensurePublished())window.open(a.href,'_blank','noopener')},true);
-</script><script src="gallery-drive-v2.js"></script><script src="gallery-r2.js?v=2"></script><script src="/assets/studio.js?v=20261228"></script></body></html>
+</script><script src="gallery-drive-v2.js"></script><script src="gallery-r2.js?v=2"></script></body></html>

@@ -485,7 +485,9 @@ body.cg.bigcov #gcov #gbrand{top:clamp(18px,3vw,34px)!important;bottom:auto!impo
 body.cg.bigcov #gcov #gbrand .gbrandlogo{max-height:52px!important;max-width:150px!important}
 body.cg.bigcov #cgbar{padding:16px clamp(16px,2.6vw,40px)!important}
 body.cg.bigcov #cgbar .cgn .cgclientname{font:400 clamp(25px,2.4vw,36px)/1.1 var(--d)!important;font-optical-sizing:none!important;letter-spacing:-.035em!important;color:var(--cvacc)!important}
-body.cg.bigcov #cgt button{font:400 20px/1.2 var(--d)!important;font-optical-sizing:none!important;letter-spacing:-.01em}body.cg.bigcov #cgt .on{font-style:italic!important;color:var(--cvacc)!important}
+body.cg.bigcov #cgt button{font:400 20px/1.2 var(--d)!important;font-optical-sizing:none!important;letter-spacing:-.01em}body.cg.bigcov #cgt .on{font-style:italic!important;color:#17120b!important}
 @media(max-width:700px){body.cg.bigcov #gcov .gvg{padding:12px 18px!important}body.cg.bigcov #gcov #gbrand{top:16px!important}body.cg.bigcov #cgbar .cgn .cgclientname{font-size:25px!important}}
 @media(prefers-reduced-motion:reduce){body.cg.bigcov #gcov h1 .ln>span{animation:none}}
 body.cg.bigcov #cghead button{font:400 clamp(22px,2vw,30px)/1.2 var(--d)!important;font-optical-sizing:none!important;letter-spacing:-.02em}body.cg.bigcov #cghead button.on{font-style:italic!important;color:var(--cvacc)!important;border-color:var(--cvacc)!important}body.cg.bigcov #lp i,body.cg.bigcov .st-prog{background:var(--cvacc)!important}
+/* galleries: neutral shading on the photos, so it suits every colour */
+body.jplook[data-p=gallery] #gcov{background:#0d0c0b}body.jplook[data-p=gallery] #gcov::after{background:linear-gradient(#0009,#0000 26%,#0000 48%,#0005 72%,#000b)}body.jplook[data-p=gallery] .cd::after{background:linear-gradient(transparent 38%,#0007 64%,#000d)!important}

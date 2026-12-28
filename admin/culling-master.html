@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-st="cull">
+<html lang="en">
 <head><script src="/assets/team.js?v=20261224f"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,7 +12,7 @@
 html,body{background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:baseline;gap:12px}.brand b{font:600 26px 'JP Bodoni','Cormorant Garamond',serif;letter-spacing:.01em}.brand b i{color:var(--gold);font-style:normal}.brand span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.brand{display:flex;align-items:baseline;gap:12px}.brand b{font:600 26px "Cormorant Garamond",serif;letter-spacing:.01em}.brand b i{color:var(--gold);font-style:normal}.brand span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
 .top-r{display:flex;align-items:center;gap:10px}
 .btn{border:1px solid var(--line2);background:var(--s2);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:500;transition:.18s}.btn:hover{border-color:var(--gold);color:var(--gold2)}
 .btn.gold{background:var(--gold);color:#17120a;border-color:var(--gold);font-weight:600}.btn.gold:hover{background:var(--gold2);color:#17120a}
@@ -22,22 +22,22 @@ main{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,
 .view{display:none}.view.on{display:block;animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 .hero{text-align:center;max-width:720px;margin:2vh auto 28px}
-.hero h1{font:500 clamp(36px,6vw,60px)/1.05 'JP Bodoni','Cormorant Garamond',serif;letter-spacing:-.01em}.hero h1 em{color:var(--gold);font-style:italic}
+.hero h1{font:500 clamp(36px,6vw,60px)/1.05 "Cormorant Garamond",serif;letter-spacing:-.01em}.hero h1 em{color:var(--gold);font-style:italic}
 .hero p{color:var(--mu);margin-top:14px;font-size:16px}
 .drop{position:relative;max-width:720px;margin:0 auto;border:1.5px dashed var(--line2);border-radius:26px;padding:clamp(34px,7vw,64px) 24px;text-align:center;background:radial-gradient(120% 140% at 50% 0%,#c9a46a14,transparent 60%),var(--s1);transition:.2s}
 .drop.over{border-color:var(--gold);background:radial-gradient(120% 140% at 50% 0%,#c9a46a30,transparent 60%),var(--s2);transform:scale(1.01)}
 .drop svg{width:54px;height:54px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.drop h2{font:500 28px 'JP Bodoni','Cormorant Garamond',serif;margin:14px 0 4px}.drop p{color:var(--mu);font-size:14px}
+.drop h2{font:500 28px "Cormorant Garamond",serif;margin:14px 0 4px}.drop p{color:var(--mu);font-size:14px}
 .drop .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:720px;margin:26px auto 0}
-.steps div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;color:var(--mu)}.steps b{display:block;color:var(--gold);font:600 22px 'JP Bodoni','Cormorant Garamond',serif;margin-bottom:2px}
+.steps div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;color:var(--mu)}.steps b{display:block;color:var(--gold);font:600 22px "Cormorant Garamond",serif;margin-bottom:2px}
 .note{max-width:720px;margin:18px auto 0;text-align:center;color:var(--mu);font-size:12.5px}
 .warn{max-width:720px;margin:0 auto 18px;background:#e3ad4f1a;border:1px solid #e3ad4f55;color:#f0cf93;padding:12px 16px;border-radius:14px;font-size:14px}
 .err{max-width:720px;margin:0 auto 18px;background:#e5584a1a;border:1px solid #e5584a66;color:#ffc2b9;padding:12px 16px;border-radius:14px;font-size:14px;display:none}.err.on{display:block}
 
 .load{max-width:520px;margin:10vh auto;text-align:center}
 .spin{width:46px;height:46px;border-radius:50%;border:3px solid var(--s3);border-top-color:var(--gold);margin:0 auto 22px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.load h2{font:500 30px 'JP Bodoni','Cormorant Garamond',serif}.load p{color:var(--mu);margin-top:6px;min-height:22px}
+.load h2{font:500 30px "Cormorant Garamond",serif}.load p{color:var(--mu);margin-top:6px;min-height:22px}
 .lsteps{display:flex;justify-content:center;gap:8px;margin-top:22px;flex-wrap:wrap}.lsteps span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mu)}.lsteps span.on{border-color:var(--gold);color:var(--gold2)}.lsteps span.done{color:var(--green);border-color:#7bc47f55}
 
 .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
@@ -53,7 +53,7 @@ main{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,
 [data-st=reading]{--glow:#c9a46a33}[data-st=reading] .pill{color:var(--gold2)}[data-st=reading] .dot{background:var(--gold);animation:pulse .8s infinite}
 [data-st=offline]{--glow:#e5584a2a}[data-st=offline] .pill{color:var(--red);border-color:#e5584a77}[data-st=offline] .dot{background:var(--redbg)}
 @keyframes pulse{50%{opacity:.35;transform:scale(1.35)}}
-.state h2{font:500 clamp(30px,4.4vw,44px)/1.08 'JP Bodoni','Cormorant Garamond',serif;margin:16px 0 8px;position:relative}
+.state h2{font:500 clamp(30px,4.4vw,44px)/1.08 "Cormorant Garamond",serif;margin:16px 0 8px;position:relative}
 .state p.lead{color:var(--mu);position:relative;max-width:46ch}
 .only{display:none;position:relative}[data-st=waiting] .only.w,[data-st=connected] .only.c,[data-st=paused] .only.p,[data-st=reading] .only.r,[data-st=offline] .only.o{display:block}
 .linkrow{display:flex;gap:10px;margin-top:20px;position:relative}
@@ -66,7 +66,7 @@ main{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,
 .steps2{margin:18px 0 0;padding-left:18px;color:#e8d6b0;font-size:14px;position:relative}.steps2 li{margin:4px 0}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.tile{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.tile small{display:block;color:var(--mu);font-size:11px;letter-spacing:.1em;text-transform:uppercase}.tile b{display:block;font:600 34px/1.1 'JP Bodoni','Cormorant Garamond',serif;margin-top:2px}.tile.wide{grid-column:span 2}
+.tile{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.tile small{display:block;color:var(--mu);font-size:11px;letter-spacing:.1em;text-transform:uppercase}.tile b{display:block;font:600 34px/1.1 "Cormorant Garamond",serif;margin-top:2px}.tile.wide{grid-column:span 2}
 .bars{display:flex;gap:6px;align-items:flex-end;height:46px;margin-top:10px}.bars i{flex:1;background:var(--s3);border-radius:4px 4px 0 0;min-height:3px;position:relative;transition:height .4s}.bars i.f{background:var(--gold)}.bars i u{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font:10px Inter;color:var(--mu);text-decoration:none;white-space:nowrap}
 .save{display:flex;align-items:center;gap:10px;font-size:13.5px}.save .dot{background:var(--green)}.save.busy .dot{background:var(--gold);animation:pulse .8s infinite}.save.wait .dot{background:var(--amber)}.save.bad .dot{background:var(--redbg)}
 h3{font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:14px}
@@ -77,9 +77,16 @@ details{margin-top:20px;background:var(--s1);border:1px solid var(--line);border
 .mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-all}
 label.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.5px;color:var(--tx)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--s3);border:1px solid var(--line2);padding:11px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
-.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:60;padding:20px}.modal.on{display:grid}.modal .box{background:var(--s1);border:1px solid var(--line2);border-radius:20px;padding:26px;max-width:460px;width:100%}.modal h3{font:500 26px 'JP Bodoni','Cormorant Garamond',serif;letter-spacing:0;text-transform:none;color:var(--tx);margin-bottom:6px}.modal p{color:var(--mu);font-size:14px;margin-bottom:14px}.modal .opt{display:flex;justify-content:space-between;width:100%;text-align:left;margin-top:8px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.modal .opt:hover{border-color:var(--gold)}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:60;padding:20px}.modal.on{display:grid}.modal .box{background:var(--s1);border:1px solid var(--line2);border-radius:20px;padding:26px;max-width:460px;width:100%}.modal h3{font:500 26px "Cormorant Garamond",serif;letter-spacing:0;text-transform:none;color:var(--tx);margin-bottom:6px}.modal p{color:var(--mu);font-size:14px;margin-bottom:14px}.modal .opt{display:flex;justify-content:space-between;width:100%;text-align:left;margin-top:8px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.modal .opt:hover{border-color:var(--gold)}
 
-</style><link rel="stylesheet" href="/assets/studio.css?v=20261228-bg">
+/* JP portfolio — consistent charcoal and champagne-gold scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#8f7044 #171512}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#171512;border-radius:10px}
+*::-webkit-scrollbar-thumb{background:#80643e;border:2px solid #171512;border-radius:10px}
+*::-webkit-scrollbar-thumb:hover{background:#c9a46a}
+*::-webkit-scrollbar-corner{background:#171512}
+</style>
 </head>
 <body>
 <header class="top">
@@ -486,5 +493,5 @@ loadLast();
 window.CM={openHandle:openHandle,S:S,tick:tick,startCatalog:startCatalog};
 })();
 </script>
-<script src="/assets/studio.js?v=20261228"></script></body>
+</body>
 </html>

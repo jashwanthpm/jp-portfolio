@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-st="home">
+<html lang="en">
 <head><script src="/assets/team.js?v=20261224f"></script><script src="/assets/admin-guard.js?v=20261224f"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0b0a;--side:#100e0c;--panel:#161310;--panel2:#1c1814;--panel3:#241f19;--line:#2a251f;--line2:#3a3228;--fg:#f1ece4;--muted:#a1978a;--faint:#6f665b;--gold:#c9a46a;--gold2:#e4c791;--green:#8bc5a0;--serif:'JP Bodoni','Cormorant Garamond',Georgia,serif;--sans:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--side-w:284px}
+:root{color-scheme:dark;--bg:#0c0b0a;--side:#100e0c;--panel:#161310;--panel2:#1c1814;--panel3:#241f19;--line:#2a251f;--line2:#3a3228;--fg:#f1ece4;--muted:#a1978a;--faint:#6f665b;--gold:#c9a46a;--gold2:#e4c791;--green:#8bc5a0;--serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--side-w:284px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{min-height:100vh;background:var(--bg);color:var(--fg);font:14px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
@@ -150,7 +150,14 @@ kbd{margin-left:auto;font:500 10.5px var(--sans);color:var(--faint);border:1px s
 @media(prefers-reduced-motion:no-preference){.greet,.cmd,.chips,.sec{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.cmd{animation-delay:.05s}.chips{animation-delay:.1s}.sec{animation-delay:.14s}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-</style><link rel="stylesheet" href="/assets/studio.css?v=20261228-bg">
+/* JP portfolio — consistent charcoal and champagne-gold scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#8f7044 #171512}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#171512;border-radius:10px}
+*::-webkit-scrollbar-thumb{background:#80643e;border:2px solid #171512;border-radius:10px}
+*::-webkit-scrollbar-thumb:hover{background:#c9a46a}
+*::-webkit-scrollbar-corner{background:#171512}
+</style>
 </head>
 <body>
 <div class="app">
@@ -168,12 +175,11 @@ kbd{margin-left:auto;font:500 10.5px var(--sans);color:var(--faint);border:1px s
   <div class="mtop"><button class="ib" id="menubtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="t">All tools</span><span class="sp"></span><button class="ib" id="msrch" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button></div>
 
   <main class="page">
-   <header class="greet"><div class="gs">
-    <div class="ga" aria-hidden="true"><img src="/assets/studio/home.webp" alt="" fetchpriority="high"></div>
-    <div class="gt"><h1 id="hello">Welcome back, <em>Jashwanth</em></h1></div>
-    <div class="gw" aria-hidden="true"><div class="gc" id="hello2"></div></div>
+   <header class="greet">
+    <svg class="spark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2c.9 7.7 4.3 11.1 12 12-7.7.9-11.1 4.3-12 12-.9-7.7-4.3-11.1-12-12 7.7-.9 11.1-4.3 12-12z"/></svg>
+    <h1 id="hello">Welcome back, <em>Jashwanth</em></h1>
     <p>What would you like to work on today?</p>
-   </div></header>
+   </header>
 
    <div class="cmd" id="cmd">
     <div class="cmdrow"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools or actions…" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list"></div>
@@ -181,13 +187,13 @@ kbd{margin-left:auto;font:500 10.5px var(--sans);color:var(--faint);border:1px s
    </div>
    <div class="chips" id="chips"></div>
 
-   <section class="sec" id="contsec" hidden><div class="sh"><h2>Pick up <em>where you left off</em></h2><p>Recently opened</p></div><div class="cont" id="cont"></div></section>
+   <section class="sec" id="contsec" hidden><div class="sh"><h2>Pick up where you left off</h2><p>Recently opened</p></div><div class="cont" id="cont"></div></section>
 
-   <section class="sec"><div class="sh"><h2>Your <em>workspaces</em></h2><p>Pin the ones you use most</p></div><div class="grid" id="grid"></div></section>
+   <section class="sec"><div class="sh"><h2>Your workspaces</h2><p>Pin the ones you use most</p></div><div class="grid" id="grid"></div></section>
 
-   <section class="sec"><div class="sh"><h2>The client <em>journey</em></h2><p>From first message to final gallery</p></div><div class="journey" id="journey"></div></section>
+   <section class="sec"><div class="sh"><h2>The client journey</h2><p>From first message to final gallery</p></div><div class="journey" id="journey"></div></section>
 
-   <section class="sec"><div class="sh"><h2>Your <em>website</em></h2><p>Open them as your clients see them</p></div><div class="links" id="links"></div></section>
+   <section class="sec"><div class="sh"><h2>Website shortcuts</h2><p>Open them as your clients see them</p></div><div class="links" id="links"></div></section>
 
    <footer class="foot"><span>Jashwanth JP · Private studio dashboard</span><a href="/admin/editor.html">Open site editor ↗</a></footer>
   </main>
@@ -208,13 +214,13 @@ var ICON={
 };
 /* ---- Everything on this page comes from this list. To add a tool, add one line here. ---- */
 var TOOLS=[
- {id:'enq',name:'Enquiries',big:'Enquiries',href:'/admin/enquiries.html',step:'01',tag:'Step 1',journey:'Receive an enquiry',jsub:'Keep the lead and details',cta:'Open',desc:'See incoming leads, add enquiries, track follow-ups and move potential clients towards a booking.',kw:'enquiries leads clients follow up inbox new enquiry pipeline'},
- {id:'quo',name:'Quotations & packages',big:'Quotations',href:'/admin/quote.html',step:'02',tag:'Step 2',journey:'Prepare a quotation',jsub:'Quote or collaboration proposal',cta:'Open',desc:'Create and send quotations, manage package links, update your quote library and prepare collaboration proposals.',kw:'quotation quotes estimates pricing payment packages proposal collaboration'},
- {id:'pay',name:'Payments & earnings',big:'Payments',href:'/admin/payments.html',step:'03',tag:'Step 3',journey:'Confirm the booking',jsub:'Record the advance and balance',cta:'Open',desc:'Booked clients, advances received, balances to collect and what you have earned.',kw:'payments earnings money advance balance paid income booked'},
- {id:'cull',newtab:true,name:'Culling Master',big:'Culling',href:'/admin/culling-master.html',step:'04',tag:'Step 4',journey:'Photograph & cull',jsub:'Rate photos on your phone',cta:'Open',desc:'Open a Lightroom catalog on your laptop, review photos on your phone, and save ratings straight back to Lightroom.',kw:'culling master lightroom catalog ratings stars sync phone swipe reject'},
- {id:'gal',name:'Gallery manager',big:'Galleries',href:'/admin/galleries.html',step:'05',tag:'Step 5',journey:'Deliver the gallery',jsub:'Publish and share photos',cta:'Open',desc:'Publish client galleries, organise photographs, manage delivery settings, watermark and sharing options.',kw:'galleries client delivery photos albums watermark download pins'},
- {id:'site',name:'Studio site editor',big:'Website',href:'/admin/editor.html',tag:'Website',cta:'Open',desc:'Update your website content, portfolio, services, enquiry form, galleries, design and publish changes.',kw:'studio site editor website content portfolio home about services settings publish'},
- {id:'form',name:'Live enquiry form',big:'Enquiry form',href:'/enquire',ext:true,tag:'Public page',cta:'Preview',desc:'Open the form your clients see when they enquire about a shoot or collaboration.',kw:'public enquiry form client website share booking'}
+ {id:'enq',name:'Enquiries',href:'/admin/enquiries.html',step:'01',tag:'Step 01',journey:'Receive an enquiry',jsub:'Keep the lead and details',cta:'Open',desc:'See incoming leads, add enquiries, track follow-ups and move potential clients towards a booking.',kw:'enquiries leads clients follow up inbox new enquiry pipeline'},
+ {id:'quo',name:'Quotations & packages',href:'/admin/quote.html',step:'02',tag:'Step 02',journey:'Prepare a quotation',jsub:'Quote or collaboration proposal',cta:'Open',desc:'Create and send quotations, manage package links, update your quote library and prepare collaboration proposals.',kw:'quotation quotes estimates pricing payment packages proposal collaboration'},
+ {id:'pay',name:'Payments & earnings',href:'/admin/payments.html',step:'03',tag:'Step 03',journey:'Confirm the booking',jsub:'Record the advance and balance',cta:'Open',desc:'Booked clients, advances received, balances to collect and what you have earned.',kw:'payments earnings money advance balance paid income booked'},
+ {id:'cull',newtab:true,name:'Culling Master',href:'/admin/culling-master.html',step:'04',tag:'Step 04',journey:'Photograph & cull',jsub:'Rate photos on your phone',cta:'Open',desc:'Open a Lightroom catalog on your laptop, review photos on your phone, and save ratings straight back to Lightroom.',kw:'culling master lightroom catalog ratings stars sync phone swipe reject'},
+ {id:'gal',name:'Gallery manager',href:'/admin/galleries.html',step:'05',tag:'Step 05',journey:'Deliver the gallery',jsub:'Publish and share photos',cta:'Open',desc:'Publish client galleries, organise photographs, manage delivery settings, watermark and sharing options.',kw:'galleries client delivery photos albums watermark download pins'},
+ {id:'site',name:'Studio site editor',href:'/admin/editor.html',tag:'Website',cta:'Open',desc:'Update your website content, portfolio, services, enquiry form, galleries, design and publish changes.',kw:'studio site editor website content portfolio home about services settings publish'},
+ {id:'form',name:'Live enquiry form',href:'/enquire',ext:true,tag:'Public page',cta:'Preview',desc:'Open the form your clients see when they enquire about a shoot or collaboration.',kw:'public enquiry form client website share booking'}
 ];
 var LINKS=[
  {id:'port',name:'Portfolio',href:'/portfolio.html',sub:'Selected photographs',icon:'port'},
@@ -253,9 +259,7 @@ function attrs(t){return t.newtab?' target="_blank" rel="noopener" data-newtab':
 (function(){
  var h=new Date().getHours(),g=h<5?'Working late':h<12?'Good morning':h<17?'Good afternoon':h<22?'Good evening':'Working late';
  var who=window.JPTEAM?String(JPTEAM.me.name||'there').split(' ')[0].replace(/[<>&"]/g,''):'Jashwanth';
- $('#hello').innerHTML=$('#hello2').innerHTML=g+', <em>'+who+'</em>';
- /* long greetings get a smaller size so they never run off the side */
- (document.fonts?document.fonts.load("100px 'JP Bodoni'"):Promise.resolve()).catch(function(){}).then(function(){var x=document.createElement('canvas').getContext('2d');x.font="100px 'JP Bodoni','Cormorant Garamond',serif";var w=Math.max(x.measureText(g+',').width,x.measureText(who).width+112)/100-(g.length*.045);document.querySelector('.gs').style.setProperty('--hf',(97/w).toFixed(2)+'cqw')});
+ $('#hello').innerHTML=g+', <em>'+who+'</em>';
  var mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);$('#kbdhint').textContent=mac?'\u2318K':'Ctrl K';
 })();
 
@@ -278,10 +282,9 @@ function renderNav(){
 function renderGrid(){
  $('#grid').innerHTML=ordered().map(function(t){
   var p=pins.indexOf(t.id)>=0;
-  var big=t.big||t.name;
-  return'<article class="tool'+(p?' pinned':'')+'" data-id="'+t.id+'" style="--fs:'+Math.min(17.5,158/big.length).toFixed(1)+'cqw"><img src="/assets/studio/'+t.id+'.webp" alt="" loading="lazy"><a class="lk" data-id="'+t.id+'" href="'+t.href+'"'+attrs(t)+' aria-label="'+esc(t.name)+'"></a>'+
-   '<button class="pin" type="button" data-pin="'+t.id+'" aria-pressed="'+p+'" aria-label="'+(p?'Unpin ':'Pin ')+esc(t.name)+'" title="'+(p?'Unpin':'Pin to top')+'">'+ico('pin')+'</button>'+
-   '<div class="tx"><span class="tag">'+esc(t.tag)+'</span><h3>'+esc(big)+'</h3><p>'+esc(t.desc)+'</p></div></article>';
+  return'<article class="tool'+(p?' pinned':'')+'" data-id="'+t.id+'"><a class="lk" data-id="'+t.id+'" href="'+t.href+'"'+attrs(t)+' aria-label="'+esc(t.name)+'"></a>'+
+   '<div class="top"><span class="ic">'+ico(t.id)+'</span><button class="pin" type="button" data-pin="'+t.id+'" aria-pressed="'+p+'" aria-label="'+(p?'Unpin ':'Pin ')+esc(t.name)+'" title="'+(p?'Unpin':'Pin to top')+'">'+ico('pin')+'</button></div>'+
+   '<h3>'+esc(t.name)+'</h3><p>'+esc(t.desc)+'</p><div class="ft"><span class="tag">'+esc(t.tag)+'</span><span class="open">'+esc(t.cta)+' <i>\u2197</i></span></div></article>';
  }).join('');
 }
 function renderChips(){

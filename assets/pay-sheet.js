@@ -10,22 +10,22 @@ dialog.ps::backdrop{background:rgba(5,4,3,.74);backdrop-filter:blur(5px)}
 .ps button{cursor:pointer;touch-action:manipulation}
 .ps :focus-visible{outline:2px solid #c9a46a;outline-offset:2px}
 .ps .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:18px 18px 12px}
-.ps h3{font:500 29px/1.1 'JP Bodoni','Cormorant Garamond',serif;overflow-wrap:anywhere}
+.ps h3{font:500 29px/1.1 'Cormorant Garamond',serif;overflow-wrap:anywhere}
 .ps .sub{color:#9a8f82;font-size:12px;margin-top:3px}
 .ps .x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #38312b;background:#1a1714;font-size:20px;line-height:1}
 .ps .bd{overflow-y:auto;overscroll-behavior:contain;padding:0 18px 18px}
 .ps .p-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ps .p-sum small{display:block;color:#9a8f82;font-size:11px}
-.ps .p-sum b{display:block;font:600 22px 'JP Bodoni','Cormorant Garamond',serif;font-variant-numeric:lining-nums}
+.ps .p-sum b{display:block;font:600 22px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums}
 .ps .p-sum div:nth-child(2){text-align:center}.ps .p-sum div:nth-child(3){text-align:right;color:#e4c791}
 .ps .p-track{display:flex;height:8px;margin-top:10px;border-radius:9px;background:#2a2521;overflow:hidden}
 .ps .p-track i{display:block;height:100%;transition:width .25s}
 .ps .p-track .was{background:#7fc29b}.ps .p-track .now{background:repeating-linear-gradient(115deg,#c9a46a 0 6px,#e4c791 6px 12px)}
 .ps .p-amount{margin-top:16px;padding:14px 12px 12px;border-radius:20px;background:radial-gradient(120% 140% at 50% 0,#2b2317,#191511 70%);border:1px solid #4a3d28;text-align:center}
 .ps .p-amount label{color:#9a8f82;font-size:12px}
-.ps .money{display:flex;justify-content:center;align-items:baseline;gap:6px;font-family:'JP Bodoni','Cormorant Garamond',serif;color:#f4e3c0}
+.ps .money{display:flex;justify-content:center;align-items:baseline;gap:6px;font-family:'Cormorant Garamond',serif;color:#f4e3c0}
 .ps .money span{font-size:34px}
-.ps .money input{min-width:28px;max-width:100%;width:40px;padding:0;border:0;background:none;outline:0;font:600 58px/1.15 'JP Bodoni','Cormorant Garamond',serif;font-variant-numeric:lining-nums;text-align:center;color:#f4e3c0;caret-color:#c9a46a}
+.ps .money input{min-width:28px;max-width:100%;width:40px;padding:0;border:0;background:none;outline:0;font:600 58px/1.15 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;text-align:center;color:#f4e3c0;caret-color:#c9a46a}
 .ps .money input::placeholder{color:#5d5241}
 .ps .after{min-height:18px;font-size:12px;color:#9a8f82}
 .ps .p-quick,.ps .p-seg{display:flex;flex-wrap:wrap;gap:7px}
@@ -38,17 +38,17 @@ dialog.ps::backdrop{background:rgba(5,4,3,.74);backdrop-filter:blur(5px)}
 .ps .p-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #2a2521}
 .ps .p-row .dot{flex:none;width:9px;height:9px;border-radius:50%;background:#7fc29b}
 .ps .p-row div{flex:1;min-width:0}.ps .p-row small{display:block;color:#9a8f82}
-.ps .p-row b{font:600 20px 'JP Bodoni','Cormorant Garamond',serif;font-variant-numeric:lining-nums}
+.ps .p-row b{font:600 20px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums}
 .ps .rm{min-height:34px;padding:0 10px;border:0;background:none;color:#9a8f82;font-size:12px}
 .ps .rm.sure{color:#e58b7b;font-weight:600}
 .ps .ft{padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid #2a2521;background:#141210}
 .ps .save{width:100%;min-height:54px;border:0;border-radius:15px;background:#c9a46a;color:#17120b;font-weight:600;font-size:15px}
 .ps .save:disabled{opacity:.45;cursor:default}
 .ps .err{color:#e58b7b;font-size:12.5px;margin-bottom:8px}.ps .err:empty{display:none}
-.ps .p-done{margin-top:16px;padding:18px;text-align:center;border:1px dashed #7fc29b;border-radius:18px;color:#7fc29b;font:600 26px 'JP Bodoni','Cormorant Garamond',serif}
+.ps .p-done{margin-top:16px;padding:18px;text-align:center;border:1px dashed #7fc29b;border-radius:18px;color:#7fc29b;font:600 26px 'Cormorant Garamond',serif}
 .ps .find{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #38312b;background:#1a1714;font-size:16px}
 .ps .p-who{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;padding:12px 2px;border:0;border-bottom:1px solid #2a2521;background:none;text-align:left}
-.ps .p-who small{display:block;color:#9a8f82}.ps .p-who b{font:600 20px 'JP Bodoni','Cormorant Garamond',serif;font-variant-numeric:lining-nums;white-space:nowrap}
+.ps .p-who small{display:block;color:#9a8f82}.ps .p-who b{font:600 20px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;white-space:nowrap}
 dialog.ps [data-seg=kind]{display:grid;grid-template-columns:1fr 1fr}
 dialog.ps [data-seg=way]{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr}
 .ps .col{min-width:0}

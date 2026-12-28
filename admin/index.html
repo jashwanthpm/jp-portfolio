@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-st="shell"><head><script src="/assets/team.js?v=20261224f"></script>
+<html lang="en"><head><script src="/assets/team.js?v=20261224f"></script>
 <script src="/assets/admin-guard.js?v=20261224f"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -13,7 +13,7 @@
 <style>
 /* same sidebar as All tools; the chosen tool opens beside it */
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-:root{color-scheme:dark;--bg:#0c0b0a;--side:#100e0c;--panel:#161310;--panel2:#1c1814;--panel3:#241f19;--line:#2a251f;--line2:#3a3228;--fg:#f1ece4;--muted:#a1978a;--faint:#6f665b;--gold:#c9a46a;--gold2:#e4c791;--serif:'JP Bodoni','Cormorant Garamond',Georgia,serif;--sans:Inter,-apple-system,system-ui,sans-serif;--w:272px}
+:root{color-scheme:dark;--bg:#0c0b0a;--side:#100e0c;--panel:#161310;--panel2:#1c1814;--panel3:#241f19;--line:#2a251f;--line2:#3a3228;--fg:#f1ece4;--muted:#a1978a;--faint:#6f665b;--gold:#c9a46a;--gold2:#e4c791;--serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,-apple-system,system-ui,sans-serif;--w:272px}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:8px}
@@ -82,11 +82,11 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
 #set::backdrop{background:#000b;backdrop-filter:blur(3px)}
 #set h3{font:500 28px var(--serif);margin-bottom:4px}#set p{color:var(--muted);font-size:13px}
 #set button{display:block;width:100%;min-height:46px;margin-top:10px;border:1px solid var(--line2);border-radius:11px}
-</style><link rel="stylesheet" href="/assets/studio.css?v=20261228-bg"></head>
+</style></head>
 <body>
 <div class="shell" id="shell">
  <aside class="side">
-  <div class="top"><img class="mark" src="/images/favicon-1791284648615.png" alt=""><div><b>Jashwanth <em>JP</em></b><small>Private studio</small></div><button class="ib" id="fold" aria-label="Fold the menu"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button></div>
+  <div class="top"><img class="mark" src="/images/favicon-1791284648615.png" alt=""><div><b>Jashwanth JP</b><small>Private studio</small></div><button class="ib" id="fold" aria-label="Fold the menu"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button></div>
   <a class="act gold" id="new" href="/admin/enquiries.html?new=1" title="New enquiry"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><b>New enquiry</b></a>
   <button class="act ghost" id="find" type="button" title="Search tools"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><b style="font-weight:400">Search tools</b></button>
   <nav id="nav" aria-label="Tools"><a class="ni" href="/admin/all/"><span>All tools</span></a></nav>
@@ -187,14 +187,14 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
      with the menu button inside it on phones. */
   var narrow=matchMedia('(max-width:899px)');
   var HEAD='html,body{background-color:#0c0b0a!important}'
-   +'.jphead{box-sizing:border-box!important;height:72px!important;min-height:72px!important;padding-top:0!important;padding-bottom:0!important;background:#0c0b0a!important;border-bottom:1px solid #2a251f!important}'
-   +'.jphead .brand,.jphead .brand b{font-family:"JP Bodoni","Cormorant Garamond",Georgia,serif;white-space:nowrap}'
+   +'.jphead{box-sizing:border-box!important;height:60px!important;min-height:60px!important;padding-top:0!important;padding-bottom:0!important;background:#0c0b0a!important;border-bottom:1px solid #2a251f!important}'
+   +'.jphead .brand,.jphead .brand b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:22px;white-space:nowrap}'
    +'#jpmenu{display:none;width:38px;height:38px;flex:none;place-items:center;padding:0;border:1px solid #2a251f;border-radius:11px;background:none;color:#a1978a;cursor:pointer}'
    +'#jpmenu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}'
-   +'html.jpm #jpmenu{display:grid}html.jpm .jphead{gap:8px!important;padding-left:10px!important;padding-right:10px!important}html.jpm .jphead{height:62px!important;min-height:62px!important}html.jpm[data-st] .jphead .brand b{font-size:25px!important}'
+   +'html.jpm #jpmenu{display:grid}html.jpm .jphead{gap:8px!important;padding-left:10px!important;padding-right:10px!important}html.jpm .jphead .brand b,html.jpm .jphead .brand{font-size:20px}'
    /* narrow phones: the title gives way so Publish is never cut off */
    +'html.jpm .jphead .brand{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}'
-   +'@media(max-width:400px){html.jpm .jphead{gap:6px!important}html.jpm[data-st] .jphead .brand b{font-size:21px!important}html.jpm .jphead button.primary,html.jpm .jphead #save,html.jpm .jphead #pub{padding-left:10px!important;padding-right:10px!important;font-size:12px!important;white-space:nowrap}html.jpm .jphead .bw{display:none}}';
+   +'@media(max-width:400px){html.jpm .jphead{gap:6px!important}html.jpm .jphead .brand b,html.jpm .jphead .brand{font-size:17px}html.jpm .jphead button.primary,html.jpm .jphead #save,html.jpm .jphead #pub{padding-left:10px!important;padding-right:10px!important;font-size:12px!important;white-space:nowrap}html.jpm .jphead .bw{display:none}}';
   function oneHeader(doc,path){
     var head=path===HOME?null:doc.querySelector('header.top,div.top');
     document.body.classList.toggle('own',!!head);
