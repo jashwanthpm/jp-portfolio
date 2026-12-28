@@ -5,10 +5,11 @@
 <link rel="icon" href="/images/favicon-1791284648615.png"><link rel="manifest" href="/admin/app.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/admin/signin.css?v=1">
+<link rel="stylesheet" href="/admin/signin.css?v=2">
 <style>body{margin:0;background:#0b0a09;color-scheme:dark}.msg{margin:0 0 20px;padding:0;color:#a59b8e;font-size:14px}.msg.bad{color:#ffab9d}.msg.good{color:#a9e0c0}.jsi-alt{margin:18px 0 0}</style></head><body>
-<main class="jsi"><figure class="jsi-ph"><img src="/admin/signin.webp" width="1197" height="1800" alt=""></figure><div class="jsi-c"><div class="jsi-b"><b>JP<i>.</i></b><span>Team workspace</span></div>
+<main class="jsi"><figure class="jsi-ph"><img src="/admin/signin.webp" width="1197" height="1800" alt=""></figure><div class="jsi-c"><div class="jsi-b"><b>JP<i>.</i></b><span>Private studio</span></div>
  <div class="jsi-m">
+  <nav class="jsi-w" aria-label="Who is signing in"><a aria-current="page" data-who="team" href="/admin/team-login.html">Team</a><a data-who="owner" href="/admin/editor.html?owner=1">Owner</a></nav>
   <h1 id="h">Team sign in</h1><p class="jsi-s" id="s"></p>
   <div class="msg" id="msg" role="status" hidden></div>
   <form id="form" novalidate>
@@ -19,18 +20,18 @@
    <button class="jsi-g" id="go" type="submit">Sign in</button>
   </form>
   <p class="jsi-alt jsi-h"><button class="jsi-l" id="alt" type="button"></button></p>
- </div>
- <p class="jsi-t">Studio owner? <a href="/admin/editor.html?return=%2Fadmin%2F">Sign in here</a></p></div>
-</main>
+ </div></div>
+</main><script>(function(){var r=new URLSearchParams(location.search).get('return'),p=document.querySelector('.jsi');if(/\/admin\/(editor|team-login)/.test(document.referrer))p.classList.add('jsi-still');if(r)p.querySelectorAll('[data-who]').forEach(function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+'return='+encodeURIComponent(r)})})()</script>
 <script>
 (function(){
  var FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/team',$=function(i){return document.getElementById(i)};
  var q=new URLSearchParams(location.search),mode=q.get('change')?'change':'login';
  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
- function next(){var r=q.get('return')||'';location.replace(/^\/admin\/(?!team-login)[\w\-./?=&%]*$/.test(r)&&r.indexOf('/admin/editor')!==0?r:'/admin/')}
+ function next(){var r=q.get('return')||'';location.replace(/^\/admin\/(?!team-login)[\w\-./?=&%#]*$/.test(r)&&r.indexOf('/admin/editor')!==0?r:'/admin/')}
  function say(t,c){var m=$('msg');m.textContent=t||'';m.className='msg '+(c||'');m.hidden=!t}
- var T={login:['Team sign in','Welcome back. Your studio tools are waiting.','Sign in','New here? Ask for access'],signup:['Ask for access','Jashwanth approves every new person.','Send request','Already approved? Sign in'],change:['Set your password','Choose one that only you know.','Save password','']};
+ var hr=new Date().getHours(),hello=hr<4?'Working late?':hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+ var T={login:[hello,'Sign in with your email to open the studio.','Sign in','New here? Ask for access'],signup:['Ask for access','Jashwanth approves every new person.','Send request','Already approved? Sign in'],change:['Set your password','Choose one that only you know.','Save password','']};
  function draw(){
   var t=T[mode];$('h').innerHTML=t[0];$('s').textContent=t[1];$('go').textContent=t[2];$('alt').innerHTML=t[3];$('alt').hidden=!t[3];
   $('fn').hidden=mode!=='signup';$('fe').hidden=mode==='change';$('fc').hidden=mode!=='change';
@@ -54,7 +55,7 @@
   try{
    if(mode==='login'){
     var d=await call({action:'login',email:email,password:pass});
-    set('jp_tok',d.token);set('jp_me',JSON.stringify(d.me));
+    set('jp_tok',d.token);set('jp_who','team');set('jp_me',JSON.stringify(d.me));
     if(d.me.must_change){mode='change';$('cur').value=pass;$('pass').value='';say('Choose your own password to finish.')}else return next();
    }else if(mode==='signup'){
     await call({action:'signup',name:name,email:email,password:pass});
@@ -68,6 +69,7 @@
  };
  if(q.get('ended'))say('Your sign-in ended. Please sign in again.');
  draw();
+ if(mode==='login'&&matchMedia('(pointer:fine)').matches)$('email').focus();
 })();
 </script>
 </body></html>
