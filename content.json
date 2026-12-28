@@ -112,6 +112,47 @@
   ],
   "clients": [
     {
+      "name": "Deepika",
+      "slug": "deepika",
+      "date": "",
+      "story": "",
+      "cover": "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000",
+      "photos": [
+        "https://lh3.googleusercontent.com/d/18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv=w2000",
+        "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000"
+      ],
+      "private": true,
+      "onHome": false,
+      "ogOn": true,
+      "showCover": true,
+      "coverSize": "full",
+      "download": "off",
+      "lay": {
+        "style": "masonry"
+      },
+      "sets": [
+        {
+          "id": "s1",
+          "name": "Photos",
+          "photos": [
+            "https://lh3.googleusercontent.com/d/18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv=w2000",
+            "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000"
+          ]
+        }
+      ],
+      "type": "client",
+      "emailGate": true,
+      "dz": {
+        "cover": "big",
+        "scheme": "gold"
+      },
+      "ogs": "",
+      "dlq": "orig",
+      "askName": true,
+      "askEmail": false,
+      "askPhone": true
+    },
+    {
       "name": "Ananya",
       "slug": "ananya",
       "date": "",
@@ -9112,6 +9153,14 @@
     "https://lh3.googleusercontent.com/d/1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45=w2000": [
       4672,
       7008
+    ],
+    "https://lh3.googleusercontent.com/d/18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv=w2000": [
+      1080,
+      1920
+    ],
+    "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000": [
+      4672,
+      7008
     ]
   },
   "hi": {
@@ -10220,7 +10269,9 @@
     "https://lh3.googleusercontent.com/d/1VuZMFb_wLNh0rZB5EPxIXQaRQXwEocr6=w2000": "https://drive.google.com/uc?export=download&id=1VuZMFb_wLNh0rZB5EPxIXQaRQXwEocr6",
     "https://lh3.googleusercontent.com/d/1RVOYojBOIz20DL4-6yFmWFTRQJTQ2wIh=w2000": "https://drive.google.com/uc?export=download&id=1RVOYojBOIz20DL4-6yFmWFTRQJTQ2wIh",
     "https://lh3.googleusercontent.com/d/1musk3rTDaZRJyDurO-JjezH-DgoPq27q=w2000": "https://drive.google.com/uc?export=download&id=1musk3rTDaZRJyDurO-JjezH-DgoPq27q",
-    "https://lh3.googleusercontent.com/d/1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45=w2000": "https://drive.google.com/uc?export=download&id=1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45"
+    "https://lh3.googleusercontent.com/d/1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45=w2000": "https://drive.google.com/uc?export=download&id=1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45",
+    "https://lh3.googleusercontent.com/d/18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv=w2000": "https://drive.google.com/uc?export=download&id=18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv",
+    "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000": "https://drive.google.com/uc?export=download&id=1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb"
   },
   "hdr": {
     "style": "classic"
@@ -11753,7 +11804,9 @@
     "https://lh3.googleusercontent.com/d/1VuZMFb_wLNh0rZB5EPxIXQaRQXwEocr6=w2000": "JPM09987.jpg",
     "https://lh3.googleusercontent.com/d/1RVOYojBOIz20DL4-6yFmWFTRQJTQ2wIh=w2000": "JPM09991.jpg",
     "https://lh3.googleusercontent.com/d/1musk3rTDaZRJyDurO-JjezH-DgoPq27q=w2000": "JPM09995.jpg",
-    "https://lh3.googleusercontent.com/d/1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45=w2000": "JPM09998.jpg"
+    "https://lh3.googleusercontent.com/d/1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45=w2000": "JPM09998.jpg",
+    "https://lh3.googleusercontent.com/d/18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv=w2000": "Deepika_Reel_v11_graded_v2.mp4",
+    "https://lh3.googleusercontent.com/d/1N_FcmiXixkQWMy6kEDU-VOLK5xdXq2mb=w2000": "JPM05037.jpg"
   },
   "galleryBrand": {
     "logo": "/images/studio-logo-1795875272517.png",
@@ -11807,5 +11860,8 @@
   "obNoteHeading": "Let's make something\n*unordinary.*",
   "obNoteText": "Open to thoughtful creative collaborations, expressive portraits and ideas that feel a little different. If it speaks to both of us, let's make it happen.",
   "obIgLabel": "Explore Offbeat on Instagram ↗",
-  "_rev": 1798457663131
+  "_rev": 1798468335462,
+  "videos": {
+    "https://lh3.googleusercontent.com/d/18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv=w2000": "18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv"
+  }
 }
