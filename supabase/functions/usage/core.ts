@@ -62,21 +62,26 @@ export async function supabase(get: Get, key: string, now: Date) {
   }));
   return out.flat();
 }
-/* When every meter is refused, ask one small question per permission, so the page can name what is missing. */
-export async function whyNot(get: Get, key: string) {
+/* Supabase's usage meters are still in early testing and are refused (403) for many accounts, whatever the key allows.
+   The older endpoints tell the two cases apart: null means the key is fine and Supabase has simply not opened the meters yet. */
+export async function keyProblem(get: Get, key: string): Promise<string | null> {
   const ask = async (path: string) => { try { const r = await get("https://api.supabase.com" + path, { headers: { Authorization: "Bearer " + key }, signal: AbortSignal.timeout(10000) }); await r.body?.cancel(); return r.status; } catch { return 0; } };
-  const [org, bill, use, use2] = await Promise.all([ask(`/v1/organizations/${ORG}`), ask(`/v2/organizations/${ORG}/billing/subscription`), ...PROJECTS.map((p) => ask(`/v1/projects/${p.ref}/analytics/endpoints/usage.api-requests-count`))]);
-  const no = (s: number) => s === 401 || s === 403 || s === 404, codes = ` (check: ${[org, bill, use, use2].join(", ")})`;
-  if ([org, bill, use, use2].every((x) => x === 401)) return "Supabase does not recognise this key. It may have been deleted, or copied with a missing letter." + codes;
-  if ([org, bill, use, use2].every(no)) return "This key cannot open your organisation or your projects. It was probably made for a different organisation, or with no permissions." + codes;
-  const miss = [no(use) && no(use2) ? "Usage analytics" : "", no(org) ? "Organization settings" : "", no(bill) ? "Organization Billing And Invoices" : ""].filter(Boolean);
-  if (miss.length) return "This key works, but these are not set to Read only: " + miss.join(", ") + "." + codes;
-  return "This key has the right permissions, but Supabase still refused the usage numbers." + codes;
+  const [org, use] = await Promise.all([ask(`/v1/organizations/${ORG}`), ask(`/v1/projects/${PROJECTS[0].ref}/analytics/endpoints/usage.api-requests-count`)]);
+  if (org === 401 && use === 401) return "Supabase does not recognise the saved key. It may have been deleted.";
+  return null;
+}
+/* The monthly data figure, typed in from Supabase's own Usage page. Its pace is worked out from the day it was typed. */
+export type Reading = { gb: number; at: string } | null;
+export function manualEgress(r: Reading, now: Date): Item & { manual: true; asOf: string | null; remind: boolean } {
+  const c = cycle(now), at = r ? new Date(r.at) : null, mine = !!at && at >= c.start && at <= now;
+  const base: Item = { id: "sb_egress", svc: "supabase", name: "Data sent out (egress)", help: "Everything your website and apps load from Supabase. JP Portfolio and the Sakkhi app together.", used: mine ? r!.gb * GB : null, limit: 5 * GB, unit: "bytes", resets: c.end.toISOString() };
+  const g = grade(base, mine ? at! : now, c.start), age = +now - +(mine ? at! : c.start);
+  return { ...g, manual: true, asOf: mine ? r!.at : null, remind: age >= 7 * DAY };
 }
 /* Without a key, only this project's own sizes can be measured. */
 export function supabaseLocal(l: { db: number; files: number } | null, now: Date): Item[] {
   if (!l) return [];
-  return [grade({ id: "sb_db_kcih", svc: "supabase", name: "Database: JP Portfolio", help: "Enquiries, quotations, favourites and settings.", used: l.db, limit: 500 * MB, unit: "bytes", resets: null }, now)];
+  return [grade({ id: "sb_storage", svc: "supabase", name: "File storage: JP Portfolio", help: "Files saved inside Supabase.", used: l.files, limit: GB, unit: "bytes", resets: null }, now), grade({ id: "sb_db_kcih", svc: "supabase", name: "Database: JP Portfolio", help: "Enquiries, quotations, favourites and settings.", used: l.db, limit: 500 * MB, unit: "bytes", resets: null }, now)];
 }
 
 /* ---------- Cloudflare ---------- */

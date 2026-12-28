@@ -36,11 +36,12 @@ main{max-width:1180px;margin:0 auto;padding:18px 16px}
 .setup{background:var(--p);border:1px dashed var(--l2);border-radius:var(--r);padding:18px;margin-bottom:10px}.setup h3{font:500 21px/1.2 var(--serif)}.setup p{color:var(--m);margin-top:5px;max-width:70ch}
 .setup ol{margin:12px 0 0;padding-left:20px;display:grid;gap:7px;max-width:75ch}.setup a{color:var(--a);text-decoration:underline;text-underline-offset:3px}.setup code{font:12.5px ui-monospace,Menlo,monospace;background:var(--p3);padding:2px 6px;border-radius:6px}
 .note{color:var(--m);font-size:12.5px;margin-top:10px;max-width:80ch}.empty{color:var(--m);text-align:center;padding:48px 16px}
+.wide{grid-column:1/-1}.lead{margin-top:8px}.ent{margin-top:14px;padding:14px;border-radius:11px;background:var(--p2)}.ent label{display:block;font-size:13px;margin-bottom:10px}.ent a{color:var(--a);text-decoration:underline;text-underline-offset:3px}.ent div{display:flex;align-items:center;gap:9px}.ent input{width:120px;min-height:44px;padding:0 13px;border-radius:10px;border:1px solid var(--l2);background:var(--bg);color:var(--fg);font:16px Inter,system-ui,sans-serif}.ent input:focus{outline:2px solid var(--a);outline-offset:1px}.ent .btn{min-height:44px}.err{color:var(--bad);font-size:12.5px}.err:not(:empty){margin-top:8px}
 @media(max-width:620px){main{padding:12px}.top{padding-left:12px;padding-right:12px}.brand small{display:none}.grid{grid-template-columns:minmax(0,1fr)}.sum{padding:16px;gap:12px}.sum h1{font-size:26px}.sh a{margin-left:0;width:100%;padding:2px 0 0}}
 </style></head><body>
 <header class="top"><a class="brand" href="/admin/all/"><b>Usage &amp; limits</b><small>How close you are to each free limit</small></a><button class="btn" id="again" type="button">Check now</button></header>
 <main id="out" aria-live="polite"><p class="empty">Checking your usage…</p></main>
-<script src="/assets/usage.js?v=1"></script>
+<script src="/assets/usage.js?v=2"></script>
 <script>
 (function(){
 var U=JPUsage,out=document.getElementById('out'),again=document.getElementById('again');
@@ -49,9 +50,17 @@ var WORD={over:'Over the limit',high:'Almost full',watch:'Keep an eye on it',ok:
 var LINK={supabase:['Open Supabase usage','https://supabase.com/dashboard/org/icfnlaunhmjjazhpzbrb/usage'],cloudflare:['Open Cloudflare','https://dash.cloudflare.com/b8adbdb74db4cd8dd7e346bf27288b33/workers-and-pages'],github:['Open the repository','https://github.com/jashwanthpm/jp-portfolio']};
 var SECRETS='https://supabase.com/dashboard/project/kcihpkcpmklzytbsekhy/functions/secrets';
 var SETUP={
- supabase:'<h3>Connect Supabase to see your monthly data</h3><p>This needs a key that can only read your usage. Until then, only the database size is shown.</p><ol><li>Open <a href="https://supabase.com/dashboard/account/tokens" target="_blank" rel="noopener">Supabase access tokens</a> and create a new token called “JP usage”.</li><li>Give it access to the whole organisation, “jashwanth jp Org”, not only one project.</li><li>Set these three to <b>Read only</b>, and leave everything else off: <b>Usage analytics</b> (under Project), <b>Organization settings</b> and <b>Organization Billing And Invoices</b> (under Account and organization).</li><li>Copy the token. Open <a href="'+SECRETS+'" target="_blank" rel="noopener">Edge Function secrets</a> and add it with the name <code>USAGE_SB_KEY</code>.</li><li>Come back here and press Check now.</li></ol>',
  cloudflare:'<h3>Connect Cloudflare</h3><p>This needs a key that can only read your statistics.</p><ol><li>Open <a href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener">Cloudflare API tokens</a>, choose Create Token, then a custom token called “JP usage”.</li><li>Give it one permission: <b>Account</b>, <b>Account Analytics</b>, <b>Read</b>.</li><li>Copy the token. Open <a href="'+SECRETS+'" target="_blank" rel="noopener">Edge Function secrets</a> and add it with the name <code>USAGE_CF_KEY</code>.</li><li>Come back here and press Check now.</li></ol>'};
+/* the monthly data figure, typed in from Supabase's own page */
+function egress(i){
+ var l=i.used===null?'unknown':i.level,w=Math.min(100,i.pct||0);
+ return'<article class="card wide '+(i.remind&&U.RANK[l]>2?'watch':l)+'"><div class="hd"><h3>'+esc(i.name)+'</h3><span class="tag"><i class="dot"></i>'+(i.used===null?'Not filled in yet':WORD[l])+'</span></div>'
+  +(i.used===null?'<p class="lead">This is the limit that went over in December.</p>':'<div class="val">'+U.num(i.used,i.unit)+' <small>of '+U.num(i.limit,i.unit)+'</small></div><div class="meter" role="meter" aria-label="'+esc(i.name)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(w)+'"><i style="width:'+(i.used?'max(3px,'+w+'%)':'0')+'"></i></div><div class="pc"><span>'+U.pct(i)+' used on '+U.day(i.asOf)+'</span><span>Starts again '+U.day(i.resets)+'</span></div>'+(i.forecast>i.limit&&l==='watch'?'<p class="pace">At this pace, about '+U.num(i.forecast,i.unit)+' by '+U.day(i.resets)+'.</p>':''))
+  +'<form class="ent" id="ent"><label for="gb">'+(i.remind?'It has been a week. ':'')+'Open <a href="'+LINK.supabase[1]+'" target="_blank" rel="noopener">Supabase usage ↗</a>, choose All projects, and type the Egress number here:</label><div><input id="gb" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="gbe"><span>GB</span><button class="btn" type="submit">Save</button></div><p id="gbe" class="err" role="alert"></p></form>'
+  +'<p class="help">'+esc(i.help)+' Supabase does not share this number with other apps for your account yet, so please update it about once a week. You will be reminded here, and warned if the pace is too high.</p></article>';
+}
 function card(i){
+ if(i.manual)return egress(i);
  var l=i.level||'unknown',w=Math.min(100,i.pct||0),when=!i.resets?'Total right now':'Starts again '+(i.svc==='cloudflare'&&i.id==='cf_requests'?'at 5:30 am':U.day(i.resets));
  if(i.error)return'<article class="card unknown"><div class="hd"><h3>'+esc(i.name)+'</h3><span class="tag"><i class="dot"></i>Not known</span></div><p class="help">'+esc(i.error)+'</p></article>';
  if(i.used===null)return'<article class="card unknown"><div class="hd"><h3>'+esc(i.name)+'</h3><span class="tag"><i class="dot"></i>Not known</span></div><p class="help">'+esc(i.help)+'</p></article>';
@@ -63,14 +72,14 @@ function card(i){
   +'<p class="help">'+esc(i.help)+'</p></article>';
 }
 function draw(d){
- var bad=U.alerts(d),S=d.services,off=Object.keys(U.NAME).filter(function(k){return S[k].state!=='on'}),top=bad[0]?bad[0].level:off.length?'unknown':'ok';
- var title=bad.length?(bad[0].level==='over'?'You are over a limit':bad[0].level==='high'?'You are close to a limit':'Something to keep an eye on'):off.length?'Fine so far, but not everything is connected':'Everything is within your free limits';
+ var bad=U.alerts(d),S=d.services,off=Object.keys(U.NAME).filter(function(k){return k==='supabase'?S[k].items.some(function(i){return i.manual&&i.used===null}):S[k].state!=='on'}),top=bad[0]?bad[0].level:off.length?'unknown':'ok';
+ var title=bad.length?(bad[0].level==='over'?'You are over a limit':bad[0].level==='high'?'You are close to a limit':'Something to keep an eye on'):off.length?'Fine so far, but something is missing':'Everything is within your free limits';
  var names=off.map(function(k){return U.NAME[k]}).join(' and ');
- var sub=(bad.length?'':off.length?'':'You will see a warning here and at the top of the studio from 70% of any limit. ')+(off.length?'There can be no warnings for '+names+' until '+(off.length>1?'they are':'it is')+' connected below. ':'')+'Checked at '+new Date(d.at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'.';
+ var sub=(bad.length?'':off.length?'':'You will see a warning here and at the top of the studio from 70% of any limit. ')+(off.length?'There can be no warnings for '+names+' until '+(off.length>1?'they are':'it is')+' filled in below. ':'')+'Checked at '+new Date(d.at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'.';
  out.innerHTML='<section class="sum l-'+top+'"><i class="dot"></i><div><h1>'+title+'</h1>'+(bad.length?'<ul>'+bad.map(function(i){return'<li class="l-'+i.level+'"><i class="dot"></i><span>'+esc(U.say(i))+'</span></li>'}).join('')+'</ul>':'')+'<p>'+esc(sub)+'</p></div></section>'
-  +Object.keys(U.NAME).map(function(k){var s=S[k],items=s.items.slice().sort(function(a,b){return U.RANK[a.level]-U.RANK[b.level]});
+  +Object.keys(U.NAME).map(function(k){var s=S[k],items=s.items.slice().sort(function(a,b){return(b.manual?1:0)-(a.manual?1:0)||U.RANK[a.level]-U.RANK[b.level]});
    return'<section class="svc"><div class="sh"><h2>'+U.NAME[k]+'</h2><span>'+(k==='supabase'?'JP Portfolio and the Sakkhi app share these limits. This month: '+U.day(d.cycle.start)+' to '+U.day(d.cycle.end):k==='cloudflare'?'All your Cloudflare services together':'Your website files')+'</span><a href="'+LINK[k][1]+'" target="_blank" rel="noopener">'+LINK[k][0]+' ↗</a></div>'
-    +(s.state==='off'?'<div class="setup">'+SETUP[k]+'</div>':s.state==='error'?'<div class="setup"><h3>'+U.NAME[k]+' could not be checked</h3><p>'+esc(s.error)+'</p>'+(SETUP[k]?'<p>Make a new key with these steps. Saving it under the same name replaces the old one.</p>'+SETUP[k].slice(SETUP[k].indexOf('<ol>')):'')+'</div>':'')
+    +(k==='supabase'&&s.error?'<p class="note" style="margin:0 0 10px">'+esc(s.error)+'</p>':'')+(s.state==='off'?'<div class="setup">'+SETUP[k]+'</div>':s.state==='error'?'<div class="setup"><h3>'+U.NAME[k]+' could not be checked</h3><p>'+esc(s.error)+'</p>'+(SETUP[k]?'<p>Make a new key with these steps. Saving it under the same name replaces the old one.</p>'+SETUP[k].slice(SETUP[k].indexOf('<ol>')):'')+'</div>':'')
     +'<div class="grid">'+items.map(card).join('')+'</div>'
     +(k==='github'?'<p class="note">GitHub also suggests staying under 100 GB of website visits a month, but it does not share that number, so it cannot be shown or warned about here. Photos in Google Drive do not count towards it.</p>':'')+'</section>'}).join('');
 }
@@ -81,6 +90,9 @@ function go(fresh){
   out.innerHTML='<p class="empty"></p>';out.firstChild.textContent=e instanceof TypeError?'Could not connect. Check your internet and press Check now.':e.message;
  }).then(function(){again.disabled=false;again.textContent='Check now'});
 }
+out.addEventListener('submit',function(e){if(e.target.id!=='ent')return;e.preventDefault();var f=document.getElementById('gb'),m=document.getElementById('gbe'),b=e.target.querySelector('button'),v=parseFloat(f.value.replace(',','.'));if(/mb/i.test(f.value))v=v/1000;
+ if(!isFinite(v)||v<0||v>1000){m.textContent='Type the number in GB, for example 1.25.';f.focus();return}
+ b.disabled=true;b.textContent='Saving…';m.textContent='';U.save(v).then(function(d){draw(d);try{parent!==window&&parent.JPUsageBar&&parent.JPUsageBar(d)}catch(x){}}).catch(function(x){m.textContent=x instanceof TypeError?'Could not connect. Check your internet and try again.':x.message;b.disabled=false;b.textContent='Save'})});
 again.onclick=function(){go(true)};go(false);
 })();
 </script></body></html>
