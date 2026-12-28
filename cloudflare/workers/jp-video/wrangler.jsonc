@@ -1,0 +1,18 @@
+{
+  // Plays gallery videos from video.sakkhi.co.in. Google Drive keeps the originals; the copies here are only for quick playing.
+  "name": "jp-video",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "video.sakkhi.co.in", "custom_domain": true }],
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "jp-gallery-videos" }],
+  "media": { "binding": "MEDIA" },
+  "triggers": { "crons": ["37 21 * * *"] },
+  "vars": {
+    "SITE": "https://jp.sakkhi.co.in",
+    "LIST_URL": "https://kcihpkcpmklzytbsekhy.supabase.co/rest/v1/rpc/jp_live_videos",
+    "LIVE_KEY": "sb_publishable_nM8A5AzPXGZn_7phEIEy5Q_WommbEkU" // public key, the same one the website uses
+  },
+  "observability": { "enabled": true }
+}

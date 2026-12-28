@@ -32,9 +32,26 @@ const RC={};
 const vidId=s=>(C.videos||{})[s]||'';
 const vidBadge=s=>vidId(s)?'<i class="vb" role="img" aria-label="Video"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i>':'';
 const vidDl=s=>'https://drive.usercontent.google.com/download?id='+encodeURIComponent(vidId(s))+'&export=download&confirm=t';
-function lbVid(l,s){const o=l.querySelector('.lbv'),id=l.classList.contains('o')?vidId(s):'',im=l.querySelector('img');if(o&&o.dataset.v===id)return true;if(o)o.remove();im.hidden=!!id;if(!id)return false;
+/* our own player: tap to pause, thin bar to move, sound button. No picture-in-picture, no outside controls. */
+const VIDH='https://video.sakkhi.co.in/v/';
+function vidPlayer(o,id){const I={play:'<path d="M8 5.5v13l11-6.5z"/>',on:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ln" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/>',off:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ln" d="m15.5 9.5 5 5m0-5-5 5"/>'},svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>',tm=t=>{t=Math.floor(t||0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+ o.classList.add('wait');o.innerHTML=`<video playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback nofullscreen" src="${VIDH+encodeURIComponent(id)}.mp4"></video><button class="vpp" aria-label="Play">${svg('play')}</button><i class="vsp" aria-hidden="true"></i><div class="vc"><input type="range" min="0" max="1000" value="0" step="1" aria-label="Move through the video"><span>0:00</span><button class="vmu" aria-label="Sound">${svg('on')}</button></div>`;
+ const v=o.querySelector('video'),b=o.querySelector('.vpp'),r=o.querySelector('input'),t=o.querySelector('.vc span'),m=o.querySelector('.vmu');let drag=false,hide=0,shown=false;
+ const awake=()=>{o.classList.add('ui');clearTimeout(hide);if(!v.paused)hide=setTimeout(()=>o.classList.remove('ui'),2200)};
+ const start=()=>{const p=v.play();if(p)p.catch(e=>{if(e.name==='NotAllowedError'){o.classList.remove('wait');o.classList.add('stop');awake()}})};
+ const paint=()=>{const d=v.duration||0,k=d?v.currentTime/d:0;if(!drag)r.value=k*1000;r.style.setProperty('--k',(drag?r.value/10:k*100)+'%');t.textContent=tm(drag?r.value/1000*d:v.currentTime)+' / '+tm(d)};
+ /* if our copy cannot play, Google's player steps in, so the video always opens */
+ const google=()=>{if(shown||!o.isConnected)return;shown=true;clearTimeout(slow);o.className='lbv';o.innerHTML=`<iframe src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" title="Video" allow="autoplay; fullscreen; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>`};
+ const slow=setTimeout(()=>{if(v.readyState<1)google()},12000);
+ v.onerror=google;v.onplaying=()=>{o.classList.remove('wait','stop');b.setAttribute('aria-label','Pause');awake()};v.onwaiting=()=>o.classList.add('wait');v.oncanplay=()=>o.classList.remove('wait');
+ v.onpause=()=>{o.classList.add('stop');b.setAttribute('aria-label','Play');awake()};v.ontimeupdate=v.onloadedmetadata=paint;v.onended=()=>{v.currentTime=0;paint()};
+ const flip=()=>v.paused?start():v.pause();b.onclick=e=>{e.stopPropagation();flip()};o.onclick=e=>{if(e.target.closest('.vc,.vpp'))return;if(o.classList.contains('ui')||v.paused)flip();else awake()};o.onpointermove=e=>{if(e.pointerType==='mouse')awake()};
+ r.oninput=()=>{drag=true;paint();awake()};r.onchange=()=>{if(v.duration)v.currentTime=r.value/1000*v.duration;drag=false;paint()};
+ m.onclick=e=>{e.stopPropagation();v.muted=!v.muted;m.innerHTML=svg(v.muted?'off':'on');m.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off')};
+ start();awake()}
+function lbVid(l,s){const o=l.querySelector('.lbv'),id=l.classList.contains('o')?vidId(s):'',im=l.querySelector('img');if(o&&o.dataset.v===id)return true;if(o){const v=o.querySelector('video');if(v){v.onerror=null;v.pause();v.removeAttribute('src');v.load()}o.remove()}im.hidden=!!id;if(!id)return false;
  const d=(C.dims||{})[s],r=d&&d[1]?d[0]/d[1]:16/9;
- im.insertAdjacentHTML('afterend',`<div class="lbv" data-v="${hx(id)}" style="--r:${r.toFixed(4)};background-image:url('${hx(th0(s))}')"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" title="Video" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation"></iframe></div>`);return true}
+ im.insertAdjacentHTML('afterend',`<div class="lbv" data-v="${hx(id)}" style="--r:${r.toFixed(4)};background-image:url('${hx(th0(s))}')"></div>`);vidPlayer(l.querySelector('.lbv'),id);return true}
 /* one video: phones get steps for saving it, laptops download straight away */
 async function saveVid(s){const u=vidDl(s);if(isPhone){try{return(await phoneSave()).video(u)}catch{}}const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 const vidList=v=>sModal('<div class="dl-head"><h3>'+(v.length===1?'Your video':'Your videos')+'</h3><p>Videos are large, so each one downloads by itself.</p></div><div class="vls">'+v.map((s,i)=>`<button data-v="${i}"><span>${hx(dlName(s))}</span>${DLI}</button>`).join('')+'</div><div class="sa"><button data-x>Close</button></div>',g=>g.querySelector('.vls').onclick=e=>{const b=e.target.closest('[data-v]');if(b){const s=v[+b.dataset.v];gcall('download',{file:s,res:'original',set:window.__set||''});if(isPhone)g.remove();saveVid(s)}});
@@ -395,7 +412,7 @@ function shell(){
  /* closing the viewer stops the video */
  new MutationObserver(()=>{if(!l.classList.contains('o'))lbVid(l,'')}).observe(l,{attributes:true,attributeFilter:['class']});
  const close=()=>{l.classList.remove('o');if(window.__lbHistory){window.__lbHistory=false;try{history.back()}catch{}}};l.addEventListener('click',e=>{if(e.target===l)close()});$('.p',l).onclick=()=>mv(-1);$('.n',l).onclick=()=>mv(1);
- let ts=null;l.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('#lbtools,.dl,.p,.n')){ts=null;return}ts={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});l.addEventListener('touchend',e=>{if(!ts||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-ts.x,dy=e.changedTouches[0].clientY-ts.y;ts=null;if(dy>85&&Math.abs(dy)>Math.abs(dx)*1.15)close();else if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.15)mv(dx<0?1:-1)},{passive:true});l.addEventListener('touchcancel',()=>{ts=null},{passive:true});addEventListener('popstate',()=>{if(window.__lbHistory){window.__lbHistory=false;l.classList.remove('o')}});
+ let ts=null;l.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('#lbtools,.dl,.p,.n,.vc')){ts=null;return}ts={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});l.addEventListener('touchend',e=>{if(!ts||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-ts.x,dy=e.changedTouches[0].clientY-ts.y;ts=null;if(dy>85&&Math.abs(dy)>Math.abs(dx)*1.15)close();else if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.15)mv(dx<0?1:-1)},{passive:true});l.addEventListener('touchcancel',()=>{ts=null},{passive:true});addEventListener('popstate',()=>{if(window.__lbHistory){window.__lbHistory=false;l.classList.remove('o')}});
  document.onkeydown=e=>{if(!l.classList.contains('o'))return;if(e.key=='Escape')close();if(e.key=='ArrowLeft')mv(-1);if(e.key=='ArrowRight')mv(1)};
  $('#mb').onclick=()=>$('nav').classList.toggle('o');
  addEventListener('scroll',()=>$('#hd').classList.toggle('s',scrollY>40),{passive:true});
@@ -470,7 +487,7 @@ gallery(){
  if(!c){$('#gt').textContent='Gallery not found';return}
  if(!PV&&new URLSearchParams(location.search).has('now')){window.GSLUG=c.slug;history.replaceState(null,'','/g/'+c.slug+'/')}
  const run=()=>{document.title=c.name+' — '+C.name;$('#gt').textContent=c.name;txt('gd',c.date);txt('gs',c.story);
-  window.__dlc=c;window.__dlon=!!c.download&&c.download!='off';window.__fav=c.type==='client'&&c.favorites!==false;loadLocalFL(c.slug);
+  window.__dlc=c;if((c.photos||[]).some(vidId)){const h=document.createElement('link');h.rel='preconnect';h.href='https://video.sakkhi.co.in';document.head.appendChild(h)}window.__dlon=!!c.download&&c.download!='off';window.__fav=c.type==='client'&&c.favorites!==false;loadLocalFL(c.slug);
   if(window.__fav&&!document.getElementById('fvcss'))document.head.insertAdjacentHTML('beforeend','<style id="fvcss">.fv{position:absolute;left:10px;bottom:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:17px;cursor:pointer;opacity:0;transition:.2s}.t:hover .fv,.fv.on{opacity:1}.fv.on{color:#ff6b81}@media(hover:none){.fv{opacity:1}}@media(max-width:700px){body.cg .fv{display:none!important}}.t{background:#141311}.t img.img-error{visibility:hidden}</style>');
   if((c.private||c.pinHash)&&!document.querySelector('meta[name=robots]'))document.head.insertAdjacentHTML('beforeend','<meta name="robots" content="noindex,nofollow">');
   const sets=(c.sets||[]).filter(x=>x.photos&&x.photos.length);let si=0;
