@@ -540,31 +540,12 @@ i.vbd{position:absolute;left:50%;top:50%;width:42px;height:42px;display:grid;pla
 .dprow{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.dprow i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--p3);color:var(--fg)}.dprow.ok i{background:#2c7550;color:#fff}.dprow.bad i{background:#a86512;color:#fff}.dprow.run i{background:none;border:2px solid var(--line2);border-top-color:var(--gold);animation:dpsp .8s linear infinite}@keyframes dpsp{to{transform:rotate(1turn)}}.dprow b,.dprow small{display:block}.dprow small{color:var(--muted);line-height:1.45;margin-top:2px}
 .lookundo{margin-top:12px;width:100%}
 
-/* activity: quiet lines and serif figures, like the website */
+/* activity */
 .act{max-width:760px;margin:0 auto;padding-top:8px}
-.ahead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.ahead h2{margin:0;font:500 34px/1.1 var(--serif)}.ahead h2 em{color:var(--gold);font-style:italic}
-.ahead .alink{white-space:nowrap}
-.alink{border:0;background:none;padding:6px 0;font:600 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.anums{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.anums div{padding:14px 0 12px;text-align:center}.anums div+div{border-left:1px solid var(--line)}
-.anums b{display:block;font:500 38px/1 var(--serif)}.anums span{font:500 10px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.atabs{display:flex;gap:26px;border-bottom:1px solid var(--line)}
-.atabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 0 10px;margin-bottom:-1px;color:var(--muted);font-size:14px}
-.atabs button.on{color:var(--fg);border-bottom-color:var(--gold)}
-.abar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 2px;min-height:44px}
-.asub{display:flex;gap:6px}.asub button{border-radius:99px;padding:5px 13px;font-size:12px;background:none}.asub button.on{border-color:var(--gold);color:var(--gold)}
-.arow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line2)}
-.arow.clk{cursor:pointer;grid-template-columns:44px minmax(0,1fr) auto auto}.arow.clk:hover{background:#ffffff06}
-.av{width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold);font:500 20px var(--serif)}
-.av img{width:100%;height:100%;object-fit:cover}
-.arow b{display:block;font:500 19px/1.2 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.arow small{display:block;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.arow time{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
-.anone{padding:44px 10px;text-align:center;color:var(--muted);font:italic 400 19px var(--serif)}
+.av{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold);font:500 21px var(--serif)}
+.anone{padding:54px 16px;text-align:center;color:var(--muted);font-size:14px}.anone button{margin-top:14px}
 .askel{height:70px;border-bottom:1px solid var(--line2);background:linear-gradient(90deg,#0000,#ffffff08,#0000) 0 0/200% 100%;animation:askel 1.2s linear infinite}
 @keyframes askel{to{background-position:-200% 0}}
-@media(max-width:700px){.ahead h2{font-size:28px}.anums b{font-size:30px}.arow{gap:10px}.arow time{font-size:11px}.arow time i{display:none}}
 
 @media(max-width:1180px){.gtabs svg{display:none}.gtabs button{padding:8px 11px}}
 @media(max-width:980px){
@@ -690,6 +671,32 @@ i.vbd{position:absolute;left:50%;top:50%;width:42px;height:42px;display:grid;pla
  .gwork{padding:14px 14px 100px}.ptool .gsearch{width:100%;order:0}.insize{display:none}.popsize{display:flex!important}
  .grid.cell{gap:5px}.dropt2{font-size:11.5px}
 }
+.act2{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+.atop{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.atop>button{height:40px;border-radius:11px;padding:0 15px}.atop input{width:200px;height:40px;border-radius:11px}
+.achips{display:flex;gap:8px}.achips button{height:40px;border-radius:11px;padding:0 15px;font-weight:500;background:none;color:#c5bbae}.achips b{margin-left:9px;font-weight:600;color:var(--gold)}
+.achips button.on{background:#1f1a13;border-color:var(--gold);color:#e3c48f}
+.phd,.prow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.25fr) 92px 104px;gap:18px;align-items:center;width:100%;padding:0 16px}
+.phd{color:var(--muted);font-size:12.5px;padding-top:6px;padding-bottom:8px}.phd span:last-child{text-align:right}
+.prow{text-align:left;min-height:82px;padding-top:12px;padding-bottom:12px;border:1px solid transparent;border-top-color:var(--line2);border-radius:0;background:none;font-size:14px}
+.prow:hover{background:var(--p);border-color:transparent;border-top-color:var(--line2);border-radius:14px}
+.pwho{display:flex;align-items:center;gap:15px;min-width:0}.pwho>span{min-width:0}.pwho b{display:block;font:500 25px/1.15 var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow small{margin:2px 0 0;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}.pwho small{white-space:nowrap}
+.pgot,.pfav{display:flex;align-items:center;gap:10px;color:var(--muted)}.pgot.yes,.pfav.yes{color:var(--fg)}.pgot.yes>span{font-weight:500}.pgot small{font-weight:400}
+.act2 svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pfav.yes{font-weight:600}.pfav svg{fill:var(--gold)}.pwhen{text-align:right}
+.pcard{background:var(--p);border:1px solid var(--line2);border-radius:16px;padding:26px 24px 20px}
+.pcard .av.big{width:60px;height:60px;font-size:29px}.pcard h3{font:500 36px/1.05 var(--serif);margin:14px 0 6px;overflow-wrap:anywhere}
+.pcon{margin:0;color:#c5bbae;font-size:14px;overflow-wrap:anywhere}
+.pbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pbtn .btn2,.pbtn button{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:500}
+.pcard section{margin-top:22px;padding-top:18px;border-top:1px solid var(--line2)}.pcard h4{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:14px;font-weight:600}
+.pline{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;margin-bottom:10px;font-size:14px}.pline b{font-weight:500}.pline span{color:#c5bbae;font-size:13px}.pline small{flex:1 0 100%;font-size:12.5px;margin-top:2px}
+.pth{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin-bottom:6px}.pth img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px;background:var(--p2);display:block}
+.pnone,.pfoot{margin:0;color:var(--muted);font-size:13px}.pfoot{margin-top:22px;font-size:12.5px}
+.pclose{display:none}
+@media(min-width:1080px){.act2{grid-template-columns:minmax(0,1fr) clamp(330px,31vw,460px)}.act2:not(:has(.pcard)){grid-template-columns:minmax(0,1fr)}.pcard{position:sticky;top:0;max-height:calc(100dvh - 235px);overflow:auto}.prow.cur{background:#1b1714;border-color:var(--gold);border-radius:14px}.prow.cur+.prow{border-top-color:transparent}}
+@media(max-width:1079px){.pcard{display:none;position:fixed;inset:0;z-index:30;border:0;border-radius:0;overflow:auto;padding:24px 20px 40px}.pcard.open{display:block}.pclose{display:grid;place-items:center;position:absolute;right:16px;top:18px;width:42px;height:42px;padding:0;border-radius:50%}}
+@media(max-width:700px){.phd{display:none}.prow{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 2px;border-left:0;border-right:0}.prow:hover{border-radius:0}.pwho{grid-column:1;grid-row:1}.pwhen{grid-column:2;grid-row:1}.pgot{grid-column:1;grid-row:2;padding-left:59px}.pfav{grid-column:2;grid-row:2;justify-content:flex-end}.pfav:not(.yes){display:none}.pwho b{font-size:23px}.atop .sp{display:none}.achips{flex:1 0 100%}.achips button{flex:1;padding:0 6px;font-size:13px}.achips b{margin-left:6px}.atop>button{flex:1}.atop input{flex:1 0 100%}}
 </style><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
 
 <header class="top">
@@ -739,7 +746,7 @@ function setf(o,k,v){const ks=k.split('.');const last=ks.pop();ks.forEach(x=>o=o
 let token=localStorage.getItem('jp_tok')||'',D=null,sha='',dirty=false;
 let view='clients',cur=-1,q='',filter='all',fit=localStorage.getItem('gm_fit')==='square'?'square':'full';
 let big=-1,picked=new Set(),photoIdx=-1,dragFrom=-1,panelOpen=false;
-let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='looks',sSec='general',aSec='download',dlTab='gallery',favRows=[],favOpen=-1,pendingTab='',feed=null,seenAt=+localStorage.getItem('gm_seen')||0,clearedAt=+localStorage.getItem('gm_cleared')||0;
+let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='looks',sSec='general',aSec='all',favRows=[],pendingTab='',feed=null,seenAt=+localStorage.getItem('gm_seen')||0,clearedAt=+localStorage.getItem('gm_cleared')||0;
 let gTab='photos',actData=null,actFor='',actErr='',favGroups=[];
 const TABSEC={design:['cover','layout'],settings:['details','access']};
 let isCloud=false,setIdx=0;const CUR=()=>D.clients[cur];
@@ -783,7 +790,7 @@ function route(){
   setIdx=0;isCloud=false;gTab='photos';gq='';closePop();
   if(h.startsWith('client/')){const slug=decodeURIComponent(h.slice(7));cur=D.clients.findIndex(c=>c.slug===slug);view=cur<0?'clients':'client';isCloud=cur>=0&&D.clients[cur].type==='client'}
   else view=['clients','portfolio','storage','settings'].includes(h)?h:'clients';
-  big=-1;picked.clear();photoIdx=-1;panelOpen=false;favOpen=-1;if(pendingTab&&view==='client'){gTab=pendingTab;if(gTab==='activity'&&isCloud)loadActivity();pendingTab=''}renderModal();render(true);
+  big=-1;actSel='';actQ='';picked.clear();photoIdx=-1;panelOpen=false;if(pendingTab&&view==='client'){gTab=pendingTab;if(gTab==='activity'&&isCloud)loadActivity();pendingTab=''}renderModal();render(true);
 }
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 addEventListener('hashchange',()=>D&&route());
@@ -1055,31 +1062,70 @@ let dlFiles=[];
 const dt=t=>new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
 function csv(rows,name){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',b=new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 const setOf=(c,f)=>(c.sets.find(x=>x.photos.includes(f))||{}).name||'';
+/* activity: one line per person. The same phone or email on two devices is one person. */
+let people=[],actSel='',actQ='';
+const digits=x=>String(x||'').replace(/\D/g,'').slice(-10);
+function buildPeople(c){
+  const {emails=[],events=[],favorites=[]}=actData,P=new Map(),up={};
+  const root=k=>{while(up[k]&&up[k]!==k)k=up[k];return k},join=(a,b)=>{if(!a||!b)return;up[a]=up[a]||a;up[b]=up[b]||b;const x=root(a),y=root(b);if(x!==y)up[y]=x};
+  const vk=x=>x.visitor_id?'v'+x.visitor_id:'',ek=x=>x.email?'e'+String(x.email).trim().toLowerCase():'',pk=x=>digits(x.phone).length===10?'p'+digits(x.phone):'';
+  const nk=x=>String(x.visitor_name||'').trim().toLowerCase().replace(/\s+/g,' ');
+  const id=x=>vk(x)||ek(x)||pk(x)||'';
+  [...emails,...events,...favorites].forEach(x=>{const ks=[vk(x),ek(x),pk(x)].filter(Boolean);ks.forEach(k=>join(ks[0],k))});
+  /* a device that never registered but gave the same full name belongs to the one registered person with that name */
+  const named={};emails.forEach(x=>{const n=nk(x);if(n&&id(x))(named[n]=named[n]||new Set).add(root(id(x)))});
+  const reg=new Set(emails.map(x=>id(x)&&root(id(x))));
+  events.forEach(x=>{const n=nk(x),k=id(x);if(!k||!n||reg.has(root(k)))return;const s=named[n]&&new Set([...named[n]].map(root));if(s&&s.size===1)join([...s][0],k)});
+  const get=x=>{const k=id(x)?root(id(x)):'guest';if(!P.has(k))P.set(k,{k,name:'',email:'',phone:'',zips:[],singles:[],favs:[],lists:[],first:x.created_at,last:x.created_at});const p=P.get(k);
+    if(!p.name&&x.visitor_name)p.name=x.visitor_name;if(!p.email&&x.email)p.email=x.email;if(!p.phone&&x.phone)p.phone=x.phone;
+    if(x.created_at<p.first)p.first=x.created_at;if(x.created_at>p.last)p.last=x.created_at;return p};
+  emails.forEach(get);
+  events.forEach(e=>get(e)[e.kind==='zip'?'zips':'singles'].push(e));
+  const g={};favorites.forEach(x=>{const p=get(x),k=p.k+'|'+x.list_name,l=g[k]=g[k]||{p,email:x.email||'',visitor_id:x.visitor_id||'',name:x.list_name,items:[],updated:x.created_at};if(!l.items.some(y=>y.file===x.file))l.items.push({file:x.file,t:x.created_at});if(x.created_at>l.updated)l.updated=x.created_at;p.favs.push(x)});
+  favRows=Object.values(g);favRows.forEach((l,i)=>{l.i=i;l.visitorName=l.p.name;l.p.lists.push(l)});
+  people=[...P.values()].sort((a,b)=>b.last.localeCompare(a.last));
+  people.forEach(p=>{p.files=[...new Set(p.singles.map(e=>e.file).filter(Boolean))];p.got=!!(p.zips.length||p.singles.length);p.nf=new Set(p.favs.map(x=>x.file)).size;p.label=p.name||p.email||p.phone||'Guest';
+    p.whole=p.zips.filter(e=>!e.set_name||/^(entire|whole) gallery$/i.test(e.set_name)).length;p.sets=[...new Set(p.zips.filter(e=>e.set_name&&!/^(entire|whole) gallery$/i.test(e.set_name)).map(e=>e.set_name))]});
+}
+const nPh=n=>n+' photo'+(n===1?'':'s'),clock=t=>new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.300l-1.700-1.700a5 5 0 0 0-7.100 7.100L12 21.500l8.800-8.800a5 5 0 0 0 0-7.100z"/></svg>',DOWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+/* what this person downloaded, in plain words */
+function gotText(p){
+  if(!p.got)return ['Not downloaded',''];
+  const main=p.whole?'Whole gallery':p.sets.length?p.sets.join(', '):nPh(p.files.length||p.singles.length);
+  const more=[];if(p.whole&&p.sets.length)more.push(p.sets.join(', '));if((p.whole||p.sets.length)&&p.files.length)more.push('and '+nPh(p.files.length)+' one by one');
+  return [main,more.join(', ')];
+}
+const shown=()=>people.filter(p=>(aSec==='download'?p.got:aSec==='favorites'?p.nf:true)&&(p.label+' '+p.email+' '+p.phone).toLowerCase().includes(actQ));
+function peopleHTML(){
+  const L=shown(),cur=(L.find(p=>p.k===actSel)||L[0]||{}).k;
+  if(!L.length)return `<div class="anone">${actQ?'No one matches your search.':aSec==='favorites'?'No one has marked favorites yet. When a client taps the heart on a photo, it shows here.':aSec==='download'?'No one has downloaded yet.':'No one has left their details yet.'}</div>`;
+  return `<div class="phd" aria-hidden="true"><span>Client</span><span>Downloaded</span><span>Favorites</span><span>Last active</span></div>`+L.map(p=>{const g=gotText(p);
+    return `<button class="prow ${p.k===cur?'cur':''}" data-act="person" data-k="${esc(p.k)}"><span class="pwho"><i class="av">${esc(p.label.trim().charAt(0).toUpperCase())}</i><span><b>${esc(p.label)}</b><small>${esc([p.phone,p.name||p.phone?p.email:''].filter(Boolean).join(' · ')||(p.k==='guest'||!p.name?'No name given':'No phone or email'))}</small></span></span>
+    <span class="pgot ${p.got?'yes':''}">${p.got?DOWN:''}<span>${esc(g[0])}${g[1]?`<small>${esc(g[1])}</small>`:''}</span></span><span class="pfav ${p.nf?'yes':''}">${p.nf?HEART+p.nf:'None'}</span><span class="pwhen">${dayLabel(p.last)}<small>${clock(p.last)}</small></span></button>`}).join('');
+}
+function personHTML(c){
+  const L=shown(),p=L.find(x=>x.k===actSel)||L[0];if(!p)return '';
+  const wa=p.phone?String(p.phone).replace(/\D/g,''):'',num=wa.length===10?'91'+wa:wa,th=(L,n)=>`<div class="pth">${L.slice(0,n).map(x=>`<img loading="lazy" src="${esc(tsrc(x,240))}" title="${esc(fname(x))}" alt="${esc(fname(x))}">`).join('')}</div>`;
+  const lim=c.favLimit>0?' of '+c.favLimit:'';
+  const zip={};p.zips.forEach(e=>{const k=e.set_name&&!/^(entire|whole) gallery$/i.test(e.set_name)?e.set_name:'Whole gallery';(zip[k]=zip[k]||[]).push(e)});
+  return `<button class="pclose" data-act="personclose" aria-label="Close">✕</button><i class="av big">${esc(p.label.trim().charAt(0).toUpperCase())}</i><h3>${esc(p.label)}</h3>
+  <p class="pcon">${[p.phone,p.name||p.phone?p.email:''].filter(Boolean).map(esc).join('<br>')||'No phone or email given'}</p>
+  ${num||p.email?`<div class="pbtn">${num?`<a class="btn2" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="tel:+${num}">Call</a>`:''}${p.email?`<a class="btn2" href="mailto:${esc(p.email)}">Email</a>`:''}</div>`:''}
+  <section><h4>${DOWN}Downloaded</h4>${p.got?Object.entries(zip).map(([k,E])=>`<div class="pline"><b>${esc(k)}</b><span>${nPh(E[0].n||0)}, ${E[0].resolution==='web'?'web size':'original'}${E.length>1?', '+E.length+' times':''}</span><small>${E.slice(0,4).map(e=>dayLabel(e.created_at)+' '+clock(e.created_at)).join(' · ')}${E.length>4?' · and earlier':''}</small></div>`).join('')
+    +(p.files.length?`<div class="pline"><b>${nPh(p.files.length)} one by one</b><button class="lnk" data-act="personcopy">Copy file names</button></div>${th(p.files,60)}`:p.singles.length?`<div class="pline"><b>${nPh(p.singles.length)} one by one</b></div>`:''):'<p class="pnone">Nothing downloaded yet.</p>'}</section>
+  <section><h4>${HEART}Favorites</h4>${p.lists.length?p.lists.map(l=>`<div class="pline"><b>${esc(l.name||'Favorites')}</b><span>${l.items.length}${lim} photos</span></div>${th(l.items.map(x=>x.file),60)}<div class="pbtn"><button data-act="favcopy" data-i="${l.i}">Copy file names</button><button data-act="favshare" data-i="${l.i}">Copy link</button><button data-act="favopen" data-i="${l.i}">Open ↗</button><button data-act="favexport" data-i="${l.i}">Export</button></div>`).join(''):'<p class="pnone">No favorites marked yet.</p>'}</section>
+  <p class="pfoot">First seen ${dt(p.first)}</p>`;
+}
 function activityHTML(c){
   const wrap=h=>`<div class="act">${h}</div>`;
   if(!isCloud)return wrap('<div class="anone">Downloads and favorites are tracked for client sharing galleries.</div>');
-  const head=busy=>`<div class="ahead"><h2>Client <em>activity</em></h2><button class="alink" data-act="actreload">${busy?'Updating…':'Refresh'}</button></div>`;
-  if(actErr)return wrap(head()+`<div class="anone">Could not load activity. ${esc(actErr)}<br><button class="alink" data-act="actreload">Try again</button></div>`);
-  if(!actData||actFor!==c.slug)return wrap(head(true)+'<div class="askel"></div><div class="askel"></div><div class="askel"></div>');
-  const {emails,events,favorites}=actData,dls=events.reduce((a,e)=>a+e.n,0),nm={};
-  emails.forEach(e=>{if(e.email)nm[e.email]=e.visitor_name||'';if(e.visitor_id)nm[e.visitor_id]=e.visitor_name||''});
-  const who=(email,name,id)=>name||nm[email]||nm[id]||email||'Guest';
-  const g={};favorites.forEach(f=>{const identity=f.visitor_id||f.email||'guest',k=identity+'|'+f.list_name,r=g[k]=g[k]||{email:f.email||'',visitor_id:f.visitor_id||'',visitorName:nm[f.visitor_id]||nm[f.email]||'',name:f.list_name,items:[],created:f.created_at,updated:f.created_at};r.items.push({file:f.file,t:f.created_at});if(f.created_at<r.created)r.created=f.created_at;if(f.created_at>r.updated)r.updated=f.created_at});
-  favRows=Object.values(g).sort((a,b)=>String(a.visitorName||a.email).localeCompare(String(b.visitorName||b.email)));
-  const res=r=>r==='web'?'Web size':'Original',lim=c.favLimit>0?' of '+c.favLimit:'';
-  const day=t=>{const d=new Date(t);return d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+'<i><br>'+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'</i>'};
-  const av=(label,file)=>`<span class="av">${file?`<img loading="lazy" src="${esc(tsrc(file,120))}" alt="">`:esc(String(label||'?').trim().charAt(0).toUpperCase())}</span>`;
-  const row=(pic,title,sub,t,extra='',attr='')=>`<div class="arow${attr?' clk':''}" ${attr}>${pic}<div><b>${esc(title)}</b><small>${sub}</small></div><time>${t?day(t):''}</time>${extra}</div>`;
-  const tabs=`<nav class="atabs">${[['download','Downloads'],['favorites','Favorites'],['email','Visitors']].map(([k,l])=>`<button class="${aSec===k?'on':''}" data-act="asec" data-s="${k}">${l}</button>`).join('')}</nav>`;
-  let body;
-  if(aSec==='download'){const rows=events.filter(e=>dlTab==='gallery'?e.kind==='zip':e.kind==='download');
-    body=`<div class="abar"><div class="asub">${[['gallery','Whole sets'],['single','Single photos']].map(([v,l])=>`<button data-act="dltab" data-v="${v}" class="${dlTab===v?'on':''}">${l}</button>`).join('')}</div><button class="alink" data-act="dlexport">Export</button></div>`
-    +(rows.length?rows.map(e=>{const n=who(e.email,e.visitor_name,e.visitor_id);return row(av(n,dlTab==='single'?e.file:''),n,esc(dlTab==='gallery'?(e.set_name||e.file||'Whole gallery')+' · '+e.n+' photos':fname(e.file||''))+' · '+res(e.resolution),e.created_at)}).join(''):'<div class="anone">No downloads yet.</div>');
-  }else if(aSec==='favorites'){
-    body=`<div class="abar"><small>Photos your client marked with the heart.</small></div>`+(favRows.length?favRows.map((r,i)=>row(av(r.name,r.items[0].file),r.name,esc(who(r.email,r.visitorName,r.visitor_id))+' · '+r.items.length+lim+' photos',r.updated,`<button class="tb" data-act="favmenu" data-i="${i}" aria-label="List options">⋯</button>`,`data-act="favview" data-i="${i}"`)).join(''):'<div class="anone">No favorites yet.</div>');
-  }else body=`<div class="abar"><small>People who opened the gallery and left their details.</small><button class="alink" data-act="emexport">Export</button></div>`+(emails.length?emails.map(e=>{const mine=x=>e.visitor_id?x.visitor_id===e.visitor_id:x.email===e.email,n=e.visitor_name||e.email||'Guest';return row(av(n),n,esc([e.email,e.phone].filter(Boolean).join(' · ')||'No contact details')+'<br>'+events.filter(mine).reduce((a,x)=>a+x.n,0)+' downloaded · '+favorites.filter(mine).length+' favorites',e.created_at)}).join(''):'<div class="anone">No one has registered yet.</div>');
-  const r=favRows[favOpen],drawer=aSec==='favorites'&&r?`<aside class="adr"><div class="adh"><h2>${esc(r.name)}</h2><button class="tb" data-act="favclose" aria-label="Close">✕</button></div><div class="adt"><button data-act="favcopy" data-i="${favOpen}">Copy filenames</button><button data-act="favexport" data-i="${favOpen}">Export</button><button data-act="favshare" data-i="${favOpen}">Copy link</button><button data-act="favopen" data-i="${favOpen}">Open gallery ↗</button></div><dl class="adm"><dt>Name</dt><dd>${esc(r.visitorName||'Guest')}</dd><dt>Email</dt><dd>${esc(r.email)}</dd><dt>No. of photos</dt><dd>${r.items.length}${lim}</dd><dt>Last modified</dt><dd>${dt(r.updated)}</dd></dl><div class="adl">${r.items.map(x=>`<div class="adi"><img src="${esc(tsrc(x.file,200))}" alt=""><div><b>${esc(fname(x.file))}</b><small style="margin:2px 0 0">${dt(x.t)} · ${esc(setOf(c,x.file))}</small></div></div>`).join('')}</div></aside>`:'';
-  return wrap(head(actBusy)+`<div class="anums">${[[emails.length,'Visitors'],[dls,'Downloads'],[favorites.length,'Favorites']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>${tabs}${body}`)+drawer;
+  if(actErr)return wrap(`<div class="anone">Could not load activity. ${esc(actErr)}<br><button data-act="actreload">Try again</button></div>`);
+  if(!actData||actFor!==c.slug)return wrap('<div class="askel"></div><div class="askel"></div><div class="askel"></div>');
+  buildPeople(c);if(!['all','download','favorites'].includes(aSec))aSec='all';
+  const nd=people.filter(p=>p.got).length,nf=people.filter(p=>p.nf).length;
+  const ask=[['all','Everyone',people.length],['download','Downloaded',nd],['favorites','Favorites',nf]];
+  return `<div class="act2"><div class="alist"><div class="atop"><div class="achips" role="group" aria-label="Show">${ask.map(([k,l,n])=>`<button class="${aSec===k?'on':''}" data-act="asec" data-s="${k}">${l}<b>${n}</b></button>`).join('')}</div>${people.length>8||actQ?`<input id="actq" placeholder="Search clients…" value="${esc(actQ)}" aria-label="Search clients">`:''}<div class="sp"></div><button data-act="actreload">${actBusy?'Updating…':'Refresh'}</button><button data-act="actexport">Export</button></div><div id="plist">${peopleHTML()}</div></div>${people.length?`<aside class="pcard ${actSel?'open':''}" id="pcard" aria-label="Client details">${personHTML(c)}</aside>`:''}</div>`;
 }
 function copyNames(paths){
   if(!paths.length){toast('Select photos first');return}
@@ -1168,13 +1214,14 @@ async function act(a,el){
     if(n){mark();render()}toast(n?n+' photo shapes fixed. Publish to apply.':'All photo shapes already look right.')}
   else if(a==='feedclear'){clearedAt=Date.now();localStorage.setItem('gm_cleared',clearedAt);seenAt=clearedAt;localStorage.setItem('gm_seen',seenAt);bellBadge();toast('Notifications cleared')}
   else if(a==='feedread'){seenAt=Date.now();localStorage.setItem('gm_seen',seenAt);bellBadge()}
-  else if(a==='dltab'){dlTab=el.dataset.v;render()}
-  else if(a==='dlexport'){const ev=(actData?.events||[]).filter(e=>dlTab==='gallery'?e.kind==='zip':e.kind==='download');csv([['Email','Photo set / file','Resolution','Photos','Date downloaded']].concat(ev.map(e=>[e.email,dlTab==='gallery'?(e.set_name||e.file):fname(e.file),e.resolution||'original',e.n,e.created_at])),'download-activity.csv')}
-  else if(a==='emexport'){csv([['Name','Email','Phone','Registered']].concat((actData?.emails||[]).map(e=>[e.visitor_name||'',e.email,e.phone||'',e.created_at])),'email-registration.csv')}
-  else if(a==='favview'){favOpen=+el.dataset.i;render()}
-  else if(a==='favclose'){favOpen=-1;render()}
+  else if(a==='person'){actSel=el.dataset.k;$('#plist').innerHTML=peopleHTML();const k=$('#pcard');k.innerHTML=personHTML(c);k.scrollTop=0;k.classList.add('open')}
+  else if(a==='personclose'){actSel='';$('#pcard').classList.remove('open')}
+  else if(a==='personcopy'){const L=shown();copyNames((L.find(x=>x.k===actSel)||L[0]).files)}
+  else if(a==='actexport')openPop(el,'<button data-act="emexport">Client list</button><button data-act="dlexport">Every download</button>','actx',190);
+  else if(a==='dlexport')csv([['Name','Phone','Email','What','Size','Photos','Date']].concat(people.flatMap(p=>[...p.zips,...p.singles].map(e=>[p.name,p.phone,p.email,e.kind==='zip'?(e.set_name||'Whole gallery'):fname(e.file),e.resolution||'original',e.n,e.created_at])).sort((x,y)=>y[6].localeCompare(x[6]))),'downloads.csv');
+  else if(a==='emexport')csv([['Name','Phone','Email','Downloaded','Favorites','First seen','Last active']].concat(people.map(p=>[p.name,p.phone,p.email,gotText(p).filter(Boolean).join(', '),p.nf,p.first,p.last])),'clients.csv');
   else if(a==='favcopy')copyNames(favRows[+el.dataset.i].items.map(x=>x.file));
-  else if(a==='favexport'){const r=favRows[+el.dataset.i];csv([['File name','Set','Date added']].concat(r.items.map(x=>[fname(x.file),setOf(CUR(),x.file),x.t])),(r.email+'-'+r.name+'.csv').replace(/[^\w.@-]+/g,'-'))}
+  else if(a==='favexport'){const r=favRows[+el.dataset.i];csv([['File name','Set','Date added']].concat(r.items.map(x=>[fname(x.file),setOf(CUR(),x.file),x.t])),((r.visitorName||r.email||'client')+'-'+r.name+'.csv').replace(/[^\w.@-]+/g,'-'))}
   else if(a==='favshare'||a==='favopen'){
     const r=favRows[+el.dataset.i];if(!r)return;
     try{
@@ -1188,7 +1235,6 @@ async function act(a,el){
       }else window.open(url,'_blank','noopener');
     }catch(err){toast(err.message||'Could not create the favorites link.')}
   }
-  else if(a==='favmenu'){const i=el.dataset.i;openPop(el,`<button data-act="favcopy" data-i="${i}">Copy filenames</button><button data-act="favview" data-i="${i}">View list</button><button data-act="favexport" data-i="${i}">Export</button><button data-act="favshare" data-i="${i}">Copy share link</button><button data-act="favopen" data-i="${i}">Open favorites gallery ↗</button>`,'fav'+i,200)}
   else if(a==='feedgo'){pendingTab='activity';go('client/'+encodeURIComponent(el.dataset.s))}
   else if(a==='setval'){const k=el.dataset.k;let v=el.dataset.v;if(k.startsWith('lay.')&&k!=='lay.style'&&k!=='lay.frame')v=+v;if(k==='dz.scheme'&&v==='custom'){const d=c.dz=c.dz||{};if(!d.bg)Object.assign(d,(({bg,fg,acc})=>({bg,fg,acc}))(schOf(c,d)))}setf(c,k,v);mark();render()}
   else if(a==='copylr'||a==='copydl'||a==='copyfavall'){const L=a==='copylr'?favGroups[+el.dataset.i].files:a==='copydl'?dlFiles:[...new Set(favGroups.flatMap(g=>g.files))];navigator.clipboard.writeText(L.map(x=>fname(x).replace(/\.[^.]+$/,'')).join(', ')).then(()=>toast(L.length+' names copied for Lightroom'))}
@@ -1196,7 +1242,7 @@ async function act(a,el){
   else if(a==='setdrive'){setIdx=+el.dataset.i;render();driveDialog()}
   else if(a==='dsec'){dSec=el.dataset.s;render(true)}
   else if(a==='ssec'){sSec=el.dataset.s;render(true)}
-  else if(a==='asec'){aSec=el.dataset.s;render(true)}
+  else if(a==='asec'){aSec=el.dataset.s;actSel='';render(true)}
   else if(a==='sortaz'||a==='sortza'||a==='sortrev'){if(a==='sortrev')cx.arr.reverse();else{const k=a==='sortaz'?1:-1;cx.arr.sort((x,y)=>k*fname(srcOf(x)).localeCompare(fname(srcOf(y)),undefined,{numeric:true,sensitivity:'base'}))}picked.clear();mark();render();toast('Order updated. Publish to apply.')}
   else if(a==='copyall')copyNames(cx.list);
   else if(a==='gtab'){gTab=el.dataset.t;render(true);if(gTab==='activity'&&isCloud)loadActivity()}
@@ -1254,6 +1300,7 @@ V.addEventListener('input',e=>{
   if(t.id==='gq'){gq=t.value.toLowerCase();const L=ctx().list;$$('.th').forEach(th=>{th.hidden=!!gq&&!fname(L[+th.dataset.k]).toLowerCase().includes(gq)});return}
   if(t.id==='skey'){localStorage.setItem('gm_gkey',t.value.trim());D.cloudSettings=D.cloudSettings||{};D.cloudSettings.driveKey=t.value.trim();mark();return}
   if(t.id==='brandName'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.companyName=t.value;mark();return}if(t.id==='brandLink'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.link=t.value.trim();mark();return}
+  if(t.id==='actq'){actQ=t.value.trim().toLowerCase();$('#plist').innerHTML=peopleHTML();const k=$('#pcard');if(k)k.innerHTML=personHTML(CUR());return}
   if(t.id==='q'){q=t.value;$('#cards').innerHTML=cardsHTML();return}
   if(view!=='client'||cur<0)return;const c=CUR();
   if(t.id==='nameIn'){c.name=t.value;mark();refreshPv();const d=$('[data-f="name"]');if(d)d.value=t.value;return}
