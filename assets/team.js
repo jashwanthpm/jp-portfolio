@@ -4,7 +4,7 @@
 (function(){
  'use strict';
  /* Studio tools open inside the one screen at /admin/. A direct visit goes there too. */
- var KEY={'/admin/all/':'tools','/admin/enquiries':'enquiries','/admin/quote':'quotations','/admin/payments':'payments','/admin/galleries':'gallery','/admin/team':'team','/admin/usage':'usage','/admin/editor':'website'};
+ var KEY={'/admin/all/':'tools','/admin/enquiries':'enquiries','/admin/quote':'quotations','/admin/payments':'payments','/admin/galleries':'gallery','/admin/team':'team','/admin/usage':'usage','/admin/kit':'equipment','/admin/editor':'website'};
  var key=KEY[location.pathname.replace(/(index)?\.html$/,'')];
  if(window.self===window.top&&key&&!/[?&](solo|return)\b/.test(location.search)){
   var h=key+location.search+(location.hash?'/'+location.hash.slice(1):'');
@@ -27,7 +27,7 @@
  var me;try{me=JSON.parse(LS.get('jp_me'))||{}}catch(e){me={}}
  me.perms=me.perms||[];
  var path=location.pathname.replace(/index\.html$/,'');
- var NEED={'/admin/editor.html':'website','/admin/enquiries.html':'enquiries','/admin/quote.html':'quotes','/admin/payments.html':'payments','/admin/galleries.html':'gallery','/admin/culling-master.html':'culling','/admin/team.html':'owner','/admin/usage.html':'owner'};
+ var NEED={'/admin/editor.html':'website','/admin/enquiries.html':'enquiries','/admin/quote.html':'quotes','/admin/payments.html':'payments','/admin/galleries.html':'gallery','/admin/culling-master.html':'culling','/admin/team.html':'owner','/admin/usage.html':'owner','/admin/kit.html':'owner'};
  var need=NEED[path],real=window.fetch.bind(window),root=document.documentElement;
 
  function toLogin(q){location.replace('/admin/team-login.html?'+(q?q+'&':'')+'return='+encodeURIComponent(location.pathname+location.search))}

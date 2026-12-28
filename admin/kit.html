@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="/assets/team.js?v=20261228k"></script>
+<script src="/assets/admin-guard.js?v=20261224f"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Equipment | JP Studio</title>
+<link rel="icon" href="/images/favicon-1791284648615.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* same look as the other studio tools */
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:dark;--bg:#0c0b0a;--p:#141210;--p2:#1a1714;--l:#2a2521;--l2:#38312b;--fg:#f0eae0;--m:#a1978a;--a:#c9a46a;--bad:#ec6f62;--ok:#7fc29b;--r:14px;--serif:'Cormorant Garamond',Georgia,serif}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px;border-radius:8px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;min-height:58px;padding:env(safe-area-inset-top,0px) 16px 0;background:var(--p);border-bottom:1px solid var(--l)}
+.brand{margin-right:auto;min-width:0}.brand b{display:block;font:500 22px/1.1 var(--serif)}.brand small{display:block;font-size:11px;color:var(--m)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 15px;border-radius:10px;border:1px solid var(--l2);background:var(--p2);cursor:pointer;font-weight:500;font-size:13px;white-space:nowrap}.btn:hover{border-color:var(--a)}.btn:disabled{opacity:.5;cursor:default}.btn.gold{background:var(--a);border-color:var(--a);color:#1a140c}
+main{max-width:860px;margin:0 auto;padding:18px 16px}
+.box{padding:20px;border:1px solid var(--l);border-radius:var(--r);background:var(--p)}.box h2,.sh h2{font:500 27px/1.15 var(--serif)}.box p{color:var(--m);margin-top:4px;max-width:62ch}
+.link{margin:16px 0 12px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--l);font:13px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;user-select:all}.off .link{opacity:.45;text-decoration:line-through}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.sh{display:flex;align-items:center;gap:12px;margin:30px 0 12px}.sh h2{margin-right:auto}.g{margin:20px 0 6px;color:var(--a);font-weight:500}
+.it{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--l)}.it .e{flex:1;min-width:0;text-align:left;background:none;border:0;cursor:pointer;padding:12px 4px;min-height:60px}.it b{display:block;font-weight:500;font-size:15px}.it small{color:var(--m);font-size:12.5px}.it .e:hover b{color:var(--a)}
+.mv{width:42px;height:44px;border:0;border-radius:10px;background:none;color:var(--m);cursor:pointer;font-size:17px}.mv:hover{background:var(--p2);color:var(--fg)}.mv:disabled{opacity:.25;cursor:default}
+label{display:block;font-size:13px;color:var(--m);margin-top:14px}input,select,textarea{display:block;width:100%;min-height:46px;margin-top:5px;padding:11px 13px;border-radius:10px;border:1px solid var(--l2);background:var(--bg);color:var(--fg);font-size:16px;font-weight:400}textarea{min-height:92px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--a);outline-offset:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.two .sm{grid-column:auto}
+dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:22px;border:1px solid var(--l2);border-radius:18px;background:var(--p);color:var(--fg);overflow-y:auto}dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}dialog h2{font:500 28px/1.1 var(--serif)}dialog .row{margin-top:20px}dialog .row .del{margin-right:auto;color:var(--bad)}
+.err{color:var(--bad);margin-top:10px}.empty{color:var(--m);text-align:center;padding:44px 16px}#st{font-size:12.5px;color:var(--m)}
+@media(max-width:620px){main{padding:12px}.top{padding-left:12px;padding-right:12px}.brand small{display:none}.box{padding:16px}.box .btn{flex:1 1 40%}}
+</style></head><body>
+<header class="top"><a class="brand" href="/admin/all/"><b>Equipment</b><small>Your private equipment page</small></a><span id="st" role="status"></span><button class="btn gold" id="save" type="button" disabled>Save</button></header>
+<main id="out"><p class="empty">Opening your equipment…</p></main>
+<dialog id="dlg" aria-labelledby="dh"><form id="f" novalidate>
+ <h2 id="dh">Add a piece</h2>
+ <label>Name<input id="fn" maxlength="80" autocomplete="off" placeholder="Sony FE 85mm F1.8"></label>
+ <div class="two"><label>Type (chooses the 3D model)<select id="fk"></select></label><label>How many<input id="fq" inputmode="numeric" maxlength="2"></label></div>
+ <label>Group<input id="fg" maxlength="60" list="gs" autocomplete="off" placeholder="Lenses"></label><datalist id="gs"></datalist>
+ <label>Short line<input id="ft" maxlength="60" autocomplete="off" placeholder="Portrait favourite"></label>
+ <label>Description<textarea id="fd" maxlength="500"></textarea></label>
+ <label>Details, separated by commas<input id="fs" autocomplete="off" placeholder="85mm, F1.8"></label>
+ <p class="err" id="fe" role="alert"></p>
+ <div class="row"><button class="btn del" id="fx" type="button">Remove</button><button class="btn" id="fc" type="button">Cancel</button><button class="btn gold" id="fo" type="submit">Add piece</button></div>
+</form></dialog>
+<script src="/assets/dialog.js"></script>
+<script>
+(function(){
+'use strict';
+var FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/jp-kit',$=function(i){return document.getElementById(i)},out=$('out'),row=null,D=null,dirty=false,at=-1,saving=false;
+var KIND={camera:'Camera',lens:'Lens',light:'Tube or LED light',strobe:'Studio light with softbox',flash:'On-camera flash',drone:'Drone',gimbal:'Gimbal',tripod:'Tripod or stand',mic:'Microphone',monitor:'Monitor',filter:'Filter',battery:'Batteries',cards:'Memory cards',drive:'Hard drive or SSD',laptop:'Laptop',bag:'Bag',other:'Something else'};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var tok=function(){try{return String(localStorage.getItem('jp_tok')||'').trim()}catch(e){return''}};
+$('fk').innerHTML=Object.keys(KIND).map(function(k){return'<option value="'+k+'">'+KIND[k]+'</option>'}).join('');
+function api(b){return fetch(FN,{method:b?'POST':'GET',headers:Object.assign({'x-gh-token':tok()},b?{'content-type':'application/json'}:{}),body:b?JSON.stringify(b):undefined,cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'That did not work. Please try again.');return j})})}
+var link=function(){return location.origin+'/kit#'+row.key};
+function mark(on){dirty=on;$('save').disabled=!on||saving;$('st').textContent=on?'Not saved yet':''}
+function draw(){
+ var n=D.items.length,h='<section class="box '+(row.shared?'':'off')+'"><h2>'+(row.shared?'Your private link':'The link is turned off')+'</h2><p>'+(row.shared?'Only people with this link can open the page. Anyone they forward it to can open it too.':'Nobody can open the page until you turn it on again.')+'</p><div class="link" id="lk">'+esc(link())+'</div><div class="row">'
+  +(row.shared?'<button class="btn gold" data-a="copy">Copy link</button><button class="btn" data-a="open">Open page</button>':'')+'<button class="btn" data-a="onoff">'+(row.shared?'Turn off':'Turn on')+'</button><button class="btn" data-a="fresh">Make a new link</button></div></section>'
+  +'<div class="sh"><h2>'+n+(n===1?' piece':' pieces')+'</h2><button class="btn gold" data-a="add">Add a piece</button></div>',last=null;
+ D.items.forEach(function(i,x){if(i.group!==last){last=i.group;h+='<h3 class="g">'+esc(last||'No group')+'</h3>'}
+  h+='<div class="it"><button class="e" data-e="'+x+'"><b>'+esc(i.name)+(i.qty>1?' × '+i.qty:'')+'</b><small>'+esc([KIND[i.kind],i.tag].filter(Boolean).join(' · '))+'</small></button><button class="mv" data-m="'+x+',-1" aria-label="Move '+esc(i.name)+' up"'+(x?'':' disabled')+'>↑</button><button class="mv" data-m="'+x+',1" aria-label="Move '+esc(i.name)+' down"'+(x<n-1?'':' disabled')+'>↓</button></div>'});
+ if(!n)h+='<p class="empty">Add your first piece and it will float on the page.</p>';
+ h+='<div class="sh"><h2>Words on the page</h2></div><section class="box"><label style="margin-top:0">Big title (a new line starts the gold part)<textarea id="wt" maxlength="80">'+esc(D.title)+'</textarea></label><label>Introduction, shown in the list<textarea id="wi" maxlength="500">'+esc(D.intro)+'</textarea></label><label>Closing line<input id="wn" maxlength="200" value="'+esc(D.note)+'"></label></section>';
+ out.innerHTML=h;
+}
+function take(r){row=r;D={title:'',intro:'',note:'',items:[]};Object.assign(D,JSON.parse(JSON.stringify(r.data||{})))}
+function save(){if(saving)return Promise.resolve();saving=true;$('save').disabled=true;$('st').textContent='Saving…';var sent=JSON.stringify(D);
+ return api({data:D,rev:row.rev}).then(function(r){saving=false;row=r;if(JSON.stringify(D)===sent){mark(false);$('st').textContent='Saved'}else mark(true)}).catch(function(e){saving=false;mark(true);JPDialog.alert(e.message)})}
+function edit(x){at=x;var i=x<0?{kind:'camera',qty:1,group:(D.items[D.items.length-1]||{}).group||''}:D.items[x];
+ $('dh').textContent=x<0?'Add a piece':'Edit this piece';$('fo').textContent=x<0?'Add piece':'Done';$('fx').hidden=x<0;$('fe').textContent='';
+ $('fn').value=i.name||'';$('fk').value=KIND[i.kind]?i.kind:'other';$('fq').value=i.qty||1;$('fg').value=i.group||'';$('ft').value=i.tag||'';$('fd').value=i.description||'';$('fs').value=(i.specs||[]).join(', ');
+ var g=[];D.items.forEach(function(p){if(p.group&&g.indexOf(p.group)<0)g.push(p.group)});$('gs').innerHTML=g.map(function(s){return'<option value="'+esc(s)+'">'}).join('');$('dlg').showModal();if(x<0)$('fn').focus()}
+$('f').onsubmit=function(e){e.preventDefault();var name=$('fn').value.trim();if(!name){$('fe').textContent='Type the name of the piece.';$('fn').focus();return}
+ var i={name:name,kind:$('fk').value,qty:Math.max(1,Math.min(99,parseInt($('fq').value,10)||1)),group:$('fg').value.trim(),tag:$('ft').value.trim(),description:$('fd').value.trim(),specs:$('fs').value.split(',').map(function(s){return s.trim()}).filter(Boolean).slice(0,8)};
+ if(at>=0&&D.items[at].group===i.group)D.items[at]=i;else{if(at>=0)D.items.splice(at,1);var p=-1;D.items.forEach(function(o,x){if(o.group===i.group)p=x});D.items.splice(p<0?D.items.length:p+1,0,i)}
+ $('dlg').close();mark(true);draw()};
+$('fc').onclick=function(){$('dlg').close()};$('fx').onclick=function(){var x=at,n=D.items[x].name;$('dlg').close();JPDialog.confirm('It leaves the page when you press Save.',{title:'Remove '+n+'?',confirmText:'Remove',danger:true}).then(function(y){if(y){D.items.splice(x,1);mark(true);draw()}})};
+$('save').onclick=save;
+out.addEventListener('input',function(e){var k={wt:'title',wi:'intro',wn:'note'}[e.target.id];if(k){D[k]=e.target.value;mark(true)}});
+out.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.e)return edit(+b.dataset.e);
+ if(b.dataset.m){var m=b.dataset.m.split(','),x=+m[0],y=x+(+m[1]),t=D.items[x];D.items[x]=D.items[y];D.items[y]=t;mark(true);draw();var f=out.querySelector('[data-m="'+y+','+m[1]+'"]');if(f)f.focus();return}
+ var a=b.dataset.a,change=function(o,said){b.disabled=true;api(Object.assign({rev:row.rev},o)).then(function(r){row=r;draw();$('st').textContent=said}).catch(function(er){b.disabled=false;JPDialog.alert(er.message)})};
+ if(a==='add')edit(-1);
+ if(a==='copy')navigator.clipboard.writeText(link()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy link'},1600)}).catch(function(){getSelection().selectAllChildren($('lk'));$('st').textContent='Link selected. Copy it from here.'});
+ if(a==='open'){var w=window.open('about:blank','_blank'),go=function(){if(w)w.location=link()};dirty?save().then(function(){dirty?w&&w.close():go()}):go()}
+ if(a==='onoff')change({shared:!row.shared},row.shared?'Link turned off':'Link turned on');
+ if(a==='fresh')JPDialog.confirm('The old link stops working for everyone who has it. You will need to send the new one.',{title:'Make a new link?',confirmText:'Make new link',safe:true}).then(function(y){if(y)change({newLink:true},'New link ready')});
+});
+addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+api().then(function(r){take(r);draw()}).catch(function(e){out.innerHTML='<p class="empty">'+esc(e.message)+'</p>'});
+})();
+</script></body></html>
