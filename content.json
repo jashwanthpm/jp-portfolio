@@ -112,6 +112,83 @@
   ],
   "clients": [
     {
+      "name": "Ananya",
+      "slug": "ananya",
+      "date": "",
+      "story": "",
+      "cover": "https://lh3.googleusercontent.com/d/1TfFe20hBvQ-WYAIAYfk2ipQNgBIArdl7=w2000",
+      "photos": [
+        "https://lh3.googleusercontent.com/d/1LOq7PXhPT0WzZUtznI5viTzbuhLKJBmf=w2000",
+        "https://lh3.googleusercontent.com/d/1plH80YibbdZywYxJ8fUseJryNj6X9GB4=w2000",
+        "https://lh3.googleusercontent.com/d/1I_elVbER5S4Q5y431t-EIWQdWE4I1_nm=w2000",
+        "https://lh3.googleusercontent.com/d/1nIO68nHOPMmDpMGF4c6Y_ruN_Nk0N9LJ=w2000",
+        "https://lh3.googleusercontent.com/d/1maKaqcS5lmfRWoVIEYobjS9JdTkrJVY3=w2000",
+        "https://lh3.googleusercontent.com/d/1OXaZ9t56xDHwIbDA__2OiVmiqrT3yMVw=w2000",
+        "https://lh3.googleusercontent.com/d/1TfFe20hBvQ-WYAIAYfk2ipQNgBIArdl7=w2000",
+        "https://lh3.googleusercontent.com/d/1WT2XHt__ppbsuWdwAwcniSsxCQM4mT02=w2000",
+        "https://lh3.googleusercontent.com/d/1iwQwbPJFHGyJXBtGxlOnKUUT4mLWXQ9A=w2000",
+        "https://lh3.googleusercontent.com/d/1vNypvaOBR8X16HNaZ4G1nu1v1GP_tc9r=w2000",
+        "https://lh3.googleusercontent.com/d/1DsSYB_BbtAR-RvtwZi4VfWQxbjGN8Oqs=w2000",
+        "https://lh3.googleusercontent.com/d/1N2jRfpts-yoPPN-cy8ZNQByO3QP5bN9b=w2000",
+        "https://lh3.googleusercontent.com/d/1qxgXGXZfsNTx69hPGr-VLafp6ySRFjD0=w2000",
+        "https://lh3.googleusercontent.com/d/1rctyqs5FXczhQX13ksK5kdLTsiTEuqMZ=w2000",
+        "https://lh3.googleusercontent.com/d/1fGia7DzMa4Xs5Pm3RO4EHVtkCMVW6L51=w2000",
+        "https://lh3.googleusercontent.com/d/1zZ5YNAEffetKJseEH0MAVORz3POkrZFD=w2000",
+        "https://lh3.googleusercontent.com/d/1VuZMFb_wLNh0rZB5EPxIXQaRQXwEocr6=w2000",
+        "https://lh3.googleusercontent.com/d/1RVOYojBOIz20DL4-6yFmWFTRQJTQ2wIh=w2000",
+        "https://lh3.googleusercontent.com/d/1musk3rTDaZRJyDurO-JjezH-DgoPq27q=w2000",
+        "https://lh3.googleusercontent.com/d/1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45=w2000"
+      ],
+      "private": true,
+      "onHome": false,
+      "ogOn": true,
+      "showCover": true,
+      "coverSize": "full",
+      "download": "orig",
+      "lay": {},
+      "sets": [
+        {
+          "id": "s1",
+          "name": "Photos",
+          "photos": [
+            "https://lh3.googleusercontent.com/d/1LOq7PXhPT0WzZUtznI5viTzbuhLKJBmf=w2000",
+            "https://lh3.googleusercontent.com/d/1plH80YibbdZywYxJ8fUseJryNj6X9GB4=w2000",
+            "https://lh3.googleusercontent.com/d/1I_elVbER5S4Q5y431t-EIWQdWE4I1_nm=w2000",
+            "https://lh3.googleusercontent.com/d/1nIO68nHOPMmDpMGF4c6Y_ruN_Nk0N9LJ=w2000",
+            "https://lh3.googleusercontent.com/d/1maKaqcS5lmfRWoVIEYobjS9JdTkrJVY3=w2000",
+            "https://lh3.googleusercontent.com/d/1OXaZ9t56xDHwIbDA__2OiVmiqrT3yMVw=w2000",
+            "https://lh3.googleusercontent.com/d/1TfFe20hBvQ-WYAIAYfk2ipQNgBIArdl7=w2000",
+            "https://lh3.googleusercontent.com/d/1WT2XHt__ppbsuWdwAwcniSsxCQM4mT02=w2000",
+            "https://lh3.googleusercontent.com/d/1iwQwbPJFHGyJXBtGxlOnKUUT4mLWXQ9A=w2000",
+            "https://lh3.googleusercontent.com/d/1vNypvaOBR8X16HNaZ4G1nu1v1GP_tc9r=w2000",
+            "https://lh3.googleusercontent.com/d/1DsSYB_BbtAR-RvtwZi4VfWQxbjGN8Oqs=w2000",
+            "https://lh3.googleusercontent.com/d/1N2jRfpts-yoPPN-cy8ZNQByO3QP5bN9b=w2000",
+            "https://lh3.googleusercontent.com/d/1qxgXGXZfsNTx69hPGr-VLafp6ySRFjD0=w2000",
+            "https://lh3.googleusercontent.com/d/1rctyqs5FXczhQX13ksK5kdLTsiTEuqMZ=w2000",
+            "https://lh3.googleusercontent.com/d/1fGia7DzMa4Xs5Pm3RO4EHVtkCMVW6L51=w2000",
+            "https://lh3.googleusercontent.com/d/1zZ5YNAEffetKJseEH0MAVORz3POkrZFD=w2000",
+            "https://lh3.googleusercontent.com/d/1VuZMFb_wLNh0rZB5EPxIXQaRQXwEocr6=w2000",
+            "https://lh3.googleusercontent.com/d/1RVOYojBOIz20DL4-6yFmWFTRQJTQ2wIh=w2000",
+            "https://lh3.googleusercontent.com/d/1musk3rTDaZRJyDurO-JjezH-DgoPq27q=w2000",
+            "https://lh3.googleusercontent.com/d/1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45=w2000"
+          ]
+        }
+      ],
+      "type": "client",
+      "emailGate": true,
+      "dz": {
+        "font": "",
+        "cover": "big",
+        "tcase": "normal",
+        "tsize": "m",
+        "scheme": "dark"
+      },
+      "ogs": "",
+      "askName": true,
+      "askEmail": false,
+      "askPhone": true
+    },
+    {
       "name": "Chandana",
       "slug": "chandana",
       "date": "",
@@ -8956,6 +9033,86 @@
     "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/a14bee1a85eeb67a34be9fa4cd6fa28a.jpg": [
       1920,
       2400
+    ],
+    "https://lh3.googleusercontent.com/d/1LOq7PXhPT0WzZUtznI5viTzbuhLKJBmf=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1plH80YibbdZywYxJ8fUseJryNj6X9GB4=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1I_elVbER5S4Q5y431t-EIWQdWE4I1_nm=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1nIO68nHOPMmDpMGF4c6Y_ruN_Nk0N9LJ=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1maKaqcS5lmfRWoVIEYobjS9JdTkrJVY3=w2000": [
+      4427,
+      6641
+    ],
+    "https://lh3.googleusercontent.com/d/1OXaZ9t56xDHwIbDA__2OiVmiqrT3yMVw=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1TfFe20hBvQ-WYAIAYfk2ipQNgBIArdl7=w2000": [
+      4253,
+      6379
+    ],
+    "https://lh3.googleusercontent.com/d/1WT2XHt__ppbsuWdwAwcniSsxCQM4mT02=w2000": [
+      4087,
+      6131
+    ],
+    "https://lh3.googleusercontent.com/d/1iwQwbPJFHGyJXBtGxlOnKUUT4mLWXQ9A=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1vNypvaOBR8X16HNaZ4G1nu1v1GP_tc9r=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1DsSYB_BbtAR-RvtwZi4VfWQxbjGN8Oqs=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1N2jRfpts-yoPPN-cy8ZNQByO3QP5bN9b=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1qxgXGXZfsNTx69hPGr-VLafp6ySRFjD0=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1rctyqs5FXczhQX13ksK5kdLTsiTEuqMZ=w2000": [
+      4413,
+      6619
+    ],
+    "https://lh3.googleusercontent.com/d/1fGia7DzMa4Xs5Pm3RO4EHVtkCMVW6L51=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1zZ5YNAEffetKJseEH0MAVORz3POkrZFD=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1VuZMFb_wLNh0rZB5EPxIXQaRQXwEocr6=w2000": [
+      4611,
+      6916
+    ],
+    "https://lh3.googleusercontent.com/d/1RVOYojBOIz20DL4-6yFmWFTRQJTQ2wIh=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1musk3rTDaZRJyDurO-JjezH-DgoPq27q=w2000": [
+      4672,
+      7008
+    ],
+    "https://lh3.googleusercontent.com/d/1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45=w2000": [
+      4672,
+      7008
     ]
   },
   "hi": {
@@ -10044,7 +10201,27 @@
     "https://lh3.googleusercontent.com/d/1BmQ1K6-AM9D58fIDrZGKTpOZF9N-dhyz=w2000": "https://drive.google.com/uc?export=download&id=1BmQ1K6-AM9D58fIDrZGKTpOZF9N-dhyz",
     "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/bd3e65c5223f162abba3d024de280937.jpg": "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/originals/bd3e65c5223f162abba3d024de280937/JPM04804.jpg",
     "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/2762c14a0b1a125fb2d97c75ff36e87b.jpg": "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/originals/2762c14a0b1a125fb2d97c75ff36e87b/JPM04693.jpg",
-    "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/a14bee1a85eeb67a34be9fa4cd6fa28a.jpg": "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/originals/a14bee1a85eeb67a34be9fa4cd6fa28a/JPM04291.jpg"
+    "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/a14bee1a85eeb67a34be9fa4cd6fa28a.jpg": "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/originals/a14bee1a85eeb67a34be9fa4cd6fa28a/JPM04291.jpg",
+    "https://lh3.googleusercontent.com/d/1LOq7PXhPT0WzZUtznI5viTzbuhLKJBmf=w2000": "https://drive.google.com/uc?export=download&id=1LOq7PXhPT0WzZUtznI5viTzbuhLKJBmf",
+    "https://lh3.googleusercontent.com/d/1plH80YibbdZywYxJ8fUseJryNj6X9GB4=w2000": "https://drive.google.com/uc?export=download&id=1plH80YibbdZywYxJ8fUseJryNj6X9GB4",
+    "https://lh3.googleusercontent.com/d/1I_elVbER5S4Q5y431t-EIWQdWE4I1_nm=w2000": "https://drive.google.com/uc?export=download&id=1I_elVbER5S4Q5y431t-EIWQdWE4I1_nm",
+    "https://lh3.googleusercontent.com/d/1nIO68nHOPMmDpMGF4c6Y_ruN_Nk0N9LJ=w2000": "https://drive.google.com/uc?export=download&id=1nIO68nHOPMmDpMGF4c6Y_ruN_Nk0N9LJ",
+    "https://lh3.googleusercontent.com/d/1maKaqcS5lmfRWoVIEYobjS9JdTkrJVY3=w2000": "https://drive.google.com/uc?export=download&id=1maKaqcS5lmfRWoVIEYobjS9JdTkrJVY3",
+    "https://lh3.googleusercontent.com/d/1OXaZ9t56xDHwIbDA__2OiVmiqrT3yMVw=w2000": "https://drive.google.com/uc?export=download&id=1OXaZ9t56xDHwIbDA__2OiVmiqrT3yMVw",
+    "https://lh3.googleusercontent.com/d/1TfFe20hBvQ-WYAIAYfk2ipQNgBIArdl7=w2000": "https://drive.google.com/uc?export=download&id=1TfFe20hBvQ-WYAIAYfk2ipQNgBIArdl7",
+    "https://lh3.googleusercontent.com/d/1WT2XHt__ppbsuWdwAwcniSsxCQM4mT02=w2000": "https://drive.google.com/uc?export=download&id=1WT2XHt__ppbsuWdwAwcniSsxCQM4mT02",
+    "https://lh3.googleusercontent.com/d/1iwQwbPJFHGyJXBtGxlOnKUUT4mLWXQ9A=w2000": "https://drive.google.com/uc?export=download&id=1iwQwbPJFHGyJXBtGxlOnKUUT4mLWXQ9A",
+    "https://lh3.googleusercontent.com/d/1vNypvaOBR8X16HNaZ4G1nu1v1GP_tc9r=w2000": "https://drive.google.com/uc?export=download&id=1vNypvaOBR8X16HNaZ4G1nu1v1GP_tc9r",
+    "https://lh3.googleusercontent.com/d/1DsSYB_BbtAR-RvtwZi4VfWQxbjGN8Oqs=w2000": "https://drive.google.com/uc?export=download&id=1DsSYB_BbtAR-RvtwZi4VfWQxbjGN8Oqs",
+    "https://lh3.googleusercontent.com/d/1N2jRfpts-yoPPN-cy8ZNQByO3QP5bN9b=w2000": "https://drive.google.com/uc?export=download&id=1N2jRfpts-yoPPN-cy8ZNQByO3QP5bN9b",
+    "https://lh3.googleusercontent.com/d/1qxgXGXZfsNTx69hPGr-VLafp6ySRFjD0=w2000": "https://drive.google.com/uc?export=download&id=1qxgXGXZfsNTx69hPGr-VLafp6ySRFjD0",
+    "https://lh3.googleusercontent.com/d/1rctyqs5FXczhQX13ksK5kdLTsiTEuqMZ=w2000": "https://drive.google.com/uc?export=download&id=1rctyqs5FXczhQX13ksK5kdLTsiTEuqMZ",
+    "https://lh3.googleusercontent.com/d/1fGia7DzMa4Xs5Pm3RO4EHVtkCMVW6L51=w2000": "https://drive.google.com/uc?export=download&id=1fGia7DzMa4Xs5Pm3RO4EHVtkCMVW6L51",
+    "https://lh3.googleusercontent.com/d/1zZ5YNAEffetKJseEH0MAVORz3POkrZFD=w2000": "https://drive.google.com/uc?export=download&id=1zZ5YNAEffetKJseEH0MAVORz3POkrZFD",
+    "https://lh3.googleusercontent.com/d/1VuZMFb_wLNh0rZB5EPxIXQaRQXwEocr6=w2000": "https://drive.google.com/uc?export=download&id=1VuZMFb_wLNh0rZB5EPxIXQaRQXwEocr6",
+    "https://lh3.googleusercontent.com/d/1RVOYojBOIz20DL4-6yFmWFTRQJTQ2wIh=w2000": "https://drive.google.com/uc?export=download&id=1RVOYojBOIz20DL4-6yFmWFTRQJTQ2wIh",
+    "https://lh3.googleusercontent.com/d/1musk3rTDaZRJyDurO-JjezH-DgoPq27q=w2000": "https://drive.google.com/uc?export=download&id=1musk3rTDaZRJyDurO-JjezH-DgoPq27q",
+    "https://lh3.googleusercontent.com/d/1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45=w2000": "https://drive.google.com/uc?export=download&id=1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45"
   },
   "hdr": {
     "style": "classic"
@@ -11557,7 +11734,27 @@
     "https://lh3.googleusercontent.com/d/1BmQ1K6-AM9D58fIDrZGKTpOZF9N-dhyz=w2000": "JPM07400.jpg",
     "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/bd3e65c5223f162abba3d024de280937.jpg": "JPM04804.jpg",
     "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/2762c14a0b1a125fb2d97c75ff36e87b.jpg": "JPM04693.jpg",
-    "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/a14bee1a85eeb67a34be9fa4cd6fa28a.jpg": "JPM04291.jpg"
+    "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/a14bee1a85eeb67a34be9fa4cd6fa28a.jpg": "JPM04291.jpg",
+    "https://lh3.googleusercontent.com/d/1LOq7PXhPT0WzZUtznI5viTzbuhLKJBmf=w2000": "JPM07988.jpg",
+    "https://lh3.googleusercontent.com/d/1plH80YibbdZywYxJ8fUseJryNj6X9GB4=w2000": "JPM07989.jpg",
+    "https://lh3.googleusercontent.com/d/1I_elVbER5S4Q5y431t-EIWQdWE4I1_nm=w2000": "JPM07994.jpg",
+    "https://lh3.googleusercontent.com/d/1nIO68nHOPMmDpMGF4c6Y_ruN_Nk0N9LJ=w2000": "JPM07998.jpg",
+    "https://lh3.googleusercontent.com/d/1maKaqcS5lmfRWoVIEYobjS9JdTkrJVY3=w2000": "JPM08009.jpg",
+    "https://lh3.googleusercontent.com/d/1OXaZ9t56xDHwIbDA__2OiVmiqrT3yMVw=w2000": "JPM08012.jpg",
+    "https://lh3.googleusercontent.com/d/1TfFe20hBvQ-WYAIAYfk2ipQNgBIArdl7=w2000": "JPM08026.jpg",
+    "https://lh3.googleusercontent.com/d/1WT2XHt__ppbsuWdwAwcniSsxCQM4mT02=w2000": "JPM08028.jpg",
+    "https://lh3.googleusercontent.com/d/1iwQwbPJFHGyJXBtGxlOnKUUT4mLWXQ9A=w2000": "JPM08034.jpg",
+    "https://lh3.googleusercontent.com/d/1vNypvaOBR8X16HNaZ4G1nu1v1GP_tc9r=w2000": "JPM08099.jpg",
+    "https://lh3.googleusercontent.com/d/1DsSYB_BbtAR-RvtwZi4VfWQxbjGN8Oqs=w2000": "JPM08103.jpg",
+    "https://lh3.googleusercontent.com/d/1N2jRfpts-yoPPN-cy8ZNQByO3QP5bN9b=w2000": "JPM08108.jpg",
+    "https://lh3.googleusercontent.com/d/1qxgXGXZfsNTx69hPGr-VLafp6ySRFjD0=w2000": "JPM09959.jpg",
+    "https://lh3.googleusercontent.com/d/1rctyqs5FXczhQX13ksK5kdLTsiTEuqMZ=w2000": "JPM09965.jpg",
+    "https://lh3.googleusercontent.com/d/1fGia7DzMa4Xs5Pm3RO4EHVtkCMVW6L51=w2000": "JPM09967.jpg",
+    "https://lh3.googleusercontent.com/d/1zZ5YNAEffetKJseEH0MAVORz3POkrZFD=w2000": "JPM09983.jpg",
+    "https://lh3.googleusercontent.com/d/1VuZMFb_wLNh0rZB5EPxIXQaRQXwEocr6=w2000": "JPM09987.jpg",
+    "https://lh3.googleusercontent.com/d/1RVOYojBOIz20DL4-6yFmWFTRQJTQ2wIh=w2000": "JPM09991.jpg",
+    "https://lh3.googleusercontent.com/d/1musk3rTDaZRJyDurO-JjezH-DgoPq27q=w2000": "JPM09995.jpg",
+    "https://lh3.googleusercontent.com/d/1qsJIzYwvwJasjz-TkIBKY2nXP3kQXg45=w2000": "JPM09998.jpg"
   },
   "galleryBrand": {
     "logo": "/images/studio-logo-1795875272517.png",
@@ -11611,5 +11808,5 @@
   "obNoteHeading": "Let's make something\n*unordinary.*",
   "obNoteText": "Open to thoughtful creative collaborations, expressive portraits and ideas that feel a little different. If it speaks to both of us, let's make it happen.",
   "obIgLabel": "Explore Offbeat on Instagram ↗",
-  "_rev": 1798440028216
+  "_rev": 1798457529718
 }
