@@ -474,20 +474,24 @@ body.jplook .cd::after{background:linear-gradient(transparent 38%,#1d0b1073 64%,
 /* "Big name" cover in client sharing galleries: the same opening as the website galleries */
 body.cg.bigcov{--d:var(--ud,'JP Bodoni'),'Cormorant Garamond',serif}
 body.cg.bigcov #gcov{display:block!important;text-align:left!important;background:#1d0b10}
-body.cg.bigcov #gcov::after{background:linear-gradient(#0009,#0000 26%,#0000 46%,#0006 72%,#000c)}
+body.cg.bigcov #gcov::after{background:linear-gradient(#0004,#0000 22%,#0000 38%,#0007 66%,#000d)}
 body.cg.bigcov #gcov .gct{position:absolute!important;inset:auto 0 0!important;display:block!important;padding:0 2.2vw calc(var(--nf,13vw)*.15 + 10px)!important}
 body.cg.bigcov #gcov h1{margin:0!important;font-family:var(--d);font-weight:400;font-variation-settings:"opsz" 22;font-optical-sizing:none;font-size:var(--nf,13vw)!important;line-height:.98;letter-spacing:-.045em;color:#fff!important;text-shadow:0 2px 60px #0007;will-change:transform}
 body.cg.bigcov #gcov h1 .ln{display:block;white-space:nowrap;overflow:hidden;padding:.02em .03em .17em;margin:0 -.03em -.17em}body.cg.bigcov #gcov h1 .ln>span{display:inline-block;animation:gnu .8s cubic-bezier(.2,.8,.2,1) calc(.08s + var(--i)*.09s) both}
-body.cg.bigcov #gcov .eb{position:absolute!important;left:clamp(16px,2.6vw,40px);bottom:calc(100% + 2px);margin:0!important;color:#fff!important;font:400 1rem/1.4 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none}
-body.cg.bigcov #gcov .gvg{position:absolute!important;right:clamp(16px,2.6vw,40px);bottom:calc(100% - 4px);margin:0!important;padding:13px 24px!important;border:0!important;border-radius:3px;background:var(--cvacc)!important;color:var(--cvon,#fff)!important;font:500 14px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
-body.cg.bigcov #gcov .gvg:hover{filter:brightness(1.12)}
-body.cg.bigcov #gcov #gbrand{top:clamp(18px,3vw,34px)!important;bottom:auto!important;padding:0 16px!important}
-body.cg.bigcov #gcov #gbrand .gbrandlogo{max-height:52px!important;max-width:150px!important}
+body.cg.bigcov #gcov .bnrow{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:0 clamp(4px,.6vw,12px) clamp(10px,1.2vw,18px)}
+body.cg.bigcov #gcov .bnrow>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;min-width:0}
+body.cg.bigcov #gcov .eb{position:static!important;margin:0!important;color:#fff!important;font:400 15px/1.4 Inter,system-ui,sans-serif;letter-spacing:.01em;text-transform:none;text-shadow:0 1px 12px #000a}
+body.cg.bigcov #gcov .gvg{position:static!important;flex:none;display:inline-flex!important;align-items:center;gap:12px;margin:0!important;padding:0!important;border:0!important;background:none!important;color:#fff!important;font:500 14px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-shadow:0 1px 12px #000a;white-space:nowrap}
+body.cg.bigcov #gcov .gvg i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--cvacc);color:var(--cvon,#fff);transition:transform .25s}body.cg.bigcov #gcov .gvg svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body.cg.bigcov #gcov .gvg:hover i{transform:translateY(3px)}body.cg.bigcov #gcov .gvg:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:30px}
+body.cg.bigcov #gcov #gbrand{position:static!important;width:auto!important;padding:0!important;min-width:0;justify-content:flex-start!important}body.cg.bigcov #gcov #gbrand .gbrandlink{flex-direction:row!important;gap:10px!important}body.cg.bigcov #gcov #gbrand .gbrandname{font-size:10.5px!important;letter-spacing:.16em!important;text-align:left!important}body.cg.bigcov:has(#gcov #gbrand>*) #hd .logo{display:none!important}
+body.cg.bigcov #gcov #gbrand .gbrandlogo{height:auto!important;max-height:38px!important;max-width:120px!important}
 body.cg.bigcov #cgbar{padding:16px clamp(16px,2.6vw,40px)!important}
 body.cg.bigcov #cgbar .cgn .cgclientname{font:400 clamp(25px,2.4vw,36px)/1.1 var(--d)!important;font-optical-sizing:none!important;letter-spacing:-.035em!important;color:var(--cvacc)!important}
 body.cg.bigcov #cgt button{font:400 20px/1.2 var(--d)!important;font-optical-sizing:none!important;letter-spacing:-.01em}body.cg.bigcov #cgt .on{font-style:italic!important;color:#17120b!important}
-@media(max-width:700px){body.cg.bigcov #gcov .gvg{padding:12px 18px!important}body.cg.bigcov #gcov #gbrand{top:16px!important}body.cg.bigcov #cgbar .cgn .cgclientname{font-size:25px!important}}
+@media(max-width:700px){body.cg.bigcov #gcov .gvg{gap:9px;font-size:13px!important}body.cg.bigcov #gcov .gvg i{width:38px;height:38px}body.cg.bigcov #gcov .gvg svg{width:17px;height:17px}body.cg.bigcov #gcov .bnrow{gap:12px;padding-inline:6px}body.cg.bigcov #gcov .bnrow>div{flex-direction:column;align-items:flex-start;gap:7px}body.cg.bigcov #gcov .eb{font-size:14px}body.cg.bigcov #gcov #gbrand .gbrandlink{gap:8px!important}body.cg.bigcov #gcov #gbrand .gbrandlogo{max-height:28px!important;max-width:84px!important}body.cg.bigcov #gcov #gbrand .gbrandname{font-size:9px!important;letter-spacing:.13em!important}body.cg.bigcov #cgbar .cgn .cgclientname{font-size:25px!important}}
 @media(prefers-reduced-motion:reduce){body.cg.bigcov #gcov h1 .ln>span{animation:none}}
 body.cg.bigcov #cghead button{font:400 clamp(22px,2vw,30px)/1.2 var(--d)!important;font-optical-sizing:none!important;letter-spacing:-.02em}body.cg.bigcov #cghead button.on{font-style:italic!important;color:var(--cvacc)!important;border-color:var(--cvacc)!important}body.cg.bigcov #lp i,body.cg.bigcov .st-prog{background:var(--cvacc)!important}
 /* galleries: neutral shading on the photos, so it suits every colour */
 body.jplook[data-p=gallery] #gcov{background:#0d0c0b}body.jplook[data-p=gallery] #gcov::after{background:linear-gradient(#0009,#0000 26%,#0000 48%,#0005 72%,#000b)}body.jplook[data-p=gallery] .cd::after{background:linear-gradient(transparent 38%,#0007 64%,#000d)!important}
+body.cg.bigcov #gcov .bnrow :is(.eb,.gvg){animation-delay:.35s!important;animation-duration:.6s!important}body.cg.bigcov #gcov #gbrand .gbrandlogo{filter:drop-shadow(0 1px 8px #0008)}
