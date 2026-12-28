@@ -50,7 +50,7 @@ window.JPStore=(function(){
  function mergeClients(mine,base,theirs){const by=l=>new Map((l||[]).map(c=>[c.slug,c])),B=by(base),T=by(theirs),M=by(mine),fix=c=>({...c,photos:c.photos||[],lay:c.lay||{}}),core=c=>{const x={...fix(c)};['ogImg','ogv','ogs','stubSig'].forEach(k=>delete x[k]);return JSON.stringify(x)};
   const out=[];for(const c of mine||[]){const b=B.get(c.slug),t=T.get(c.slug),still=b&&core(c)===core(b);if(still&&!t)continue;out.push(still&&t&&core(t)!==core(b)?fix(t):c)}
   for(const t of theirs||[])if(!B.has(t.slug)&&!M.has(t.slug))out.push(fix(t));return out}
- const MAPS=['dims','focus','hi','names'];
+ const MAPS=['dims','focus','hi','names','videos'];
  function merge(mine,base,theirs){const out={...theirs};for(const k of new Set([...Object.keys(mine),...Object.keys(base||{})])){
    if(k==='_rev')continue;const a=mine[k],b=(base||{})[k],t=theirs[k];
    if(base&&same(a,b)&&t!==undefined)continue;

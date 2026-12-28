@@ -235,6 +235,7 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 
 .typ{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
 .typ button{text-align:left;padding:12px;border-radius:12px;background:var(--p2)}.typ button b{display:block;font-size:13.5px;margin-bottom:3px}.typ button small{margin:0}
+i.vbd{position:absolute;left:50%;top:50%;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#0d0c0ba8;border:1px solid #ffffff59;transform:translate(-50%,-50%);pointer-events:none}i.vbd svg{width:20px;fill:#fff}.mstage:has(.mvid)>img{display:none}.mvid{width:min(86%,1100px);height:min(74vh,620px);border:0;background:#000;border-radius:6px}
 .newg{width:min(560px,94vw);max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding-bottom:0}.newg .actions{position:sticky;bottom:0;z-index:3;background:var(--p);margin:14px -22px 0;padding:14px 22px;border-top:1px solid var(--line)}.nth{display:block;font:500 19px var(--serif);margin-top:12px}#nct>small{display:block;margin:0 0 10px}.newg .lookcol{padding:4px 0 8px}.newg .lkv.story .lkc em{white-space:normal;overflow-wrap:anywhere;font-size:15px}.newg .lkv.big .lkc{height:118px}.newg .lkv.story{padding:6px}.newg .lkv.big .lkc em{font-size:27px}
 .typ button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .covph{margin-top:12px;aspect-ratio:16/9;border:1px dashed #4a3f33;border-radius:10px;display:grid;place-content:center;text-align:center;gap:4px;color:var(--muted);background:linear-gradient(135deg,var(--p2),var(--p))}
@@ -591,7 +592,7 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
  .ptool .gsearch{width:100%}.ptool .sp,.keyhint,.ptool .tb span{display:none}.ptool button:not(.tb){flex:1}
  .grid.cell{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.grid.cell .th{border-radius:6px}.grid.cell .th .fn{display:none}
 }
-</style><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228b"></script></head><body>
+</style><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
 
 <header class="top">
   <div class="brand">Gallery manager</div>
@@ -623,7 +624,7 @@ hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 <div class="toast" id="toast" role="status"></div>
 
 <div class="login" id="login"><div class="loginbox"><h1>Gallery manager</h1><p>Use the same GitHub token as Studio. It stays in this browser, under the same key as the Studio editor.</p><input id="token" type="password" placeholder="GitHub token" autocomplete="off"><button class="primary" id="connect" style="width:100%">Connect</button><p id="err" style="color:var(--red)"></p></div></div>
-<input type="file" id="files" accept="image/*" multiple hidden>
+<input type="file" id="files" accept="image/*,video/*" multiple hidden>
 
 <script>
 const REPO='jashwanthpm/jp-portfolio',BR='main',API='https://api.github.com/repos/'+REPO,LIMIT=1024**3;
@@ -726,7 +727,7 @@ const fitSeg=()=>`<label class="size">Size<input type="range" id="size" min="1" 
 function gridHTML(cx){
   if(!cx.list.length)return `<div class="empty"><h2>No photos yet</h2><p>Drag photos anywhere on this page, upload them, or import a Google Drive folder.</p><button class="primary" data-act="upload">Upload photos</button> <button data-act="drive">Add from Google Drive</button></div>`;
   return `<div class="grid cell" style="--col:${COLW[size-1]}px">`+cx.list.map((p,k)=>`<div class="th ${picked.has(k)?'sel':''}" draggable="true" data-k="${k}" ${gq&&!fname(p).toLowerCase().includes(gq)?'hidden':''}>
-    <img loading="lazy" src="${esc(tsrc(p,520))}" data-fallback="${esc(rawThumb(p))}" onerror="if(this.dataset.fallback){const u=this.dataset.fallback;this.dataset.fallback='';this.src=u}" ${cx.kind==='client'?`style="object-position:${focusOf(p)}"`:''} draggable="false" alt="Photo ${k+1}">
+    <img loading="lazy" src="${esc(tsrc(p,520))}" data-fallback="${esc(rawThumb(p))}" onerror="if(this.dataset.fallback){const u=this.dataset.fallback;this.dataset.fallback='';this.src=u}" ${cx.kind==='client'?`style="object-position:${focusOf(p)}"`:''} draggable="false" alt="Photo ${k+1}">${(D.videos||{})[p]?'<i class="vbd" title="Video"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i>':''}
     <button class="chk" data-act="pick" data-k="${k}" aria-label="Select photo ${k+1}"></button>
     ${cx.kind==='client'&&p===cx.c.cover?'<span class="badge">Cover</span>':''}<span class="n">${String(k+1).padStart(2,'0')}</span><span class="fn">${esc(fname(p))}</span></div>`).join('')+'</div>';
 }
@@ -1225,7 +1226,7 @@ function renderModal(){
   const cx=ctx(),p=cx.list[photoIdx];if(!p){photoIdx=-1;return renderModal()}
   const isC=cx.kind==='client',cov=isC&&cx.c.cover===p,n=cx.list.length;
   m.classList.add('on');
-  m.innerHTML=`<div class="mstage"><button class="mnav l" data-m="prev" aria-label="Previous photo" ${photoIdx===0?'disabled':''}>‹</button><img src="${esc(imgUrl(p))}" alt="Photo ${photoIdx+1}"><button class="mnav r" data-m="next" aria-label="Next photo" ${photoIdx===n-1?'disabled':''}>›</button></div>
+  m.innerHTML=`<div class="mstage"><button class="mnav l" data-m="prev" aria-label="Previous photo" ${photoIdx===0?'disabled':''}>‹</button><img src="${esc(imgUrl(p))}" alt="Photo ${photoIdx+1}"><button class="mnav r" data-m="next" aria-label="Next photo" ${photoIdx===n-1?'disabled':''}>›</button>${(D.videos||{})[p]?`<iframe class="mvid" src="https://drive.google.com/file/d/${esc(D.videos[p])}/preview" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe>`:''}</div>
   <aside class="mside"><div class="dh"><h2>Photo ${photoIdx+1} of ${n}</h2><button class="x" data-m="close" aria-label="Close">✕</button></div>
   ${isC?`<button class="primary" data-m="cover" style="width:100%" ${cov?'disabled':''}>${cov?'This is the cover':'Set as cover'}</button><small>Adjust the crop from Cover and thumbnail in the gallery settings.</small>`:''}
   <button data-act="dlone" style="width:100%;margin-top:12px">Download original</button><div class="actions"><button data-m="earlier" ${photoIdx===0?'disabled':''}>Move earlier</button><button data-m="later" ${photoIdx===n-1?'disabled':''}>Move later</button></div><hr>
@@ -1341,8 +1342,8 @@ const fileId=t=>(t.match(/\/d\/([\w-]{20,})/)||t.match(/[?&]id=([\w-]{20,})/)||[
 async function listDrive(fid,key,folders){
   let out=[],tok='';
   do{
-    const q=folders?"mimeType='application/vnd.google-apps.folder'":"mimeType contains 'image/'";
-    const r=await fetch('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent("'"+fid+"' in parents and "+q+" and trashed=false")+'&fields='+encodeURIComponent('nextPageToken,files(id,name,imageMediaMetadata(width,height,rotation))')+'&pageSize=1000&orderBy=name&key='+encodeURIComponent(key)+(tok?'&pageToken='+tok:''));
+    const q=folders?"mimeType='application/vnd.google-apps.folder'":"(mimeType contains 'image/' or mimeType contains 'video/')";
+    const r=await fetch('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent("'"+fid+"' in parents and "+q+" and trashed=false")+'&fields='+encodeURIComponent('nextPageToken,files(id,name,mimeType,imageMediaMetadata(width,height,rotation),videoMediaMetadata(width,height))')+'&pageSize=1000&orderBy=name&key='+encodeURIComponent(key)+(tok?'&pageToken='+tok:''));
     if(!r.ok){let m='';try{m=(await r.json()).error.message}catch(e){}throw Error('Google Drive said: '+(m||r.status))}
     const j=await r.json();out=out.concat(j.files||[]);tok=j.nextPageToken||'';
   }while(tok);
@@ -1351,9 +1352,9 @@ async function listDrive(fid,key,folders){
 function driveDialog(){
   const d=$('#dlg');
   d.innerHTML=`<div class="dbox" style="width:min(520px,94vw)"><h2>Add from Google Drive</h2>
-  <small style="margin-bottom:10px">Paste a Drive folder link. Photos are added to the folder you have open. Sharing must be “Anyone with the link can view”. Photos stay on Drive and visitors download the originals.</small>
+  <small style="margin-bottom:10px">Paste a Drive folder link. Photos and videos are added to the folder you have open. Sharing must be “Anyone with the link can view”. Files stay on Drive and visitors download the originals. New videos can take Google a few minutes to get ready.</small>
   <div class="field"><textarea id="dl" rows="4" placeholder="https://drive.google.com/drive/folders/…"></textarea></div>
-  ${view==='client'?'<label class="check"><input type="checkbox" id="dsub" checked><span>Turn sub-folders into folders in this gallery</span></label>':''}<div class="actions"><button class="ghost" id="dx">Cancel</button><button class="primary" id="dgo">Add photos</button></div></div>`;
+  ${view==='client'?'<label class="check"><input type="checkbox" id="dsub" checked><span>Turn sub-folders into folders in this gallery</span></label>':''}<div class="actions"><button class="ghost" id="dx">Cancel</button><button class="primary" id="dgo">Add files</button></div></div>`;
   d.classList.add('on');$('#dl').focus();
   const close=()=>d.classList.remove('on');
   $('#dx').onclick=close;d.onclick=e=>{if(e.target===d)close()};
@@ -1365,24 +1366,24 @@ async function addFromDrive(lines,subs){
   P.classList.add('on');$('#progtitle').textContent='Reading Google Drive…';$('#progsub').textContent='';$('#progbar').style.width='5%';
   try{
     let items=[];
-    const add=(fs,set)=>fs.forEach(f=>{const m=f.imageMediaMetadata||{},sw=m.rotation%2===1;items.push({id:f.id,name:f.name,set,w:sw?m.height:m.width,h:sw?m.width:m.height})});
+    const add=(fs,set)=>fs.forEach(f=>{const m=f.imageMediaMetadata||{},sw=m.rotation%2===1;const v=/^video\//.test(f.mimeType||''),vm=f.videoMediaMetadata||{};items.push({id:f.id,name:f.name,set,v,vw:vm.width&&vm.height?[vm.width,vm.height]:null,w:sw?m.height:m.width,h:sw?m.width:m.height})});
     for(const l of lines){
       const fo=folderId(l),fi=fileId(l);
       if(fo){add(await listDrive(fo,key));if(subs)for(const sf of await listDrive(fo,key,true))add(await listDrive(sf.id,key),sf.name)}
-      else if(fi)items.push({id:fi});
+      else if(fi){let f=null;if(key)try{const r=await fetch('https://www.googleapis.com/drive/v3/files/'+fi+'?fields='+encodeURIComponent('id,name,mimeType,imageMediaMetadata(width,height,rotation),videoMediaMetadata(width,height)')+'&key='+encodeURIComponent(key));if(r.ok)f=await r.json()}catch{}if(f&&/^(image|video)\//.test(f.mimeType||''))add([f]);else items.push({id:fi})}
       else throw Error('This does not look like a Drive link: '+l.slice(0,60));
     }
     const have=new Set(c?c.photos:cx.list),seen=new Set();
     items=items.filter(it=>{const u=driveSrc(it.id);if(have.has(u)||seen.has(u))return false;seen.add(u);return true});
-    if(!items.length)throw Error('Nothing new to add. Those photos are already here.');
+    if(!items.length)throw Error('Nothing new to add. Those files are already here.');
     let bad=0;D.dims=D.dims||{};D.hi=D.hi||{};D.names=D.names||{};
     for(let i=0;i<items.length;i+=4){
       $('#progtitle').textContent='Adding '+Math.min(i+4,items.length)+' of '+items.length;$('#progbar').style.width=(i/items.length*100)+'%';
-      await Promise.all(items.slice(i,i+4).map(async it=>{const u=driveSrc(it.id),wh=it.w&&it.h?[it.w,it.h]:await measure(u);if(!wh){bad++;return}it.u=u;it.wh=wh}));
+      await Promise.all(items.slice(i,i+4).map(async it=>{const u=driveSrc(it.id),wh=it.w&&it.h?[it.w,it.h]:await measure(u)||(it.v?it.vw||[1920,1080]:null);if(!wh){bad++;return}it.u=u;it.wh=wh}));
     }
     let ok=0;
     items.filter(it=>it.u).forEach(it=>{
-      D.dims[it.u]=it.wh;D.hi[it.u]=driveDl(it.id);if(it.name)D.names[it.u]=it.name;
+      if(it.v){D.videos=D.videos||{};D.videos[it.u]=it.id}D.dims[it.u]=it.wh;D.hi[it.u]=driveDl(it.id);if(it.name)D.names[it.u]=it.name;
       if(it.set&&c){let st=c.sets.find(x=>x.name===it.set);if(!st){st={id:'s'+Math.random().toString(36).slice(2,7),name:it.set,photos:[]};c.sets.push(st)}st.photos.push(it.u)}
       else if(view==='portfolio'){const first=cx.arr[0];if(first&&typeof first==='object'){const k=KEYS.find(x=>first[x])||'src';cx.arr.push({[k]:it.u})}else cx.arr.push(it.u)}
       else cx.arr.push(it.u);
@@ -1457,16 +1458,18 @@ async function uploadGit(files){
   toast(ok?ok+' uploaded. Publish to make '+(ok===1?'it':'them')+' live.'+(failed.length?' '+failed.length+' failed.':''):failed[0]||'Upload failed');
 }
 function setDest(n){const e=$('#progdest');if(e)e.textContent=n?'Uploading to '+n:''}
+const isVidFile=f=>f.type.startsWith('video/')||/\.(mp4|mov|m4v|webm|mkv|avi)$/i.test(f.name);
 async function upload(files){
-  files=[...files].filter(f=>f.type.startsWith('image/'));if(!files.length){toast('Choose image files to upload');return}
-  if(view==='client'&&window.JPR2&&JPR2.on(CUR())){setDest('Cloudflare');return JPR2.upload(files)}
+  files=[...files].filter(f=>f.type.startsWith('image/')||isVidFile(f));if(!files.length){toast('Choose photos or videos to upload');return}
+  /* videos always go to Google Drive, because its player shows them */
+  if(view==='client'&&window.JPR2&&JPR2.on(CUR())){const v=files.filter(isVidFile),p=files.filter(f=>!isVidFile(f));if(p.length){setDest('Cloudflare');await JPR2.upload(p)}if(!v.length)return;files=v}
   const G=window.__jpDriveV2;
   if(G&&(G.isConnected()||await G.ensure())){setDest('Google Drive');return G.upload(files)}
   const ready=!!(G&&G.configured&&G.configured()),d=$('#dlg');
-  d.innerHTML=`<div class="dbox" style="width:min(480px,94vw)"><h2>Where should these photos go?</h2><p class="muted" style="margin:0 0 14px">${files.length} photo${files.length>1?'s':''} ready to upload.</p><div class="dest"><button class="dopt" data-d="drive"><span><b>Google Drive</b><small>${ready?'Full quality originals. One tap to connect, and it stays connected.':'Add your Google Client ID in Settings first.'}</small></span><em class="onb">${ready?'NOT CONNECTED':'SETUP'}</em></button><button class="dopt" data-d="git"><span><b>GitHub, resized</b><small>Resized to 2400px and saved with your site.</small></span><em class="onb on">READY</em></button></div><div class="actions"><button class="ghost" id="dx2">Cancel</button></div></div>`;
+  d.innerHTML=`<div class="dbox" style="width:min(480px,94vw)"><h2>Where should these files go?</h2><p class="muted" style="margin:0 0 14px">${files.length} file${files.length>1?'s':''} ready to upload.${files.some(isVidFile)?' Videos can only go to Google Drive.':''}</p><div class="dest"><button class="dopt" data-d="drive"><span><b>Google Drive</b><small>${ready?'Full quality originals. One tap to connect, and it stays connected.':'Add your Google Client ID in Settings first.'}</small></span><em class="onb">${ready?'NOT CONNECTED':'SETUP'}</em></button><button class="dopt" data-d="git"><span><b>GitHub, resized</b><small>Resized to 2400px and saved with your site.</small></span><em class="onb on">READY</em></button></div><div class="actions"><button class="ghost" id="dx2">Cancel</button></div></div>`;
   d.classList.add('on');
   d.onclick=async e=>{if(e.target===d||e.target.id==='dx2'){d.classList.remove('on');return}const b=e.target.closest('[data-d]');if(!b)return;d.classList.remove('on');
-    if(b.dataset.d==='git')return uploadGit(files);
+    if(b.dataset.d==='git'){const p=files.filter(f=>!isVidFile(f));if(!p.length){toast('Videos can only go to Google Drive');return}return uploadGit(p)}
     if(!ready){toast('Add your Google OAuth Client ID in Settings first');go('settings');return}
     if(await G.connect()){setDest('Google Drive');G.upload(files)}else toast('Google Drive was not connected')}
 }
@@ -1550,7 +1553,7 @@ async function publish(){
       newest.clients=JPStore.mergeClients(src.clients,baseClients,newest.clients);
       newest.cloudSettings=JSON.parse(JSON.stringify(src.cloudSettings||{}));if(newest.cloudSettings.watermark)delete newest.cloudSettings.watermark.previewSrc;
       newest.galleryBrand=src.galleryBrand||newest.galleryBrand||{};newest[key]=src[key]||[];
-      for(const field of ['dims','focus','hi','names'])newest[field]=Object.assign({},newest[field]||{},src[field]||{});
+      for(const field of ['dims','focus','hi','names','videos'])newest[field]=Object.assign({},newest[field]||{},src[field]||{});
       return newest;
     });
     if(!instant){$('#status').textContent='Saving through GitHub…';await JPStore.commit({...(await galleryPageFiles(data)),'content.json':{text:JSON.stringify(data,null,2)}},'Update galleries and portfolio')}
@@ -1740,4 +1743,4 @@ window.__jpDriveV2Bridge={ctx:()=>ctx(),data:()=>D,mark:mark,render:render,drive
 $('#token').value=token;$('#save').onclick=publish;
 load();
 document.addEventListener('click',async e=>{const a=e.target.closest('#waShareBtn,a[href^="mailto:?subject"]');if(!a||!dirty)return;e.preventDefault();if(await ensurePublished())window.open(a.href,'_blank','noopener')},true);
-</script><script src="gallery-drive-v2.js"></script><script src="/assets/dialog.js?v=2"></script><script src="gallery-r2.js?v=4"></script></body></html>
+</script><script src="gallery-drive-v2.js?v=20261228v"></script><script src="/assets/dialog.js?v=2"></script><script src="gallery-r2.js?v=4"></script></body></html>

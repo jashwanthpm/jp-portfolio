@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Client gallery — Jashwanth JP</title>
-<link rel="stylesheet" href="/assets/site.css?v=20261228-save"><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2">
+<link rel="stylesheet" href="/assets/site.css?v=20261228-vid"><link rel="stylesheet" href="/assets/interface.css?v=20261124-studio2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -47,14 +47,14 @@ body.cg{background:var(--bg);color:var(--fg);min-height:100vh}
 #empty{max-width:600px;margin:80px auto;text-align:center;color:var(--mute)}
 #empty h2{font:400 34px var(--d);color:var(--fg)}
 #lightbox{position:fixed;inset:0;background:#080706f5;z-index:99;display:none;align-items:center;justify-content:center;padding:24px}
-#lightbox.on{display:flex}#lightbox img{max-width:90vw;max-height:82vh;object-fit:contain}
+#lightbox.on{display:flex}#lightbox img[hidden]{display:none}#lbvid{width:min(90vw,1100px);height:min(76dvh,620px);border:0;background:#000}#lightbox img{max-width:90vw;max-height:82vh;object-fit:contain}
 .lbclose,.lbprev,.lbnext{position:absolute;border-radius:50%;width:42px;height:42px;padding:0;font-size:20px}
 .lbclose{top:18px;right:18px}.lbprev{left:18px;top:50%}.lbnext{right:18px;top:50%}
 .lbname{position:absolute;bottom:18px;left:70px;right:70px;text-align:center;color:#b8ada0;font-size:12px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#211d18;border:1px solid var(--acc);border-radius:30px;padding:10px 17px;z-index:110;display:none;max-width:90vw}
 @media(max-width:700px){#cgbar{padding:8px 10px;gap:8px;flex-wrap:wrap}#cgbar .cgn b{font-size:17px}#cgbar .cgn small{font-size:8px}#cgbar .cgi button{padding:7px 11px;font-size:11px}.fav-page{padding-top:115px}.fav-heading{padding:22px 12px}.fav-heading h1{font-size:42px}#grid.mas{gap:7px;padding:0 3px}#grid.mas .mc{gap:7px}#grid.mas.rowsl .fr2{gap:7px;margin-bottom:7px}#grid.mas.gridl,#grid.mas.portl{grid-template-columns:repeat(var(--mn,2),minmax(0,1fr))}}
 </style>
-<script src="/assets/save-photos.js?v=20261228"></script><script src="/assets/live.js?v=20261228"></script></head>
+<script src="/assets/save-photos.js?v=20261228v"></script><script src="/assets/live.js?v=20261228"></script></head>
 <body class="cg" data-p="gallery">
 <section class="pg fav-page"><div class="wrap">
 <div id="cgbar"><div class="cgn"><b id="clientName">Client gallery</b><small id="companyName">Off beat by JP</small></div><div class="cgi"><button id="download" disabled>Download all</button></div></div>
@@ -76,8 +76,12 @@ async function signR2(){const ids=[...new Set(items.map(x=>(x.file.match(R2)||[]
  for(const id of ids){try{const r=await fetch('https://files.sakkhi.co.in/g/'+id+'/share',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});if(!r.ok)continue;const j=await r.json();
   items=items.map(x=>{const m=x.file.match(R2);return m&&m[1]===id&&j.sigs[m[2]]?{...x,file:x.file+'?e='+j.exp+'&s='+j.sigs[m[2]]}:x})}catch(_){}}}
 /* Older favourites were saved with a Drive ID or the gallery's name. Show the photo's real file name instead. */
-async function fixNames(gallery){const bad=x=>!/\.[a-z0-9]{2,5}$/i.test(x.name||'')||x.name===gallery;if(!items.some(bad))return;
- try{const n=(await JPLive()).names||{};items=items.map(x=>bad(x)&&n[x.file]?{...x,name:String(n[x.file]).split(/[\\/]/).pop()}:x)}catch(_){}}
+let V={}; /* videos in this list: address -> Google Drive ID */
+const vDl=x=>'https://drive.usercontent.google.com/download?id='+encodeURIComponent(V[x.file])+'&export=download&confirm=t';
+function look(x){const id=V[x.file],o=$('#lbvid');if(o)o.remove();$('#lbimg').hidden=!!id;if(!id){$('#lbimg').src=x.file;return}const f=document.createElement('iframe');f.id='lbvid';f.title='Video';f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');f.src='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';$('#lbimg').after(f)}
+const shut=()=>{$('#lightbox').classList.remove('on');const o=$('#lbvid');if(o)o.remove()};
+async function fixNames(gallery){const bad=x=>!/\.[a-z0-9]{2,5}$/i.test(x.name||'')||x.name===gallery;
+ try{const L=await JPLive(),n=L.names||{};V=L.videos||{};items=items.map(x=>bad(x)&&n[x.file]?{...x,name:String(n[x.file]).split(/[\\/]/).pop()}:x)}catch(_){}}
 const zipFilename=x=>filename(x).replace(/[\\/:*?"<>|]/g,'_');
 async function call(body){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Error(j.error||('Request failed ('+r.status+')'));return j}
 async function imageRatio(url){return new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:1);im.onerror=()=>resolve(1);im.src=url})}
@@ -86,7 +90,7 @@ async function render(layout={}){
  const ready=await Promise.all(items.map(async x=>({...x,r:await imageRatio(x.file)})));
  const mobile=innerWidth<700,n=L.style==='pair'?2:(mobile?L.mcols:L.cols);
  g.style.setProperty('--g',L.gap+'px');g.style.setProperty('--n',n);g.style.setProperty('--mn',mobile?L.mcols: L.cols);
- const tile=(x,i)=>'<figure class="t" data-i="'+i+'" style="aspect-ratio:auto"><img loading="'+(i<8?'eager':'lazy')+'" src="'+safe(x.file)+'" alt=""><figcaption>'+safe(filename(x))+'</figcaption></figure>';
+ const tile=(x,i)=>'<figure class="t" data-i="'+i+'" style="aspect-ratio:auto"><img loading="'+(i<8?'eager':'lazy')+'" src="'+safe(x.file)+'" alt="">'+(V[x.file]?'<i class="vb"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i>':'')+'<figcaption>'+safe(filename(x))+'</figcaption></figure>';
  const tiles=ready.map(tile);
  let html='';
  if(L.style==='grid'||L.style==='portrait') {g.className='mas '+(L.style==='portrait'?'portl':'gridl');html=tiles.join('')}
@@ -94,7 +98,7 @@ async function render(layout={}){
   g.className='mas rowsl';let rows=[],cur=[],sum=0,W=g.clientWidth||innerWidth;
   ready.forEach((x,i)=>{cur.push([x,i]);sum+=x.r;if(sum*W/(n*1.3)+L.gap*(cur.length-1)>=W){rows.push(cur);cur=[];sum=0}});
   if(cur.length)rows.push(cur);
-  html=rows.map(row=>'<div class="fr2">'+row.map(([x,i])=>'<figure class="t" data-i="'+i+'" style="flex:'+x.r+' 1 0"><img loading="'+(i<8?'eager':'lazy')+'" src="'+safe(x.file)+'" alt=""><figcaption>'+safe(filename(x))+'</figcaption></figure>').join('')+'</div>').join('');
+  html=rows.map(row=>'<div class="fr2">'+row.map(([x,i])=>'<figure class="t" data-i="'+i+'" style="flex:'+x.r+' 1 0"><img loading="'+(i<8?'eager':'lazy')+'" src="'+safe(x.file)+'" alt="">'+(V[x.file]?'<i class="vb"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i>':'')+'<figcaption>'+safe(filename(x))+'</figcaption></figure>').join('')+'</div>').join('');
  }
  else if(L.style==='stack'){g.className='mas stackl';html='<div class="mc">'+tiles.join('')+'</div>'}
  else if(L.style==='strip'){g.className='mas stripl';const row=tiles.join('');html='<div class="film-track" style="--film-duration:'+Math.max(24,items.length*6)+'s">'+row+row+'</div>'}
@@ -110,19 +114,22 @@ async function getBlob(item){
  try{const d=await fetch(item.file,{credentials:'omit'});if(d.ok){const b=await d.blob();if(b.size)return b}}catch(_){}
  /* Cloudflare passes the photo through from Google Drive, so it never uses the Supabase allowance. */
  const r=await fetch('https://files.sakkhi.co.in/drive',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,source:item.file})});if(!r.ok){const j=await r.json().catch(()=>({}));throw Error(j.error||'Could not retrieve '+filename(item))}const b=await r.blob();if(!b.size)throw Error('Empty file: '+filename(item));return b}
-function open(i){index=i;const x=items[index];$('#lbimg').src=x.file;$('#lbname').textContent=(index+1)+' / '+items.length+' · '+filename(x);$('#lightbox').classList.add('on')}
-function move(n){if(!items.length)return;index=(index+n+items.length)%items.length;const x=items[index];$('#lbimg').src=x.file;$('#lbname').textContent=(index+1)+' / '+items.length+' · '+filename(x)}
+function open(i){index=i;const x=items[index];look(x);$('#lbname').textContent=(index+1)+' / '+items.length+' · '+filename(x);$('#lightbox').classList.add('on')}
+function move(n){if(!items.length)return;index=(index+n+items.length)%items.length;const x=items[index];look(x);$('#lbname').textContent=(index+1)+' / '+items.length+' · '+filename(x)}
 $('#grid').onclick=e=>{const f=e.target.closest('figure[data-i]');if(f)open(+f.dataset.i)};
-$('#lbclose').onclick=()=>$('#lightbox').classList.remove('on');$('#lbprev').onclick=()=>move(-1);$('#lbnext').onclick=()=>move(1);
-document.addEventListener('keydown',e=>{if(!$('#lightbox').classList.contains('on'))return;if(e.key==='Escape')$('#lightbox').classList.remove('on');if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
-$('#download').onclick=async()=>{if(busy||!items.length)return;
- if(window.JPSave&&JPSave.phone)return JPSave.many(items.map(x=>async()=>({blob:await getBlob(x),name:zipFilename(x)})),new URLSearchParams(location.search).get('name')||'favorites');
+$('#lbclose').onclick=shut;$('#lbprev').onclick=()=>move(-1);$('#lbnext').onclick=()=>move(1);
+document.addEventListener('keydown',e=>{if(!$('#lightbox').classList.contains('on'))return;if(e.key==='Escape')shut();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+$('#download').onclick=async()=>{if(busy||!items.length)return;const all=items,vids=all.filter(x=>V[x.file]);
+ const vList=()=>window.JPSave&&JPSave.videos(vids.map(x=>({name:filename(x),url:vDl(x)})));
+ {const items=all.filter(x=>!V[x.file]);if(!items.length)return vList();
+ if(window.JPSave&&JPSave.phone){await JPSave.many(items.map(x=>async()=>({blob:await getBlob(x),name:zipFilename(x)})),new URLSearchParams(location.search).get('name')||'favorites');if(!JPSave.inApp)vList();return}
+ vList();
  busy=true;const b=$('#download');b.disabled=true;b.textContent='Preparing…';$('#status').textContent='Loading ZIP tools…';
  try{if(!window.JSZip)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=()=>no(Error('ZIP library could not be loaded'));document.head.appendChild(s)});
  const zip=new JSZip(),used=new Set(),names=items.map(x=>{let name=zipFilename(x),base=name.replace(/\.[^.]+$/,''),ext=(name.match(/\.[^.]+$/)||['.jpg'])[0],n=1;while(used.has(name.toLowerCase()))name=base+' ('+(n++)+')'+ext;used.add(name.toLowerCase());return name});let cursor=0,done=0;await Promise.all(Array.from({length:Math.min(6,items.length)},async()=>{while(true){const i=cursor++;if(i>=items.length)return;const blob=await getBlob(items[i]);zip.file(names[i],blob);done++;$('#status').textContent='Preparing '+done+' of '+items.length+' photos…'}}));
  $('#status').textContent='Creating ZIP…';const blob=await zip.generateAsync({type:'blob',compression:'STORE',streamFiles:true});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(new URLSearchParams(location.search).get('name')||'favorites')+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),180000);say('Favorites ZIP is ready');$('#status').textContent=done+' photos included.';
  }catch(e){say(e.message||'Could not create ZIP');$('#status').textContent=e.message||'Download failed.'}
- finally{busy=false;b.disabled=!items.length;b.textContent='Download all'}};
+ finally{busy=false;b.disabled=!items.length;b.textContent='Download all'}}};
 let faceDetectorPromise=null;
 async function loadFaceDetector(){
  if(faceDetectorPromise)return faceDetectorPromise;

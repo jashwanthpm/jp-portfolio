@@ -60,5 +60,11 @@ async function many(items,zip){const T=items.length;if(!T)return;if(T===1)return
  if(!S.on)return;if(!part&&missed.length===T){S.set('<h3>The photos did not load</h3><p>Please check your internet and try again.</p><button data-c>Close</button>');return}if(!missed.length&&at<T)return;
  if(missed.length){S.set(`<h3>${missed.length} photo${missed.length>1?'s':''} did not load</h3><p>The rest are done. Try the missing one${missed.length>1?'s':''} again.</p><button class="go" data-r>Try again</button><button data-c>Close</button>`);S.q('[data-r]').onclick=()=>{S.close();many(missed.map(i=>items[i]),zip+'-missing')}}
  else{S.close();toast('All photos are done')}}
-window.JPSave={phone:ios||android,ios,inApp,one,many};
+/* one video. It can be very large, so the browser downloads it itself instead of loading it into the page. */
+function video(url){const S=sheet();if(inApp){S.set(`<h3>Open in ${ios?'Safari':'Chrome'} to save</h3><p>${app[0].toUpperCase()+app.slice(1)} does not allow video downloads. Open this gallery in ${ios?'Safari':'Chrome'}, then tap Download again.</p>${outside}<button data-c>Close</button>`);link(S);S.q('[data-out]').className='go';return}
+ S.set(`<h3>Save this video</h3><p>${ios?'It downloads to the <b>Files</b> app. To move it to Photos, open it there, tap Share, then <b>Save Video</b>.':'It downloads to your <b>Downloads</b>. Large videos can take a few minutes.'}</p><a class="go" data-d target="_blank" rel="noopener">Download video</a><button data-c>Close</button>`);const a=S.q('[data-d]');a.href=url;a.addEventListener('click',()=>setTimeout(()=>S.close(),600))}
+/* several videos: a list, each with its own download. list: [{name,url}] */
+function videos(list){if(!list.length)return;const S=sheet();S.set(`<h3>${list.length===1?'Your video':'Your videos'}</h3><p>Videos are large, so each one downloads by itself.</p>${list.map((x,i)=>`<button data-v="${i}" style="overflow-wrap:anywhere">${X(x.name)}</button>`).join('')}<button data-c style="border-color:transparent">Close</button>`);
+ S.q('div').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const u=list[+b.dataset.v].url;if(ios||android)video(u);else window.open(u,'_blank','noopener')})}
+window.JPSave={video,videos,phone:ios||android,ios,inApp,one,many};
 })();
