@@ -1,7 +1,7 @@
 // Usage & limits for JP Studio. Owner only: the caller's GitHub key must be able to push to the portfolio repository.
 // The read-only keys live here as secrets and are never sent to the browser.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { cloudflare, cycle, github, type Item, REPO, supabase, supabaseLocal } from "./core.ts";
+import { cloudflare, cycle, github, type Item, REPO, supabase, supabaseLocal, whyNot } from "./core.ts";
 
 const cors = { "Access-Control-Allow-Origin": "https://jp.sakkhi.co.in", "Access-Control-Allow-Headers": "x-gh-token, content-type", "Access-Control-Allow-Methods": "GET, OPTIONS", Vary: "Origin" };
 const J = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -21,14 +21,18 @@ Deno.serve(async (req) => {
     const { data: saved } = await db.from("jp_usage").select("data,at").eq("id", "latest").maybeSingle();
     if (saved && +now - +new Date(saved.at) < (fresh ? 60e3 : 30 * 60e3)) return J(saved.data);
 
-    const sb = Deno.env.get("USAGE_SB_KEY") || "", cf = Deno.env.get("USAGE_CF_KEY") || "", c = cycle(now);
+    const sb = (Deno.env.get("USAGE_SB_KEY") || "").trim(), cf = (Deno.env.get("USAGE_CF_KEY") || "").trim(), c = cycle(now);
     const local = async () => supabaseLocal((await db.rpc("jp_usage_local")).data, now);
     const part = async (on: boolean, run: () => Promise<Item[]>, off: () => Promise<Item[]>) => {
       if (!on) return { state: "off", items: await off().catch(() => []) };
       try { const items = await run(); const bad = items.every((i) => i.error); return { state: bad ? "error" : "on", error: bad ? items[0]?.error : undefined, items: bad ? await off().catch(() => []) : items }; }
       catch (e) { return { state: "error", error: (e as Error).message, items: await off().catch(() => []) }; }
     };
-    const [s, k, h] = await Promise.all([part(!!sb, () => supabase(fetch, sb, now), local), part(!!cf, () => cloudflare(fetch, cf, now), async () => []), part(true, () => github(fetch, token, repo, now), async () => [])]);
+    const [s, k, h] = await Promise.all([part(!!sb, async () => {
+      const items = await supabase(fetch, sb, now);
+      if (items.every((i) => i.error && [401, 403, 404].includes((i as { status?: number }).status || 0))) items[0].error = await whyNot(fetch, sb);
+      return items;
+    }, local), part(!!cf, () => cloudflare(fetch, cf, now), async () => []), part(true, () => github(fetch, token, repo, now), async () => [])]);
     const data = { at: now.toISOString(), cycle: { start: c.start, end: c.end }, services: { supabase: s, cloudflare: k, github: h } };
     await db.from("jp_usage").upsert({ id: "latest", data, at: data.at });
     return J(data);

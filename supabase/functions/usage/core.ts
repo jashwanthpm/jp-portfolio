@@ -62,6 +62,17 @@ export async function supabase(get: Get, key: string, now: Date) {
   }));
   return out.flat();
 }
+/* When every meter is refused, ask one small question per permission, so the page can name what is missing. */
+export async function whyNot(get: Get, key: string) {
+  const ask = async (path: string) => { try { const r = await get("https://api.supabase.com" + path, { headers: { Authorization: "Bearer " + key }, signal: AbortSignal.timeout(10000) }); await r.body?.cancel(); return r.status; } catch { return 0; } };
+  const [org, bill, use, use2] = await Promise.all([ask(`/v1/organizations/${ORG}`), ask(`/v2/organizations/${ORG}/billing/subscription`), ...PROJECTS.map((p) => ask(`/v1/projects/${p.ref}/analytics/endpoints/usage.api-requests-count`))]);
+  const no = (s: number) => s === 401 || s === 403 || s === 404, codes = ` (check: ${[org, bill, use, use2].join(", ")})`;
+  if ([org, bill, use, use2].every((x) => x === 401)) return "Supabase does not recognise this key. It may have been deleted, or copied with a missing letter." + codes;
+  if ([org, bill, use, use2].every(no)) return "This key cannot open your organisation or your projects. It was probably made for a different organisation, or with no permissions." + codes;
+  const miss = [no(use) && no(use2) ? "Usage analytics" : "", no(org) ? "Organization settings" : "", no(bill) ? "Organization Billing And Invoices" : ""].filter(Boolean);
+  if (miss.length) return "This key works, but these are not set to Read only: " + miss.join(", ") + "." + codes;
+  return "This key has the right permissions, but Supabase still refused the usage numbers." + codes;
+}
 /* Without a key, only this project's own sizes can be measured. */
 export function supabaseLocal(l: { db: number; files: number } | null, now: Date): Item[] {
   if (!l) return [];
