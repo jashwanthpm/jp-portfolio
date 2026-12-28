@@ -587,11 +587,20 @@ function jpColours(c){let st=document.getElementById('jpcol');const d=c.dz||{},k
 /* gallery opening: the names fill the width; on a phone each name takes its own line */
 function bigName(c){const h=$('#gcov h1');const bc=document.body.classList;if(!h||!(coverOf(c)==='big'||bc.contains('jplook')&&coverOf(c)==='center'))return;const esc=t=>t.replace(/&(?!amp;)/g,'&amp;').replace(/</g,'&lt;'),n=String(c.name||'').trim();
  /* client galleries: small logo, date and the button share one line above the name */
- const ct=h.parentNode,bt=$('#gcov .gvg');if(c.type==='client'&&bt&&!$('#gcov .bnrow')){const w=document.createElement('div'),l=document.createElement('div');w.className='bnrow';l.append(...[$('#gbrand'),$('#gcov .eb')].filter(Boolean));w.append(l,bt);bt.innerHTML='<span>View gallery</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i>';ct.insertBefore(w,h)}
+ const ct=h.parentNode,bt=$('#gcov .gvg');if(c.type==='client'&&bt&&!$('#gcov .bnrow')){const w=document.createElement('div'),l=document.createElement('div');w.className='bnrow';l.append(...[$('#gbrand'),$('#gcov .eb')].filter(Boolean));w.append(l);bt.remove();ct.insertBefore(w,h)}
+ if(c.type==='client')coverNudge();
  const lay=()=>{const m=innerWidth<760&&/\s(&|and|\+)\s/i.test(n),L=m?n.replace(/\s(&|and|\+)\s/i,' $1\n').split('\n'):[n];if(h.dataset.l!==String(m)){h.dataset.l=m;h.innerHTML=L.map((t,i)=>`<span class="ln"><span style="--i:${i}">${esc(t)}</span></span>`).join('')}
   const cov=$('#gcov');cov.style.setProperty('--nf','100px');const w=Math.max(...$$('#gcov h1 .ln>span').map(x=>x.offsetWidth));if(w)cov.style.setProperty('--nf',Math.min(100*cov.clientWidth*.95/w,cov.clientHeight*(L.length>1?.2:.36))+'px')};
  lay();document.fonts&&document.fonts.ready.then(lay);window.__bn=lay;
- if(!window.__bnr){window.__bnr=1;addEventListener('resize',()=>$('#gcov h1')&&window.__bn());if(!PV&&!calm())addEventListener('scroll',()=>requestAnimationFrame(()=>{const x=$('#gcov h1');if(x&&scrollY<innerHeight)x.style.transform=`translateY(${(scrollY*.16).toFixed(1)}px)`}),{passive:true})}}
+ if(!window.__bnr){window.__bnr=1;addEventListener('resize',()=>$('#gcov h1')&&window.__bn());if(!PV&&!calm())addEventListener('scroll',()=>requestAnimationFrame(()=>{const x=$('#gcov h1');if(x&&scrollY<innerHeight&&!document.body.classList.contains('bigcov'))x.style.transform=`translateY(${(scrollY*.16).toFixed(1)}px)`}),{passive:true})}}
+/* no button on this cover: if nobody scrolls for 4 seconds, the page lifts a little to show the photos below, then settles back (3 times at most) */
+function coverNudge(){if(PV||calm()||window.__nudge)return;window.__nudge=1;let left=3,tm=0,raf=0;const ev=['wheel','touchstart','pointerdown','keydown'];
+ const stop=()=>{clearTimeout(tm);cancelAnimationFrame(raf);ev.forEach(e=>removeEventListener(e,stop))};
+ const busy=()=>document.hidden||document.querySelector('dialog[open],#lb.o')||(e=>e&&!e.closest('#gcov'))(document.elementFromPoint(innerWidth/2,innerHeight/2));
+ const go=()=>{if(scrollY>4)return stop();if(busy()){tm=setTimeout(go,2000);return}
+  const t0=performance.now(),D=2300,H=Math.min(190,innerHeight*.21);let last=scrollY;
+  const step=t=>{if(Math.abs(scrollY-last)>3)return stop();const k=Math.min(1,Math.max(0,t-t0)/D),up=k<.45?k/.45:1-(k-.45)/.55,y=k===1?0:H*(up*up*(3-2*up));scrollTo({top:y,behavior:'instant'});last=scrollY;if(k<1)raf=requestAnimationFrame(step);else if(--left)tm=setTimeout(go,5000);else stop()};raf=requestAnimationFrame(step)};
+ ev.forEach(e=>addEventListener(e,stop,{passive:true}));tm=setTimeout(go,4000)}
 /* numbers: every digit rolls up from zero when the row comes into view */
 function rollStats(st){if(!st||PV||calm()||window.__rolled||!document.body.classList.contains('jplook')||!window.IntersectionObserver)return;
  const cv=document.createElement('canvas').getContext('2d');
