@@ -112,6 +112,52 @@
   ],
   "clients": [
     {
+      "name": "R2 test",
+      "slug": "r2-test",
+      "date": "",
+      "story": "",
+      "cover": "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/bd3e65c5223f162abba3d024de280937.jpg",
+      "photos": [
+        "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/bd3e65c5223f162abba3d024de280937.jpg",
+        "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/2762c14a0b1a125fb2d97c75ff36e87b.jpg",
+        "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/a14bee1a85eeb67a34be9fa4cd6fa28a.jpg"
+      ],
+      "private": true,
+      "onHome": false,
+      "ogOn": true,
+      "showCover": true,
+      "coverSize": "full",
+      "download": "orig",
+      "lay": {
+        "style": "rows",
+        "gap": 6,
+        "cols": 4,
+        "mcols": 2,
+        "round": 0
+      },
+      "sets": [
+        {
+          "id": "s1",
+          "name": "Photos",
+          "photos": [
+            "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/bd3e65c5223f162abba3d024de280937.jpg",
+            "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/2762c14a0b1a125fb2d97c75ff36e87b.jpg",
+            "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/a14bee1a85eeb67a34be9fa4cd6fa28a.jpg"
+          ]
+        }
+      ],
+      "type": "client",
+      "emailGate": true,
+      "dz": {
+        "cover": "big",
+        "scheme": "gold"
+      },
+      "r2On": true,
+      "r2": {
+        "id": "d429181d97ce9867b4f8a02b"
+      }
+    },
+    {
       "name": "Chandana",
       "slug": "chandana",
       "date": "",
@@ -8957,6 +9003,18 @@
     "/images/1797954245291-odxf.jpg": [
       1600,
       2000
+    ],
+    "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/bd3e65c5223f162abba3d024de280937.jpg": [
+      1600,
+      2400
+    ],
+    "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/2762c14a0b1a125fb2d97c75ff36e87b.jpg": [
+      1600,
+      2400
+    ],
+    "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/a14bee1a85eeb67a34be9fa4cd6fa28a.jpg": [
+      1920,
+      2400
     ]
   },
   "hi": {
@@ -10042,7 +10100,10 @@
     "https://lh3.googleusercontent.com/d/1DgjjjZ-6wzXw9gEQOZfUX73JIqrA6AwT=w2000": "https://drive.google.com/uc?export=download&id=1DgjjjZ-6wzXw9gEQOZfUX73JIqrA6AwT",
     "https://lh3.googleusercontent.com/d/11AStImJj67lO8krIzTtKXATl0J6Ug-jD=w2000": "https://drive.google.com/uc?export=download&id=11AStImJj67lO8krIzTtKXATl0J6Ug-jD",
     "https://lh3.googleusercontent.com/d/1UY4VOmWsuQn3mpJNnvuz2NOqU9h_QlOK=w2000": "https://drive.google.com/uc?export=download&id=1UY4VOmWsuQn3mpJNnvuz2NOqU9h_QlOK",
-    "https://lh3.googleusercontent.com/d/1BmQ1K6-AM9D58fIDrZGKTpOZF9N-dhyz=w2000": "https://drive.google.com/uc?export=download&id=1BmQ1K6-AM9D58fIDrZGKTpOZF9N-dhyz"
+    "https://lh3.googleusercontent.com/d/1BmQ1K6-AM9D58fIDrZGKTpOZF9N-dhyz=w2000": "https://drive.google.com/uc?export=download&id=1BmQ1K6-AM9D58fIDrZGKTpOZF9N-dhyz",
+    "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/bd3e65c5223f162abba3d024de280937.jpg": "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/originals/bd3e65c5223f162abba3d024de280937/JPM04804.jpg",
+    "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/2762c14a0b1a125fb2d97c75ff36e87b.jpg": "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/originals/2762c14a0b1a125fb2d97c75ff36e87b/JPM04693.jpg",
+    "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/a14bee1a85eeb67a34be9fa4cd6fa28a.jpg": "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/originals/a14bee1a85eeb67a34be9fa4cd6fa28a/JPM04291.jpg"
   },
   "hdr": {
     "style": "classic"
@@ -11552,7 +11613,10 @@
     "https://lh3.googleusercontent.com/d/1DgjjjZ-6wzXw9gEQOZfUX73JIqrA6AwT=w2000": "Artboard 7.jpg",
     "https://lh3.googleusercontent.com/d/11AStImJj67lO8krIzTtKXATl0J6Ug-jD=w2000": "JPM07400.jpg",
     "https://lh3.googleusercontent.com/d/1UY4VOmWsuQn3mpJNnvuz2NOqU9h_QlOK=w2000": "JPM07399.jpg",
-    "https://lh3.googleusercontent.com/d/1BmQ1K6-AM9D58fIDrZGKTpOZF9N-dhyz=w2000": "JPM07400.jpg"
+    "https://lh3.googleusercontent.com/d/1BmQ1K6-AM9D58fIDrZGKTpOZF9N-dhyz=w2000": "JPM07400.jpg",
+    "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/bd3e65c5223f162abba3d024de280937.jpg": "JPM04804.jpg",
+    "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/2762c14a0b1a125fb2d97c75ff36e87b.jpg": "JPM04693.jpg",
+    "https://files.sakkhi.co.in/g/d429181d97ce9867b4f8a02b/previews/a14bee1a85eeb67a34be9fa4cd6fa28a.jpg": "JPM04291.jpg"
   },
   "galleryBrand": {
     "logo": "/images/studio-logo-1795875272517.png",
@@ -11605,5 +11669,6 @@
   "obNoteLabel": "Have an idea?",
   "obNoteHeading": "Let's make something\n*unordinary.*",
   "obNoteText": "Open to thoughtful creative collaborations, expressive portraits and ideas that feel a little different. If it speaks to both of us, let's make it happen.",
-  "obIgLabel": "Explore Offbeat on Instagram ↗"
+  "obIgLabel": "Explore Offbeat on Instagram ↗",
+  "_rev": 1798437389734
 }
