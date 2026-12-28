@@ -41,6 +41,10 @@ nav h6{font:italic 500 16px var(--serif);color:var(--gold);padding:12px 10px 4px
 .work{display:flex;flex-direction:column;min-width:0;min-height:0}
 .bar{display:none;height:60px;flex:none}
 #load{height:2px;flex:none;background:var(--gold);visibility:hidden}.busy #load{visibility:visible;animation:p 1s ease-in-out infinite alternate}@keyframes p{from{opacity:.2}}
+/* a free limit is close: one quiet line above the tool, in the colour of how serious it is */
+#warn{--c:#e6b455;display:flex;flex:none;align-items:center;gap:10px;padding:7px 8px 7px 16px;background:var(--panel);border-bottom:1px solid var(--c);font-size:13px}#warn.high{--c:#ec8b5a}#warn.over{--c:#ec6f62}
+#warn i{width:8px;height:8px;flex:none;border-radius:50%;background:var(--c)}#warn p{flex:1;min-width:0}#warn a{flex:none;color:var(--gold2);font-weight:500;padding:8px 6px}#warn a:hover{text-decoration:underline}#warn button{width:38px;height:38px;flex:none;font-size:20px;line-height:1;color:var(--muted);border-radius:10px}#warn button:hover{color:var(--fg);background:var(--panel2)}
+.ni[data-lv]::after{content:'';width:8px;height:8px;flex:none;margin-left:auto;margin-right:4px;border-radius:50%;background:#e6b455}.ni[data-lv=high]::after{background:#ec8b5a}.ni[data-lv=over]::after{background:#ec6f62}.mini .ni{position:relative}.mini .ni[data-lv]::after{position:absolute;top:6px;right:14px;margin:0}
 #view{flex:1;width:100%;border:0;min-height:0;background:var(--bg)}
 #scrim{display:none;position:fixed;inset:0;z-index:2;background:#000a}
 /* folded: icons only, more room to work */
@@ -99,12 +103,14 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
  <main class="work">
   <header class="bar"><button class="ib" id="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b id="title">All tools</b><button class="ib" id="pop2" aria-label="Open in a new tab"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v6H4V5h6"/></svg></button></header>
   <div id="load"></div>
+  <div id="warn" role="status" hidden><i></i><p></p><a href="/admin/usage.html">See details</a><button type="button" aria-label="Hide this warning for a day">×</button></div>
   <iframe id="view" name="view" title="Selected tool" allow="clipboard-write; web-share; fullscreen"></iframe>
  </main>
 </div>
 <div id="scrim"></div>
 <dialog id="set"><h3>Settings</h3><p id="help">Install JP Studio on this device, or sign out.</p>
 <button id="install">Install as app</button><button id="out">Sign out</button><button id="close">Close</button></dialog>
+<script src="/assets/usage.js?v=1"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)},view=$('view'),nav=$('nav'),shell=$('shell'),HOME='/admin/all/';
@@ -118,7 +124,7 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
   addEventListener('keydown',function(e){if(e.key==='Escape')drawer(false)});
 
   /* short addresses: /admin/#enquiries, /admin/#quotations … (an inner page hash follows a slash) */
-  var MAP={tools:HOME,enquiries:'/admin/enquiries.html',quotations:'/admin/quote.html',payments:'/admin/payments.html',gallery:'/admin/galleries.html',team:'/admin/team.html',website:'/admin/editor.html'};
+  var MAP={tools:HOME,enquiries:'/admin/enquiries.html',quotations:'/admin/quote.html',payments:'/admin/payments.html',gallery:'/admin/galleries.html',team:'/admin/team.html',usage:'/admin/usage.html',website:'/admin/editor.html'};
   var bare=function(p){return p.replace(/(index)?\.html$/,'')};
   /* only addresses on this site may open in the working area, and never this screen itself */
   function safe(h){
@@ -162,9 +168,19 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
       var tab=a.hasAttribute('data-newtab')||new URL(a.href).origin!==location.origin;
       if(tab){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target');a.removeAttribute('rel');var x=a.querySelector('.ext');if(x)x.remove()}
     });
-    $('new').hidden=!!(window.JPTEAM&&!JPTEAM.has('enquiries'));
+    $('new').hidden=!!(window.JPTEAM&&!JPTEAM.has('enquiries'));badge();
     return true;
   }
+  /* Free limits: a line above the tool and a dot in the menu when one is getting close. Owner only. */
+  var usage=null;
+  function badge(){var a=nav.querySelector('a[href*="/admin/usage"]'),w=usage&&JPUsage.alerts(usage)[0];if(!a)return;
+    var s=a.querySelector('span');a.removeAttribute('data-lv');if(s)a.title=s.textContent;if(w){a.dataset.lv=w.level;a.title=JPUsage.say(w)}}
+  window.JPUsageBar=function(d){usage=d;badge();var l=JPUsage.alerts(d).filter(function(i){return!JPUsage.hidden(i)}),w=$('warn'),on=l.length&&!/^\/admin\/usage/.test(here());
+    w.hidden=!on;if(!l.length)return;w.className=l[0].level;w.querySelector('p').textContent=JPUsage.say(l[0])+(l.length>1?' And '+(l.length-1)+' more.':'');
+    w.querySelector('button').onclick=function(){JPUsage.hide(l);w.hidden=true}};
+  function checkUsage(){if(window.JPUsage&&JPUsage.owner()&&!document.hidden)JPUsage.load().then(JPUsageBar).catch(function(){})}
+  $('warn').querySelector('a').onclick=function(e){e.preventDefault();show('/admin/usage.html')};
+  setTimeout(checkUsage,1500);setInterval(checkUsage,35*60e3);document.addEventListener('visibilitychange',checkUsage);
   var built=false;
   if(toPath(location.hash.slice(1))!==HOME){
     var helper=document.createElement('iframe');helper.hidden=true;
@@ -228,7 +244,7 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
     document.body.classList.remove('busy');
     var doc,path;try{doc=view.contentDocument;path=view.contentWindow.location.pathname;if(!doc||!doc.body||path==='blank')return}catch(e){return}
     if(path==='/admin/team-login.html'){location.replace(here());return}
-    oneHeader(doc,path);freshen(doc,path);
+    oneHeader(doc,path);freshen(doc,path);if(usage)JPUsageBar(usage);
     if(path===HOME){
       var st=doc.createElement('style');st.textContent='.side,.mtop{display:none!important}.app{display:block!important}';doc.head.appendChild(st);
       built=build(doc)||built;

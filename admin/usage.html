@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="/assets/team.js?v=20261224f"></script>
+<script src="/assets/admin-guard.js?v=20261224f"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Usage &amp; limits | JP Studio</title>
+<link rel="icon" href="/images/favicon-1791284648615.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* same look as the other studio tools */
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:dark;--bg:#0c0b0a;--p:#141210;--p2:#1a1714;--p3:#221e1a;--l:#2a2521;--l2:#38312b;--fg:#f0eae0;--m:#a1978a;--a:#c9a46a;--ok:#7fc29b;--warn:#e6b455;--high:#ec8b5a;--bad:#ec6f62;--r:14px;--serif:'Cormorant Garamond',Georgia,serif}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px;border-radius:8px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;min-height:58px;padding:env(safe-area-inset-top,0px) 16px 0;background:var(--p);border-bottom:1px solid var(--l)}
+.brand{margin-right:auto;min-width:0}.brand b{display:block;font:500 22px/1.1 var(--serif)}.brand small{display:block;font-size:11px;color:var(--m)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--l2);background:var(--p2);cursor:pointer;font-weight:500;font-size:13px;white-space:nowrap}.btn:hover{border-color:var(--a)}.btn:disabled{opacity:.55;cursor:default}
+main{max-width:1180px;margin:0 auto;padding:18px 16px}
+.sum{--c:var(--ok);display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid var(--l);border-left:3px solid var(--c);border-radius:var(--r);background:var(--p)}
+.sum h1{font:500 30px/1.15 var(--serif);text-wrap:balance}.sum p{color:var(--m);margin-top:5px;max-width:68ch}
+.sum ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:8px}.sum li{display:flex;gap:10px;align-items:baseline}
+.dot{width:9px;height:9px;flex:none;border-radius:50%;background:var(--c)}.sum>.dot{width:12px;height:12px;margin-top:11px}
+.svc{margin-top:28px}.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}.sh h2{font:500 25px/1.2 var(--serif)}.sh span{color:var(--m);font-size:12.5px}.sh a{margin-left:auto;color:var(--a);font-size:12.5px;padding:8px 0}.sh a:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.card{--c:var(--ok);display:flex;flex-direction:column;background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:15px 16px;min-width:0}
+.over,.l-over{--c:var(--bad)}.high,.l-high{--c:var(--high)}.watch,.l-watch{--c:var(--warn)}.unknown,.l-unknown{--c:var(--m)}
+.card.over,.card.high,.card.watch{border-color:var(--c)}
+.hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.hd h3{font:600 13.5px/1.4 inherit;font-family:inherit}
+.tag{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:11.5px;color:var(--c)}.tag .dot{width:7px;height:7px}
+.val{margin:9px 0 8px;font:500 29px/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums}.val small{font:13px Inter,system-ui,sans-serif;color:var(--m)}
+.meter{height:7px;border-radius:9px;background:var(--l);overflow:hidden}.meter i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.pc{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:12px;color:var(--m)}
+.help{margin-top:9px;padding-top:9px;border-top:1px solid var(--l);font-size:12px;color:var(--m)}.pace{color:var(--c);font-size:12px;margin-top:7px}
+.setup{background:var(--p);border:1px dashed var(--l2);border-radius:var(--r);padding:18px;margin-bottom:10px}.setup h3{font:500 21px/1.2 var(--serif)}.setup p{color:var(--m);margin-top:5px;max-width:70ch}
+.setup ol{margin:12px 0 0;padding-left:20px;display:grid;gap:7px;max-width:75ch}.setup a{color:var(--a);text-decoration:underline;text-underline-offset:3px}.setup code{font:12.5px ui-monospace,Menlo,monospace;background:var(--p3);padding:2px 6px;border-radius:6px}
+.note{color:var(--m);font-size:12.5px;margin-top:10px;max-width:80ch}.empty{color:var(--m);text-align:center;padding:48px 16px}
+@media(max-width:620px){main{padding:12px}.top{padding-left:12px;padding-right:12px}.brand small{display:none}.grid{grid-template-columns:minmax(0,1fr)}.sum{padding:16px;gap:12px}.sum h1{font-size:26px}.sh a{margin-left:0;width:100%;padding:2px 0 0}}
+</style></head><body>
+<header class="top"><a class="brand" href="/admin/all/"><b>Usage &amp; limits</b><small>How close you are to each free limit</small></a><button class="btn" id="again" type="button">Check now</button></header>
+<main id="out" aria-live="polite"><p class="empty">Checking your usage…</p></main>
+<script src="/assets/usage.js?v=1"></script>
+<script>
+(function(){
+var U=JPUsage,out=document.getElementById('out'),again=document.getElementById('again');
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var WORD={over:'Over the limit',high:'Almost full',watch:'Keep an eye on it',ok:'Fine',unknown:'Not known'};
+var LINK={supabase:['Open Supabase usage','https://supabase.com/dashboard/org/icfnlaunhmjjazhpzbrb/usage'],cloudflare:['Open Cloudflare','https://dash.cloudflare.com/b8adbdb74db4cd8dd7e346bf27288b33/workers-and-pages'],github:['Open the repository','https://github.com/jashwanthpm/jp-portfolio']};
+var SECRETS='https://supabase.com/dashboard/project/kcihpkcpmklzytbsekhy/functions/secrets';
+var SETUP={
+ supabase:'<h3>Connect Supabase to see your monthly data</h3><p>This needs a key that can only read your usage. Until then, only the database size is shown.</p><ol><li>Open <a href="https://supabase.com/dashboard/account/tokens" target="_blank" rel="noopener">Supabase access tokens</a> and create a new token called “JP usage”.</li><li>Choose your organisation, “jashwanth jp Org”, with all its projects.</li><li>Set these to <b>Read only</b>, and leave everything else off: <b>Organization Billing And Invoices</b> and <b>Usage analytics</b>.</li><li>Copy the token. Open <a href="'+SECRETS+'" target="_blank" rel="noopener">Edge Function secrets</a> and add it with the name <code>USAGE_SB_KEY</code>.</li><li>Come back here and press Check now.</li></ol>',
+ cloudflare:'<h3>Connect Cloudflare</h3><p>This needs a key that can only read your statistics.</p><ol><li>Open <a href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener">Cloudflare API tokens</a>, choose Create Token, then a custom token called “JP usage”.</li><li>Give it one permission: <b>Account</b>, <b>Account Analytics</b>, <b>Read</b>.</li><li>Copy the token. Open <a href="'+SECRETS+'" target="_blank" rel="noopener">Edge Function secrets</a> and add it with the name <code>USAGE_CF_KEY</code>.</li><li>Come back here and press Check now.</li></ol>'};
+function card(i){
+ var l=i.level||'unknown',w=Math.min(100,i.pct||0),when=!i.resets?'Total right now':'Starts again '+(i.svc==='cloudflare'&&i.id==='cf_requests'?'at 5:30 am':U.day(i.resets));
+ if(i.error)return'<article class="card unknown"><div class="hd"><h3>'+esc(i.name)+'</h3><span class="tag"><i class="dot"></i>Not known</span></div><p class="help">'+esc(i.error)+'</p></article>';
+ if(i.used===null)return'<article class="card unknown"><div class="hd"><h3>'+esc(i.name)+'</h3><span class="tag"><i class="dot"></i>Not known</span></div><p class="help">'+esc(i.help)+'</p></article>';
+ return'<article class="card '+l+'"><div class="hd"><h3>'+esc(i.name)+'</h3><span class="tag"><i class="dot"></i>'+WORD[l]+'</span></div>'
+  +'<div class="val">'+U.num(i.used,i.unit)+' <small>of '+U.num(i.limit,i.unit)+'</small></div>'
+  +'<div class="meter" role="meter" aria-label="'+esc(i.name)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(w)+'"><i style="width:'+(i.used?'max(3px,'+w+'%)':'0')+'"></i></div>'
+  +'<div class="pc"><span>'+U.pct(i)+' used</span><span>'+when+'</span></div>'
+  +(l==='watch'&&i.forecast>i.limit?'<p class="pace">At this pace, about '+U.num(i.forecast,i.unit)+' by '+U.day(i.resets)+'.</p>':'')
+  +'<p class="help">'+esc(i.help)+'</p></article>';
+}
+function draw(d){
+ var bad=U.alerts(d),S=d.services,off=Object.keys(U.NAME).filter(function(k){return S[k].state!=='on'}),top=bad[0]?bad[0].level:off.length?'unknown':'ok';
+ var title=bad.length?(bad[0].level==='over'?'You are over a limit':bad[0].level==='high'?'You are close to a limit':'Something to keep an eye on'):off.length?'Fine so far, but not everything is connected':'Everything is within your free limits';
+ var names=off.map(function(k){return U.NAME[k]}).join(' and ');
+ var sub=(bad.length?'':off.length?'':'You will see a warning here and at the top of the studio from 70% of any limit. ')+(off.length?'There can be no warnings for '+names+' until '+(off.length>1?'they are':'it is')+' connected below. ':'')+'Checked at '+new Date(d.at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'.';
+ out.innerHTML='<section class="sum l-'+top+'"><i class="dot"></i><div><h1>'+title+'</h1>'+(bad.length?'<ul>'+bad.map(function(i){return'<li class="l-'+i.level+'"><i class="dot"></i><span>'+esc(U.say(i))+'</span></li>'}).join('')+'</ul>':'')+'<p>'+esc(sub)+'</p></div></section>'
+  +Object.keys(U.NAME).map(function(k){var s=S[k],items=s.items.slice().sort(function(a,b){return U.RANK[a.level]-U.RANK[b.level]});
+   return'<section class="svc"><div class="sh"><h2>'+U.NAME[k]+'</h2><span>'+(k==='supabase'?'JP Portfolio and the Sakkhi app share these limits. This month: '+U.day(d.cycle.start)+' to '+U.day(d.cycle.end):k==='cloudflare'?'All your Cloudflare services together':'Your website files')+'</span><a href="'+LINK[k][1]+'" target="_blank" rel="noopener">'+LINK[k][0]+' ↗</a></div>'
+    +(s.state==='off'?'<div class="setup">'+SETUP[k]+'</div>':s.state==='error'?'<div class="setup"><h3>'+U.NAME[k]+' could not be checked</h3><p>'+esc(s.error)+'</p>'+(SETUP[k]?'<p>If it keeps happening, make a new key and save it again in <a href="'+SECRETS+'" target="_blank" rel="noopener">Edge Function secrets</a>.</p>':'')+'</div>':'')
+    +'<div class="grid">'+items.map(card).join('')+'</div>'
+    +(k==='github'?'<p class="note">GitHub also suggests staying under 100 GB of website visits a month, but it does not share that number, so it cannot be shown or warned about here. Photos in Google Drive do not count towards it.</p>':'')+'</section>'}).join('');
+}
+function go(fresh){
+ again.disabled=true;again.textContent='Checking…';
+ return U.load(fresh).then(function(d){draw(d);try{parent!==window&&parent.JPUsageBar&&parent.JPUsageBar(d)}catch(e){}}).catch(function(e){
+  if(fresh&&out.querySelector('.sum')){again.textContent='Try again';var n=document.createElement('p');n.className='note';n.textContent=e.message||'Usage could not be checked.';out.prepend(n);return}
+  out.innerHTML='<p class="empty"></p>';out.firstChild.textContent=e instanceof TypeError?'Could not connect. Check your internet and press Check now.':e.message;
+ }).then(function(){again.disabled=false;again.textContent='Check now'});
+}
+again.onclick=function(){go(true)};go(false);
+})();
+</script></body></html>
