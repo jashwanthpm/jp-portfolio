@@ -538,7 +538,7 @@ i.vbd{position:absolute;left:50%;top:50%;width:42px;height:42px;display:grid;pla
 @font-face{font-family:'JP Bodoni';src:url(/assets/fonts/bodoni.woff2) format('woff2');font-display:swap}#save{white-space:nowrap}@media(max-width:560px){#deploybtn{display:none}}.lookc.wide{grid-column:1/-1}.lkv.big{padding:0}.lkv.big .lkc{height:158px}.lkv.big .lkc img{filter:none}.lkv.big .lkc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#000a)}.lkv.big .lkc em{z-index:1;left:12px;right:8px;top:auto;bottom:6px;transform:none;text-align:left;color:#fff;font:400 38px/.94 'JP Bodoni','Cormorant Garamond',serif;letter-spacing:-.045em;white-space:normal;padding-bottom:.1em}.lkv.big .lkg{display:none}
 
 .dprow{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.dprow i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--p3);color:var(--fg)}.dprow.ok i{background:#2c7550;color:#fff}.dprow.bad i{background:#a86512;color:#fff}.dprow.run i{background:none;border:2px solid var(--line2);border-top-color:var(--gold);animation:dpsp .8s linear infinite}@keyframes dpsp{to{transform:rotate(1turn)}}.dprow b,.dprow small{display:block}.dprow small{color:var(--muted);line-height:1.45;margin-top:2px}
-.lookundo{margin-top:12px;width:100%}.looks .lkv{padding:0!important}.looks .lkv .lkc{height:auto!important;aspect-ratio:16/10}.looks .lkv.story .lkc em{left:10px;font-size:16px}.looks .lkv.big .lkc em{font-size:30px;left:9px;bottom:3px}.looks .lkg{display:none!important}.lookc:last-child:nth-child(odd){grid-column:1/-1}.lkmini{width:100%;aspect-ratio:16/10;text-align:left}.lkmini .lkin{--s:max(4.5px,2.2cqh)}
+.lookundo{margin-top:12px;width:100%}body .jpdlg-card{background:var(--p);border-color:var(--line);border-radius:18px}body .jpdlg-kicker,body .jpdlg-message:empty{display:none}body .jpdlg-title{font:500 26px/1.2 var(--serif);margin-bottom:12px}body .jpdlg-input{min-height:48px;font-size:16px;background:var(--bg);border-color:var(--line);border-radius:11px}body .jpdlg-btn{min-height:44px;border-radius:11px;border-color:var(--line)}body .jpdlg-btn.primary:not(.danger){background:var(--gold);border-color:var(--gold)}.looks .lkv{padding:0!important}.looks .lkv .lkc{height:auto!important;aspect-ratio:16/10}.looks .lkv.story .lkc em{left:10px;font-size:16px}.looks .lkv.big .lkc em{font-size:30px;left:9px;bottom:3px}.looks .lkg{display:none!important}.lookc:last-child:nth-child(odd){grid-column:1/-1}.lkmini{width:100%;aspect-ratio:16/10;text-align:left}.lkmini .lkin{--s:max(4.5px,2.2cqh)}
 
 /* activity */
 .act{max-width:760px;margin:0 auto;padding-top:8px}
@@ -1294,7 +1294,7 @@ async function act(a,el){
       const url=location.origin+'/favorites.html?token='+encodeURIComponent(result.token);
       if(a==='favshare'){
         try{await navigator.clipboard.writeText(url);toast('Favorites link copied');}
-        catch{prompt('Copy this favorites link:',url)}
+        catch{await JPDialog.prompt('Copy this link and send it.',{title:'Favorites link',value:url,confirmText:'Done'})}
       }else window.open(url,'_blank','noopener');
     }catch(err){toast(err.message||'Could not create the favorites link.')}
   }
@@ -1316,9 +1316,9 @@ async function act(a,el){
   else if(a==='upload')$('#files').click();
   else if(a==='drive')driveDialog();
   else if(a==='newclient')newClient();
-  else if(a==='addset'){const n=prompt('Folder name, for example Wedding highlights');if(n){c.sets.push({id:'s'+Date.now().toString(36),name:n.trim(),photos:[]});setIdx=c.sets.length-1;mark();render()}}
+  else if(a==='addset'){const n=((await JPDialog.prompt('',{title:'New folder',placeholder:'For example, Haldi or Reception',confirmText:'Add folder'}))||'').trim();if(n){c.sets.push({id:'s'+Date.now().toString(36),name:n,photos:[]});setIdx=c.sets.length-1;mark();render()}}
   else if(a==='set'){setIdx=+el.dataset.i;big=-1;picked.clear();render()}
-  else if(a==='renset'){const n=prompt('Rename folder',c.sets[setIdx].name);if(n){c.sets[setIdx].name=n.trim();mark();render()}}
+  else if(a==='renset'){const st=c.sets[setIdx],n=((await JPDialog.prompt('',{title:'Rename folder',value:st.name,confirmText:'Rename'}))||'').trim();if(n){st.name=n;mark();render()}}
   else if(a==='delset'){if(c.sets.length<2){toast('A gallery needs at least one folder');return}const fold=c.sets[setIdx];if(await JPR2.askRemove(fold.photos,'this gallery',fold.name)){const i=c.sets.indexOf(fold);if(i>=0){c.sets.splice(i,1);setIdx=0;mark();if(fold.photos.includes(c.cover)&&!c.photos.includes(c.cover))c.cover=c.photos[0]||'';render()}}}
   else if(a==='dlsel'){[...picked].forEach((k,i)=>setTimeout(()=>dlOne(cx.list[k]),i*700))}
   else if(a==='dlone')dlOne(cx.list[photoIdx]);
@@ -1347,7 +1347,7 @@ async function act(a,el){
     c.pinSalt=salt;c.pinHash=Array.from(new Uint8Array(dg)).map(x=>x.toString(16).padStart(2,'0')).join('');
     mark();toast('PIN set. Publish to apply.');render();
   }
-  else if(a==='rmpin'){if(confirm('Remove PIN protection from this gallery?')){delete c.pinHash;delete c.pinSalt;localStorage.removeItem(pinKey(c));mark();render()}}
+  else if(a==='rmpin'){if(await JPDialog.confirm('Anyone with the link can open this gallery without a PIN.',{title:'Remove the PIN?',confirmText:'Remove PIN',danger:true})){delete c.pinHash;delete c.pinSalt;localStorage.removeItem(pinKey(c));mark();render()}}
   else if(a==='delclient'){if(await JPR2.askDelete(c)){const i=D.clients.findIndex(x=>x.slug===c.slug);if(i>=0){D.clients.splice(i,1);mark();go('clients');toast('Gallery removed. Press Publish changes to finish.')}}}
 }
 const V=$('#view');
@@ -1953,11 +1953,11 @@ function proAct(a,el){
  if(a==='stsec'){stSec=el.dataset.s;localStorage.setItem('gm_stsec',stSec);render(true);return true}
  if(a==='wmpos'){const w=wmCfg();if(!w)return true;const o=el.dataset.o,k=el.dataset.k,ky=k==='c'?'m':k[0],kx=k==='c'?'c':k[1],h=w[o].size/2+3,X={l:h,c:50,r:100-h},Y={t:7,m:50,b:93};w[o].x=Math.round(X[kx]);w[o].y=Y[ky];mark();scheduleWatermarkSave();render();return true}
  if(a==='wmreset'){const w=wmCfg();if(w){w.land={...WMDEF.land};w.port={...WMDEF.port};w.opacity=80;mark();scheduleWatermarkSave();render()}return true}
- if(a==='wmremove'){if(confirm('Remove the watermark? Galleries will stop showing it.')){delete D.cloudSettings.watermark;mark();scheduleWatermarkSave();render()}return true}
+ if(a==='wmremove')return JPDialog.confirm('Your galleries will stop showing it.',{title:'Remove the watermark?',confirmText:'Remove watermark',danger:true}).then(y=>{if(y){delete D.cloudSettings.watermark;mark();scheduleWatermarkSave();render()}return true});
  if(a==='setdlpin')return (async()=>{const c=CUR(),v=$('#dlpin').value.trim();if(v.length<4||v.length>10){toast('PIN must be 4–10 characters');return true}
   const salt=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join(''),dg=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+v));
   c.dlPinSalt=salt;c.dlPinHash=Array.from(new Uint8Array(dg)).map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem(downloadPinKey(c),v);mark();toast('Download PIN set. Publish to apply.');render();return true})();
- if(a==='rmdlpin'){const c=CUR();if(confirm('Remove the download PIN?')){delete c.dlPinHash;delete c.dlPinSalt;localStorage.removeItem(downloadPinKey(c));mark();render()}return true}
+ if(a==='rmdlpin'){const c=CUR();return JPDialog.confirm('Anyone who can open the gallery can download.',{title:'Remove the download PIN?',confirmText:'Remove PIN',danger:true}).then(y=>{if(y){delete c.dlPinHash;delete c.dlPinSalt;localStorage.removeItem(downloadPinKey(c));mark();render()}return true})}
  return false}
 const setWm=(o,k,v)=>{const w=wmCfg();if(!w)return;if(k==='opacity'){w.opacity=v;$('.wmmark').forEach(m=>m.style.opacity=v/100)}else{w[o][k]=v;const m=$(`.wmed[data-o="${o}"] .wmmark`);if(m){m.style.left=w[o].x+'%';m.style.top=w[o].y+'%';m.style.width=w[o].size+'%'}}mark();scheduleWatermarkSave()};
 async function uploadWatermark(file){if(file.type!=='image/png'){toast('Please choose a PNG file');return}if(file.size>3*1024*1024){toast('Watermark must be 3 MB or smaller');return}
