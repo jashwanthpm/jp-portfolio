@@ -234,8 +234,7 @@
       "ogs": "",
       "askName": true,
       "askEmail": false,
-      "askPhone": true,
-      "off": true
+      "askPhone": true
     },
     {
       "name": "Chandana",
@@ -11911,7 +11910,7 @@
   "obNoteHeading": "Let's make something\n*unordinary.*",
   "obNoteText": "Open to thoughtful creative collaborations, expressive portraits and ideas that feel a little different. If it speaks to both of us, let's make it happen.",
   "obIgLabel": "Explore Offbeat on Instagram ↗",
-  "_rev": 1798661704968,
+  "_rev": 1798661785417,
   "videos": {
     "https://lh3.googleusercontent.com/d/18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv=w2000": "18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv",
     "https://lh3.googleusercontent.com/d/1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7=w2000": "1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7",
