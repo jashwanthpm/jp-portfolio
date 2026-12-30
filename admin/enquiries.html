@@ -67,9 +67,6 @@ select option{background:#1a1714}
 .tag.badge-link{appearance:none;display:inline-flex;align-items:center;gap:5px;cursor:pointer;font:700 9px/1 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase;padding:5px 8px;background:transparent;border:1px solid currentColor;border-radius:3px;box-shadow:inset 0 0 0 1px currentColor;transform:rotate(-2deg);transition:transform .16s,filter .16s}.tag.badge-link::before{content:'✦';font-size:10px}.tag.badge-link:hover{filter:brightness(1.25);transform:rotate(0) scale(1.04)}.tag.badge-link.wedding{color:#d9bd8b;border-color:#9e8050;background:rgba(158,128,80,.07)}.tag.badge-link.paid{color:#9ed6b2;border-color:#52896a;background:rgba(82,137,106,.07)}
 /* drawer */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.2s;z-index:40;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}.ov.on{opacity:1;pointer-events:auto}
-.dr{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--p);border-left:1px solid var(--l);z-index:41;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}.dr.on{transform:none}
-.dh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--l);padding-top:max(14px,env(safe-area-inset-top,0px))}.dh h2{font:500 26px/1.1 'Cormorant Garamond',serif;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.db{flex:1;overflow:auto;padding:16px 16px calc(24px + var(--sa));-webkit-overflow-scrolling:touch}
 .sec{margin-bottom:22px}.sec h4{font:600 10.5px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
 .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .stg{display:flex;flex-wrap:wrap;gap:7px}.stg button{min-height:38px;padding:0 13px;border-radius:99px;border:1px solid var(--l);background:none;cursor:pointer;display:inline-flex;gap:7px;align-items:center;font-size:13px;color:var(--m);touch-action:manipulation}.stg button i{width:8px;height:8px;border-radius:50%}.stg button.on{color:var(--fg);border-color:var(--fg);background:var(--p3)}
@@ -86,8 +83,6 @@ select option{background:#1a1714}
 @media(max-width:800px){
  .brand small,.hm{display:none}.top{padding-left:12px;padding-right:12px}.kpis{padding:12px 12px 2px}.bar,.chips{padding-left:12px;padding-right:12px}.body{padding-left:12px;padding-right:12px}
  .list{grid-template-columns:1fr}.seg{display:none}
- .dr{top:auto;width:100%;height:92dvh;border-left:0;border-top:1px solid var(--l2);border-radius:22px 22px 0 0;transform:translateY(100%)}.dr.on{transform:none}
- .dh{padding-top:14px}.dh::before{content:"";position:absolute;left:50%;top:7px;width:38px;height:4px;border-radius:2px;background:var(--l2);transform:translateX(-50%)}
  .dl{grid-template-columns:92px 1fr}.g2{grid-template-columns:1fr}.md{align-items:end;padding:0}.mb{max-width:none;border-radius:22px 22px 0 0;padding-bottom:calc(22px + var(--sa))}
 }
 .stat{display:flex;gap:16px;padding:0 16px 8px;color:var(--m);font-size:12px;flex-wrap:wrap}.stat b{color:var(--fg);font-weight:600}
@@ -163,42 +158,20 @@ select option{background:#1a1714}
 }
 
 
-/* Android/iOS mobile: open enquiry details as a true full-screen sheet.
-   Use fixed top/bottom edges instead of a 92dvh height so browser chrome
-   resizing cannot push the drawer content below the visible screen. */
-@media(max-width:800px){
- html,body{max-width:100%;overflow-x:hidden}
- .dr{
-  position:fixed!important;
-  top:0!important;right:0!important;bottom:0!important;left:0!important;
-  width:100%!important;height:auto!important;max-height:none!important;
-  min-width:0!important;box-sizing:border-box;
-  border:0!important;border-radius:0!important;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-  overflow:hidden!important;
-  display:flex!important;flex-direction:column!important;
-  transform:translate3d(0,100%,0)!important;
-  transition:transform .24s ease!important;
- }
- .dr.on{transform:translate3d(0,0,0)!important}
- .dr .dh{
-  position:relative;z-index:2;flex:0 0 auto;
-  min-height:56px;box-sizing:border-box;
-  padding-top:10px;padding-bottom:10px;
- }
- .dr .db{
-  flex:1 1 auto;min-height:0;max-height:none;
-  width:100%;box-sizing:border-box;
-  overflow-x:hidden!important;overflow-y:auto!important;
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior:contain;
-  padding:14px 14px calc(22px + env(safe-area-inset-bottom,0px));
- }
- .dr .dl{grid-template-columns:minmax(78px,30%) minmax(0,1fr);gap:8px 10px}
- .dr .sec,.dr .msg,.dr .acts,.dr .stg,.dr .fu{min-width:0;max-width:100%}
- .dr input,.dr textarea,.dr select{max-width:100%;box-sizing:border-box}
-}
+/* one enquiry: a single calm sheet, everything in one scroll, no panel sliding in */
+.eq{position:fixed;inset:0;margin:auto;z-index:41;width:min(640px,calc(100% - 48px));height:fit-content;max-height:calc(100dvh - 48px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--p);border:1px solid var(--l2);border-radius:20px;opacity:0;visibility:hidden;transition:opacity .16s,visibility .16s;scrollbar-width:thin;scrollbar-color:var(--l2) transparent}.eq.on{opacity:1;visibility:visible}
+.eq-h{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:14px;padding:26px 32px 16px;background:var(--p)}.eq-h>div{flex:1;min-width:0}.eq-h h2{font:500 36px/1.08 'Cormorant Garamond',serif;overflow-wrap:anywhere}.eq-h p{color:var(--m);font-size:14px;margin-top:6px}.eq-h button{flex:none;width:44px;height:44px;margin:-4px -10px 0 0;border:0;border-radius:10px;background:none;cursor:pointer;display:grid;place-items:center;color:var(--m)}.eq-h button:hover{color:var(--fg);background:var(--p3)}
+.eq-b{padding:2px 32px 30px}.eq-b section{padding:22px 0}.eq-b section+section{border-top:1px solid var(--l)}.eq-b section:first-child{padding-top:6px}.eq-b h4{font:500 14px/1.4 Inter,sans-serif;color:var(--m);margin-bottom:12px}
+.eq-m{font-size:16px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.eq-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.eq-g.four{grid-template-columns:repeat(4,minmax(0,1fr))}.eq-g .w{grid-column:1/-1}
+.eq-x{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:6px 8px;border:1px solid var(--l2);border-radius:10px;background:var(--p2);font-weight:500;font-size:14px;line-height:1.25;text-align:center;cursor:pointer;touch-action:manipulation;transition:border-color .15s}.eq-x:hover{border-color:var(--a)}.eq-x.gold,.eq-x.on{background:var(--a);border-color:var(--a);color:#18120a}.eq-x.gold{min-height:52px;font-size:15px}.eq-x.line{border-color:var(--a);color:#e3c48f;min-height:50px}
+.eq-d{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px 16px;font-size:15px}.eq-d dt{color:var(--m)}.eq-d dd{overflow-wrap:anywhere}
+.eq-r{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}.eq-r h4{margin:0}.eq-r input{width:auto;min-height:44px;padding:6px 12px;color-scheme:dark}
+.eq-n{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:8px;margin:8px 0 6px}.eq-t{list-style:none;padding:0}.eq-t li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;font-size:14.5px;border-bottom:1px solid var(--l)}.eq-t li:last-child{border:0;padding-bottom:0}.eq-t li span{overflow-wrap:anywhere;min-width:0}.eq-t small{color:var(--m);font-size:12.5px;white-space:nowrap}
+.eq-z{display:flex;gap:26px}.eq-z button{min-height:44px;border:0;background:none;padding:0;color:#e59080;cursor:pointer;font-size:14px}.eq .hint{color:var(--m);font-size:13px;margin-top:10px}
+.eq :is(button,a,input,textarea):focus-visible{outline:2px solid var(--a);outline-offset:2px}
+@media(max-width:800px){.eq{inset:0;margin:0;width:100%;height:auto;max-height:none;border:0;border-radius:0;padding-top:env(safe-area-inset-top,0px);background:var(--p)}.eq-h{padding:16px 18px 12px}.eq-h h2{font-size:31px}.eq-b{padding:2px 18px calc(30px + var(--sa))}.eq-g.four{grid-template-columns:1fr 1fr}.eq-x{font-size:13.5px}.eq-d{grid-template-columns:104px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.eq,.ov{transition:none}}
 
 
 /* Phones: the hidden "exclude collabs" checkbox must stay inside its label,
@@ -241,7 +214,7 @@ select option{background:#1a1714}
  </section>
 </div>
 
-<div class="ov" id="ov"></div><aside class="dr" id="dr" aria-label="Enquiry details"></aside>
+<div class="ov" id="ov"></div><aside class="eq" id="dr" role="dialog" aria-label="Enquiry details"></aside>
 <div class="md" id="md" hidden><div class="mb" id="mb"></div></div>
 <div id="toast" role="status"></div>
 <script src="/assets/quote.js"></script><script src="/assets/enqdb.js?v=20261107-sharedsession3"></script>
@@ -298,8 +271,8 @@ const isPaidShoot=r=>!isCollab(r)&&(!!String(r.budget||'').trim()||(+r.quote_amo
 const tags2=r=>{let h='';if(!isCollab(r)&&isWedding(r))h+='<button type="button" class="tag badge-link wedding" data-badge="wedding">Wedding</button>';if(isPaidShoot(r))h+='<button type="button" class="tag badge-link paid" data-badge="paid">Paid Shoot</button>';const n=r.phone?rows.filter(x=>x.status!=='blocked'&&phone(x.phone)===phone(r.phone)).length:0;if(n>1)h+='<span class="tag">Repeat ×'+n+'</span>';if(soon(r)){const d=dTo(r.event_date);h+='<span class="tag amt">'+(d?'Shoot in '+d+' d':'Shoot today')+'</span>'}if(attn(r)&&!late(r)&&!due(r))h+='<span class="tag late">'+esc(why(r))+'</span>';return h};
 async function act(r,en,extra){try{return await patch(r.id,Object.assign({notes:pack(r._n,r._log.concat(en))},extra||{}))}catch(e){if(e.auth)showLogin(e.message);else toast(e.message);return null}}
 async function autoQuote(){for(const r of rows){if(!r.quote_ref||r.status==='blocked'||r._log.some(e=>e.k==='quote'&&e.x.includes(r.quote_ref)))continue;await act(r,entry('quote','Quotation '+r.quote_ref+(r.quote_amount?' · '+inr(r.quote_amount):'')+' saved'))}}
-const tlHtml=r=>{const items=r._log.slice().reverse().map(e=>{const v=EV[e.k]||EV.note;return `<li><i style="background:${v[1]}"></i><div><b>${v[0]}</b> ${esc(e.x)}<small title="${esc(fdt(e.t))}">${esc(fdt(e.t))} · ${ago(e.t)}</small></div></li>`}).join('');
- return `<div class="sec"><h4>Activity timeline</h4><div class="qk">${[['call','Spoke on call'],['call','No answer'],['reply','Client replied'],['whatsapp','Sent details']].map(([k,t])=>`<button class="chip" data-q="${k}|${t}">${t}</button>`).join('')}</div><div class="lg"><select id="lk" aria-label="Type">${['note','call','whatsapp','email','meeting','reply'].map(k=>`<option value="${k}">${EV[k][0]}</option>`).join('')}</select><button class="btn pri sm" id="la" style="min-height:40px">Add</button><input id="lt" placeholder="What happened? e.g. wants candid + album" enterkeyhint="send"></div><ul class="tl">${items}<li><i style="background:var(--l2)"></i><div><b>Enquiry received</b>${r.source?' via '+esc(r.source):''}<small>${esc(fdt(r.created_at))}</small></div></li></ul></div>`};
+const tlHtml=r=>{const items=r._log.slice().reverse().map(e=>{const v=EV[e.k]||EV.note,x=String(e.x||'');return `<li><span>${e.k==='note'||e.k==='status'||x.toLowerCase().includes(v[0].toLowerCase().split(' ')[0])?'':esc(v[0])+': '}${esc(x)}</span><small title="${esc(fdt(e.t))}">${ago(e.t)}</small></li>`}).join('');
+ return `<section><h4>What happened</h4><div class="eq-g four">${[['call','Spoke on call'],['call','No answer'],['reply','Client replied'],['whatsapp','Sent details']].map(([k,t])=>`<button type="button" class="eq-x" data-q="${k}|${t}">${t}</button>`).join('')}</div><div class="eq-n"><input id="lt" aria-label="Write what happened" placeholder="Write anything else" enterkeyhint="send"><button type="button" class="eq-x" id="la">Add</button></div><ul class="eq-t">${items}<li><span>Enquiry received${r.source?' from '+esc(r.source):''}</span><small title="${esc(fdt(r.created_at))}">${esc(ago(r.created_at))}</small></li></ul></section>`};
 /* ---------- auth ---------- */
 function showLogin(msg){$('#login').hidden=false;$('#app').hidden=true;$('#le').textContent=msg||'Open Studio Admin to continue with your existing GitHub access.';closeDr();setTop(false)}
 function setTop(on){['#upd','#rf','#add','#notifBtn','.menu'].forEach(s=>{const e=$(s);if(e)e.style.display=on?'':'none'})}
@@ -398,7 +371,7 @@ async function setStatus(r,s,extra){const body=Object.assign({status:s},extra||{
  if(ev.length)body.notes=pack(r._n,r._log.concat(ev));
  try{const u=await patch(r.id,body);toast(SM[s][1]+(s==='follow_up'&&u&&u.follow_up_on?' · '+fday(u.follow_up_on):''));return u}catch(e){if(e.auth){showLogin(e.message)}else toast(e.message);return null}}
 /* ---------- drawer ---------- */
-const openDr=id=>{const r=rows.find(x=>x.id===id);if(!r)return;cur=id;drawer(r);$('#dr').classList.add('on');$('#ov').classList.add('on')};
+const openDr=id=>{const r=rows.find(x=>x.id===id);if(!r)return;cur=id;drawer(r);$('#dr').scrollTop=0;$('#dr').classList.add('on');$('#ov').classList.add('on')};
 function closeDr(){cur=null;$('#dr').classList.remove('on');$('#ov').classList.remove('on')}
 $('#ov').onclick=closeDr;
 async function quoteLink(r){const code=await QCODEC.enc({o:r.occasion||'',w:String(r.looking_for||'').split(',').map(x=>x.trim()).filter(Boolean),d:r.event_date||'',y:r.days||'',v:r.venue||'',n:r.name||'',p:r.phone||'',e:r.email||'',i:r.instagram||'',b:r.budget||'',br:r.brand||'',f:r.found_via||'',m:r.message||'',k:isCollab(r)?'collab':undefined});return location.origin+'/admin/quote.html?enq='+encodeURIComponent(code)+'&id='+encodeURIComponent(r.id)+'&ref='+encodeURIComponent(r.quote_ref||'')+'&fresh='+Date.now()}
@@ -419,23 +392,27 @@ function drawer(r){const ci=collabInfo(r),s=SM[r.status]||SM.new,p=phone(r.phone
  };
  const message=messageForStatus();
  const subjectForStatus=()=>({'new':'Thanks for reaching out to Offbeat by JP','contacted':'Following up on our conversation','quoted':'Your Offbeat by JP quotation','follow_up':'A quick follow-up on your enquiry','booked':'Booking confirmed | Offbeat by JP','lost':'Thank you for considering Offbeat by JP'}[r.status]||'Your enquiry | Offbeat by JP');
- const rowsDl=[['Occasion',r.occasion],['Looking for',r.looking_for],['Date',/^\d{4}-/.test(r.event_date||'')?fday(r.event_date):r.event_date],['Days',r.days],['Venue',r.venue],['Brand',r.brand],['Budget',r.budget],['Phone',r.phone],['Email',r.email],['Instagram',r.instagram],['Found via',r.found_via],['Source',r.source]].filter(x=>x[1]);
- $('#dr').innerHTML=`<div class="dh"><div style="min-width:0;flex:1"><h2>${esc(r.name)}</h2><div style="color:var(--m);font-size:12px">Received ${esc(fdt(r.created_at))} · ${esc(ago(r.created_at))}</div></div><button class="btn ic ghost" id="dx" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- <div class="db"><div class="sec"><div class="acts">${r.status!=='blocked'&&p?`<a class="btn pri" id="wa" target="_blank" rel="noopener" href="https://wa.me/${esc(p)}?text=${encodeURIComponent(message)}">WhatsApp</a><a class="btn" id="cl" href="tel:+${esc(p)}">Call</a>`:''}${r.status!=='blocked'&&r.email?`<a class="btn" id="em" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(subjectForStatus())}&body=${encodeURIComponent(message)}">Email</a>`:''}${ig?`<a class="btn" target="_blank" rel="noopener" href="https://instagram.com/${esc(ig)}">Instagram</a>`:''}</div>${r.status==='blocked'?'<p style="color:var(--m);font-size:12px;margin-top:9px">This number is blocked. Unblock it before contacting this person.</p>':`<p style="color:var(--m);font-size:12px;margin-top:9px">Ready-to-send ${esc(s[1])} message · review it in WhatsApp or email before sending.</p>`}</div>
- <div class="sec"><h4>Status</h4><div class="stg">${ST.map(x=>`<button data-st="${x[0]}" class="${r.status===x[0]?'on':''}"><i style="background:${x[2]}"></i>${x[1]}</button>`).join('')}</div>
-  ${!DONE.includes(r.status)?`<div class="fu"><span style="color:var(--m);font-size:12.5px">Follow up</span><button class="btn sm" data-fu="1">Tomorrow</button><button class="btn sm" data-fu="3">3 days</button><button class="btn sm" data-fu="7">Next week</button><input type="date" id="fud" value="${esc(r.follow_up_on||'')}" aria-label="Follow-up date">${r.follow_up_on?`<button class="btn sm ghost" data-fu="0">Clear</button>`:''}</div>`:''}</div>
- ${tlHtml(r)}${isCollab(r)?`<div class="sec"><h4>Collaboration</h4><dl class="dl"><dt>Collaborating as</dt><dd>${esc(ci.role||'Not specified')}</dd><dt>Type</dt><dd>${esc(ci.type||'Not specified')}</dd>${ci.ig?`<dt>Instagram</dt><dd>${esc(ci.ig)}</dd>`:''}${ci.city?`<dt>Location</dt><dd>${esc(ci.city)}</dd>`:''}${r.occasion?`<dt>Shoot</dt><dd>${esc(r.occasion)}</dd>`:''}</dl></div>`:''}<div class="sec"><h4>${isCollab(r)?'Collaboration proposal':'Quotation'}</h4><div class="acts"><button class="btn pri" id="mq">${isCollab(r)?'Create collaboration proposal':'Create quotation'}</button></div>${r.quote_amount?`<p style="margin-top:10px;color:var(--m);font-size:13px">Last quote <b style="color:var(--fg)">${esc(r.quote_ref||'')}</b> · ${inr(r.quote_amount)}</p>`:''}</div>
- ${r.message?`<div class="sec"><h4>Their message</h4><div class="msg">${esc(r.message)}</div></div>`:''}
- <div class="sec"><h4>Details</h4><dl class="dl">${rowsDl.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>
- <div class="sec"><h4>My notes <span class="saved" id="sv"></span></h4><textarea id="nt" rows="4" placeholder="Call notes, what they asked for, next step…">${esc(r._n||'')}</textarea></div>
- <div class="sec"><h4>More</h4><div class="dz">${r.status!=='blocked'?`<button class="btn sm danger" id="bk">Block this number</button>`:`<button class="btn sm" id="ub">Unblock</button>`}<button class="btn sm danger" id="dl">Delete</button></div>${r.status==='blocked'?'':'<p style="color:var(--m);font-size:12px;margin-top:8px">Blocked numbers are hidden from your lists, and any new enquiry from the same number arrives as Blocked.</p>'}</div></div>`;
+ const iso=/^\d{4}-/.test(r.event_date||''),rowsDl=(isCollab(r)?[['Working as',ci.role],['Type',ci.type]]:[]).concat([['Date',iso?new Date(r.event_date+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):r.event_date],['Days',r.days],['Venue',r.venue],['Looking for',r.looking_for],['Budget',r.budget],['Brand',r.brand],['Phone',r.phone],['Email',r.email],['Instagram',r.instagram],['Found via',r.found_via]]).filter(x=>x[1]);
+ const box=$('#dr'),same=box.dataset.id===String(r.id),top=box.scrollTop,typed=same&&$('#lt')?$('#lt').value:'',live=r.status!=='blocked';
+ box.dataset.id=r.id;
+ box.innerHTML=`<div class="eq-h"><div><h2>${esc(r.name)}</h2><p>${[r.occasion,iso?fday(r.event_date):'','received '+ago(r.created_at)].filter(Boolean).map(esc).join(', ')}</p></div><button type="button" id="dx" aria-label="Close"><svg class="i" style="width:20px;height:20px" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="eq-b"><section>${live?`<div class="eq-g">${p?`<a class="eq-x gold w" id="wa" target="_blank" rel="noopener" href="https://wa.me/${esc(p)}?text=${encodeURIComponent(message)}">WhatsApp</a><a class="eq-x" id="cl" href="tel:+${esc(p)}">Call</a>`:''}${r.email?`<a class="eq-x" id="em" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(subjectForStatus())}&body=${encodeURIComponent(message)}">Email</a>`:''}${ig?`<a class="eq-x" target="_blank" rel="noopener" href="https://instagram.com/${esc(ig)}">Instagram</a>`:''}</div>`:'<p class="hint" style="margin:0">This number is blocked. Unblock it below before contacting this person.</p>'}</section>
+ ${r.message?`<section><h4>Their message</h4><p class="eq-m">${esc(r.message)}</p></section>`:''}
+ ${rowsDl.length?`<section><h4>Details</h4><dl class="eq-d">${rowsDl.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></section>`:''}
+ ${live?`<section><h4>Status</h4><div class="eq-g">${ST.filter(x=>x[0]!=='blocked').map(x=>`<button type="button" data-st="${x[0]}" class="eq-x${r.status===x[0]?' on':''}" aria-pressed="${r.status===x[0]}">${x[1]}</button>`).join('')}</div></section>`:''}
+ ${!DONE.includes(r.status)?`<section><div class="eq-r"><h4>Remind me to follow up</h4><input type="date" id="fud" value="${esc(r.follow_up_on||'')}" aria-label="Follow-up date"></div><div class="eq-g"><button type="button" class="eq-x" data-fu="1">Tomorrow</button><button type="button" class="eq-x" data-fu="3">3 days</button><button type="button" class="eq-x" data-fu="7">Next week</button></div></section>`:''}
+ <section><button type="button" class="eq-x line" id="mq">${isCollab(r)?'Create collaboration proposal':'Create quotation'}</button>${r.quote_amount?`<p class="hint">Last quotation ${esc(r.quote_ref||'')}, ${inr(r.quote_amount)}</p>`:''}</section>
+ <section><h4>My notes <span class="saved" id="sv"></span></h4><textarea id="nt" rows="4" aria-label="My notes" placeholder="Anything you want to remember">${esc(r._n||'')}</textarea></section>
+ ${tlHtml(r)}
+ <section class="eq-z">${live?`<button type="button" id="bk">Block this number</button>`:`<button type="button" id="ub">Unblock</button>`}<button type="button" id="dl">Delete enquiry</button></section></div>`;
+ if(same){box.scrollTop=top;if(typed)$('#lt').value=typed}
  const rr=()=>rows.find(x=>x.id===r.id)||r;
  $('#dx').onclick=closeDr;
  $$('#dr [data-q]').forEach(b=>b.onclick=()=>{const [k,t]=b.dataset.q.split('|');act(rr(),entry(k,t))});
- const addLg=()=>{const t=$('#lt').value.trim();if(t)act(rr(),entry($('#lk').value,t))};$('#la').onclick=addLg;$('#lt').onkeydown=e=>{if(e.key==='Enter')addLg()};
+ const addLg=async()=>{const el=$('#lt'),t=el.value.trim();if(!t)return;el.value='';if(!await act(rr(),entry('note',t))&&$('#lt'))$('#lt').value=t};$('#la').onclick=addLg;$('#lt').onkeydown=e=>{if(e.key==='Enter')addLg()};
  $$('#dr [data-st]').forEach(b=>b.onclick=()=>setStatus(rr(),b.dataset.st));
  $$('#dr [data-fu]').forEach(b=>b.onclick=async()=>{const n=+b.dataset.fu,x=rr();if(!n){await patch(x.id,{follow_up_on:null});toast('Follow-up cleared');return}const d=plus(n);const u=await setStatus(x,'follow_up',{follow_up_on:d})});
- const fd=$('#fud');if(fd)fd.onchange=async()=>{if(!fd.value)return;const x=rr();await setStatus(x,'follow_up',{follow_up_on:fd.value})};
+ const fd=$('#fud');if(fd)fd.onchange=async()=>{const x=rr();if(!fd.value){if(x.follow_up_on){await patch(x.id,{follow_up_on:null});toast('Follow-up cleared')}return}await setStatus(x,'follow_up',{follow_up_on:fd.value})};
  const touch=(k,t)=>async()=>{const x=rr();if(x.status==='new')await setStatus(x,'contacted');act(rr(),entry(k,t))};
  [['#wa','whatsapp','Opened WhatsApp'],['#cl','call','Started a call'],['#em','email','Opened email']].forEach(([q,k,t])=>{const el=$(q);if(el)el.addEventListener('click',touch(k,t))});
  let nt;$('#nt').oninput=()=>{$('#sv').textContent='Saving…';clearTimeout(nt);nt=setTimeout(async()=>{try{const i=rows.findIndex(x=>x.id===r.id),v=$('#nt').value,pk=pack(v.trim(),rr()._log);await ENQDB.rest('PATCH','?id=eq.'+encodeURIComponent(r.id),{notes:pk});if(i>-1){rows[i].notes=pk;norm(rows[i])}$('#sv').textContent='Saved'}catch(e){$('#sv').textContent=e.message}},700)};
