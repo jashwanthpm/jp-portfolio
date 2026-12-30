@@ -34,7 +34,7 @@ async function allowed(token: string): Promise<"" | "edit" | "view"> {
 }
 
 class Bad extends Error {}
-type Gal = { slug: string; name: string; date?: string; cover?: string; photos: string[]; sets?: { id: string; name: string; photos: string[] }[]; download?: string; wmOn?: boolean; wmDl?: boolean; finder?: boolean; names?: Record<string, string> };
+type Gal = { slug: string; name: string; date?: string; cover?: string; photos: string[]; sets?: { id: string; name: string; photos: string[] }[]; download?: string; wmOn?: boolean; wmDl?: boolean; finder?: boolean; off?: boolean; names?: Record<string, string> };
 type Site = { clients: Gal[]; cloud?: Gal[]; hi?: Record<string, string>; names?: Record<string, string>; dims?: Record<string, number[]>; videos?: Record<string, string>; focus?: Record<string, string>; phone?: string; cloudSettings?: { watermark?: unknown } };
 let site: Site | null = null, siteAt = 0;
 async function content(fresh = false): Promise<Site> {
@@ -85,7 +85,7 @@ Deno.serve(async (req) => {
       if (error) throw error;
       if (!data) return null;
       const c = await content(), g = gallery(c, data.slug);
-      return g ? { s: data, c, g } : null;
+      return g && !g.off ? { s: data, c, g } : null;
     };
     const closed = () => J({ error: "This link is not open. Please ask the person who sent it.", closed: true }, 404);
 
@@ -102,7 +102,7 @@ Deno.serve(async (req) => {
         const slug = slugOf(b.g);
         let c = await content(), g = gallery(c, slug);
         if (!g?.finder && Date.now() - siteAt > 5000) { c = await content(true); g = gallery(c, slug); }
-        const s = g?.finder ? await row(slug) : null;
+        const s = g?.finder && !g.off ? await row(slug) : null;
         return s ? { s, c, g: g! } : null;
       };
       const x = b.g ? await inside() : await guest(b.k);

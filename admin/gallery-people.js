@@ -47,6 +47,7 @@ document.addEventListener('input',e=>{if(e.target.id==='bkq'||e.target.id==='bkg
 /* ---------- share: a ready message, with a preview of what the client receives ---------- */
 let shCh=localStorage.getItem('gm_share')==='mail'?'mail':'wa';
 function shareBox(c){
+ if(c.off){JPDialog.confirm('The link shows that the gallery is no longer available. Publish it first, then share.',{title:'This gallery is unpublished',confirmText:'Publish gallery'}).then(y=>{if(y)setOff(c,false)});return}
  const d=$('#dlg'),url=shareUrl(c),pin0=[localStorage.getItem(pinKey(c))||'',localStorage.getItem(downloadPinKey(c))||''],plain=String(c.name||'Your gallery').replace(/&amp;/g,'&').trim();
  let text=galleryShareText({...c,name:plain},url).replace(/\n(?=https?:)/g,'\n'),subject=plain+', your photos are ready',to='',pins=[...pin0],img=ogCover(c),small=c.cover||(c.photos||[])[0],blob=null;
  const cover=small?tsrc(small,900):'';
