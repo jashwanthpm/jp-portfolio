@@ -168,9 +168,11 @@ select option{background:#1a1714}
 .eq-d{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px 16px;font-size:15px}.eq-d dt{color:var(--m)}.eq-d dd{overflow-wrap:anywhere}
 .eq-r{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}.eq-r h4{margin:0}.eq-r input{width:auto;min-height:44px;padding:6px 12px;color-scheme:dark}
 .eq-n{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:8px;margin:8px 0 6px}.eq-t{list-style:none;padding:0}.eq-t li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;font-size:14.5px;border-bottom:1px solid var(--l)}.eq-t li:last-child{border:0;padding-bottom:0}.eq-t li span{overflow-wrap:anywhere;min-width:0}.eq-t small{color:var(--m);font-size:12.5px;white-space:nowrap}
+.eq-h .eq-e{width:auto;padding:0 18px;margin:-4px 0 0;border:1px solid var(--l2);color:var(--fg);font-weight:500;font-size:14px}.eq-h .eq-e:hover{border-color:var(--a)}
+.eq-f{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}.eq-f label{margin:0;font-size:14px}.eq-f label.w{grid-column:1/-1}.eq-f input{display:block;margin-top:7px;min-height:48px;color-scheme:dark;color:var(--fg);font-weight:400}.eq-f input[aria-invalid=true]{border-color:#e59080}.eq-s{position:sticky;bottom:0;z-index:2;margin:0 -32px;padding:14px 32px;background:var(--p);border-top:1px solid var(--l);display:grid;grid-template-columns:1fr 2fr;gap:8px}.eq-s .er{grid-column:1/-1;color:#e59080;font-size:14px}.eq-s .er:empty{display:none}.eq-s button{min-height:50px}.eq-s button:disabled{opacity:.6}.eq.ed .eq-b{padding-bottom:0}.eq.ed form{padding-top:8px}.eq.ed .eq-f{padding-bottom:26px}
 .eq-z{display:flex;gap:26px}.eq-z button{min-height:44px;border:0;background:none;padding:0;color:#e59080;cursor:pointer;font-size:14px}.eq .hint{color:var(--m);font-size:13px;margin-top:10px}
 .eq :is(button,a,input,textarea):focus-visible{outline:2px solid var(--a);outline-offset:2px}
-@media(max-width:800px){.eq{inset:0;margin:0;width:100%;height:auto;max-height:none;border:0;border-radius:0;padding-top:env(safe-area-inset-top,0px);background:var(--p)}.eq-h{padding:16px 18px 12px}.eq-h h2{font-size:31px}.eq-b{padding:2px 18px calc(30px + var(--sa))}.eq-g.four{grid-template-columns:1fr 1fr}.eq-x{font-size:13.5px}.eq-d{grid-template-columns:104px minmax(0,1fr)}}
+@media(max-width:800px){.eq{inset:0;margin:0;width:100%;height:auto;max-height:none;border:0;border-radius:0;padding-top:env(safe-area-inset-top,0px);background:var(--p)}.eq-h{padding:16px 18px 12px}.eq-h h2{font-size:31px}.eq-b{padding:2px 18px calc(30px + var(--sa))}.eq-g.four{grid-template-columns:1fr 1fr}.eq-x{font-size:13.5px}.eq-d{grid-template-columns:104px minmax(0,1fr)}.eq-f{grid-template-columns:1fr}.eq-s{margin:0 -18px;padding:12px 18px calc(12px + var(--sa))}}
 @media(prefers-reduced-motion:reduce){.eq,.ov{transition:none}}
 
 
@@ -274,7 +276,7 @@ async function autoQuote(){for(const r of rows){if(!r.quote_ref||r.status==='blo
 const tlHtml=r=>{const items=r._log.slice().reverse().map(e=>{const v=EV[e.k]||EV.note,x=String(e.x||'');return `<li><span>${e.k==='note'||e.k==='status'||x.toLowerCase().includes(v[0].toLowerCase().split(' ')[0])?'':esc(v[0])+': '}${esc(x)}</span><small title="${esc(fdt(e.t))}">${ago(e.t)}</small></li>`}).join('');
  return `<section><h4>What happened</h4><div class="eq-g four">${[['call','Spoke on call'],['call','No answer'],['reply','Client replied'],['whatsapp','Sent details']].map(([k,t])=>`<button type="button" class="eq-x" data-q="${k}|${t}">${t}</button>`).join('')}</div><div class="eq-n"><input id="lt" aria-label="Write what happened" placeholder="Write anything else" enterkeyhint="send"><button type="button" class="eq-x" id="la">Add</button></div><ul class="eq-t">${items}<li><span>Enquiry received${r.source?' from '+esc(r.source):''}</span><small title="${esc(fdt(r.created_at))}">${esc(ago(r.created_at))}</small></li></ul></section>`};
 /* ---------- auth ---------- */
-function showLogin(msg){$('#login').hidden=false;$('#app').hidden=true;$('#le').textContent=msg||'Open Studio Admin to continue with your existing GitHub access.';closeDr();setTop(false)}
+function showLogin(msg){$('#login').hidden=false;$('#app').hidden=true;$('#le').textContent=msg||'Open Studio Admin to continue with your existing GitHub access.';closeDr(true);setTop(false)}
 function setTop(on){['#upd','#rf','#add','#notifBtn','.menu'].forEach(s=>{const e=$(s);if(e)e.style.display=on?'':'none'})}
 $('#reloadApp').onclick=()=>{$('#pop').hidden=true;const u=new URL(location.href);u.searchParams.set('reload',Date.now().toString());location.replace(u.toString())};
 $('#out').onclick=()=>{location.href='/admin/'};
@@ -305,7 +307,7 @@ async function load(manual,auto){if(busy)return;busy=true;
   autoQuote();if(manual)toast('Up to date')}
  catch(e){if(e.auth){ENQDB.signOut();showLogin(e.message)}else toast(e.message||'Could not load')}
  busy=false}
-async function patch(id,body){const r=await ENQDB.rest('PATCH','?id=eq.'+encodeURIComponent(id),body,'return=representation');const u=r&&r[0];if(u){norm(u);const i=rows.findIndex(x=>x.id===id);if(i>-1)rows[i]=u;render();if(cur===id&&$('#dr').classList.contains('on')){const keep=$('#nt')?$('#nt').value:null;drawer(u);if(keep!=null&&keep!==(u._n||'')&&$('#nt'))$('#nt').value=keep}}return u}
+async function patch(id,body){const r=await ENQDB.rest('PATCH','?id=eq.'+encodeURIComponent(id),body,'return=representation');const u=r&&r[0];if(u){norm(u);const i=rows.findIndex(x=>x.id===id);if(i>-1)rows[i]=u;render();if(cur===id&&!editing&&$('#dr').classList.contains('on')){const keep=$('#nt')?$('#nt').value:null;drawer(u);if(keep!=null&&keep!==(u._n||'')&&$('#nt'))$('#nt').value=keep}}return u}
 /* ---------- render ---------- */
 function counts(){const c={all:0};ST.forEach(s=>c[s[0]]=0);rows.forEach(r=>{c[r.status]=(c[r.status]||0)+1;if(r.status!=='blocked')c.all++});c.collab=rows.filter(r=>r.status!=='blocked'&&isCollab(r)).length;c.wedding=rows.filter(r=>r.status!=='blocked'&&!isCollab(r)&&isWedding(r)).length;c.paid=rows.filter(r=>r.status!=='blocked'&&isPaidShoot(r)).length;c.due=rows.filter(due).length;c.attn=rows.filter(attn).length;c.soon=rows.filter(soon).length;return c}
 function visible(){const q=$('#q').value.trim().toLowerCase();let a=rows.filter(r=>(flt!=='all'||!excludeCollabs||!isCollab(r))&&(flt==='all'?r.status!=='blocked':flt==='due'?due(r):flt==='attn'?attn(r):flt==='soon'?soon(r):flt==='collab'?(r.status!=='blocked'&&isCollab(r)):flt==='wedding'?(r.status!=='blocked'&&!isCollab(r)&&isWedding(r)):flt==='paid'?(r.status!=='blocked'&&isPaidShoot(r)) :r.status===flt));
@@ -371,11 +373,34 @@ async function setStatus(r,s,extra){const body=Object.assign({status:s},extra||{
  if(ev.length)body.notes=pack(r._n,r._log.concat(ev));
  try{const u=await patch(r.id,body);toast(SM[s][1]+(s==='follow_up'&&u&&u.follow_up_on?' · '+fday(u.follow_up_on):''));return u}catch(e){if(e.auth){showLogin(e.message)}else toast(e.message);return null}}
 /* ---------- drawer ---------- */
-const openDr=id=>{const r=rows.find(x=>x.id===id);if(!r)return;cur=id;drawer(r);$('#dr').scrollTop=0;$('#dr').classList.add('on');$('#ov').classList.add('on')};
-function closeDr(){cur=null;$('#dr').classList.remove('on');$('#ov').classList.remove('on')}
-$('#ov').onclick=closeDr;
+const openDr=id=>{const r=rows.find(x=>x.id===id);if(!r)return;cur=id;editing=false;drawer(r);$('#dr').scrollTop=0;$('#dr').classList.add('on');$('#ov').classList.add('on')};
+let editing=false;
+async function closeDr(force){if(document.querySelector('.jpdlg-backdrop'))return;if(editing&&force!==true&&editChanged()&&!await JPDialog.confirm('What you changed in this enquiry is not saved yet.',{title:'Close without saving?',confirmText:'Close without saving'}))return;editing=false;cur=null;$('#dr').classList.remove('on');$('#ov').classList.remove('on')}
+$('#ov').onclick=()=>closeDr();
+/* ---------- edit an enquiry ---------- */
+const EDF=[['name','Name','autocomplete="off" maxlength="160"'],['phone','Phone or WhatsApp','type="tel" inputmode="tel" maxlength="40"'],['email','Email','type="email" inputmode="email" autocapitalize="off" maxlength="160"'],['instagram','Instagram','autocapitalize="off" maxlength="80"'],['occasion','Occasion','maxlength="160"'],['event_date','Date','type="date"'],['days','How many days','type="number" inputmode="numeric" min="1" max="60"'],['venue','Venue or city','maxlength="200"'],['looking_for','Looking for','maxlength="400"'],['budget','Budget','maxlength="80"'],['brand','Brand','maxlength="160"']];
+const edDiff=r=>{const o={};EDF.forEach(([k])=>{const el=$('#e_'+k);if(!el)return;const v=el.value.trim(),was=String(r[k]??'').trim();if(v!==was)o[k]=v===''?null:k==='days'?+v:v});return o};
+const editChanged=()=>{const r=rows.find(x=>x.id===cur);return !!r&&!!$('#eqf')&&Object.keys(edDiff(r)).length>0};
+function editEnq(r){editing=true;const box=$('#dr');box.classList.add('ed');
+ box.innerHTML=`<div class="eq-h"><div><h2>Edit enquiry</h2><p>${esc(r.name)}</p></div><button type="button" id="dx" aria-label="Close"><svg class="i" style="width:20px;height:20px" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="eq-b"><form id="eqf" novalidate><div class="eq-f">${EDF.filter(([k])=>k!=='brand'||r.brand).map(([k,l,a])=>`<label for="e_${k}"${k==='looking_for'?' class="w"':''}>${l}<input id="e_${k}" ${a} value="${esc(r[k]??'')}"></label>`).join('')}</div><div class="eq-s"><div class="er" id="e_er" role="alert"></div><button type="button" class="eq-x" id="e_no">Cancel</button><button class="eq-x gold" id="e_ok">Save</button></div></form></div>`;
+ box.scrollTop=0;$('#dx').onclick=()=>closeDr();
+ const back=()=>{editing=false;const x=rows.find(y=>y.id===r.id)||r;drawer(x);box.scrollTop=0};
+ $('#e_no').onclick=async()=>{if(!editChanged()||await JPDialog.confirm('What you changed in this enquiry is not saved yet.',{title:'Leave without saving?',confirmText:'Leave without saving'}))back()};
+ $('#eqf').oninput=e=>{e.target.removeAttribute('aria-invalid');$('#e_er').textContent=''};
+ $('#eqf').onsubmit=async e=>{e.preventDefault();const x=rows.find(y=>y.id===r.id)||r,d=edDiff(x),bad=(k,t)=>{$('#e_er').textContent=t;$('#e_'+k).setAttribute('aria-invalid','true');$('#e_'+k).focus()};
+  if('name' in d&&!d.name)return bad('name','Please write the name.');
+  if('phone' in d){const n=String(d.phone||'').replace(/\D/g,'').length;if(n<(/^\+(?!91)/.test(d.phone||'')?7:10)||n>15)return bad('phone','Please check the phone number. It should have 10 digits.')}
+  if(d.email&&!/^\S+@\S+\.\S+$/.test(d.email))return bad('email','Please check the email address.');
+  if($('#e_event_date').validity.badInput)return bad('event_date','Please check the date.');
+  if($('#e_days').validity.badInput||(d.days!=null&&(!Number.isInteger(d.days)||d.days<1||d.days>60)))return bad('days','Days should be a number from 1 to 60.');
+  const ks=Object.keys(d);if(!ks.length){back();return}
+  const show=(k,v)=>k==='event_date'?(fday(v)||v):v,text='Changed '+ks.map(k=>({phone:'phone',days:'days',venue:'venue',instagram:'Instagram'}[k]||EDF.find(q=>q[0]===k)[1].toLowerCase())+(String(x[k]??'').trim()?' (was '+show(k,String(x[k]).trim())+')':'')).join(', ');
+  const ok=$('#e_ok');ok.disabled=true;ok.textContent='Saving…';
+  try{const u=await patch(r.id,Object.assign({notes:pack(x._n,x._log.concat(entry('note',text)))},d));if(!u)throw new Error('This enquiry could not be found. Refresh the page and try again.');if(cur!==r.id)return;back();toast('Saved')}
+  catch(er){if(er.auth){showLogin(er.message);return}if($('#e_ok')){ok.disabled=false;ok.textContent='Save';$('#e_er').textContent='Not saved. '+er.message}}}}
 async function quoteLink(r){const code=await QCODEC.enc({o:r.occasion||'',w:String(r.looking_for||'').split(',').map(x=>x.trim()).filter(Boolean),d:r.event_date||'',y:r.days||'',v:r.venue||'',n:r.name||'',p:r.phone||'',e:r.email||'',i:r.instagram||'',b:r.budget||'',br:r.brand||'',f:r.found_via||'',m:r.message||'',k:isCollab(r)?'collab':undefined});return location.origin+'/admin/quote.html?enq='+encodeURIComponent(code)+'&id='+encodeURIComponent(r.id)+'&ref='+encodeURIComponent(r.quote_ref||'')+'&fresh='+Date.now()}
-function drawer(r){const ci=collabInfo(r),s=SM[r.status]||SM.new,p=phone(r.phone),first=(r.name||'').trim().split(' ')[0]||'there',ig=String(r.instagram||'').replace(/^@/,'').replace(/[^\w.]/g,'');
+function drawer(r){$('#dr').classList.remove('ed');const ci=collabInfo(r),s=SM[r.status]||SM.new,p=phone(r.phone),first=(r.name||'').trim().split(' ')[0]||'there',ig=String(r.instagram||'').replace(/^@/,'').replace(/[^\w.]/g,'');
  const occasion=String(r.occasion||'').trim().toLowerCase();const shootType=occasion?(occasion==='portraits'?'portrait':occasion==='weddings'?'wedding':occasion.replace(/\s+shoot$/,'') )+' shoot':'';
  const eventBits=[r.occasion,r.event_date?fday(r.event_date):'',r.venue].filter(Boolean);
  const eventLine=eventBits.length?'\n\nFor reference: '+eventBits.join(' · '):'';
@@ -392,10 +417,10 @@ function drawer(r){const ci=collabInfo(r),s=SM[r.status]||SM.new,p=phone(r.phone
  };
  const message=messageForStatus();
  const subjectForStatus=()=>({'new':'Thanks for reaching out to Offbeat by JP','contacted':'Following up on our conversation','quoted':'Your Offbeat by JP quotation','follow_up':'A quick follow-up on your enquiry','booked':'Booking confirmed | Offbeat by JP','lost':'Thank you for considering Offbeat by JP'}[r.status]||'Your enquiry | Offbeat by JP');
- const iso=/^\d{4}-/.test(r.event_date||''),rowsDl=(isCollab(r)?[['Working as',ci.role],['Type',ci.type]]:[]).concat([['Date',iso?new Date(r.event_date+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):r.event_date],['Days',r.days],['Venue',r.venue],['Looking for',r.looking_for],['Budget',r.budget],['Brand',r.brand],['Phone',r.phone],['Email',r.email],['Instagram',r.instagram],['Found via',r.found_via]]).filter(x=>x[1]);
+ const iso=/^\d{4}-/.test(r.event_date||''),rowsDl=(isCollab(r)?[['Working as',ci.role],['Type',ci.type]]:[]).concat([['Date',iso?new Date(r.event_date+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):r.event_date],['Days',r.days&&/^\d+$/.test(r.days)?r.days+(+r.days===1?' day':' days'):r.days],['Venue',r.venue],['Looking for',r.looking_for],['Budget',r.budget],['Brand',r.brand],['Phone',r.phone],['Email',r.email],['Instagram',r.instagram],['Found via',r.found_via]]).filter(x=>x[1]);
  const box=$('#dr'),same=box.dataset.id===String(r.id),top=box.scrollTop,typed=same&&$('#lt')?$('#lt').value:'',live=r.status!=='blocked';
  box.dataset.id=r.id;
- box.innerHTML=`<div class="eq-h"><div><h2>${esc(r.name)}</h2><p>${[r.occasion,iso?fday(r.event_date):'','received '+ago(r.created_at)].filter(Boolean).map(esc).join(', ')}</p></div><button type="button" id="dx" aria-label="Close"><svg class="i" style="width:20px;height:20px" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ box.innerHTML=`<div class="eq-h"><div><h2>${esc(r.name)}</h2><p>${[r.occasion,iso?fday(r.event_date):'',].filter(Boolean).map(esc).concat('<span style="white-space:nowrap">received '+esc(ago(r.created_at))+'</span>').join(', ')}</p></div><button type="button" class="eq-e" id="de">Edit</button><button type="button" id="dx" aria-label="Close"><svg class="i" style="width:20px;height:20px" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div class="eq-b"><section>${live?`<div class="eq-g">${p?`<a class="eq-x gold w" id="wa" target="_blank" rel="noopener" href="https://wa.me/${esc(p)}?text=${encodeURIComponent(message)}">WhatsApp</a><a class="eq-x" id="cl" href="tel:+${esc(p)}">Call</a>`:''}${r.email?`<a class="eq-x" id="em" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(subjectForStatus())}&body=${encodeURIComponent(message)}">Email</a>`:''}${ig?`<a class="eq-x" target="_blank" rel="noopener" href="https://instagram.com/${esc(ig)}">Instagram</a>`:''}</div>`:'<p class="hint" style="margin:0">This number is blocked. Unblock it below before contacting this person.</p>'}</section>
  ${r.message?`<section><h4>Their message</h4><p class="eq-m">${esc(r.message)}</p></section>`:''}
  ${rowsDl.length?`<section><h4>Details</h4><dl class="eq-d">${rowsDl.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></section>`:''}
@@ -407,7 +432,7 @@ function drawer(r){const ci=collabInfo(r),s=SM[r.status]||SM.new,p=phone(r.phone
  <section class="eq-z">${live?`<button type="button" id="bk">Block this number</button>`:`<button type="button" id="ub">Unblock</button>`}<button type="button" id="dl">Delete enquiry</button></section></div>`;
  if(same){box.scrollTop=top;if(typed)$('#lt').value=typed}
  const rr=()=>rows.find(x=>x.id===r.id)||r;
- $('#dx').onclick=closeDr;
+ $('#dx').onclick=()=>closeDr();$('#de').onclick=()=>editEnq(rr());
  $$('#dr [data-q]').forEach(b=>b.onclick=()=>{const [k,t]=b.dataset.q.split('|');act(rr(),entry(k,t))});
  const addLg=async()=>{const el=$('#lt'),t=el.value.trim();if(!t)return;el.value='';if(!await act(rr(),entry('note',t))&&$('#lt'))$('#lt').value=t};$('#la').onclick=addLg;$('#lt').onkeydown=e=>{if(e.key==='Enter')addLg()};
  $$('#dr [data-st]').forEach(b=>b.onclick=()=>setStatus(rr(),b.dataset.st));
@@ -415,7 +440,7 @@ function drawer(r){const ci=collabInfo(r),s=SM[r.status]||SM.new,p=phone(r.phone
  const fd=$('#fud');if(fd)fd.onchange=async()=>{const x=rr();if(!fd.value){if(x.follow_up_on){await patch(x.id,{follow_up_on:null});toast('Follow-up cleared')}return}await setStatus(x,'follow_up',{follow_up_on:fd.value})};
  const touch=(k,t)=>async()=>{const x=rr();if(x.status==='new')await setStatus(x,'contacted');act(rr(),entry(k,t))};
  [['#wa','whatsapp','Opened WhatsApp'],['#cl','call','Started a call'],['#em','email','Opened email']].forEach(([q,k,t])=>{const el=$(q);if(el)el.addEventListener('click',touch(k,t))});
- let nt;$('#nt').oninput=()=>{$('#sv').textContent='Saving…';clearTimeout(nt);nt=setTimeout(async()=>{try{const i=rows.findIndex(x=>x.id===r.id),v=$('#nt').value,pk=pack(v.trim(),rr()._log);await ENQDB.rest('PATCH','?id=eq.'+encodeURIComponent(r.id),{notes:pk});if(i>-1){rows[i].notes=pk;norm(rows[i])}$('#sv').textContent='Saved'}catch(e){$('#sv').textContent=e.message}},700)};
+ let nt;const sv=t=>{const e=$('#sv');if(e&&cur===r.id)e.textContent=t};$('#nt').oninput=()=>{sv('Saving…');const v=$('#nt').value;clearTimeout(nt);nt=setTimeout(async()=>{try{const i=rows.findIndex(x=>x.id===r.id),pk=pack(v.trim(),rr()._log);await ENQDB.rest('PATCH','?id=eq.'+encodeURIComponent(r.id),{notes:pk});if(i>-1){rows[i].notes=pk;norm(rows[i])}sv('Saved')}catch(e){sv(e.message)}},700)};
  $('#mq').onclick=async()=>{window.open(await quoteLink(rr()),'_blank');act(rr(),entry('quote','Opened quotation studio'))};
  const bk=$('#bk');if(bk)bk.onclick=async()=>{if(await JPDialog.confirm('Their existing enquiries will be hidden, and future enquiries from this number will arrive as Blocked.',{title:'Block this number?',confirmText:'Block number',danger:true})){await setStatus(rr(),'blocked');closeDr()}};
  const ub=$('#ub');if(ub)ub.onclick=()=>setStatus(rr(),'new');
