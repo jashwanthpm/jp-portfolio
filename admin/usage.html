@@ -56,7 +56,7 @@ function egress(i){
  var l=i.used===null?'unknown':i.level,w=Math.min(100,i.pct||0);
  return'<article class="card wide '+(i.remind&&U.RANK[l]>2?'watch':l)+'"><div class="hd"><h3>'+esc(i.name)+'</h3><span class="tag"><i class="dot"></i>'+(i.used===null?'Not filled in yet':WORD[l])+'</span></div>'
   +(i.used===null?'<p class="lead">This is the limit that went over in December.</p>':'<div class="val">'+U.num(i.used,i.unit)+' <small>of '+U.num(i.limit,i.unit)+'</small></div><div class="meter" role="meter" aria-label="'+esc(i.name)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(w)+'"><i style="width:'+(i.used?'max(3px,'+w+'%)':'0')+'"></i></div><div class="pc"><span>'+U.pct(i)+' used on '+U.day(i.asOf)+'</span><span>Starts again '+U.day(i.resets)+'</span></div>'+(i.forecast>i.limit&&l==='watch'?'<p class="pace">At this pace, about '+U.num(i.forecast,i.unit)+' by '+U.day(i.resets)+'.</p>':''))
-  +'<form class="ent" id="ent"><label for="gb">'+(i.remind?'It has been a week. ':'')+'Open <a href="'+LINK.supabase[1]+'" target="_blank" rel="noopener">Supabase usage ↗</a>, choose All projects, and type the Egress number here:</label><div><input id="gb" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="gbe"><span>GB</span><button class="btn" type="submit">Save</button></div><p id="gbe" class="err" role="alert"></p></form>'
+  +'<form class="ent" id="ent"><label for="gb">'+(i.remind?'It has been a week. ':'')+'This number does not come by itself. Open <a href="'+LINK.supabase[1]+'" target="_blank" rel="noopener">Supabase usage ↗</a>, choose the current month and All projects, and look at Egress. Type how much is <b>used so far</b>, not the 5 GB limit:</label><div><input id="gb" type="text" inputmode="decimal" autocomplete="off" placeholder="for example 0.35" aria-describedby="gbe"><span>GB</span><button class="btn" type="submit">Save</button></div><p id="gbe" class="err" role="alert"></p></form>'
   +'<p class="help">'+esc(i.help)+' Supabase does not share this number with other apps for your account yet, so please update it about once a week. You will be reminded here, and warned if the pace is too high.</p></article>';
 }
 function card(i){
@@ -92,6 +92,7 @@ function go(fresh){
 }
 out.addEventListener('submit',function(e){if(e.target.id!=='ent')return;e.preventDefault();var f=document.getElementById('gb'),m=document.getElementById('gbe'),b=e.target.querySelector('button'),v=parseFloat(f.value.replace(',','.'));if(/mb/i.test(f.value))v=v/1000;
  if(!isFinite(v)||v<0||v>1000){m.textContent='Type the number in GB, for example 1.25.';f.focus();return}
+ if(v>=5&&f.dataset.sure!==String(v)){f.dataset.sure=String(v);m.textContent='5 GB is the full limit. Type how much is used so far. If '+v+' GB is really used, press Save again.';f.focus();return}
  b.disabled=true;b.textContent='Saving…';m.textContent='';U.save(v).then(function(d){draw(d);try{parent!==window&&parent.JPUsageBar&&parent.JPUsageBar(d)}catch(x){}}).catch(function(x){m.textContent=x instanceof TypeError?'Could not connect. Check your internet and try again.':x.message;b.disabled=false;b.textContent='Save'})});
 again.onclick=function(){go(true)};go(false);
 })();
