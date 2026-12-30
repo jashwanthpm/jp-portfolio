@@ -67,7 +67,7 @@
  function no(){
   if(document.getElementById('jpro')||Date.now()-asked<400||!document.body)return;
   var d=document.createElement('div'),was=document.activeElement;d.id='jpro';
-  d.innerHTML='<div role="alertdialog" aria-modal="true" aria-labelledby="jprot" aria-describedby="jprop"><h2 id="jprot">View only</h2><p id="jprop">You can see everything in '+(NAMES[need]||'this section')+', but you can’t change it. Ask Jashwanth if you need to edit.</p><button type="button">OK</button></div>';
+  d.innerHTML='<div role="alertdialog" aria-modal="true" aria-labelledby="jprot" aria-describedby="jprop"><h2 id="jprot">View only</h2><p id="jprop">You can see everything in '+(need==='quotes'&&/view=packages/.test(location.search)?'Packages':NAMES[need]||'this section')+', but you can’t change it. Ask Jashwanth if you need to edit.</p><button type="button">OK</button></div>';
   function close(){d.remove();asked=Date.now();removeEventListener('keydown',key,true);if(was&&was.focus)was.focus({preventScroll:true})}
   function key(e){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}else if(e.key==='Tab')e.preventDefault()}
   d.addEventListener('click',function(e){e.stopPropagation();if(e.target===d||e.target.tagName==='BUTTON')close()});addEventListener('keydown',key,true);

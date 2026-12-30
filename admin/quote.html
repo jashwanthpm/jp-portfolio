@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script src="/assets/team.js?v=20261230c"></script><script src="/assets/admin-guard.js?v=20261224f"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Quotation Studio</title>
+<!doctype html><html lang="en"><head><script src="/assets/team.js?v=20261230d"></script><script src="/assets/admin-guard.js?v=20261224f"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Quotations</title>
 <link rel="icon" type="image/png" sizes="256x256" href="/images/favicon-1791284648615.png"><link rel="apple-touch-icon" href="/images/favicon-1791284648615.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -77,7 +77,7 @@ iframe{width:100%;height:100%;border:0;background:#0d0c0b}
  .ih{display:none}.ir{grid-template-columns:70px minmax(0,1fr) 92px 28px}.ir>div:first-child{grid-column:1/-1}.ir .am{padding-top:9px}
  .work{grid-template-columns:1fr}.pv{display:none}.ed{border:0}.work.showpv .ed{display:none}.work.showpv .pv{display:flex}
  .tabs{display:flex;border-bottom:1px solid var(--l);background:var(--p);flex:none}.tabs button{flex:1;height:42px;border:0;background:none;color:var(--m);font-weight:500;border-bottom:2px solid transparent;cursor:pointer}.tabs button.on{color:var(--fg);border-color:var(--a)}
- .doc,.brand small{display:none}.top{gap:7px;padding:0 10px;height:56px;min-height:56px}.brand b{font-size:17px}.top>a.btn.ghost{display:none}.top .modes{margin-left:0;padding:2px}.top .modes button{height:28px;padding:0 9px;font-size:11.5px}.top #lib{width:38px;padding:0}.top #wa{padding:0 10px}.btn.hm{display:none}
+ .doc,.brand small{display:none}.top{gap:7px;padding:0 10px;height:56px;min-height:56px}.brand b{font-size:17px}.top>a.btn.ghost{display:none}.top #lib{width:38px;padding:0}.top #wa{padding:0 10px}.btn.hm{display:none}
  .stage{padding:12px;overflow:auto;align-items:flex-start}.dev{width:100%;min-height:100%;border:1px solid var(--l);border-radius:12px;box-shadow:none;flex:1 1 auto}.dev.m{width:min(390px,100%);max-width:100%;min-height:100%;flex:0 1 390px;margin:0 auto;border:8px solid #26211c;border-radius:28px;box-shadow:0 16px 38px rgba(0,0,0,.38)}.pt{min-height:48px;height:auto;padding:7px 12px}.pt .seg{display:flex}.pt .lab{display:none}.g3{grid-template-columns:1fr 1fr}.dr{width:100%}
 }
 a.btn{color:var(--fg);text-decoration:none}a.btn.pri{color:#18120a}
@@ -100,11 +100,10 @@ a.btn{color:var(--fg);text-decoration:none}a.btn.pri{color:#18120a}
 .pke{border:1px solid var(--l);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--p2)}.pke .pr1{display:grid;grid-template-columns:1fr 120px;gap:8px}.pke .pr2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pke .pa{display:flex;gap:6px;margin-top:10px}.pke label{margin-top:8px}
 
 
-.modes{display:flex;background:var(--p2);border:1px solid var(--l);border-radius:11px;padding:3px;margin-left:6px;flex:none}.modes button{border:0;background:none;color:var(--m);height:30px;padding:0 13px;border-radius:8px;cursor:pointer;font-weight:500;font-size:12.5px;white-space:nowrap}.modes button.on{background:var(--a);color:#18120a}
 .pkw{display:none;flex:1;min-height:0;overflow:auto;background:radial-gradient(ellipse 70% 40% at 85% -5%,#1b1610,var(--bg) 70%);-webkit-overflow-scrolling:touch}body.pkmode .pkw{display:block}
-body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmode #nw,body.pkmode #cp,body.pkmode #wa{display:none!important}
-.pkw-in{max-width:1240px;margin:0 auto;padding:28px 22px calc(120px + env(safe-area-inset-bottom))}
-.pkw-head{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}.pkw-head h1{font:500 clamp(32px,5vw,46px)/1.05 'Cormorant Garamond',serif}.pkw-head p{color:var(--m);max-width:600px;margin-top:8px;font-size:13.5px}.pkw-act{display:flex;gap:10px;flex-wrap:wrap}
+body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmode #nw,body.pkmode #cp,body.pkmode #wa,body.pkmode .hm,body:not(.pkmode) .pko{display:none!important}
+.pkw-in{max-width:1240px;margin:0 auto;padding:16px 16px calc(120px + env(safe-area-inset-bottom))}
+.pkw-hint{color:var(--m);font-size:12.5px;margin-bottom:14px}
 .pkw-tabs{display:none;gap:4px;background:var(--p2);border:1px solid var(--l);border-radius:12px;padding:3px;margin-bottom:16px}.pkw-tabs button{flex:1;height:38px;border:0;border-radius:9px;background:none;color:var(--m);font-weight:500;cursor:pointer}.pkw-tabs button.on{background:var(--p3);color:var(--fg)}
 .pkw-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
 .pkcol{background:var(--p);border:1px solid var(--l);border-radius:18px;padding:18px}.pkcol-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}.pkcol-h h2{font:500 26px 'Cormorant Garamond',serif}.pkcol-t{display:flex;gap:2px;flex-wrap:wrap}
@@ -118,7 +117,7 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 .pkempty{grid-column:1/-1;text-align:center;color:var(--m);padding:34px 14px;border:1px dashed var(--l2);border-radius:14px}.pkempty b{display:block;font:500 24px 'Cormorant Garamond',serif;color:var(--fg);margin-bottom:4px}
 .plk{border:1px solid var(--l);border-radius:14px;padding:14px;background:var(--p2);margin-bottom:10px}.plk.off{opacity:.78}.plk-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.plk-t b{font-weight:600;font-size:14.5px;min-width:0;overflow-wrap:anywhere}.plk small{display:block;color:var(--m);font-size:12px;margin-top:3px}
 .plk-u{display:block;margin:10px 0;padding:8px 11px;border-radius:9px;background:var(--bg);border:1px solid var(--l);color:var(--a);font-size:12.5px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.plk-a{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.plk-a .btn{padding:0 6px;min-width:0}
+.plk-a{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:6px}.plk-a .btn{padding:0 6px;min-width:0}
 .pill.off{background:rgba(216,107,91,.15);color:#e59080}
 .pkst{color:var(--m);text-align:center;padding:28px 12px;font-size:13px}.pkst b{display:block;color:var(--fg);font:500 22px 'Cormorant Garamond',serif;margin-bottom:4px}.pkst .btn{margin-top:12px}
 .pksel{position:fixed;left:0;right:0;bottom:0;z-index:15;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,calc((100vw - 1240px)/2 + 22px)) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--p) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--l2);box-shadow:0 -16px 40px rgba(0,0,0,.4)}body.pkmode .pksel.on{display:flex}
@@ -132,7 +131,7 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 .pkok{text-align:center;padding:10px 20px 4px}.pkok .tick{width:54px;height:54px;border-radius:50%;margin:8px auto 12px;display:grid;place-items:center;background:rgba(127,194,155,.14);color:var(--ok);font-size:26px}.pkok h2{font:500 30px 'Cormorant Garamond',serif}.pkok p{color:var(--m);font-size:13px;margin:4px auto 14px;max-width:380px}
 .pkurl{display:flex;gap:8px;margin:0 20px 14px}.pkurl input{font-size:13px;color:var(--a)}
 .pkbtns{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:0 20px 8px}.pkbtns .btn{height:42px}
-@media(max-width:900px){.pkw-in{padding:18px 14px calc(120px + env(safe-area-inset-bottom))}.pkw-tabs{display:flex}.pkw-grid{grid-template-columns:1fr}.pkw-grid[data-pt="lib"] #pkLinks,.pkw-grid[data-pt="links"] #pkLib{display:none}.pkcol{padding:14px;border-radius:16px}.pkcards{grid-template-columns:1fr}.pkw-act{width:100%}.pkw-act .btn{flex:1}.brand>div{display:none}.modes button{padding:0 10px}.pksel-i small{max-width:38vw}
+@media(max-width:900px){.pkw-in{padding:14px 12px calc(120px + env(safe-area-inset-bottom))}.pkw-tabs{display:flex}.pkw-grid{grid-template-columns:1fr}.pkw-grid[data-pt="lib"] #pkLinks,.pkw-grid[data-pt="links"] #pkLib{display:none}.pkcol{padding:14px;border-radius:16px}.pkcards{grid-template-columns:1fr}.pkw-act{width:100%}.pkw-act .btn{flex:1}.modes button{padding:0 10px}.pksel-i small{max-width:38vw}
  .pkm{align-items:flex-end;padding:0}.pkmb{width:100%;border-radius:22px 22px 0 0;max-height:94dvh}.pkbtns{grid-template-columns:1fr 1fr}.pkbtns .btn:last-child{grid-column:1/-1}.plk-a{grid-template-columns:1fr 1fr}}
 
 /* start from a package */
@@ -166,10 +165,7 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 @media(max-width:900px){
  html,body{width:100%;max-width:100%;overflow-x:hidden}
  .top{width:100%;max-width:100%;min-width:0;gap:5px;padding-left:9px;padding-right:9px;overflow:hidden}
- .top .brand{display:none}
- .top .brand>div,#allToolsLink,.top #nw,.top #cp,.top .hm{display:none!important}
- .top .modes{flex:1 1 auto;min-width:0;margin:0;justify-content:center}
- .top .modes button{padding-left:8px;padding-right:8px;font-size:11px}
+ .top #allToolsLink,.top #nw,.top #cp,.top .hm{display:none!important}
  .top #lib{flex:0 0 38px;width:38px;min-width:38px;padding:0 4px;gap:3px}
  .top #wa{flex:0 0 auto;min-width:54px;padding:0 9px}
  .work,.ed,.scroll{min-width:0;max-width:100%;width:100%}
@@ -185,10 +181,6 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 /* Mobile header: balanced controls with a clear Library action and no clipped labels. */
 @media(max-width:900px){
  .top{display:flex;align-items:center;gap:6px;padding-left:10px;padding-right:10px;overflow:hidden}
- .top .brand{display:none}
- .top .brand>div{display:none!important}
- .top .modes{flex:1 1 0;min-width:0;width:auto;margin:0 1px;padding:2px;gap:1px}
- .top .modes button{flex:1 1 50%;min-width:0;height:32px;padding:0 5px;font-size:10.5px;white-space:nowrap}
  .top #lib{display:inline-flex!important;flex:0 0 auto;width:auto;min-width:0;height:34px;padding:0 8px;gap:5px;border-radius:9px;background:var(--p2);border:1px solid var(--l2);font-size:11px}
  .top #lib .t{display:inline!important;font-size:11px}
  .top #lib .bd2{margin-left:0;padding:1px 5px;font-size:10px;line-height:1.5}
@@ -197,82 +189,26 @@ body.pkmode .work,body.pkmode .tabs,body.pkmode .doc,body.pkmode #lib,body.pkmod
 }
 @media(max-width:380px){
  .top{gap:4px;padding-left:7px;padding-right:7px}
- .top .modes button{font-size:10px;padding:0 3px}
  .top #lib{padding:0 6px;gap:4px}
  .top #lib .t{font-size:10px}
  .top #wa{min-width:58px;padding:0 7px}
 }
 
-/* Mobile-only: give the Quotes / Package links switch its own clean row. */
-@media(max-width:900px){
- .top{
-  display:grid;
-  grid-template-columns:30px minmax(0,1fr) auto auto;
-  grid-template-areas:"brand spacer lib send" "modes modes modes modes";
-  align-content:center;
-  column-gap:8px;
-  row-gap:8px;
-  height:auto;
-  min-height:96px;
-  padding:9px 12px 10px;
-  overflow:visible;
- }
- .top .brand{display:none}
- .top .sp{grid-area:spacer;display:block;min-width:0}
- .top #lib{grid-area:lib;justify-self:end;height:36px;padding:0 11px;gap:6px;font-size:12px}
- .top #lib .t{font-size:12px}
- .top #lib .bd2{font-size:10.5px;padding:1px 6px}
- .top #wa{grid-area:send;height:36px;min-width:68px;padding:0 12px;font-size:12px}
- .top .modes{
-  grid-area:modes;
-  width:100%;
-  min-width:0;
-  height:38px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:3px;
-  margin:0;
-  padding:3px;
-  border-radius:10px;
- }
- .top .modes button{
-  width:100%;
-  min-width:0;
-  height:30px;
-  padding:0 8px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:7px;
-  font-size:12px;
-  line-height:1.2;
-  white-space:nowrap;
- }
-}
-@media(max-width:380px){
- .top{column-gap:6px;padding-left:9px;padding-right:9px}
- .top #lib{padding:0 8px}
- .top #wa{min-width:62px;padding:0 9px}
- .top .modes button{font-size:11.5px;padding:0 5px}
-}
-
-/* inside the studio on a phone: menu, section switch, library and send share one row */
+/* inside the studio on a phone: menu, title and buttons share one row */
 html.jpm body header.top.jphead{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;grid-template:none!important}
 html.jpm .jphead>*{margin:0!important;grid-area:auto!important}
-html.jpm .jphead .brand,html.jpm .jphead .sp,html.jpm .jphead #allToolsLink,html.jpm .jphead .doc,html.jpm .jphead .hm{display:none!important}
-html.jpm .jphead .modes{display:flex!important;flex:1 1 0!important;min-width:0!important;width:auto!important;height:38px!important;padding:3px!important;gap:2px!important}
-html.jpm .jphead .modes button{flex:1 1 auto;min-width:0;height:30px!important;padding:0 4px!important;font-size:11.5px!important;white-space:nowrap}
+html.jpm .jphead #allToolsLink,html.jpm .jphead .doc,html.jpm .jphead .hm{display:none!important}
 html.jpm .jphead #lib{flex:none!important;width:auto!important;height:38px!important;min-width:38px;padding:0 9px!important}
 html.jpm .jphead #lib .t{display:none!important}
 html.jpm .jphead #wa{flex:none!important;width:auto!important;height:38px!important;min-width:0!important;padding:0 11px!important}
-@media(max-width:380px){html.jpm .jphead .modes button{font-size:10.5px!important}html.jpm .jphead #wa{padding:0 9px!important}html.jpm .jphead #lib{padding:0 7px!important}}
+@media(max-width:380px){html.jpm .jphead #wa{padding:0 9px!important}html.jpm .jphead #lib{padding:0 7px!important}}
 
 /* view only: everything can be read, nothing can be changed */
+html.ro.jpm .pko{display:none!important}
 html.ro .lk,html.ro #pkpickcard,html.ro #paycard button,html.ro #nw,html.ro #wa,html.ro #cp,html.ro .sv,html.ro [data-rm]{display:none!important}html.ro .ed :is(input,select,textarea){opacity:.8}
 </style><script src="/assets/live.js?v=20261228"></script></head><body>
 <header class="top">
- <div class="brand"><div><b>Quotation Studio</b><small>Create &amp; send quotes</small></div></div><a class="btn ghost" id="allToolsLink" href="all/" title="All tools dashboard">All tools</a>
- <div class="modes" id="modes" role="tablist" aria-label="Studio section"><button type="button" data-m="q" class="on" role="tab">Quotes</button><button type="button" data-m="p" role="tab">Package links</button></div>
+ <div class="brand"><div><b id="pgt">Quotations</b><small>Create &amp; send quotes</small></div></div><a class="btn ghost" id="allToolsLink" href="all/" title="All tools dashboard">All tools</a>
  <div class="doc"><span id="dn">JP-0000-01</span><span class="pill" id="ds2">Draft</span><span class="sv"><i></i><span id="svt">Saved</span></span></div>
  <div class="sp"></div>
  <a class="btn hm" href="enquiries.html" title="Enquiry dashboard"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="t">Enquiries</span></a>
@@ -280,6 +216,7 @@ html.ro .lk,html.ro #pkpickcard,html.ro #paycard button,html.ro #nw,html.ro #wa,
  <button class="btn hm" id="nw"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="t">New</span></button>
  <button class="btn hm" id="cp"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span class="t">Copy link</span></button>
  <button class="btn pri" id="wa"><svg class="i" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>Send<span class="t">&nbsp;on WhatsApp</span></button>
+ <button class="btn pko" id="pkadd" type="button">New package</button><button class="btn pri pko" id="pkmake" type="button">Create link</button>
 </header>
 <nav class="tabs"><button class="on" id="te">Edit</button><button id="tp">Preview</button></nav>
 <div class="work" id="work">
@@ -327,10 +264,9 @@ html.ro .lk,html.ro #pkpickcard,html.ro #paycard button,html.ro #nw,html.ro #wa,
  <section class="pv"><div class="pt"><div class="seg"><button class="on" data-d="d"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Desktop</button><button data-d="m"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile</button></div><span class="lab">Live preview, what your client sees</span><div class="sp"></div><button class="btn sm" id="op">Open<svg class="i" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></button></div>
   <div class="stage"><div class="dev" id="dev"><iframe id="fr" title="Preview"></iframe></div></div></section>
 </div>
-<main class="pkw" id="pkw" aria-label="Package links">
+<main class="pkw" id="pkw" aria-label="Packages">
  <div class="pkw-in">
-  <div class="pkw-head"><div><h1>Package links</h1><p>Create your packages, pick one or several, and share them as a clean link. Every link keeps its own copy of the details, so editing a package later never changes what a client already received.</p></div>
-   <div class="pkw-act"><button class="btn" id="pkadd" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New package</button><button class="btn pri" id="pkmake" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>Create package link</button></div></div>
+  <p class="pkw-hint">Pick one or more packages and share them as a link. Links you already sent never change.</p>
   <div class="pkw-tabs" id="pkwt" role="tablist"><button type="button" data-pt="lib" class="on" role="tab">Packages <span class="bd2" id="pkcnt">0</span></button><button type="button" data-pt="links" role="tab">Shared links <span class="bd2" id="pklc">0</span></button></div>
   <div class="pkw-grid" id="pkgrid" data-pt="lib">
    <section class="pkcol" id="pkLib"><div class="pkcol-h"><h2>Your packages</h2><div class="pkcol-t"><button class="btn sm ghost" id="pksa" type="button">Select all</button><button class="btn sm ghost" id="pkso" type="button">Clear</button><button class="btn sm ghost" id="pkex" type="button">Export</button><button class="btn sm ghost" id="pkim" type="button">Import</button></div></div><div class="pkcards" id="pkcards"></div><input type="file" id="pkfile" accept="application/json" hidden></section>
@@ -674,9 +610,8 @@ $('#pkrf').onclick=loadLinks;
 function setPt(t){$('#pkgrid').dataset.pt=t;$$('#pkwt button').forEach(b=>b.classList.toggle('on',b.dataset.pt===t))}
 $('#pkwt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPt(b.dataset.pt)});
 let pkLoaded=false;
-function setMode(m){document.body.classList.toggle('pkmode',m==='p');$$('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));LS.set('q_mode',m);try{const u=new URL(location.href);if(m==='p')u.searchParams.set('view','packages');else u.searchParams.delete('view');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
+function setMode(m){document.body.classList.toggle('pkmode',m==='p');if(m==='p'){$('#pgt').textContent='Packages';document.title='Packages'}try{const u=new URL(location.href);if(m==='p')u.searchParams.set('view','packages');else u.searchParams.delete('view');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
  if(m==='p'&&!pkLoaded){pkLoaded=true;libPull();loadLinks()}}
-$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
 drawCards();drawLinks();
 {const sp=new URLSearchParams(location.search),fromEnq=sp.has('enq')||location.hash.length>2;setMode(fromEnq?'q':(sp.get('view')==='packages'?'p':'q'))}
 
