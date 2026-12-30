@@ -112,6 +112,7 @@ function open(o){
   const press=(id,v)=>d.querySelectorAll(`[data-seg=${id}] button`).forEach(b=>b.setAttribute('aria-pressed',b.textContent===v));
   d.querySelectorAll('[data-seg] button').forEach(b=>b.onclick=()=>{const id=b.parentNode.dataset.seg;if(id==='way')way=b.textContent;else{kind=b.textContent;touched=true}press(id,b.textContent)});
  }
+ if(amt&&o.amount>0){amt.value=Math.min(due,Math.round(o.amount));if(list.length&&o.amount>=due)kind='Final payment';d.querySelectorAll('[data-seg=kind] button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===kind));show()}
  save.onclick=()=>{if(full||ro){d.close();return}const a=value();if(a)commit([...list,{a,n:kind,m:way,d:q('.date').value||today()}])};
  d.querySelectorAll('[data-psrm]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap to remove';return}commit(list.filter((_,i)=>i!==+b.dataset.psrm))});
 }

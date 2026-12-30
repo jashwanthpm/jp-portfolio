@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script src="/assets/team.js?v=20261230d"></script>
+<html lang="en"><head><script src="/assets/team.js?v=20261230e"></script>
 <script src="/assets/admin-guard.js?v=20261224f"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>Payments | JP Studio</title>
@@ -10,172 +10,73 @@
 <style>
 /* same look as the Enquiries workspace */
 *{box-sizing:border-box;margin:0}
-:root{color-scheme:dark;--bg:#0c0b0a;--p:#141210;--p2:#1a1714;--p3:#221e1a;--l:#2a2521;--l2:#38312b;--fg:#f0eae0;--m:#9a8f82;--a:#c9a46a;--ok:#7fc29b;--r:14px;--sa:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--bg:#0c0b0a;--p:#141210;--p2:#1a1714;--p3:#221e1a;--l:#2a2521;--l2:#38312b;--fg:#f0eae0;--m:#a1968a;--a:#c9a46a;--a2:#e4c791;--ok:#7fc29b;--bad:#ff9d8a;--r:14px;--sa:env(safe-area-inset-bottom,0px)}
 body{background:var(--bg);color:var(--fg);font:14px/1.5 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(24px + var(--sa))}
-a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
-h3{font:500 25px 'Cormorant Garamond',serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;min-height:58px;padding:env(safe-area-inset-top,0px) 16px 0;background:var(--p);border-bottom:1px solid var(--l)}
-.brand{display:flex;align-items:center;gap:11px;margin-right:auto;min-width:0}
-.brand img{width:32px;height:32px;border-radius:9px}
-.brand b{display:block;font:500 22px/1.1 'Cormorant Garamond',serif}.brand small{display:block;font-size:11px;color:var(--m)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--l2);background:var(--p2);cursor:pointer;font-weight:500;font-size:13px;white-space:nowrap}
-.btn:hover{border-color:var(--a)}.gold{background:var(--a);border-color:var(--a);color:#17120b;font-weight:600}
-.appnav{display:flex;gap:3px;padding:7px 14px 0;background:var(--p);border-bottom:1px solid var(--l)}
-.appnav button{border:0;border-bottom:2px solid transparent;background:none;color:var(--m);padding:10px 13px 11px;font-size:12.5px;cursor:pointer}
+.brand{display:flex;align-items:center;margin-right:auto;min-width:0}.brand b{font:500 21px/1.2 'Cormorant Garamond',serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 13px;border-radius:9px;border:1px solid var(--l2);background:var(--p2);font-weight:500;font-size:12.5px;white-space:nowrap}
+.btn:hover{border-color:var(--a)}.gold{background:var(--a);border-color:var(--a);color:#17120b;font-weight:600}.gold:hover{background:var(--a2)}.red{color:var(--bad)}
+.appnav{display:flex;gap:3px;padding:7px 14px 0;background:var(--p);border-bottom:1px solid var(--l);overflow-x:auto;scrollbar-width:none}
+.appnav button{flex:none;border:0;border-bottom:2px solid transparent;background:none;color:var(--m);padding:10px 13px 11px;font-size:12.5px}
 .appnav button.on{color:var(--fg);border-bottom-color:var(--a)}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px 16px 4px}
-.kpi{background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:11px 14px;min-width:0}
-.kpi small{display:flex;align-items:center;gap:7px;color:var(--m);font-size:11.5px}.kpi small i{width:7px;height:7px;border-radius:50%;background:var(--d)}
-.kpi b{display:block;font:600 27px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{display:flex;gap:10px;padding:10px 16px}
-.bar input{flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--l2);background:var(--p);font-size:16px}
-.bar select{min-height:44px;padding:0 10px;border-radius:11px;border:1px solid var(--l2);background:var(--p);font-size:13px}
-.chips{display:flex;gap:7px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
-.chip{flex:none;min-height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--l);background:none;color:var(--m);cursor:pointer;font-size:12.5px}
-.chip.on{background:var(--fg);color:#16110b;border-color:var(--fg)}.chip span{opacity:.6;margin-left:4px}
-.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));padding:0 16px}
-.card{background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:14px;min-width:0;display:flex;flex-direction:column;gap:9px}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;min-width:0}
-.nm{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;min-width:0}.nm span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;background:var(--p3);flex:none}
-.pill{flex:none;font-size:11.5px;background:var(--p2);border-radius:99px;padding:3px 10px;display:inline-flex;align-items:center;gap:6px}.pill i{width:7px;height:7px;border-radius:50%;background:var(--d)}
-.ln{color:var(--m);font-size:12.5px}
-.track{height:7px;border-radius:9px;background:var(--l);overflow:hidden}.track i{display:block;height:100%;background:var(--ok)}
-.month{grid-column:1/-1;display:flex;align-items:baseline;gap:9px;font:500 21px 'Cormorant Garamond',serif;margin-top:8px;border-bottom:1px solid var(--l);padding-bottom:5px}.month span{font:12px Inter,sans-serif;color:var(--m)}
-.sent b{font:600 22px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums}
-.acts{display:flex;gap:8px;margin-top:auto}.acts .btn{flex:1;min-height:42px}
-.empty{grid-column:1/-1;text-align:center;color:var(--m);padding:34px 16px;border:1px dashed var(--l2);border-radius:var(--r)}
-.earn{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;padding:14px 16px}
-.earn h2{font:500 22px 'Cormorant Garamond',serif;margin-bottom:10px}
-.chart{display:flex;align-items:flex-end;gap:8px;height:220px}
-.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:10px;color:var(--m);min-width:0}
-.chart i{display:block;width:100%;max-width:46px;background:var(--a);border-radius:6px 6px 2px 2px;min-height:2px}
-.hist{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--l);padding:9px 0}
-@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:first-child{grid-column:1/-1}.earn{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.top,.appnav{padding-left:12px;padding-right:12px}.brand small,.hm{display:none}.kpis,.bar,.earn{padding-left:12px;padding-right:12px}.chips,.list{padding-left:12px;padding-right:12px}.list{grid-template-columns:minmax(0,1fr)}}
+#out{display:flex;flex-direction:column;gap:12px;max-width:1240px;margin:0 auto;padding:14px 16px}
+.box{background:var(--p);border:1px solid var(--l);border-radius:var(--r);min-width:0}.box.late{border-color:#6b4038}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:4px 16px;font-size:13px}.bh h2{font-size:13px;font-weight:600}.bh span{color:var(--m)}.bh button.tx{border:0;background:none;color:#d9bd8b;font-size:12.5px;padding:8px 0}
+.serif{font:600 19px/1.2 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;white-space:nowrap}
+.m{color:var(--m);font-size:12px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.sum>div{padding:13px 16px;min-width:0}.sum small{display:block;color:var(--m);font-size:12px}.sum b{display:block;font:600 28px/1.2 'Cormorant Garamond',serif;font-variant-numeric:lining-nums}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:start}.cols.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pad{padding:0 16px 14px}
+.r{display:flex;align-items:center;gap:6px 14px;padding:10px 16px;border-top:1px solid var(--l)}
+.r .who{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left}.r .who b{display:block;font-size:13.5px;font-weight:600;overflow-wrap:anywhere}.r .who small{display:block;color:var(--m);font-size:12px;overflow-wrap:anywhere}button.who:hover b{color:var(--a2)}
+.r .wh{flex:none;width:132px;font-size:12.5px;color:var(--m)}.r .serif{flex:none;min-width:84px;text-align:right}.r .do{display:flex;gap:7px;flex:none}
+.t-late{color:var(--bad)!important}.t-soon{color:var(--a2)!important}.t-ok{color:var(--ok)!important}
+.br{padding:8px 0}.br div{display:flex;justify-content:space-between;gap:10px;font-size:13px}.br div b{font-weight:600}.br i{display:block;height:6px;margin-top:6px;border-radius:6px;background:var(--l);overflow:hidden}.br i::before{content:"";display:block;height:100%;width:var(--w);border-radius:6px;background:var(--c,var(--a))}
+.key{display:flex;gap:16px;color:var(--m);font-size:12px}.key i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--a)}.key i+*{}.key .o i{background:#73685c}
+.chart{display:flex;align-items:flex-end;gap:8px;height:168px;padding:0 16px 12px}
+.chart>div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:11px;color:var(--m)}.chart b{font-weight:400;color:var(--fg);margin-bottom:3px;white-space:nowrap}
+.chart .bars{display:flex;justify-content:center;align-items:flex-end;gap:3px;border-bottom:1px solid var(--l2)}.chart .bars i{width:40%;max-width:28px;border-radius:4px 4px 0 0;background:var(--a)}.chart .bars i+i{background:#73685c}.chart small{font-size:11px;padding-top:5px}
+.bar{display:flex;gap:8px}.bar input{flex:1;min-width:0;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--l2);background:var(--p);font-size:13px}.bar select{min-height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--l2);background:var(--p);font-size:13px}
+.chips{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none;flex:none}.chips .btn{margin-left:auto;flex:none}
+.chip{flex:none;min-height:34px;padding:0 13px;border-radius:99px;border:1px solid var(--l);background:none;color:var(--m);font-size:12.5px}.chip.on{background:var(--fg);color:#16110b;border-color:var(--fg)}.chip span{opacity:.6;margin-left:4px}
+.prog{height:6px;border-radius:9px;background:var(--l);overflow:hidden}.prog i{display:block;height:100%;background:var(--ok)}
+.ls .r:first-child{border-top:0}
+.r .prog{width:90px;flex:none}
+.month{margin:6px 0 -4px;font-size:12.5px;font-weight:500;color:var(--m)}
+.ch{display:flex;align-items:center;gap:10px}.ch h1{font:500 25px/1.15 'Cormorant Garamond',serif;overflow-wrap:anywhere}.ch>div{flex:1;min-width:0}
+.back{width:36px;height:36px;flex:none;border:1px solid var(--l2);border-radius:10px;background:none;font-size:18px;line-height:1}
+.tot{display:flex;flex-wrap:wrap;gap:10px 38px;padding:14px 16px 12px}.tot b{display:block;font:600 26px/1.2 'Cormorant Garamond',serif;font-variant-numeric:lining-nums}
+.keep{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 16px 14px;padding:10px 13px;border-radius:10px;background:var(--p2);font-size:13px}.keep b{font:600 23px/1.2 'Cormorant Garamond',serif;font-variant-numeric:lining-nums}
+.empty{text-align:center;color:var(--m);padding:30px 16px;border:1px dashed var(--l2);border-radius:var(--r);font-size:13px}.none{padding:12px 16px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.xr{display:grid;grid-template-columns:62px minmax(0,2fr) minmax(0,1fr) minmax(0,1.2fr) 100px;align-items:center;gap:4px 14px;width:100%;padding:11px 16px;border:0;border-top:1px solid var(--l);background:none;text-align:left;font-size:13px}button.xr:hover{background:var(--p2)}.xr b{font-weight:600;overflow-wrap:anywhere}.xr .a{text-align:right;font-weight:600}.xr:first-child{border-top:0}.xr.hd{color:var(--m);font-size:12px}
+/* small pop-up */
+.dlg{width:min(420px,calc(100vw - 24px));max-height:84dvh;margin:auto;padding:16px;overflow:auto;background:var(--p);color:var(--fg);border:1px solid var(--l2);border-radius:16px}.dlg::backdrop{background:#000b;backdrop-filter:blur(3px)}
+.dlg h3{margin:0 40px 2px 0;font:500 22px/1.2 'Cormorant Garamond',serif}.dlg .x{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--l2);background:none;font-size:19px;line-height:1}
+.dlg label,.dlg .l{display:block;margin:12px 0 5px;color:var(--m);font-size:12px}
+.in{width:100%;min-height:38px;padding:0 11px;border-radius:9px;border:1px solid var(--l2);background:var(--p2);font-size:13px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.kinds button{min-height:36px;border:1px solid var(--l2);border-radius:9px;background:var(--p2);font-size:12.5px;padding:0 4px}.kinds button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#17120b;font-weight:600}
+.pls{display:grid;gap:8px;margin-top:12px}.pl{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:6px}.pl .g{display:grid;grid-template-columns:1fr 1fr;gap:6px;grid-column:1/-1}.pl+.pl{padding-top:10px;border-top:1px solid var(--l)}.pl .del{border:0;background:none;color:var(--m);font-size:18px}
+.left{margin-top:10px;font-size:12.5px;color:var(--m)}.err{color:var(--bad);font-size:12.5px;margin-top:10px}.err:empty{display:none}
+.foot{display:flex;gap:8px;margin-top:14px}.foot .btn{min-height:40px;font-size:13px}.foot .gold{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(18px + var(--sa));transform:translateX(-50%);background:var(--fg);color:#16110b;border-radius:99px;padding:9px 17px;font-size:13px;font-weight:500;z-index:30}
+.sm{display:none}
+@media(max-width:860px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.cols,.cols.even{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#out{padding:12px;gap:10px}.top,.appnav{padding-left:10px;padding-right:10px}.lg{display:none}.sm{display:inline}.sum>div{padding:10px 14px}.sum b{font-size:24px}.appnav button{padding-left:10px;padding-right:10px}
+ .r{padding:11px 14px}.r.due{flex-wrap:wrap}.r.due .who{flex:1 1 60%}.r .wh{order:3;width:auto;flex:1}.r .do{order:4}.r .prog{order:3;flex:1;width:auto}.r.solo .wh{order:0;flex:none}
+ .bh{padding-left:14px;padding-right:14px}.pad{padding-left:14px;padding-right:14px}.btn{min-height:38px}.in,.bar input{font-size:16px}.chart{gap:3px;padding-left:10px;padding-right:10px}.chart b{font-size:9.5px}.chart small{font-size:10px}
+ .xr{grid-template-columns:minmax(0,1fr) auto;padding:11px 14px}.xr.hd{display:none}.xr .d{grid-row:2;color:var(--m);font-size:12px}.xr .k{display:none}.xr .c{grid-row:2;grid-column:2;color:var(--m);font-size:12px;text-align:right}.xr b{grid-row:1;grid-column:1}.xr .a{grid-row:1;grid-column:2}.tot{gap:10px 26px}.tot b{font-size:23px}.ch .btn{display:none}}
 </style></head><body>
 <header class="top">
- <a class="brand" href="/admin/all/"><span><b>Payments</b><small>Advances, balances and earnings</small></span></a>
- <a class="btn hm" href="/admin/all/">All tools</a><a class="btn hm" href="/admin/quote.html">Quotations</a><button class="btn gold" id="add" type="button" hidden>+ Add payment</button>
+ <a class="brand" href="/admin/all/"><span><b>Payments</b></span></a>
+ <button class="btn" id="addx" type="button" hidden><span class="lg">Add expense</span><span class="sm">Expense</span></button><button class="btn gold" id="add" type="button" hidden><span class="lg">Add payment</span><span class="sm">Payment</span></button>
 </header>
-<nav class="appnav"><button type="button" class="on" data-tab="clients">Clients</button><button type="button" data-tab="earn">Earnings</button></nav>
-<main id="out"><p class="empty" style="margin:16px">Loading your bookings…</p></main>
-<script src="/assets/pay-sheet.js?v=20261230"></script>
+<nav class="appnav" id="tabs" aria-label="Payments sections"><button type="button" data-tab="home">Overview</button><button type="button" data-tab="collect">To collect</button><button type="button" data-tab="clients">Clients</button><button type="button" data-tab="spent">Expenses</button><button type="button" data-tab="report">Report</button></nav>
+<main id="out"><p class="empty">Loading your bookings…</p></main>
+<dialog class="dlg" id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script src="/assets/dialog.js?v=20261228-old"></script>
+<script src="/assets/pay-sheet.js?v=20261230b"></script>
 <script src="/assets/enqdb.js?v=20261107-jp-only"></script>
-<script>
-(function(){
-const $=id=>document.getElementById(id),num=v=>Number(v)||0;
-const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const nice=d=>{const x=new Date(d+'T00:00:00');return isNaN(x)?'':x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
-let quotes=[],enqs=[],filter='booked',find='',sort='new',tab='clients';
-
-function total(s){const sub=(s.items||[]).reduce((n,x)=>n+num(x[2])*num(x[3]),0),base=sub-Math.min(num(s.f.ds),sub);return Math.round(base+base*num(s.f.g)/100)}
-/* quote numbers can repeat, so the saved enquiry id wins */
-const linked=r=>{const s=r.payload;return s.enqId?enqs.find(e=>String(e.id)===String(s.enqId)):enqs.find(e=>s.f.n&&String(e.quote_ref||'').split(' ')[0]===s.f.n)};
-function info(r){const s=r.payload,list=s.pays||[],paid=list.reduce((n,p)=>n+num(p.a),0),t=total(s),e=linked(r);
- return{r,list,paid,t,due:Math.max(0,t-paid),e,name:r.client_name||s.f.c||'(no name)',date:String(s.f.d||r.created_at||'').slice(0,10),
-  gone:!!s.enqId&&!e&&enqs.length>0,booked:paid>0||(e&&e.status==='booked')}}
-
-async function load(){
- try{
-  const [q,e]=await Promise.all([ENQDB.quoteList(),ENQDB.rest('GET','')]);
-  quotes=(q||[]).filter(r=>r.payload&&r.payload.f&&Array.isArray(r.payload.items));enqs=e||[];draw();
- }catch(x){$('out').innerHTML='<p class="empty" style="margin:16px"></p>';$('out').firstChild.textContent=x.message||'Could not load. Check your internet and reload.'}
-}
-
-const phone=j=>{let n=String(j.r.payload.f.ph||(j.e&&j.e.phone)||'').replace(/\D/g,'');return n.length===10?'91'+n:n};
-const head=(j,label,dot)=>`<div class="row"><span class="nm"><span class="av">${esc(j.name.trim().charAt(0).toUpperCase())}</span><span>${esc(j.name)}</span></span><span class="pill"><i style="--d:${dot}"></i>${label}</span></div>
- <div class="ln">${esc([j.r.payload.f.t||'Quotation',j.r.quote_no,j.e&&j.e.event_date?'Event '+nice(j.e.event_date):''].filter(Boolean).join(' · '))}</div>`;
-const RO=!!(window.JPTEAM&&!JPTEAM.edit('payments'));
-function card(j){
- /* a quotation that isn't booked has nothing "due" yet: show when it went out and for how much */
- if(!j.booked)return `<article class="card">${head(j,'Not booked','var(--m)')}
- <div class="row sent"><span class="ln">${j.r.status==='draft'?'Draft':'Sent'} ${nice(j.date)}</span><b>${j.t?inr(j.t):'No amount'}</b></div>
- ${RO?'':`<div class="acts"><button class="btn" type="button" data-open="${esc(j.r.id)}">Record advance</button></div>`}</article>`;
- const [label,dot]=j.t&&!j.due?['Fully paid','var(--ok)']:j.paid?['Part paid','var(--a)']:['No advance yet','#e0964f'];
- const ph=phone(j);
- const msg='Hi '+j.name+', a gentle reminder: the balance for quotation '+j.r.quote_no+' is '+inr(j.due)+'. Thank you!';
- return `<article class="card">${head(j,label,dot)}
- <div class="ln">Quotation dated ${nice(j.date)}</div>
- <div class="row"><span class="ln">Total ${inr(j.t)}</span><span class="ln">Paid ${inr(j.paid)}</span><b style="color:${j.due?'var(--a)':'var(--ok)'}">${j.due?'Due '+inr(j.due):'✓ Cleared'}</b></div>
- <div class="track"><i style="width:${j.t?Math.min(100,j.paid/j.t*100):0}%"></i></div>
- <div class="acts"><button class="btn gold" type="button" data-open="${esc(j.r.id)}">${j.due&&!RO?'+ Add payment':'View payments'}</button>${ph&&j.due?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(msg)}">Remind</a>`:''}</div></article>`;
-}
-function byMonth(list){
- if(sort!=='new'&&sort!=='old')return list.map(card).join('');
- let last;return list.map(j=>{const k=j.date.slice(0,7);let h='';
-  if(k!==last){last=k;const d=new Date(k+'-01T00:00:00'),n=list.filter(x=>x.date.slice(0,7)===k).length;
-   h=`<h2 class="month">${isNaN(d)?'No date':d.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}<span>${n}</span></h2>`}
-  return h+card(j)}).join('');
-}
-function infos(){
- const all=quotes.map(info).sort((a,b)=>b.date.localeCompare(a.date)||String(b.r.quote_no).localeCompare(String(a.r.quote_no)));
- const taken=new Set(all.filter(j=>j.e&&j.paid).map(j=>j.e.id));
- const ref=j=>String(j.e.quote_ref||'').split(' ')[0]===j.r.quote_no?0:1;
- [...all].sort((a,b)=>(a.e&&b.e?ref(a)-ref(b):0)).forEach(j=>{if(j.paid||!j.booked)return;if(taken.has(j.e.id))j.booked=false;else taken.add(j.e.id)});
- return all;
-}
-function draw(){
- const all=infos(),jobs=all.filter(j=>j.booked);
- /* what was sent: no drafts, and nothing whose enquiry has since been deleted */
- const sent=all.filter(j=>j.booked||(j.r.status!=='draft'&&!j.gone));
- const noQuote=enqs.filter(e=>e.status==='booked'&&!jobs.some(j=>j.e&&j.e.id===e.id));
- const pays=jobs.flatMap(j=>j.list.map(p=>({...p,who:j.name,id:j.r.id}))),got=pays.reduce((n,p)=>n+num(p.a),0),month=iso(new Date()).slice(0,7);
- const sum=l=>l.reduce((n,p)=>n+num(p.a),0);
- const kpis=[['Total received',inr(got),'var(--a)'],['This month',inr(sum(pays.filter(p=>String(p.d).startsWith(month)))),'#6fa8d8'],['Still to collect',inr(jobs.reduce((n,j)=>n+j.due,0)),'#e0964f'],['Booked value',inr(jobs.reduce((n,j)=>n+j.t,0)),'#b69ae0'],['Booked clients',jobs.length+noQuote.length,'var(--ok)']];
- let html='<div class="kpis">'+kpis.map(([l,v,d])=>`<div class="kpi"><small><i style="--d:${d}"></i>${l}</small><b>${v}</b></div>`).join('')+'</div>';
- if(tab==='clients'){
-  const sets={booked:jobs,due:jobs.filter(j=>j.due>0),done:jobs.filter(j=>j.t&&!j.due),quoted:sent.filter(j=>!j.booked),all:sent};
-  const shown=sets[filter].filter(j=>(j.name+' '+j.r.quote_no+' '+(j.r.payload.f.t||'')).toLowerCase().includes(find))
-   .sort((a,b)=>sort==='due'?b.due-a.due:sort==='name'?a.name.localeCompare(b.name):sort==='old'?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
-  const extra=['booked','all'].includes(filter)?noQuote.filter(e=>e.name.toLowerCase().includes(find)):[];
-  html+=`<div class="bar"><input id="q" type="search" placeholder="Search name, quote number…" value="${esc(find)}"><select id="srt" aria-label="Sort">${[['new','Newest first'],['old','Oldest first'],['due','Highest due'],['name','Name A–Z']].map(([v,l])=>`<option value="${v}"${sort===v?' selected':''}>${l}</option>`).join('')}</select></div>
-  <div class="chips">${[['booked','Booked'],['due','Balance pending'],['done','Fully paid'],['quoted','Not booked yet'],['all','All quotations']].map(([k,l])=>`<button type="button" class="chip${filter===k?' on':''}" data-f="${k}">${l}<span>${sets[k].length+(k==='booked'||k==='all'?noQuote.length:0)}</span></button>`).join('')}</div>
-  <div class="list">${byMonth(shown)}${extra.map(e=>`<article class="card"><div class="row"><span class="nm"><span class="av">${esc(e.name.charAt(0).toUpperCase())}</span><span>${esc(e.name)}</span></span><span class="pill"><i style="--d:var(--ok)"></i>Booked</span></div><div class="ln">No quotation yet. Create one to record payments.</div><div class="acts"><a class="btn" href="/admin/quote.html">Create quotation</a></div></article>`).join('')}${shown.length||extra.length?'':'<p class="empty">Nothing here yet.</p>'}</div>`;
- }else{
-  const months=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);const k=iso(d).slice(0,7);return{l:d.toLocaleDateString('en-IN',{month:'short'}),v:sum(pays.filter(p=>String(p.d).startsWith(k)))}});
-  const max=Math.max(1,...months.map(m=>m.v)),recent=[...pays].sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,30);
-  html+=`<div class="earn"><section class="card"><h2>Last 6 months</h2><div class="chart">${months.map(m=>`<div><span>${m.v?inr(m.v):''}</span><i style="height:${m.v/max*80}%"></i>${m.l}</div>`).join('')}</div></section>
-  <section class="card"><h2>Recent payments</h2>${recent.map(p=>`<div class="hist"><span><b>${esc(p.who)}</b><br><small class="ln">${esc(nice(p.d))} · ${esc(p.n)} · ${esc(p.m)}</small></span><b>${inr(p.a)}</b></div>`).join('')||'<p class="ln">No payments recorded yet.</p>'}</section></div>`;
- }
- $('out').innerHTML=html;$('add').hidden=RO;
- if($('q')){$('q').oninput=ev=>{find=ev.target.value.toLowerCase();const at=ev.target.selectionStart;draw();$('q').focus();try{$('q').setSelectionRange(at,at)}catch(e){}};$('srt').onchange=ev=>{sort=ev.target.value;draw()}}
-}
-
-function pick(){
- const all=infos();
- const d=PaySheet.shell('Who paid you?','Choose a client',`<input class="find" type="search" placeholder="Search name or quote number" aria-label="Search clients"><div id="pl"></div>`);
- const find=d.querySelector('.find');
- const list=()=>{const f=find.value.toLowerCase();d.querySelector('#pl').innerHTML=all.filter(j=>(j.name+' '+j.r.quote_no).toLowerCase().includes(f)).sort((a,b)=>b.booked-a.booked).map(j=>`<button type="button" class="p-who" data-open="${esc(j.r.id)}"><span>${esc(j.name)}<small>${esc(j.r.quote_no)} · ${j.paid?'Paid '+inr(j.paid):'Nothing paid yet'}</small></span><b>${inr(j.t)}</b></button>`).join('')||'<p class="sub">No quotation found. Create one first.</p>'};
- find.oninput=list;list();
-}
-function open(id){
- const r=quotes.find(q=>String(q.id)===String(id));if(!r)return;const j=info(r);
- PaySheet.open({name:j.name,sub:[r.payload.f.t||'Quotation',r.quote_no].join(' · '),total:j.t,list:j.list,onSave:pays=>save(r,pays)});
-}
-/* Keep this device's Quotation Studio copy in step, so it never overwrites a payment. */
-function mirror(id,s){
- try{
-  const lib=JSON.parse(localStorage.getItem('q_lib'))||[],x=lib.find(y=>String(y.id)===String(id));
-  if(x){x.st.pays=s.pays;x.st.payAt=s.payAt;localStorage.setItem('q_lib',JSON.stringify(lib))}
-  const c=JSON.parse(localStorage.getItem('q_cur'));
-  if(c&&String(c.id)===String(id)){c.pays=s.pays;c.payAt=s.payAt;localStorage.setItem('q_cur',JSON.stringify(c))}
- }catch(e){}
-}
-async function save(r,pays){
- /* re-read first so edits made elsewhere are kept */
-  const fresh=(await ENQDB.quoteList()).find(q=>String(q.id)===String(r.id))||r;
-  const now=Date.now(),s={...fresh.payload,pays,payAt:now,updatedAt:new Date(now).toISOString()};
-  await ENQDB.quoteSave({id:r.id,client_name:fresh.client_name||'',quote_no:fresh.quote_no||'',status:fresh.status,payload:s});
-  r.payload=s;mirror(r.id,s);
-  const e=linked(r);
-  if(e&&pays.length&&e.status!=='booked'){try{await ENQDB.rest('PATCH','?id=eq.'+encodeURIComponent(e.id),{status:'booked'});e.status='booked'}catch(x){}}
-  draw();open(r.id);
-}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='add')pick();else if(b.dataset.open)open(b.dataset.open);else if(b.dataset.f){filter=b.dataset.f;draw()}else if(b.dataset.tab){tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));draw()}});
-load();
-})();
-</script></body></html>
+<script src="/assets/payments.js?v=1"></script>
+</body></html>

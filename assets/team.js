@@ -52,7 +52,7 @@
   gallery:'#bell,#deploybtn,#deployclose,#size,#gq,#q,#actq,#pkey,#bkq,#bkg,#shto,#shsu,#shtx,.shr *,[data-m=close],[data-m=prev],[data-m=next],[data-act=pop][data-p=grid],[data-act=pop][data-p=share],'+act('back bigopen bigdl bigname cardmenu cardcopy cardshare cardview cardopen copyshare copylink copyall copynames viewlive feedclear feedgo feedread person personclose personcopy actexport dlexport emexport actreload favcopy favexport copylr copydl copyfavall copyfav gtab dsec ssec asec dsub stsec dev filter fit set pick clearpick selectall dlsel dlone ctreload ctcopy ctcsv ctvcf ctone'),
   website:'#rail *,#pg,#dk,#mb,#mm,#mh,#mpop *,#help,#helpx,#pcl,[data-m],[data-t],[data-pk=retry],[data-p=own],'+act('gopen gback itog copyurl copy qpv helpopen signout'),
   quotes:'#lib,#sq,#pksa,#pkso,#dx,#op,#te,#tp,#pkrf,#pkex,#pkretry,#pm_pv,#ok_pv,[data-pt],[data-mc],[data-m],[data-d],[data-o],[data-pay],[data-lc],[data-lp],[data-pkprev]'
- },LOCK={enquiries:'#add,#mq,#bk,#ub,#dl,#la,#lt,#nt,#de,#e_ok,#a_k,#wsCSave,[data-st],[data-fu],[data-wsdate],[data-wscustom]',payments:'#add,[data-psrm]'};
+ },LOCK={enquiries:'#add,#mq,#bk,#ub,#dl,#la,#lt,#nt,#de,#e_ok,#a_k,#wsCSave,[data-st],[data-fu],[data-wsdate],[data-wscustom]',payments:'#add,#addx,[data-psrm],[data-plan],[data-cost],[data-x]'};
  var ITEM='button,input,select,textarea,label,[data-act],[contenteditable=true],.fz,#fbox,.wmed,.dz,.hct,[data-pkcard]',FIELD='input,select,textarea,[contenteditable=true]',HARD='select,input[type=range],input[type=color],input[type=date],input[type=file]';
  function lockedAt(t){
   if(!ro()||!t||!t.closest)return null;
@@ -116,7 +116,7 @@
    if(m&&((head.get('authorization')||'').indexOf('jpt_')>=0||(head.get('x-gh-token')||'').indexOf('jpt_')===0))q='fn='+m[1]+'&q='+encodeURIComponent(url.search.slice(1));
   }
   var way=String((init&&init.method)||(input&&input.method)||'GET').toUpperCase();
-  if(ro()&&way!=='GET'&&way!=='HEAD'&&(q!==null||/\/functions\/v1\/(jp-live|contacts)$/.test(url.pathname)||url.host==='files.sakkhi.co.in'&&way!=='POST'))
+  if(ro()&&way!=='GET'&&way!=='HEAD'&&(q!==null||/\/functions\/v1\/(jp-live|jp-money|contacts)$/.test(url.pathname)||url.host==='files.sakkhi.co.in'&&way!=='POST'))
    return Promise.resolve(new Response('{"error":"You can view this, but not change it.","message":"You can view this, but not change it."}',{status:403,headers:{'Content-Type':'application/json'}}));
   if(q===null)return real(input,init);
   return real(FN+'?'+q,{method:(init&&init.method)||'GET',headers:{'Content-Type':'application/json','x-team-token':tok},body:init&&init.body,cache:'no-store'}).then(function(r){

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pay Jashwanth JP</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a">
+<meta name="description" content="Pay by UPI."><meta property="og:type" content="website"><meta property="og:site_name" content="Jashwanth JP"><meta property="og:title" content="Pay Jashwanth JP"><meta property="og:description" content="Pay by UPI."><meta name="twitter:card" content="summary">
+<link rel="icon" href="/images/favicon-1791284648615.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{min-height:100dvh;display:grid;place-items:center;padding:24px;background:#0c0b0a;color:#f0eae0;font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(360px,100%);text-align:center}h1{font:500 24px/1.2 'Cormorant Garamond',serif}p{color:#a99d90;font-size:13.5px}
+.a{margin:26px 0 4px;font:600 54px/1.1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;overflow-wrap:anywhere}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:26px;border:0;border-radius:13px;background:#c9a46a;color:#17120b;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.u{display:flex;align-items:center;gap:10px;margin-top:12px;padding:6px 6px 6px 16px;border:1px solid #38312b;border-radius:13px;text-align:left}.u span{flex:1;min-width:0;overflow-wrap:anywhere}.u small{display:block;color:#a99d90;font-size:12px}.u button{min-height:44px;padding:0 16px;border:0;border-radius:9px;background:#221e1a;color:#f0eae0;font:500 13px Inter,sans-serif;cursor:pointer}
+.n{margin-top:18px}:focus-visible{outline:2px solid #f0eae0;outline-offset:2px}[hidden]{display:none!important}
+</style></head><body>
+<main><h1>Jashwanth JP</h1><p id="for">Photography</p><div class="a" id="amt" hidden></div><a class="b" id="go" hidden>Pay by UPI</a>
+<div class="u" id="ub" hidden><span><small>UPI ID</small><b id="upi" style="font-weight:500"></b></span><button type="button" id="cp">Copy</button></div>
+<p class="n" id="note">Loading…</p></main>
+<script src="/assets/live.js?v=20261228"></script>
+<script>
+/* The amount and quotation number come from the link. The UPI ID never does: it is read from the site itself,
+   so nobody can make a link on this address that pays someone else. */
+(async function(){
+ var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),a=Math.round(Number(q.get('a'))),ref=String(q.get('n')||'').replace(/[^\w-]/g,'').slice(0,24),upi='';
+ if(!(a>0&&a<1e8))a=0;
+ try{var d=await JPLive();upi=String((d&&d.quote||{}).upi||'').trim()}catch(e){}
+ if(!upi)try{upi=String(((await(await fetch('/content.json',{cache:'no-cache'})).json()).quote||{}).upi||'').trim()}catch(e){}
+ if(ref)$('for').textContent='Quotation '+ref;
+ if(a){$('amt').textContent='₹'+a.toLocaleString('en-IN');$('amt').hidden=false}
+ if(!/^[A-Za-z0-9._-]{2,256}@[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/.test(upi)){$('note').textContent='UPI is not available right now. Please message Jashwanth.';return}
+ $('upi').textContent=upi;$('ub').hidden=false;
+ var phone=/Android|iPhone|iPad/i.test(navigator.userAgent);
+ if(phone){$('go').href='upi://pay?pa='+encodeURIComponent(upi)+'&pn='+encodeURIComponent('Jashwanth JP')+(a?'&am='+a:'')+'&cu=INR&tn='+encodeURIComponent('Photography'+(ref?' '+ref:''));$('go').hidden=false}
+ $('note').textContent=phone?'Opens Google Pay, PhonePe or any UPI app. Send a screenshot after paying.':'Open this link on your phone to pay, or copy the UPI ID.';
+ $('cp').onclick=async function(){try{await navigator.clipboard.writeText(upi);this.textContent='Copied'}catch(e){getSelection().selectAllChildren($('upi'));this.textContent='Selected'}};
+})();
+</script></body></html>
