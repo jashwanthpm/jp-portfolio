@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Find your photos | Jashwanth JP</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="origin"><meta name="theme-color" content="#0c0b0a">
+<meta name="description" content="Take a selfie and see the photos you are in."><meta property="og:type" content="website"><meta property="og:site_name" content="Jashwanth JP"><meta property="og:title" content="Find your photos"><meta property="og:description" content="Take a selfie and see the photos you are in."><meta property="og:image" content="https://jp.sakkhi.co.in/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/favicon-1791284648615.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{background:#0c0b0a}body{min-height:100dvh;background:#0c0b0a;color:#f0eae0;font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1{font:500 34px/1.1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;text-wrap:balance}button,a.b{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}:focus-visible{outline:2px solid #f0eae0;outline-offset:3px}h1:focus{outline:0}
+.s{min-height:100dvh;width:min(430px,100%);margin:0 auto;display:flex;flex-direction:column;padding:18px 24px calc(26px + env(safe-area-inset-bottom))}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:13px;background:#c9a46a;color:#17120b;font-size:15.5px;font-weight:600;text-decoration:none}.b:disabled{opacity:.55;cursor:default}
+.b.two{min-height:50px;margin-top:10px;border:1px solid #38312b;background:#1a1714;color:#f0eae0;font-size:14.5px;font-weight:500}
+.m{color:#a99d90;font-size:13.5px}.t{color:#d8cfc3;font-size:16px}.bk{width:44px;height:44px;margin-bottom:18px;padding:0;border:1px solid #38312b;border-radius:12px;background:none;color:inherit;display:grid;place-items:center}
+.bk svg,.x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#hi{padding:0}#hi img{display:block;width:100%;height:48dvh;object-fit:cover;background:#1f1b17}#hi>div{flex:1;display:flex;flex-direction:column;padding:28px 24px calc(26px + env(safe-area-inset-bottom))}#hi h1{font-size:38px}#hi .m{margin-top:6px}#hi .t{margin:22px 0 28px}#hi .b{margin-top:auto}#hi .c{margin-top:14px;text-align:center;font-size:12.5px}
+.ov{position:relative;flex:0 1 min(380px,44dvh);min-height:200px;aspect-ratio:29/36;max-width:100%;margin:22px auto;border:2px solid #c9a46a;border-radius:50%/42%;overflow:hidden;background:#1f1b17}.ov video,.ov canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.ov svg{position:absolute;inset:0;width:100%;height:100%}
+.ck{display:flex;gap:12px;align-items:flex-start;margin-top:auto;font-size:13px;line-height:1.5;color:#d8cfc3;cursor:pointer}.ck input{flex:none;width:22px;height:22px;margin:0;accent-color:#c9a46a}
+.ck.no{color:#ffb3a4}.ck+.b{margin-top:18px}.w{min-height:22px;margin-top:4px;color:#ffb3a4;font-size:14px}.bar{height:4px;margin:0 0 12px;border-radius:4px;background:#2a2521;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#c9a46a;transition:width .3s}
+#re{width:min(1180px,100%);padding:0}#re header{padding:20px 20px 16px}#re header p{font-size:13px}#g{display:flex;gap:4px;flex:1;align-items:flex-start}#g>div{flex:1;min-width:0;display:grid;gap:4px}
+.p{position:relative;display:block;width:100%;padding:0;border:0;background:#1f1b17;overflow:hidden}.p img{display:block;width:100%;height:100%;object-fit:cover}.wm{position:absolute;transform:translate(-50%,-50%);pointer-events:none}.p img.wm{height:auto}
+.ft{position:sticky;bottom:0;padding:14px 20px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #2a2521;background:#0c0b0a}.ft .b{max-width:430px;margin:0 auto}.ls{display:flex;justify-content:space-between;gap:16px;max-width:430px;margin:4px auto 0}.ls button{min-height:44px;padding:0;border:0;background:none;color:#d9bd8b;font-size:13.5px}
+#v{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#060505;color:#f0eae0}#v[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}#v>div{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;color:#a99d90;font-size:13px}.x{width:44px;height:44px;border:0;background:none;color:#f0eae0;display:grid;place-items:center}
+#v>#vs{position:relative;padding:0;min-height:0;display:grid;place-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}#vs>span{position:relative;display:block;max-width:100%;max-height:100%}#vs img.f{display:block;max-width:100vw;max-height:calc(100dvh - 130px)}#v .b{width:auto;min-height:44px;padding:0 22px;margin:0 auto;font-size:14px}#v .a{width:44px;height:44px;border:0;background:none;color:#f0eae0;font-size:24px}
+.mid{margin:auto 0}.mid p{margin-top:12px}
+@media(min-width:700px){#re header{padding:36px 24px 22px}#hi img{height:46dvh;border-radius:0 0 18px 18px}}
+#nt[hidden]+button{margin:0 auto}
+</style></head><body>
+<main>
+<section class="s" id="ld"><p class="m mid" role="status">Loading…</p></section>
+<section class="s" id="hi" hidden><img id="cv" alt=""><div><h1 id="nm" tabindex="-1"></h1><p class="m" id="dt"></p><p class="t">Were you there? Take a selfie and see the photos you are in.</p><button class="b" id="go">Find my photos</button><p class="m c">Photographs by Jashwanth JP</p></div></section>
+<section class="s" id="se" hidden><button class="bk" data-home aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">Take a selfie</h1><p class="m">Look straight, in good light, without sunglasses.</p>
+<div class="ov"><svg viewBox="0 0 290 360" aria-hidden="true"><circle cx="145" cy="150" r="66" fill="#3a332b"/><path d="M22 360c8-92 62-128 123-128s115 36 123 128z" fill="#3a332b"/></svg><video id="cam" playsinline muted autoplay hidden></video><canvas id="sh" hidden></canvas></div>
+<p class="w" id="wn" role="status"></p><div class="bar" id="br" hidden><i></i></div>
+<label class="ck" id="ck"><input type="checkbox" id="ok"><span>I am 18 or older, this is my own face, and it can be used once to find my photos. The selfie stays on my phone.</span></label><button class="b" id="tk" disabled>Starting the camera…</button></section>
+<section class="s" id="re" hidden><header><p class="m" id="rn"></p><h1 id="rc" tabindex="-1"></h1></header><div id="g"></div><div class="ft"><button class="b" id="da"></button><div class="ls"><button id="nt">Some are not me</button><button data-again>Try another selfie</button></div></div></section>
+<section class="s" id="no" hidden><button class="bk" data-home aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="mid"><h1 tabindex="-1">We could not<br>find you yet</h1><p class="t" style="font-size:15px">Try once more facing a window or a light. Heavy makeup, a side face or sunglasses can hide you from the finder.</p></div><button class="b" data-again>Try another selfie</button><a class="b two" id="wa" target="_blank" rel="noopener" hidden>Ask Jashwanth on WhatsApp</a></section>
+<section class="s" id="er" hidden><div class="mid"><h1 id="eh" tabindex="-1"></h1><p class="t" id="et" style="font-size:15px"></p></div><button class="b" id="eb">Try again</button></section>
+</main>
+<dialog id="v" aria-label="Photo"><div><span id="vc"></span><button class="x" id="vx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="vs"></div><div><button class="a" id="vp" aria-label="Previous photo">‹</button><button class="b" id="vd">Download</button><button class="a" id="vn" aria-label="Next photo">›</button></div></dialog>
+<script src="/assets/face/face.js?v=1"></script><script src="/assets/save-photos.js?v=20261231a"></script>
+<script>
+(function(){'use strict';
+var FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/jp-faces',$=function(i){return document.getElementById(i)},K=(new URLSearchParams(location.search).get('k')||'').toLowerCase(),G=null,all=[],L=[],strict=false,at=0,cam=null,busy=false,turn=0;
+function show(id){['ld','hi','se','re','no','er'].forEach(function(x){$(x).hidden=x!==id});scrollTo(0,0);var h=$(id).querySelector('h1');if(h&&id!=='hi')h.focus({preventScroll:true});if(id!=='se')stop()}
+function ask(o){return fetch(FN+(o?'':'?k='+encodeURIComponent(K)),o?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({k:K},o)),cache:'no-store'}:{cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||'Please check your internet and try again.');e.closed=j.closed;e.said=1;throw e}return j})},function(){throw new Error('Please check your internet and try again.')})}
+function fail(e){$('eh').textContent=e.closed?'This link is not open':'Something did not load';$('et').textContent=e.closed?'Please ask the person who sent it to you.':e.said?e.message:'Please check your internet and try again.';$('eb').hidden=!!e.closed;show('er')}
+var pic=function(p,w){return /lh3\.googleusercontent\.com\/d\//.test(p)?p.replace(/=w\d+$/,'=w'+w):p},thumb=function(p){return /^\/images\/[^/]/.test(p)?p.replace('/images/','/images/t/'):pic(p,700)};
+var clean=function(s){var t=document.createElement('textarea');t.innerHTML=String(s||'').replace(/</g,'&lt;');return t.value.trim()};
+function begin(){show('ld');if(!/^[a-z2-9]{12}$/.test(K))return fail({closed:1});ask().then(function(j){G=j;G.name=clean(j.name)||'Your photos';$('nm').textContent=$('rn').textContent=G.name;$('dt').textContent=clean(j.date);$('dt').hidden=!j.date;document.title='Find your photos | '+G.name;
+ if(j.cover){$('cv').src=pic(j.cover,1200);if(/^[\d. %]+$/.test(j.focus||''))$('cv').style.objectPosition=j.focus}else $('cv').hidden=true;
+ var n=String(j.phone||'').replace(/\D/g,'').replace(/^0+/,'');if(n.length===10)n='91'+n;if(n.length>10){$('wa').href='https://wa.me/'+n+'?text='+encodeURIComponent('Hi Jashwanth, I could not find my photos from '+G.name+'. Can you help me?');$('wa').hidden=false}
+ show('hi')}).catch(fail)}
+$('eb').onclick=begin;
+
+/* ---- the selfie ---- */
+function stop(){turn++;if(cam){cam.getTracks().forEach(function(t){t.stop()});cam=null}$('cam').srcObject=null;$('cam').hidden=true}
+function say(t){$('wn').textContent=t||''}
+function step(x){$('br').hidden=x===null;if(x!==null)$('br').firstChild.style.width=Math.round(x*100)+'%'}
+var need=function(){var d=JPSave.inApp?' Open this link in Chrome or Safari and try again.':' Allow the camera for this page in your browser settings, then try again.';return'The camera is not open.'+d};
+async function selfie(){
+ show('se');stop();var me=turn;busy=false;say('');step(null);$('sh').hidden=true;$('tk').disabled=true;$('tk').textContent='Starting the camera…';$('tk').onclick=take;
+ JPFace.load().catch(function(){});
+ try{var s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});
+  if(me!==turn){s.getTracks().forEach(function(t){t.stop()});return}
+  cam=s;$('cam').srcObject=s;$('cam').hidden=false;await $('cam').play().catch(function(){});$('tk').disabled=false;$('tk').textContent='Take photo';
+  s.getVideoTracks()[0].onended=function(){if(cam===s&&!busy){stop();again(need())}};
+ }catch(e){if(me===turn)again(e&&e.name==='NotFoundError'?'This device has no camera. Open the link on your phone.':need())}
+}
+function again(t){say(t);step(null);$('tk').disabled=false;$('tk').textContent='Try again';$('tk').onclick=selfie}
+$('ok').onchange=function(){$('ck').classList.toggle('no',false);if(this.checked)say('')};
+async function take(){
+ if(busy||!cam)return;if(!$('ok').checked){$('ck').classList.add('no');say('Please tick the box first.');$('ok').focus();return}
+ var v=$('cam');if(!v.videoWidth)return;busy=true;say('');$('tk').disabled=true;$('tk').textContent='Finding your photos…';
+ /* three quick frames: one blink or blur does not spoil the search */
+ var F=[];for(var i=0;i<3;i++){var c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);F.push(c);if(i<2)await new Promise(function(r){setTimeout(r,220)})}
+ var s=$('sh');s.width=F[2].width;s.height=F[2].height;s.getContext('2d').drawImage(F[2],0,0);s.hidden=false;stop();var me=turn;
+ try{step(.05);await JPFace.load(step);step(.5);var sum=null,ok=0;
+  for(var f of F){var A=await JPFace.faces(f,{max:1000,min:40,most:4});if(me!==turn)return;var a=A[0];if(!a)continue;
+   if(A[1]&&A[1].w*A[1].h>a.w*a.h*.45)throw{see:'Two faces are in the picture. Take it alone.'};
+   if(a.w<A.width*.13)throw{see:'Come a little closer to the camera.'};
+   ok++;sum=sum?sum.map(function(x,i){return x+a.v[i]}):Array.from(a.v);step(.5+ok*.12)}
+  if(!ok)throw{see:'We could not see a face. Face a light and look straight.'};
+  var n=Math.sqrt(sum.reduce(function(t,x){return t+x*x},0));
+  var j=await ask({action:'find',v:sum.map(function(x){return Math.round(x/n*1e5)/1e5})});if(me!==turn)return;
+  step(1);F=null;s.width=s.height=1;all=j.photos||[];strict=false;busy=false;if(all.length)results();else show('no');
+ }catch(e){if(me!==turn)return;busy=false;if(e&&e.closed)return fail(e);again(e&&e.see||e&&e.said&&e.message||'Something did not load. Please check your internet and try again.')}
+}
+$('go').onclick=selfie;document.querySelectorAll('[data-again]').forEach(function(b){b.onclick=selfie});document.querySelectorAll('[data-home]').forEach(function(b){b.onclick=function(){show('hi')}});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&cam&&!busy){stop();again('');$('tk').textContent='Open the camera'}});
+
+/* ---- the photos ---- */
+var mark=function(r){var w=G.wm;if(!w||!w.src)return null;var k=(r>=1?w.land:w.port)||{x:w.x==null?92:w.x,y:w.y==null?92:w.y,size:w.size||22},s=String(w.src);if(!/^https?:/i.test(s))s='/'+s.replace(/^\/+/,'').split('/').map(encodeURIComponent).join('/');return{src:s+(w.version?'?v='+encodeURIComponent(w.version):''),x:k.x,y:k.y,size:k.size,o:(w.opacity==null?80:w.opacity)/100}};
+function stamp(box,r){var k=G.wmOn&&mark(r);if(!k)return;var i=new Image();i.src=k.src;i.alt='';i.className='wm';i.style.cssText='left:'+k.x+'%;top:'+k.y+'%;width:'+k.size+'%;opacity:'+k.o;box.appendChild(i)}
+var ratio=function(x){var s=x.size;return s&&s[0]>0&&s[1]>0?s[0]/s[1]:x.r||.667},cols=function(){return innerWidth>1000?4:innerWidth>640?3:2},shown=0;
+function results(){show('re');draw()}
+function draw(){
+ L=strict?all.filter(function(x){return x.sure}):all;var n=L.length,sure=all.filter(function(x){return x.sure}).length;$('rc').textContent='You are in '+n+' photo'+(n===1?'':'s');
+ $('da').textContent=n===1?'Download':'Download all '+n;$('da').hidden=!G.download;$('nt').hidden=!sure||sure===all.length;$('nt').textContent=strict?'Show all '+all.length:'Some are not me';
+ var c=shown=cols(),H=[],g=$('g');g.textContent='';for(var i=0;i<c;i++){g.appendChild(document.createElement('div'));H.push(0)}
+ L.forEach(function(x,i){var k=H.indexOf(Math.min.apply(0,H)),r=ratio(x),b=document.createElement('button'),m=new Image();H[k]+=1/r;b.className='p';b.style.aspectRatio=r;b.setAttribute('aria-label','Open photo '+(i+1));m.alt='';m.loading=i<8?'eager':'lazy';m.decoding='async';m.onerror=function(){m.onerror=null;m.src=x.p};m.onload=function(){if(!x.size){x.r=m.naturalWidth/m.naturalHeight;b.style.aspectRatio=x.r}};m.src=thumb(x.p);b.appendChild(m);stamp(b,r);b.onclick=function(){view(i)};g.children[k].appendChild(b)});
+}
+addEventListener('resize',function(){if(!$('re').hidden&&cols()!==shown)draw()});
+$('nt').onclick=function(){strict=!strict;draw();scrollTo(0,0)};
+function view(i){at=i;var x=L[i],s=$('vs'),b=document.createElement('span'),m=new Image();$('vc').textContent=(i+1)+' of '+L.length;m.className='f';m.alt='Photo '+(i+1);m.src=pic(x.p,1600);b.appendChild(m);s.textContent='';s.appendChild(b);m.onload=function(){stamp(b,m.naturalWidth/m.naturalHeight)};$('vd').hidden=!G.download;$('vp').style.visibility=i?'':'hidden';$('vn').style.visibility=i<L.length-1?'':'hidden';if(!$('v').open){$('v').showModal();document.body.style.overflow='hidden'}}
+var move=function(d){if(L[at+d])view(at+d)};$('vx').onclick=function(){$('v').close()};$('v').onclose=function(){document.body.style.overflow='';$('vs').textContent=''};$('vp').onclick=function(){move(-1)};$('vn').onclick=function(){move(1)};
+$('v').onkeydown=function(e){if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)};
+var x0=null;$('vs').ontouchstart=function(e){x0=e.touches.length===1?e.touches[0].clientX:null};$('vs').ontouchend=function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50)move(d<0?1:-1)};
+/* ---- saving ---- */
+var full=function(x){var o=x.o||x.p,m=o.match(/[?&]id=([\w-]+)/);if(/drive\.google\.com\/uc/.test(o)&&m)return'https://lh3.googleusercontent.com/d/'+m[1]+'=s0';return o};
+async function bake(blob){var bm=await createImageBitmap(blob),k=mark(bm.width/bm.height);if(!k)return blob;var i=new Image();i.src=k.src;await i.decode();var q=Math.min(1,6000/Math.max(bm.width,bm.height),JPSave.phone?Math.sqrt(16e6/(bm.width*bm.height)):1),c=document.createElement('canvas'),W=c.width=Math.round(bm.width*q),H=c.height=Math.round(bm.height*q),g=c.getContext('2d'),w=W*k.size/100,h=w*i.naturalHeight/i.naturalWidth;g.drawImage(bm,0,0,W,H);g.globalAlpha=k.o;g.drawImage(i,W*k.x/100-w/2,H*k.y/100-h/2,w,h);return new Promise(function(y,n){c.toBlob(function(b){b?y(b):n()},'image/jpeg',.92)})}
+function item(x,i){return async function(){var r=null,u=full(x);for(var n=0;n<3;n++){try{r=await fetch(u);if(r.ok)break}catch(e){}if(n<2)await new Promise(function(y){setTimeout(y,500*(n+1))})}if(!r||!r.ok)throw 0;var b=await r.blob(),nm=x.n||'photo-'+String(i+1).padStart(3,'0')+'.jpg';if(G.wmDl){b=await bake(b);nm=nm.replace(/\.\w+$/,'')+'.jpg'}if(!/\.\w{3,4}$/.test(nm))nm+='.jpg';return{blob:b,name:nm}}}
+$('da').onclick=function(){JPSave.many(L.map(item),G.name.replace(/[^\p{L}\p{N} -]/gu,'').trim()||'photos')};
+$('vd').onclick=function(){var i=at,x=L[i];$('v').close();JPSave.one(item(x,i),G.wmDl?'':/lh3\./.test(full(x))?full(x):'')};
+begin();
+})();
+</script></body></html>

@@ -1,0 +1,4 @@
+Free tools used by the guest photo finder
+- find.onnx: YuNet face detector, OpenCV Zoo, MIT License
+- match.onnx: SFace face recognizer, OpenCV Zoo, Apache License 2.0
+- ort*: ONNX Runtime Web, Microsoft, MIT License

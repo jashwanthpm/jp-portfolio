@@ -338,7 +338,7 @@ function applyDesign(c){coverCss();const d=c.dz||{},f=FONTS[d.font];
 
 /* phones save through save-photos.js; laptops keep the normal download */
 const isPhone=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-let saveJs=null;const phoneSave=()=>saveJs||(saveJs=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/assets/save-photos.js?v=20261228v';s.onload=()=>ok(window.JPSave);s.onerror=()=>{saveJs=null;no()};document.head.appendChild(s)}));
+let saveJs=null;const phoneSave=()=>saveJs||(saveJs=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/assets/save-photos.js?v=20261231a';s.onload=()=>ok(window.JPSave);s.onerror=()=>{saveJs=null;no()};document.head.appendChild(s)}));
 async function dlGet(url,name){let r=null;for(let i=0;i<3;i++){try{r=await dlRead(url);if(r.ok)break}catch{}if(i<2)await new Promise(ok=>setTimeout(ok,500*(i+1)))}
  if(!r||!r.ok)throw Error('Could not fetch '+name);let blob=await r.blob();if(!blob.size)throw Error('Empty photo');if(wmDl()){blob=await wmBake(blob);name=name.replace(/\.\w+$/,'')+'.jpg'}return{blob,name}}
 async function dlBlob(a){if(isPhone){try{const S=await phoneSave(),u=a.href,n=a.getAttribute('download')||'photo.jpg',x=dlFetch(u);return S.one(()=>dlGet(u,n),wmDl()||x.startsWith(R2H)?'':/drive\.google\.com\/uc/.test(x)?'https://lh3.googleusercontent.com/d/'+gid(x)+'=s0':x)}catch{}}

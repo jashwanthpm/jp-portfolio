@@ -49,7 +49,7 @@ async function many(items,zip){const T=items.length;if(!T)return;if(T===1)return
   const used=new Set();got.forEach(r=>{const d=r.name.lastIndexOf('.'),b=d>0?r.name.slice(0,d):r.name,e=d>0?r.name.slice(d):'';let n=r.name;for(let i=1;used.has(n.toLowerCase());i++)n=b+' ('+i+')'+e;used.add(n.toLowerCase());r.name=n});
   const files=got.map(r=>file(r.blob,r.name)),upto=at-(carry?1:0),all=from===0&&upto>=T,shareable=ios&&canShare(files);let z=null;
   const makeZip=async()=>{await jszip();const j=new JSZip();got.forEach(r=>j.file(r.name,r.blob));return j.generateAsync({type:'blob',compression:'STORE'})};
-  if(!shareable)try{z=await makeZip()}catch{S.set('<h3>The download could not be prepared</h3><p>Please check your internet and try again.</p><button data-c>Close</button>');break}
+  if(!shareable)try{z=await makeZip()}catch{S.set('<h3>The download could not be prepared</h3><p>Please check your internet and try again.</p><button data-c>Close</button>');try{lock&&lock.release()}catch{}return}
   if(!S.on)break;
   await new Promise(next=>{const poll=setInterval(()=>{if(!S.on)done()},300),done=()=>{clearInterval(poll);next()};
    S.set(`<h3>${all?'Your photos are ready':`Photos ${from+1} to ${upto} are ready`}</h3><p>${shareable?`Tap the button, then choose <b>Save ${got.length} Images</b>.`:'Tap the button to save them as a ZIP file in your Downloads.'}${all?'':` ${T-upto>0?T-upto+' more to go after this.':'This is the last group.'}`}</p><div class="bar"><i style="width:${Math.round(upto/T*100)}%"></i></div><button class="go" data-s>Save ${got.length} photo${got.length>1?'s':''}</button>${upto<T?'<button data-n>Skip this group</button>':''}<button data-c>Stop</button>`);

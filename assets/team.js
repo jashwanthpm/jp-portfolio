@@ -118,7 +118,7 @@
    if(m&&((head.get('authorization')||'').indexOf('jpt_')>=0||(head.get('x-gh-token')||'').indexOf('jpt_')===0))q='fn='+m[1]+'&q='+encodeURIComponent(url.search.slice(1));
   }
   var way=String((init&&init.method)||(input&&input.method)||'GET').toUpperCase();
-  if(ro()&&way!=='GET'&&way!=='HEAD'&&(q!==null||/\/functions\/v1\/(jp-live|jp-money|contacts)$/.test(url.pathname)||url.host==='files.sakkhi.co.in'&&way!=='POST'))
+  if(ro()&&way!=='GET'&&way!=='HEAD'&&(q!==null||/\/functions\/v1\/(jp-live|jp-money|jp-faces|contacts)$/.test(url.pathname)||url.host==='files.sakkhi.co.in'&&way!=='POST'))
    return Promise.resolve(new Response('{"error":"You can view this, but not change it.","message":"You can view this, but not change it."}',{status:403,headers:{'Content-Type':'application/json'}}));
   if(q===null)return real(input,init);
   return real(FN+'?'+q,{method:(init&&init.method)||'GET',headers:{'Content-Type':'application/json','x-team-token':tok},body:init&&init.body,cache:'no-store'}).then(function(r){
