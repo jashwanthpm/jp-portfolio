@@ -825,7 +825,8 @@
       "askPhone": true,
       "showFileNames": true,
       "stubSig": "[\"Gagan vihari\",\"\",true,false,true,\"https://lh3.googleusercontent.com/d/1TBMax9Vb5QiP5q6p6sQEEDq7HsoKLj-Q=w2000\",\"63% 62%\",\"/share.jpg\",1792136406810,\"Jashwanth JP\"]",
-      "dz": {}
+      "dz": {},
+      "finder": true
     },
     {
       "name": "Divya",
@@ -2199,7 +2200,8 @@
             "/images/1791541114393-u3qq.jpg"
           ]
         }
-      ]
+      ],
+      "dz": {}
     },
     {
       "name": "Happy 40♡",
@@ -11908,7 +11910,7 @@
   "obNoteHeading": "Let's make something\n*unordinary.*",
   "obNoteText": "Open to thoughtful creative collaborations, expressive portraits and ideas that feel a little different. If it speaks to both of us, let's make it happen.",
   "obIgLabel": "Explore Offbeat on Instagram ↗",
-  "_rev": 1798485741724,
+  "_rev": 1798658733514,
   "videos": {
     "https://lh3.googleusercontent.com/d/18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv=w2000": "18qqzD_j_zx5wCbOkPAOhyjT1jENW0KRv",
     "https://lh3.googleusercontent.com/d/1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7=w2000": "1k14f71rrvBmOPHdY0hIn87yHpt9DWjy7",
