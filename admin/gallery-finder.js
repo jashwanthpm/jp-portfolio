@@ -11,14 +11,14 @@ const ffLoad=slug=>{const s=FF[slug]=FF[slug]||{};if(s.wait)return;s.wait=1;s.er
 const ffShow=slug=>{if(view==='client'&&gTab==='settings'&&sSec==='finder'&&CUR()&&CUR().slug===slug)render()};
 const ffSw=(id,on,t,d,off)=>`<label class="swrow"><span><b>${t}</b><small>${d}</small></span><span class="sw"><input type="checkbox" data-ff="${id}" ${on?'checked':''} ${off?'disabled':''}><i></i></span></label>`;
 function ffHTML(c){
- const s=FF[c.slug],top=`<h2 class="sh">Guest photo finder</h2><p class="hp">Guests take a selfie and see only the photos they are in.</p>`,card=x=>`<div class="scard">${x}</div>`;
+ const s=FF[c.slug],top=`<h2 class="sh">Guest photo finder</h2><p class="hp">A selfie shows each person the photos they are in.</p>`,card=x=>`<div class="scard">${x}</div>`;
  if(!s||!s.ok){if(!s||(!s.err&&!s.wait))ffLoad(c.slug);return top+card(s&&s.err?`<b>This did not load</b><small>${esc(s.err)}</small><div class="actions"><button data-act="ffload">Try again</button></div>`:'<small>Loading…</small>')}
  const P=ffPhotos(c,s),n=P.filter(p=>s.done.has(p)).length,left=P.length-n,run=ffRun&&ffRun.slug===c.slug,F=ffFolders(c),ready=n>0&&!run;
  if(!P.length&&!s.done.size)return top+card('<b>No photos yet</b><small>Add photos to this gallery first.</small>');
- return top+`<div class="ffc">`+card(ffSw('on',s.on,'Let guests find their photos',s.on?'The link is open.':n?'The link is closed.':'Prepare the photos first.',!n&&!s.on)+ffSw('download',s.download,'Guests can download','Same size as your gallery download setting.'))
-  +(F.length>1?card(`<b>Folders</b><small>Turn off a folder that guests should never see.</small>`+F.map(x=>ffSw('f:'+x.id,!s.skip.includes(x.id),esc(x.name),x.photos.length+(x.photos.length===1?' photo':' photos'))).join('')):'')
+ return top+`<div class="ffc">`+card(ffSw('in',c.finder,'Find my photos button',c.finder?(dirty?'Press Publish changes to make it live.':'On in this gallery. No extra link to send.'):n?'Shows inside this client gallery.':'Prepare the photos first.',!n&&!c.finder))
+  +(F.length>1?card(`<b>Folders</b><small>Turn off a folder you want to leave out of the search.</small>`+F.map(x=>ffSw('f:'+x.id,!s.skip.includes(x.id),esc(x.name),x.photos.length+(x.photos.length===1?' photo':' photos'))).join('')):'')
   +card(`<div class="ffh"><b>${run?'Preparing the photos':left?(n?`${left} photo${left>1?'s':''} left to prepare`:'Prepare the photos'):'Photos are ready'}</b><small id="ffn">${n} of ${P.length} done</small></div><div class="ffb"><i id="ffb" style="width:${P.length?n/P.length*100:0}%"></i></div><small id="fft">${run?esc(ffRun.say):s.stopped?esc(s.stopped):left?`Done once for each gallery, on your laptop. About ${Math.max(1,Math.ceil(left*1.4/60))} minute${Math.ceil(left*1.4/60)>1?'s':''}.`:s.faces+' faces found.'}</small>${run?'<div class="actions"><button data-act="ffstop">Stop</button></div>':left?`<div class="actions"><button class="primary" data-act="ffgo">${n||s.stopped?'Continue':'Prepare photos'}</button></div>`:''}`)
-  +(s.on?card(`<b>Share with guests</b><small>This link opens the finder only, never the full gallery.</small><div class="actions"><button class="primary" data-act="ffwa">Share on WhatsApp</button><button data-act="ffcopy">Copy link</button><button data-act="ffcard">QR card to print</button><button data-act="ffopen">Try it</button></div>`):'')
+  +(n||s.on?card(ffSw('on',s.on,'Separate link for guests',s.on?'Opens the finder only, never the full gallery.':'For guests who should not see the full gallery.')+(s.on?ffSw('download',s.download,'Guests can download','Same size as your gallery download setting.')+`<div class="actions"><button class="primary" data-act="ffwa">Share on WhatsApp</button><button data-act="ffcopy">Copy link</button><button data-act="ffcard">QR card to print</button></div>`:'')):'')
   +(s.done.size||s.key?`<button class="ffdel" data-act="ffclear" ${ready||!run?'':'disabled'}>Delete face data for this gallery</button>`:'')+`</div>`;
 }
 const ffPic=async p=>{const go=async u=>{const i=new Image();i.crossOrigin='anonymous';i.src=u;await i.decode();return i};try{return await go(tsrc(p,1600))}catch{await new Promise(r=>setTimeout(r,900));return go(tsrc(p,1600))}};
@@ -27,7 +27,7 @@ async function ffPrepare(c){
  const slug=c.slug,s=FF[slug],R=ffRun={slug,say:'Getting ready…'},P=ffPhotos(c,s),Q=P.filter(p=>!s.done.has(p));let n=P.length-Q.length,lock=null,bad=0,fault='',t0=Date.now(),k=0;s.stopped='';render();
  try{
   try{lock=await navigator.wakeLock?.request('screen')}catch{}
-  if(!window.JPFace)await new Promise((ok,no)=>{const x=document.createElement('script');x.src='/assets/face/face.js?v=1';x.onload=ok;x.onerror=()=>no(new Error('Check your internet and try again.'));document.head.appendChild(x)});
+  if(!window.JPFace)await new Promise((ok,no)=>{const x=document.createElement('script');x.src='/assets/face/face.js?v=2';x.onload=ok;x.onerror=()=>no(new Error('Check your internet and try again.'));document.head.appendChild(x)});
   await JPFace.load();
   const ahead=new Map(),want=i=>{if(i<Q.length&&!ahead.has(i))ahead.set(i,ffPic(Q[i]).catch(()=>null))};let batch=[];
   const save=async()=>{if(!batch.length)return;const b=batch;batch=[];for(let i=0;;i++){try{await ffAsk(slug,{action:'add',items:b});break}catch(e){if(i>1||/view this|Not allowed/.test(e.message))throw e;await new Promise(r=>setTimeout(r,1500*(i+1)))}}
@@ -49,18 +49,18 @@ const ffText=c=>`Were you at ${String(c.name||'the event').replace(/&amp;/g,'&')
 async function ffAct(a){
  const c=CUR(),s=FF[c.slug];if(a==='ffload'){delete FF[c.slug];render();return}if(!s||!s.ok)return;
  if(a==='ffgo'){if(ffRun){toast('Another gallery is being prepared. Wait for it to finish.');return}
-  if(s.done.size||await JPDialog.confirm('The finder looks at every face in this gallery, also children. Ask the couple first, and tell them it can be deleted any time.',{title:'Have you asked the couple?',confirmText:'Yes, prepare photos',cancelText:'Not yet'}))ffPrepare(c)}
+  if(s.done.size||await JPDialog.confirm('It looks at every face in this gallery, also children. Ask the couple first, and tell them it can be deleted any time.',{title:'Have you asked the couple?',confirmText:'Yes, prepare photos',cancelText:'Not yet'}))ffPrepare(c)}
  else if(a==='ffstop'){if(ffRun){ffRun.stop=1;$('#fft').textContent='Stopping…'}}
  else if(a==='ffwa')window.open('https://wa.me/?text='+encodeURIComponent(ffText(c)),'_blank','noopener');
  else if(a==='ffcopy'){try{await navigator.clipboard.writeText(ffLink(s));toast('Link copied')}catch{JPDialog.prompt('Copy this link and send it.',{title:'Finder link',value:ffLink(s),confirmText:'Done'})}}
  else if(a==='ffopen')window.open(ffLink(s),'_blank','noopener');
  else if(a==='ffcard')ffCard(c);
  else if(a==='ffclear'){if(ffRun&&ffRun.slug===c.slug){toast('Stop preparing first.');return}
-  if(await JPDialog.confirm('The guest link will stop working. Your photos are not touched.',{title:'Delete the face data?',confirmText:'Delete',danger:true}))try{await ffAsk(c.slug,{action:'clear'});delete FF[c.slug];toast('Face data deleted.');render()}catch(e){toast(e.message)}}
+  if(await JPDialog.confirm('The Find my photos button and the guest link will stop working. Your photos are not touched.',{title:'Delete the face data?',confirmText:'Delete',danger:true}))try{await ffAsk(c.slug,{action:'clear'});delete FF[c.slug];if(c.finder){delete c.finder;mark()}toast('Face data deleted.');render()}catch(e){toast(e.message)}}
 }
-document.addEventListener('change',async e=>{const t=e.target,k=t.dataset&&t.dataset.ff;if(!k||!CUR())return;const c=CUR(),s=FF[c.slug],on=t.checked;t.disabled=true;
+document.addEventListener('change',async e=>{const t=e.target,k=t.dataset&&t.dataset.ff;if(!k||!CUR())return;const c=CUR(),s=FF[c.slug],on=t.checked;if(k==='in'){if(on)c.finder=true;else delete c.finder;mark();render();toast(on?'Button is on. Publish to make it live.':'Button is off. Publish to apply.');return}t.disabled=true;
  const b=k==='on'?{on}:k==='download'?{download:on}:{skip:on?s.skip.filter(x=>x!==k.slice(2)):[...s.skip,k.slice(2)]};
- try{Object.assign(s,await ffAsk(c.slug,{action:'set',...b}));if(k==='on')toast(on?'Finder is on.':'Finder is off.')}catch(x){toast(x.message)}ffShow(c.slug)});
+ try{Object.assign(s,await ffAsk(c.slug,{action:'set',...b}));if(k==='on')toast(on?'Link is on.':'Link is off.')}catch(x){toast(x.message)}ffShow(c.slug)});
 /* the card for tables and the entrance: A5, 300 dots per inch */
 async function ffCard(c){
  if(!window.qrcode)try{await new Promise((ok,no)=>{const x=document.createElement('script');x.src='/assets/vendor/qrcode.js?v=1';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}catch{toast('Check your internet and try again.');return}

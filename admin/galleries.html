@@ -754,7 +754,7 @@ input[type=file]{padding:6px 10px;color:var(--muted)}input[type=file]::file-sele
 @media(max-width:700px){.page{padding:18px 14px 90px}.page h1.big{font-size:34px}.scard,.panel{padding:16px}.srow{grid-template-columns:48px minmax(0,1fr) 70px}.sth{width:48px;height:48px}.page:not(.glist) .pagehead .sp{display:none}.page:not(.glist) .pagehead>button{flex:1 1 auto;padding:0 10px;white-space:nowrap}.page:not(.glist) .pagehead>div:first-child{flex:1 0 100%}}
 
 html.ro #save,html.ro [data-act=newclient]{display:none!important}
-</style><link rel="stylesheet" href="/admin/signin.css?v=2"><link rel="stylesheet" href="/assets/looks.css?v=20261229e"><script src="/assets/looks.js?v=20261229e"></script><script src="gallery-people.js?v=20261229b"></script><script src="gallery-finder.js?v=1"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
+</style><link rel="stylesheet" href="/admin/signin.css?v=2"><link rel="stylesheet" href="/assets/looks.css?v=20261229e"><script src="/assets/looks.js?v=20261229e"></script><script src="gallery-people.js?v=20261229b"></script><script src="gallery-finder.js?v=2"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
 
 <header class="top">
   <div class="brand">Gallery manager</div>
@@ -955,7 +955,7 @@ function sectionNav(c){
   const bd=on=>`<em class="onb ${on?'on':''}">${on?'ON':'OFF'}</em>`;
   let act_,cur_,rows;
   if(gTab==='design'){act_='dsec';cur_=dSec;rows=[['looks','Looks'],['cover','Cover'],['type','Fonts'],['color','Colour'],['look','Grid'],['crop','Crop'],['link','Sharing']]}
-  else if(gTab==='settings'){act_='ssec';cur_=sSec;rows=[['general','General','Name, date and links'],['privacy','Privacy','PIN and visibility'],['download','Download','Quality, PIN and access',bd((c.download||'off')!=='off')],['watermark','Watermark','Photos and downloads',bd(!!(c.wmOn||c.wmDl))],['finder','Guests','Find photos with a selfie',FF[c.slug]&&FF[c.slug].ok?bd(FF[c.slug].on):'']].concat(isCloud?[['favorites','Favorites','Client picks and limits',bd(c.favorites!==false)],['email','Client registration','Name, email and phone',bd(!!(c.emailGate||c.askName||c.askEmail||c.askPhone))]]:[])}
+  else if(gTab==='settings'){act_='ssec';cur_=sSec;rows=[['general','General','Name, date and links'],['privacy','Privacy','PIN and visibility'],['download','Download','Quality, PIN and access',bd((c.download||'off')!=='off')],['watermark','Watermark','Photos and downloads',bd(!!(c.wmOn||c.wmDl))]].concat(isCloud?[['finder','Find photos','With a selfie',bd(!!c.finder)],['favorites','Favorites','Client picks and limits',bd(c.favorites!==false)],['email','Client registration','Name, email and phone',bd(!!(c.emailGate||c.askName||c.askEmail||c.askPhone))]]:[])}
   else return '';
   return `<nav class="secnav">`+rows.map(r=>`<button class="nrow ${cur_===r[0]?'on':''}" data-act="${act_}" data-s="${r[0]}">${ICO(SI[r[0]])}<span><b>${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:''}</span>${r[3]||''}</button>`).join('')+'</nav>';
 }
@@ -982,7 +982,7 @@ function designControlsOld(c){
 }
 function settingsForm(c){
   const url=shareUrl(c),H=(t,d)=>`<h2 class="sh">${t}</h2><p class="hp">${d}</p>`,card=x=>`<div class="scard">${x}</div>`;
-  if(sSec==='finder')return ffHTML(c);
+  if(sSec==='finder'&&isCloud)return ffHTML(c);
   const sec=['general','privacy','download','watermark'].concat(isCloud?['favorites','email']:[]).includes(sSec)?sSec:'general';
   if(sec==='general')return H('General Settings','Name, event date and links.')+card(`<div class="two">${F('Gallery name','name',c.name||'')}${F('Event date','date',c.date||'')}</div>${F('Short story','story',c.story||'',true)}${F('WhatsApp message','shareMessage',c.shareMessage||defaultGalleryShare,true)}<small>Personalize the message before sharing. Use {gallery} for the gallery name, {url} for its link, {pin} for the client PIN and {downloadPin} for the download PIN. PIN lines are included only when that protection is enabled.</small>`)
     +(isCloud&&window.JPR2&&JPR2.pilot()?card(SW('Store new photos in Cloudflare','r2On',JPR2.wants(c),'Photos already in this gallery stay where they are.')):'')
