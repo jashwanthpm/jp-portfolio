@@ -28,7 +28,8 @@
  me.perms=me.perms||[];
  var path=location.pathname.replace(/index\.html$/,'');
  var NEED={'/admin/editor.html':'website','/admin/enquiries.html':'enquiries','/admin/quote.html':'quotes','/admin/payments.html':'payments','/admin/galleries.html':'gallery','/admin/culling-master.html':'culling','/admin/team.html':'owner','/admin/usage.html':'owner'};
- var need=NEED[path],real=window.fetch.bind(window),root=document.documentElement;
+ var need=NEED[path];if(need==='quotes'&&/[?&]view=packages\b/.test(location.search))need='packages'; /* one file, two sections */
+ var real=window.fetch.bind(window),root=document.documentElement;
 
  function toLogin(q){location.replace('/admin/team-login.html?'+(q?q+'&':'')+'return='+encodeURIComponent(location.pathname+location.search))}
  function forget(){LS.del('jp_tok');LS.del('jp_me')}
@@ -45,7 +46,7 @@
  /* ---------- view only: everything opens and can be read, nothing can be changed ----------
     In the first three tools anything that is not in the LOOK list is locked. Enquiries and Payments
     hide their buttons themselves, so only the few left over are named in LOCK. The server refuses changes too. */
- var NAMES={enquiries:'Enquiries',quotes:'Quotations',payments:'Payments',gallery:'Galleries',website:'the website editor'};
+ var NAMES={enquiries:'Enquiries',quotes:'Quotations',packages:'Packages',payments:'Payments',gallery:'Galleries',website:'the website editor'};
  var EVERY='.jsi *,.jpdlg-backdrop *,#jpro *,#jpmenu,summary,summary *,[data-go],input[type=search],[aria-label^=Close]';
  var act=function(l){return l.split(' ').map(function(a){return'[data-act='+a+']'}).join(',')};
  var LOOK={
@@ -53,6 +54,7 @@
   website:'#rail *,#pg,#dk,#mb,#mm,#mh,#mpop *,#help,#helpx,#pcl,[data-m],[data-t],[data-pk=retry],[data-p=own],'+act('gopen gback itog copyurl copy qpv helpopen signout'),
   quotes:'#lib,#sq,#pksa,#pkso,#dx,#op,#te,#tp,#pkrf,#pkex,#pkretry,#pm_pv,#ok_pv,[data-pt],[data-mc],[data-m],[data-d],[data-o],[data-pay],[data-lc],[data-lp],[data-pkprev]'
  },LOCK={enquiries:'#add,#mq,#bk,#ub,#dl,#la,#lt,#nt,#de,#e_ok,#a_k,#wsCSave,[data-st],[data-fu],[data-wsdate],[data-wscustom]',payments:'#add,#addx,[data-psrm],[data-plan],[data-cost],[data-x]'};
+ LOOK.packages=LOOK.quotes;
  var ITEM='button,input,select,textarea,label,[data-act],[contenteditable=true],.fz,#fbox,.wmed,.dz,.hct,[data-pkcard]',FIELD='input,select,textarea,[contenteditable=true]',HARD='select,input[type=range],input[type=color],input[type=date],input[type=file]';
  function lockedAt(t){
   if(!ro()||!t||!t.closest)return null;
@@ -67,7 +69,7 @@
  function no(){
   if(document.getElementById('jpro')||Date.now()-asked<400||!document.body)return;
   var d=document.createElement('div'),was=document.activeElement;d.id='jpro';
-  d.innerHTML='<div role="alertdialog" aria-modal="true" aria-labelledby="jprot" aria-describedby="jprop"><h2 id="jprot">View only</h2><p id="jprop">You can see everything in '+(need==='quotes'&&/view=packages/.test(location.search)?'Packages':NAMES[need]||'this section')+', but you can’t change it. Ask Jashwanth if you need to edit.</p><button type="button">OK</button></div>';
+  d.innerHTML='<div role="alertdialog" aria-modal="true" aria-labelledby="jprot" aria-describedby="jprop"><h2 id="jprot">View only</h2><p id="jprop">You can see everything in '+(NAMES[need]||'this section')+', but you can’t change it. Ask Jashwanth if you need to edit.</p><button type="button">OK</button></div>';
   function close(){d.remove();asked=Date.now();removeEventListener('keydown',key,true);if(was&&was.focus)was.focus({preventScroll:true})}
   function key(e){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}else if(e.key==='Tab')e.preventDefault()}
   d.addEventListener('click',function(e){e.stopPropagation();if(e.target===d||e.target.tagName==='BUTTON')close()});addEventListener('keydown',key,true);

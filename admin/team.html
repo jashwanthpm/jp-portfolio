@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<script src="/assets/team.js?v=20261230e"></script>
+<script src="/assets/team.js?v=20261230f"></script>
 <script src="/assets/admin-guard.js?v=20261224f"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Team access | JP Studio</title>
@@ -96,7 +96,7 @@ dialog .send{width:100%;margin-top:14px;min-height:40px}
 <script>
 (function(){
  var FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/team',$=function(i){return document.getElementById(i)},data=null;
- var PERMS=[['enquiries','Enquiries'],['quotes','Quotations'],['payments','Payments'],['gallery','Galleries'],['website','Website'],['culling','Culling']];
+ var PERMS=[['enquiries','Enquiries'],['quotes','Quotations'],['packages','Packages'],['payments','Payments'],['gallery','Galleries'],['website','Website'],['culling','Culling']];
  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function tok(){try{return localStorage.getItem('jp_tok')||''}catch(e){return ''}}
  var tt;var te=$('toast');function toast(t){var e=te;($('dlg').open?$('dlg'):document.body).appendChild(e);e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true},3200)}

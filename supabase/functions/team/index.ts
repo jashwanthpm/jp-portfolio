@@ -8,7 +8,7 @@ const SITE = "https://jp.sakkhi.co.in";
 const OWNER_LOGIN = "jashwanthpm";
 const REPO = "jashwanthpm/jp-portfolio";
 const BR = "main";
-const PERMS = ["enquiries", "quotes", "payments", "gallery", "website", "culling"];
+const PERMS = ["enquiries", "quotes", "packages", "payments", "gallery", "website", "culling"];
 const SESSION_DAYS = 30;
 const ITER = 600000;
 
@@ -368,7 +368,10 @@ async function proxy(req: Request, url: URL) {
   if (gh) return github(req, m, gh, key);
   const pkg = url.searchParams.get("pkg");
   if (pkg) {
-    (req.method === "GET" ? see : need)(m, "quotes", "website");
+    // The package list is also used inside quotations and by the website editor; shared links belong to Packages alone.
+    const library = pkg === "/pkg/library";
+    if (req.method === "GET") see(m, "packages", ...(library ? ["quotes", "website"] : []));
+    else need(m, "packages", ...(library ? ["website"] : []));
     if (!/^\/pkg(\/library|\/links(\/[A-Za-z0-9]{6,12}(\/active)?)?)?$/.test(pkg)) throw deny("Not allowed.");
     return relay(await fetch("https://q.sakkhi.co.in" + pkg, { method: req.method, headers: { Origin: SITE, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: ["GET", "DELETE"].includes(req.method) ? undefined : await req.text() }));
   }
