@@ -97,10 +97,10 @@ export async function cloudflare(get: Get, key: string, now: Date) {
   const ops = (f: (t: string) => boolean) => a.ops.filter((o: { dimensions: { actionType: string } }) => f(o.dimensions.actionType)).reduce((n: number, o: { sum: { requests: number } }) => n + o.sum.requests, 0);
   const start = new Date(month + "T00:00:00Z"), I = (id: string, name: string, used: number, limit: number, unit: Item["unit"], resets: string | null, help: string, from?: Date) => grade({ id: "cf_" + id, svc: "cloudflare", name, help, used, limit, unit, resets }, now, from);
   return [
-    I("requests", "Requests today", a.day.reduce((n: number, x: { sum: { requests: number } }) => n + x.sum.requests, 0), 100000, "count", tomorrow, "All your Cloudflare services together: favourites downloads, quotation links, Ludo and Sakkhi. Starts again every day at 5:30 am."),
-    I("storage", "Photo storage (R2)", size, 10 * GB, "bytes", null, "Photos saved in Cloudflare. Your galleries use Google Drive, so this should stay near zero."),
-    I("writes", "Photo saves and lists", ops((t) => !FREE_OPS.test(t) && !READS.test(t)), 1e6, "count", next, "Uploads and file lists in photo storage.", start),
-    I("reads", "Photo reads", ops((t) => READS.test(t)), 1e7, "count", next, "Photos opened from photo storage.", start),
+    I("requests", "Requests today", a.day.reduce((n: number, x: { sum: { requests: number } }) => n + x.sum.requests, 0), 100000, "count", tomorrow, "Every visit to your Cloudflare links today: gallery videos, favourites downloads, quotation links, Ludo and Sakkhi. Automatic internet bots are counted here too. It is not photo uploads. Starts again every day at 5:30 am."),
+    I("storage", "Video copies stored", size, 10 * GB, "bytes", null, "Small copies of your gallery videos, made automatically so they play fast. Your photos and original videos stay only in Google Drive."),
+    I("writes", "Video copies saved and checked", ops((t) => !FREE_OPS.test(t) && !READS.test(t)), 1e6, "count", next, "Times the website saved a video copy or checked the list of copies this month.", start),
+    I("reads", "Video plays and checks", ops((t) => READS.test(t)), 1e7, "count", next, "Times a video copy was played or looked up this month. One play can count a few times.", start),
   ];
 }
 
