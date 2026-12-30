@@ -68,7 +68,7 @@
   if(document.getElementById('jpro')||Date.now()-asked<400||!document.body)return;
   var d=document.createElement('div'),was=document.activeElement;d.id='jpro';
   d.innerHTML='<div role="alertdialog" aria-modal="true" aria-labelledby="jprot" aria-describedby="jprop"><h2 id="jprot">View only</h2><p id="jprop">You can see everything in '+(NAMES[need]||'this section')+', but you can’t change it. Ask Jashwanth if you need to edit.</p><button type="button">OK</button></div>';
-  function close(){d.remove();try{sessionStorage.setItem('jp_ro_'+need,'1')}catch(e){}asked=Date.now();removeEventListener('keydown',key,true);if(was&&was.focus)was.focus({preventScroll:true})}
+  function close(){d.remove();asked=Date.now();removeEventListener('keydown',key,true);if(was&&was.focus)was.focus({preventScroll:true})}
   function key(e){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}else if(e.key==='Tab')e.preventDefault()}
   d.addEventListener('click',function(e){e.stopPropagation();if(e.target===d||e.target.tagName==='BUTTON')close()});addEventListener('keydown',key,true);
   (document.querySelector('dialog[open]')||document.body).appendChild(d);d.querySelector('button').focus();
@@ -105,8 +105,6 @@
  document.addEventListener('DOMContentLoaded',function(){var b=ro()&&document.querySelector('.top .brand');if(!b)return;var t=document.createElement('span');t.className='jpro';t.textContent='View only';b.insertAdjacentElement('afterend',t)});
 
 
- /* say it once when the tool is opened */
- function hello(){if(!ro()||!NAMES[need])return;var k='jp_ro_'+need;try{if(sessionStorage.getItem(k))return}catch(e){}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',no);else no()}
 
  window.fetch=function(input,init){
   var url;try{url=new URL(typeof input==='string'?input:input.url||String(input),location.href)}catch(e){return real(input,init)}
@@ -139,7 +137,7 @@
   if(me.must_change){toLogin('change=1');return}
   if(need&&!sees(need)){location.replace('/admin/all/?denied=1');return}
   if(JSON.stringify(me.perms)!==before){location.reload();return}
-  root.style.visibility='';hello();
+  root.style.visibility='';
  }).catch(function(){
   root.style.visibility='';
   addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<p style="padding:32px;font:15px/1.6 system-ui;color:#f0eae0;background:#0c0b0a">Could not check your access. Check your internet connection and reload.</p>'});
