@@ -44,7 +44,10 @@ nav h6{font:italic 500 16px var(--serif);color:var(--gold);padding:12px 10px 4px
 /* a free limit is close: one quiet line above the tool, in the colour of how serious it is */
 #warn{--c:#e6b455;display:flex;flex:none;align-items:center;gap:10px;padding:7px 8px 7px 16px;background:var(--panel);border-bottom:1px solid var(--c);font-size:13px}#warn.high{--c:#ec8b5a}#warn.over{--c:#ec6f62}
 #warn i{width:8px;height:8px;flex:none;border-radius:50%;background:var(--c)}#warn p{flex:1;min-width:0}#warn a{flex:none;color:var(--gold2);font-weight:500;padding:8px 6px}#warn a:hover{text-decoration:underline}#warn button{width:38px;height:38px;flex:none;font-size:20px;line-height:1;color:var(--muted);border-radius:10px}#warn button:hover{color:var(--fg);background:var(--panel2)}
-.ni[data-lv]::after{content:'';width:8px;height:8px;flex:none;margin-left:auto;margin-right:4px;border-radius:50%;background:#e6b455}.ni[data-lv=high]::after{background:#ec8b5a}.ni[data-lv=over]::after{background:#ec6f62}.mini .ni{position:relative}.mini .ni[data-lv]::after{position:absolute;top:6px;right:14px;margin:0}
+.ni[data-lv]::after{content:'';width:8px;height:8px;flex:none;margin-left:auto;margin-right:4px;border-radius:50%;background:#e6b455}.ni[data-lv=high]::after{background:#ec8b5a}.ni[data-lv=over]::after{background:#ec6f62}.ni{position:relative}.mini .ni[data-lv]::after{position:absolute;top:6px;right:14px;margin:0}
+/* how many are waiting: new enquiries not opened yet, people asking for access */
+.ni .cnt{min-width:20px;height:20px;flex:none;margin-left:auto;padding:0 6px;border-radius:99px;background:var(--gold);color:#1a140c;font:600 11px/20px var(--sans);font-style:normal;text-align:center}.mini .ni .cnt{position:absolute;top:2px;right:8px;min-width:16px;height:16px;padding:0 4px;font-size:9.5px;line-height:16px}
+#menu{position:relative}#menu.dot::after{content:'';position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
 #view{flex:1;width:100%;border:0;min-height:0;background:var(--bg)}
 #scrim{display:none;position:fixed;inset:0;z-index:2;background:#000a}
 /* folded: icons only, more room to work */
@@ -168,9 +171,28 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
       var tab=a.hasAttribute('data-newtab')||new URL(a.href).origin!==location.origin;
       if(tab){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target');a.removeAttribute('rel');var x=a.querySelector('.ext');if(x)x.remove()}
     });
-    $('new').hidden=!!(window.JPTEAM&&!JPTEAM.has('enquiries'));badge();
+    $('new').hidden=!!(window.JPTEAM&&!JPTEAM.has('enquiries'));badge();counts();
     return true;
   }
+  /* numbers beside Enquiries and Team access. The tools themselves send their number the moment it changes. */
+  var wait={team:0,enquiries:0},asked=0;
+  function counts(){
+    [['enquiries','/admin/enquiries','new enquiry not opened yet','new enquiries not opened yet'],['team','/admin/team','person is asking for access','people are asking for access']].forEach(function(k){
+      var a=nav.querySelector('a[href*="'+k[1]+'"]'),n=wait[k[0]];if(!a)return;
+      var c=a.querySelector('.cnt');if(!n){if(c)c.remove();return}
+      if(!c){c=document.createElement('em');c.className='cnt';a.appendChild(c)}
+      c.textContent=n>99?'99+':n;c.setAttribute('aria-label',n+' '+(n===1?k[2]:k[3]));c.title=n+' '+(n===1?k[2]:k[3]);
+    });
+    var any=wait.team+wait.enquiries>0;$('menu').classList.toggle('dot',any);
+    try{var b=view.contentDocument.getElementById('jpmenu');if(b)b.classList.toggle('dot',any)}catch(e){}
+  }
+  window.JPWaiting=function(d){for(var k in d)if(k in wait)wait[k]=+d[k]||0;counts()};
+  function askWaiting(){
+    var t=(ls.get('jp_tok')||'').trim();if(!t||document.hidden||Date.now()-asked<20e3)return;asked=Date.now();
+    var h={'Content-Type':'application/json'};if(/^jpt_/.test(t))h['x-team-token']=t;else h.Authorization='Bearer '+t;
+    fetch('https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/team',{method:'POST',headers:h,body:'{"action":"waiting"}'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)JPWaiting(d)}).catch(function(){});
+  }
+  setTimeout(askWaiting,600);setInterval(askWaiting,120e3);document.addEventListener('visibilitychange',askWaiting);
   /* Free limits: a line above the tool and a dot in the menu when one is getting close. Owner only. */
   var usage=null;
   function badge(){var a=nav.querySelector('a[href*="/admin/usage"]'),w=usage&&JPUsage.alerts(usage)[0];if(!a)return;
@@ -207,6 +229,7 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
    +'.jphead .brand,.jphead .brand b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:22px;white-space:nowrap}'
    +'#jpmenu{display:none;width:38px;height:38px;flex:none;place-items:center;padding:0;border:1px solid #2a251f;border-radius:11px;background:none;color:#a1978a;cursor:pointer}'
    +'#jpmenu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}'
+   +'#jpmenu{position:relative}#jpmenu.dot::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#c9a46a;border:2px solid #0c0b0a;box-sizing:border-box}'
    +'html.jpm #jpmenu{display:grid}html.jpm .jphead{gap:8px!important;padding-left:10px!important;padding-right:10px!important}html.jpm .jphead .brand b,html.jpm .jphead .brand{font-size:20px}'
    /* narrow phones: the title gives way so Publish is never cut off */
    +'html.jpm .jphead .brand{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}'
@@ -244,7 +267,7 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
     document.body.classList.remove('busy');
     var doc,path;try{doc=view.contentDocument;path=view.contentWindow.location.pathname;if(!doc||!doc.body||path==='blank')return}catch(e){return}
     if(path==='/admin/team-login.html'){location.replace(here());return}
-    oneHeader(doc,path);freshen(doc,path);if(usage)JPUsageBar(usage);
+    oneHeader(doc,path);freshen(doc,path);counts();if(usage)JPUsageBar(usage);
     if(path===HOME){
       var st=doc.createElement('style');st.textContent='.side,.mtop{display:none!important}.app{display:block!important}';doc.head.appendChild(st);
       built=build(doc)||built;

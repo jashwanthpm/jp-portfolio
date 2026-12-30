@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/admin/signin.css?v=2">
-<style>body{margin:0;background:#0b0a09;color-scheme:dark}.msg{margin:0 0 20px;padding:0;color:#a59b8e;font-size:14px}.msg.bad{color:#ffab9d}.msg.good{color:#a9e0c0}.jsi-alt{margin:18px 0 0}</style></head><body>
+<style>body{margin:0;background:#0b0a09;color-scheme:dark}.msg{margin:0 0 20px;padding:0;color:#a59b8e;font-size:14px}.msg.bad{color:#ffab9d}.msg.good{color:#a9e0c0}.seen{margin:10px 0 0;padding:12px 14px;border:1px solid #4a3d29;border-radius:10px;background:#1c1710;color:#d8cbb6;font-size:13.5px;line-height:1.5}.seen b{color:#f0e2c8;font-weight:600}.jsi-alt{margin:18px 0 0}</style></head><body>
 <main class="jsi"><figure class="jsi-ph"><img src="/admin/signin.webp" width="1197" height="1800" alt=""></figure><div class="jsi-c"><div class="jsi-b"><b>JP<i>.</i></b><span>Private studio</span></div>
  <div class="jsi-m">
   <nav class="jsi-w" aria-label="Who is signing in"><a aria-current="page" data-who="team" href="/admin/team-login.html">Team</a><a data-who="owner" href="/admin/editor.html?owner=1">Owner</a></nav>
@@ -16,7 +16,7 @@
    <div id="fn" hidden><label for="name">Your name</label><div class="jsi-i"><input id="name" autocomplete="name" maxlength="60"></div></div>
    <div id="fe"><label for="email">Email</label><div class="jsi-i"><input id="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></div></div>
    <div id="fc" hidden><label for="cur">Temporary or current password</label><div class="jsi-i"><input id="cur" type="password" autocomplete="current-password"><button type="button" class="jsi-v" data-show="cur">Show</button></div></div>
-   <div><label for="pass" id="pl">Password</label><div class="jsi-i"><input id="pass" type="password" autocomplete="current-password"><button type="button" class="jsi-v" data-show="pass">Show</button></div></div>
+   <div><label for="pass" id="pl">Password</label><div class="jsi-i"><input id="pass" type="password" autocomplete="current-password"><button type="button" class="jsi-v" data-show="pass">Show</button></div><p class="seen" id="seen" hidden><b>The studio admin can see this password</b>, so Jashwanth can send it to you if you forget it. Please don’t use a password you use anywhere else.</p></div>
    <button class="jsi-g" id="go" type="submit">Sign in</button>
   </form>
   <p class="jsi-alt jsi-h"><button class="jsi-l" id="alt" type="button"></button></p>
@@ -31,11 +31,12 @@
  function next(){var r=q.get('return')||'';location.replace(/^\/admin\/(?!team-login)[\w\-./?=&%#]*$/.test(r)&&r.indexOf('/admin/editor')!==0?r:'/admin/')}
  function say(t,c){var m=$('msg');m.textContent=t||'';m.className='msg '+(c||'');m.hidden=!t}
  var hr=new Date().getHours(),hello=hr<4?'Working late?':hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
- var T={login:[hello,'Sign in with your email to open the studio.','Sign in','New here? Ask for access'],signup:['Ask for access','Jashwanth approves every new person.','Send request','Already approved? Sign in'],change:['Set your password','Choose one that only you know.','Save password','']};
+ var T={login:[hello,'Sign in with your email to open the studio.','Sign in','New here? Ask for access'],signup:['Ask for access','Jashwanth approves every new person.','Send request','Already approved? Sign in'],change:['Set your password','Choose a new password for the studio.','Save password','']};
  function draw(){
   var t=T[mode];$('h').innerHTML=t[0];$('s').textContent=t[1];$('go').textContent=t[2];$('alt').innerHTML=t[3];$('alt').hidden=!t[3];
   $('fn').hidden=mode!=='signup';$('fe').hidden=mode==='change';$('fc').hidden=mode!=='change';
   $('pl').textContent=mode==='login'?'Password':mode==='signup'?'Choose a password (8 or more characters)':'New password (8 or more characters)';
+  $('seen').hidden=mode==='login';
   $('pass').autocomplete=mode==='login'?'current-password':'new-password';
  }
  async function call(body){
@@ -58,10 +59,10 @@
     set('jp_tok',d.token);set('jp_who','team');set('jp_me',JSON.stringify(d.me));
     if(d.me.must_change){mode='change';$('cur').value=pass;$('pass').value='';say('Choose your own password to finish.')}else return next();
    }else if(mode==='signup'){
-    await call({action:'signup',name:name,email:email,password:pass});
+    await call({action:'signup',name:name,email:email,password:pass,shown:!$('seen').hidden});
     mode='login';$('pass').value='';say('Request sent. You can sign in once Jashwanth approves it.','good');
    }else{
-    await call({action:'change_password',current:$('cur').value,password:pass});
+    await call({action:'change_password',current:$('cur').value,password:pass,shown:!$('seen').hidden});
     var me=(await call({action:'me'})).me;set('jp_me',JSON.stringify(me));return next();
    }
   }catch(x){say(x.message,'bad')}

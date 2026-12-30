@@ -35,11 +35,12 @@ async function hashPass(pass: string, salt: string, iter: number) {
   return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: unhex(salt), iterations: iter }, k, 256));
 }
 function same(a: string, b: string) { let d = a.length ^ b.length; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i % (b.length || 1)); return d === 0; }
-async function newPassword(pass: unknown) {
+/* keep: the studio admin may look this password up later. Only true when the person was told so on screen, or the admin typed it. */
+async function newPassword(pass: unknown, keep: boolean) {
   const p = String(pass ?? "");
   if (p.length < 8 || p.length > 128) throw deny("Use a password with at least 8 characters.", 400);
   const salt = rand(16);
-  return { pass_salt: salt, pass_iter: ITER, pass_hash: await hashPass(p, salt, ITER) };
+  return { pass_salt: salt, pass_iter: ITER, pass_hash: await hashPass(p, salt, ITER), pass_box: keep ? await seal(p, "jp-team-password") : null };
 }
 const cleanEmail = (v: unknown) => { const e = String(v ?? "").trim().toLowerCase(); if (e.length > 160 || !/^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(e)) throw deny("Enter a valid email address.", 400); return e; };
 const cleanName = (v: unknown) => { const n = String(v ?? "").replace(/[<>"]/g, "").trim().slice(0, 60); if (!n) throw deny("Enter your name.", 400); return n; };
@@ -73,19 +74,21 @@ async function requireOwner(req: Request) {
   if (await githubLogin(bearer(req)) !== OWNER_LOGIN) throw deny("Only the studio owner can do this.", 401);
 }
 
-/* The owner's GitHub key, encrypted before it is stored. */
-const boxKey = async () => crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", enc.encode("jp-team-github:" + SERVICE)), "AES-GCM", false, ["encrypt", "decrypt"]);
-async function seal(text: string) {
+/* The owner's GitHub key and the passwords the admin may look up, encrypted before they are stored. */
+const boxKey = async (use: string) => crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", enc.encode(use + ":" + SERVICE)), "AES-GCM", false, ["encrypt", "decrypt"]);
+async function seal(text: string, use = "jp-team-github") {
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  return hex(iv) + ":" + hex(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await boxKey(), enc.encode(text)));
+  return hex(iv) + ":" + hex(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await boxKey(use), enc.encode(text)));
+}
+async function unseal(v: string, use = "jp-team-github") {
+  try {
+    const [iv, body] = v.split(":");
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unhex(iv) }, await boxKey(use), unhex(body)));
+  } catch { return ""; }
 }
 async function ownerKey() {
   const { data } = await db.from("team_secrets").select("v").eq("k", "github").maybeSingle();
-  if (!data) return "";
-  try {
-    const [iv, body] = data.v.split(":");
-    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unhex(iv) }, await boxKey(), unhex(body)));
-  } catch { return ""; }
+  return data ? await unseal(data.v) : "";
 }
 
 /* ---------- member sessions ---------- */
@@ -116,7 +119,7 @@ async function actions(req: Request, b: Record<string, unknown>) {
   const a = String(b.action || "");
   if (a === "signup") {
     await limit("signup:" + ip(req), 5, 60);
-    const email = cleanEmail(b.email), name = cleanName(b.name), pass = await newPassword(b.password);
+    const email = cleanEmail(b.email), name = cleanName(b.name), pass = await newPassword(b.password, b.shown === true);
     const { count } = await db.from("team_members").select("id", { count: "exact", head: true }).eq("status", "pending");
     if ((count || 0) >= 30) throw deny("Requests are closed for now. Please contact Jashwanth.", 429);
     const { data: old } = await db.from("team_members").select("id").eq("email", email).maybeSingle();
@@ -151,23 +154,36 @@ async function actions(req: Request, b: Record<string, unknown>) {
     await limit("change:" + m.id, 8, 15);
     const { data: row } = await db.from("team_members").select("pass_hash,pass_salt,pass_iter").eq("id", m.id).single();
     if (!row || !same(await hashPass(String(b.current ?? "").slice(0, 128), row.pass_salt, row.pass_iter), row.pass_hash)) throw deny("Your current password is not right.", 400);
-    await db.from("team_members").update({ ...(await newPassword(b.password)), must_change: false }).eq("id", m.id);
+    await db.from("team_members").update({ ...(await newPassword(b.password, b.shown === true)), must_change: false }).eq("id", m.id);
     await db.from("team_sessions").delete().eq("member_id", m.id).neq("id", m.session);
     return J({ ok: true });
+  }
+
+  /* the numbers beside the studio menu: people asking for access, and new enquiries nobody has opened */
+  if (a === "waiting") {
+    const m = req.headers.get("x-team-token") ? await member(req) : null;
+    if (!m) await requireOwner(req);
+    const n = async (q: PromiseLike<{ count: number | null; error: unknown }>) => { const { count, error } = await q; if (error) throw error; return count || 0; };
+    const [team, enquiries] = await Promise.all([
+      m ? 0 : n(db.from("team_members").select("id", { count: "exact", head: true }).eq("status", "pending")),
+      m && !has(m, "enquiries") ? 0 : n(db.from("enquiries").select("id", { count: "exact", head: true }).eq("status", "new").eq("notification_dismissed", false)),
+    ]);
+    return J({ team, enquiries });
   }
 
   await requireOwner(req);
   const id = String(b.id || "");
   if (a === "overview") {
     const [mm, ss, ev] = await Promise.all([
-      db.from("team_members").select("id,name,email,status,perms,must_change,created_at,approved_at,last_login").order("created_at", { ascending: false }),
+      db.from("team_members").select("id,name,email,status,perms,must_change,created_at,approved_at,last_login,pass_box").order("created_at", { ascending: false }),
       db.from("team_sessions").select("member_id,device,last_seen,expires_at").gt("expires_at", new Date().toISOString()).order("last_seen", { ascending: false }),
       db.from("team_events").select("at,email,kind,device,ok").order("at", { ascending: false }).limit(40),
     ]);
     if (mm.error) throw mm.error;
     const { data: s } = await db.from("team_secrets").select("updated_at").eq("k", "github").maybeSingle();
     const key = await ownerKey();
-    return J({ members: mm.data, sessions: ss.data || [], events: ev.data || [], connected: !!key && await githubLogin(key) === OWNER_LOGIN, connected_at: s?.updated_at || null });
+    const members = (mm.data || []).map(({ pass_box, ...m }) => ({ ...m, has_password: !!pass_box }));
+    return J({ members, sessions: ss.data || [], events: ev.data || [], connected: !!key && await githubLogin(key) === OWNER_LOGIN, connected_at: s?.updated_at || null });
   }
   if (a === "connect") {
     const key = String(b.key || bearer(req)).trim();
@@ -180,10 +196,16 @@ async function actions(req: Request, b: Record<string, unknown>) {
   }
   if (a === "disconnect") { await db.from("team_secrets").delete().eq("k", "github"); return J({ ok: true }); }
   if (a === "add") {
-    const email = cleanEmail(b.email), name = cleanName(b.name), pass = await newPassword(b.password);
-    const { error } = await db.from("team_members").insert({ email, name, ...pass, status: "active", perms: cleanPerms(b.perms), must_change: true, approved_at: new Date().toISOString() });
+    const email = cleanEmail(b.email), name = cleanName(b.name), pass = await newPassword(b.password, true);
+    const { error } = await db.from("team_members").insert({ email, name, ...pass, status: "active", perms: cleanPerms(b.perms), must_change: false, approved_at: new Date().toISOString() });
     if (error) throw deny(error.code === "23505" ? "Someone with that email is already in your team list." : error.message, 400);
     return J({ ok: true });
+  }
+  if (a === "password") {
+    const { data: p } = await db.from("team_members").select("pass_box").eq("id", id).maybeSingle();
+    const password = p?.pass_box ? await unseal(p.pass_box, "jp-team-password") : "";
+    if (!password) throw deny("This password can't be shown. Set a new one for them.", 404);
+    return J({ password });
   }
   const { data: m } = await db.from("team_members").select("id,email,status").eq("id", id).maybeSingle();
   if (!m) throw deny("That person is no longer in the list.", 404);
@@ -201,7 +223,7 @@ async function actions(req: Request, b: Record<string, unknown>) {
   } else if (a === "signout") {
     await db.from("team_sessions").delete().eq("member_id", id);
   } else if (a === "reset") {
-    await db.from("team_members").update({ ...(await newPassword(b.password)), must_change: true }).eq("id", id);
+    await db.from("team_members").update({ ...(await newPassword(b.password, true)), must_change: false }).eq("id", id);
     await db.from("team_sessions").delete().eq("member_id", id);
   } else if (a === "remove") {
     await db.from("team_members").delete().eq("id", id);

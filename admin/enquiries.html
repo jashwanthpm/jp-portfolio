@@ -285,7 +285,7 @@ function setTop(on){['#upd','#rf','#add','#notifBtn','.menu'].forEach(s=>{const 
 $('#reloadApp').onclick=()=>{$('#pop').hidden=true;const u=new URL(location.href);u.searchParams.set('reload',Date.now().toString());location.replace(u.toString())};
 $('#out').onclick=()=>{location.href='/admin/'};
 /* ---------- data ---------- */
-function syncNewBadge(){
+function syncNewBadge(){try{if(!first&&parent!==window&&parent.JPWaiting)parent.JPWaiting({enquiries:pendingNotifications().length})}catch(e){}
  const n=pendingNotifications().length,el=$('#newBadge');
  if(el){el.hidden=!n;el.textContent=n>99?'99+':String(n);el.setAttribute('aria-label',n+' unread notifications')}
  document.title=(n?'('+n+') ':'')+'Enquiries';
@@ -377,7 +377,7 @@ async function setStatus(r,s,extra){const body=Object.assign({status:s},extra||{
  if(ev.length)body.notes=pack(r._n,r._log.concat(ev));
  try{const u=await patch(r.id,body);toast(SM[s][1]+(s==='follow_up'&&u&&u.follow_up_on?' · '+fday(u.follow_up_on):''));return u}catch(e){if(e.auth){showLogin(e.message)}else toast(e.message);return null}}
 /* ---------- drawer ---------- */
-const openDr=id=>{const r=rows.find(x=>x.id===id);if(!r)return;cur=id;editing=false;drawer(r);$('#dr').scrollTop=0;$('#dr').classList.add('on');$('#ov').classList.add('on')};
+const openDr=id=>{const r=rows.find(x=>x.id===id);if(!r)return;cur=id;editing=false;drawer(r);$('#dr').scrollTop=0;$('#dr').classList.add('on');$('#ov').classList.add('on');if(r.status==='new'&&!r.notification_dismissed)dismissNotification(r.id)};
 let editing=false;
 async function closeDr(force){if(document.querySelector('.jpdlg-backdrop'))return;if(editing&&force!==true&&editChanged()&&!await JPDialog.confirm('What you changed in this enquiry is not saved yet.',{title:'Close without saving?',confirmText:'Close without saving'}))return;editing=false;cur=null;$('#dr').classList.remove('on');$('#ov').classList.remove('on')}
 $('#ov').onclick=()=>closeDr();

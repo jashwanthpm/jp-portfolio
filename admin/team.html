@@ -44,22 +44,26 @@ h3{font:500 25px 'Cormorant Garamond',serif}
 .acts{display:flex;gap:8px;margin-top:auto}.acts .btn{flex:1;min-height:42px}
 .empty{grid-column:1/-1;text-align:center;color:var(--m);padding:34px 16px;border:1px dashed var(--l2);border-radius:var(--r)}
 
-/* team cards */
-.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
-.kpi{text-align:left}
-.list{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));align-items:start}
-.card{gap:11px}.card.wait{border-color:#6d5a3a}.card.off .who{opacity:.6}
-.who{display:flex;align-items:center;gap:11px;min-width:0}
-.who .av{width:40px;height:40px;font:600 18px 'Cormorant Garamond',serif}
-.who div{flex:1;min-width:0}.who b{display:block;font-size:15px}.who b,.who small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who small{display:block;color:var(--m);font-size:12px}
-.meta,.ask{color:var(--m);font-size:12px}.ask{border-top:1px solid var(--l);padding-top:10px}
-.perms{display:flex;flex-wrap:wrap;gap:7px}
-.perm{position:relative;display:inline-flex}.perm input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.perm span{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border:1px solid var(--l2);border-radius:99px;color:var(--m);font-size:12.5px;pointer-events:none}
-.perm span::before{content:'+';width:10px;text-align:center}
+/* one calm card per person: who, password, what they can open */
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 0}
+.h{display:flex;align-items:baseline;gap:10px;margin:22px 0 12px;font:500 25px/1.2 'Cormorant Garamond',serif}.h:first-child{margin-top:2px}.h small{font:400 13px Inter,sans-serif;color:var(--m)}
+.wrap .list{padding:0;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));align-items:start}
+.wrap .bar{padding:0 0 4px}.wrap .panel{margin:0 0 18px}.wrap .log{margin:0}
+.card{gap:0;padding:20px}.card.wait{border-color:var(--a)}.card.off .who{opacity:.65}
+.who{display:flex;align-items:center;gap:13px;min-width:0}
+.who .av{width:44px;height:44px;font:600 20px 'Cormorant Garamond',serif}
+.who div{flex:1;min-width:0}.who b{display:block;font-size:16px;overflow-wrap:anywhere}.who small{display:block;color:var(--m);font-size:13px;overflow-wrap:anywhere}
+.seg{margin-top:16px;padding-top:16px;border-top:1px solid var(--l)}.seg>p:first-child{color:var(--m);font-size:13px;margin-bottom:9px}
+.pw{display:flex;align-items:center;gap:8px}.pw code{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;padding:4px 14px;border-radius:10px;background:var(--p2);font:500 15px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;user-select:all}.pw code.dots{letter-spacing:.18em;color:var(--m);user-select:none}.pw code.none{font:400 13px/1.4 Inter,sans-serif;color:var(--m);user-select:none}.pw .btn{min-height:44px}
+.perms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.perm{position:relative;display:block}.perm input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.perm span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;border:1px solid var(--l2);border-radius:10px;background:var(--p2);color:var(--m);font-size:13.5px;font-weight:500;pointer-events:none;transition:.15s}
 .perm input:hover+span{border-color:var(--a)}
-.perm input:checked+span{background:var(--fg);border-color:var(--fg);color:#16110b;font-weight:500}.perm input:checked+span::before{content:'✓'}
+.perm input:checked+span{background:var(--a);border-color:var(--a);color:#17120b}
 .perm input:focus-visible+span{outline:2px solid var(--a);outline-offset:2px}.perm input:disabled+span{opacity:.5}
+.card .acts{margin-top:18px}.card .acts .btn{min-height:46px;font-size:14px}.card .acts .gold{flex:2 1 auto}
+.quiet{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px}.quiet button{min-height:44px;padding:0;border:0;background:none;cursor:pointer;color:#d9bd8b;font-size:13.5px}.quiet .red{color:#ff9d8a}
+.sendmsg{margin-top:12px;padding:14px;border-radius:11px;background:var(--p2);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55}.three{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:14px}.three .btn{min-height:46px}
 .btn.red{color:#ff9d8a}.acts{flex-wrap:wrap}.acts .btn{flex:1 1 auto}
 .panel{margin:0 16px 12px;background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:16px}
 .panel.setup{border-color:#6d5a3a}.panel p{color:var(--m);font-size:13px;margin:4px 0 12px;max-width:62ch}
@@ -76,18 +80,17 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 dialog h3{margin:0 44px 8px 0}
 dialog .x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--l2);background:none;font-size:20px;line-height:1;cursor:pointer}
 dialog .l{display:block;margin:14px 0 6px;font-size:12px;color:var(--m)}
-dialog .ask{border:0;padding-top:8px}
+.ask{color:var(--m);font-size:13px}dialog .ask{padding-top:8px}
 dialog .send{width:100%;margin-top:20px;min-height:48px}
 #derr{color:#ff9d8a;font-size:13px;margin-top:10px}#derr:empty{display:none}
 #toast{position:fixed;left:50%;bottom:calc(18px + var(--sa));transform:translateX(-50%);background:var(--fg);color:#16110b;border-radius:99px;padding:10px 18px;font-size:13px;font-weight:500;z-index:30;width:max-content;max-width:92vw;text-align:center}
-@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:first-child{grid-column:auto}}
-@media(max-width:620px){.top,.appnav{padding-left:12px;padding-right:12px}.brand small,.hm{display:none}.brand b{white-space:nowrap}.kpis,.bar{padding-left:12px;padding-right:12px}.chips{padding-left:12px;padding-right:12px}.list{padding-left:12px;padding-right:12px;grid-template-columns:minmax(0,1fr)}.panel,.log{margin-left:12px;margin-right:12px}.guide{padding-left:12px}.top .btn{padding:0 11px}dialog{margin:auto 0 0;max-width:100vw;border-radius:20px 20px 0 0}}
+@media(max-width:620px){.top,.appnav{padding-left:12px;padding-right:12px}.brand small,.hm{display:none}.brand b{white-space:nowrap}.kpis,.bar{padding-left:12px;padding-right:12px}.chips{padding-left:12px;padding-right:12px}.list{padding-left:12px;padding-right:12px;grid-template-columns:minmax(0,1fr)}.wrap{padding:14px 12px 0}.wrap .bar,.wrap .list{padding-left:0;padding-right:0}.card{padding:18px 16px}.perm span{font-size:13px}.guide{padding-left:0}.top .btn{padding:0 11px}dialog{margin:auto 0 0;max-width:100vw;border-radius:20px 20px 0 0}}
 </style></head><body>
 <header class="top">
- <a class="brand" href="/admin/all/"><span><b>Team access</b><small>Members and what they can open</small></span></a>
+ <a class="brand" href="/admin/all/"><span><b>Team access</b><small>Who can open your studio</small></span></a>
  <button class="btn hm" id="invite" type="button" hidden>Copy sign-in link</button><button class="btn gold" id="add" type="button" hidden>+ Add member</button>
 </header>
-<nav class="appnav" id="tabs"><button type="button" class="on" data-tab="team">Members</button><button type="button" data-tab="log">Sign-in activity</button></nav>
+<nav class="appnav" id="tabs"><button type="button" class="on" data-tab="team">Team</button><button type="button" data-tab="log">Sign-in activity</button></nav>
 <main id="out"><p class="empty" style="margin:16px">Loading your team…</p></main>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -110,46 +113,43 @@ dialog .send{width:100%;margin-top:20px;min-height:48px}
  }
  function when(t){if(!t)return'never';var m=Math.round((Date.now()-new Date(t))/60000);if(m<1)return'just now';if(m<60)return m+' min ago';if(m<1440)return Math.round(m/60)+' hr ago';return new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
  function chips(on,attr){return'<div class="perms">'+PERMS.map(function(p){return'<label class="perm" title="'+esc(p[2])+'"><input type="checkbox" '+attr+' value="'+p[0]+'"'+(on.indexOf(p[0])>=0?' checked':'')+'><span>'+p[1]+'</span></label>'}).join('')+'</div>'}
+ var shown={}; /* passwords opened on this screen; forgotten when the page closes */
+ function pass(m){
+  if(!m.has_password)return'<div class="seg"><p>Password</p><div class="pw"><code class="none">Chosen before passwords were shown here</code><button type="button" class="btn" data-do="reset">Set a new one</button></div></div>';
+  var p=shown[m.id];
+  return'<div class="seg"><p>Password</p><div class="pw"><code class="'+(p?'':'dots')+'">'+(p?esc(p):'••••••••')+'</code><button type="button" class="btn" data-do="show">'+(p?'Hide':'Show')+'</button><button type="button" class="btn" data-do="copypass">Copy</button></div></div>';
+ }
  function card(m){
-  var st={pending:['Waiting','#c9a46a'],active:['Active','#7fc29b'],revoked:['Turned off','#ff9d8a']}[m.status];
-  var live=data.sessions.filter(function(s){return s.member_id===m.id});
-  var sub=m.status==='pending'?'Asked '+when(m.created_at):m.last_login?'Signed in '+when(m.last_login)+(live[0]?' · '+live[0].device:''):'Hasn’t signed in yet';
-  if(m.must_change&&m.status==='active')sub+=' · temporary password';
-  var acts=m.status==='pending'?'<button class="btn gold" data-do="approve">Approve</button><button class="btn red" data-do="remove">Decline</button>'
-   :m.status==='revoked'?'<button class="btn" data-do="restore">Give access again</button><button class="btn red" data-do="remove">Remove</button>'
-   :'<button class="btn" data-do="reset">New password</button>'+(live.length?'<button class="btn" data-do="signout">Sign out</button>':'')+'<button class="btn red" data-do="revoke">Turn off</button>';
-  return'<article class="card'+(m.status==='pending'?' wait':m.status==='revoked'?' off':'')+'" data-id="'+esc(m.id)+'">'+
-   '<div class="who"><span class="av">'+esc(m.name.charAt(0).toUpperCase())+'</span><div><b>'+esc(m.name)+'</b><small>'+esc(m.email)+'</small></div><span class="pill" style="--d:'+st[1]+'"><i></i>'+st[0]+'</span></div>'+
-   '<p class="meta">'+esc(sub)+'</p>'+
-   (m.status==='revoked'?'':'<p class="ask">'+(m.status==='pending'?'Choose what they can open, then approve':'Can open')+'</p>'+chips(m.perms,'data-perm'))+'<div class="acts">'+acts+'</div></article>';
+  var live=data.sessions.filter(function(s){return s.member_id===m.id}),wait=m.status==='pending',off=m.status==='revoked';
+  var sub=wait?'Asked '+when(m.created_at):m.last_login?'Last signed in '+when(m.last_login)+(live[0]?', '+live[0].device:''):'Has not signed in yet';
+  return'<article class="card'+(wait?' wait':off?' off':'')+'" data-id="'+esc(m.id)+'">'+
+   '<div class="who"><span class="av">'+esc(m.name.charAt(0).toUpperCase())+'</span><div><b>'+esc(m.name)+'</b><small>'+esc(m.email)+'</small><small>'+esc(sub)+'</small></div></div>'+
+   (off?'<div class="acts"><button class="btn gold" data-do="restore">Give access again</button><button class="btn red" data-do="remove">Remove</button></div>':
+   pass(m)+'<div class="seg"><p>'+(wait?'Tap what they can open, then approve':'Can open')+'</p>'+chips(m.perms,'data-perm')+'</div>'+
+   (wait?'<div class="acts"><button class="btn gold" data-do="approve">Approve</button><button class="btn red" data-do="remove">Decline</button></div>':
+   '<div class="acts"><button class="btn" data-do="send">Send sign-in details</button></div><div class="quiet"><button type="button" data-do="reset">New password</button>'+(live.length?'<button type="button" data-do="signout">Sign out</button>':'')+'<button type="button" class="red" data-do="revoke">Turn off access</button></div>'))+'</article>';
  }
  var KIND={request:'asked for access',login:'signed in',logout:'signed out',failed:'had a wrong password',approved:'was approved',revoked:'had access turned off'};
- var tab='team',filter='all',find='';
- function kpi(label,value,dot){return'<div class="kpi"><small><i style="--d:'+dot+'"></i>'+label+'</small><b>'+value+'</b></div>'}
- function count(s){return data.members.filter(function(m){return s==='all'||m.status===s}).length}
+ var tab='team',find='';
  function cards(){
-  var q=find.toLowerCase(),rank={pending:0,active:1,revoked:2};
-  var l=data.members.filter(function(m){return(filter==='all'||m.status===filter)&&(!q||(m.name+' '+m.email).toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return rank[a.status]-rank[b.status]});
-  return l.length?l.map(card).join(''):'<p class="empty">'+(data.members.length?'No one matches.':'No one yet. Add a member, or send the sign-in link on WhatsApp so they can ask for access.')+'</p>';
+  var q=find.toLowerCase(),g=function(st){return data.members.filter(function(m){return m.status===st&&(!q||(m.name+' '+m.email).toLowerCase().indexOf(q)>=0)})},h='';
+  [['pending','Asking for access'],['active','Your team'],['revoked','Access turned off']].forEach(function(s){var l=g(s[0]);if(l.length)h+='<h2 class="h">'+s[1]+' <small>'+l.length+'</small></h2><div class="list">'+l.map(card).join('')+'</div>'});
+  return h||'<p class="empty">'+(data.members.length?'No one matches.':'No one yet. Add a member, or send the sign-in link so they can ask for access.')+'</p>';
  }
  function draw(){
-  var now=new Set(data.sessions.filter(function(s){return Date.now()-new Date(s.last_seen)<900000}).map(function(s){return s.member_id})).size;
-  var h='<section class="kpis">'+kpi('Active members',count('active'),'#7fc29b')+kpi('Waiting for you',count('pending'),'#c9a46a')+kpi('Online now',now,'#8fb6d9')+kpi('Team access',data.connected?'On':'Off',data.connected?'#7fc29b':'#ff9d8a')+'</section>';
-  if(!data.connected)h+='<section class="panel setup" style="margin-top:10px"><h3>One step before your team can work</h3><p>Their changes are saved with your GitHub key. It is stored encrypted on your server, and they never see it.</p><button class="btn gold" data-do="connect">Use my current key</button><details><summary>Use a separate key instead</summary><p>Make a GitHub token limited to your <b>jp-portfolio</b> repository with “Contents: read and write”, and paste it here.</p><div class="inline"><input class="in" type="password" id="key" autocomplete="off" placeholder="Paste the key"><button class="btn" data-do="connectkey">Save key</button></div></details></section>';
+  var h='<div class="wrap">';
+  if(!data.connected)h+='<section class="panel setup"><h3>One step before your team can work</h3><p>Their changes are saved with your GitHub key. It is stored encrypted on your server, and they never see it.</p><button class="btn gold" data-do="connect">Use my current key</button><details><summary>Use a separate key instead</summary><p>Make a GitHub token limited to your <b>jp-portfolio</b> repository with “Contents: read and write”, and paste it here.</p><div class="inline"><input class="in" type="password" id="key" autocomplete="off" placeholder="Paste the key"><button class="btn" data-do="connectkey">Save key</button></div></details></section>';
   if(tab==='team'){
-   h+='<div class="bar"><input id="find" type="search" placeholder="Search name or email" aria-label="Search members" value="'+esc(find)+'"><button class="btn" type="button" data-do="copy">Copy sign-in link</button></div>'+
-    '<div class="chips">'+[['all','Everyone'],['pending','Waiting'],['active','Active'],['revoked','Turned off']].map(function(f){return'<button type="button" class="chip'+(filter===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'<span>'+count(f[0])+'</span></button>'}).join('')+'</div>'+
-    '<div class="list" id="list">'+cards()+'</div>'+
-    '<details class="guide"><summary>What each section allows</summary><dl>'+PERMS.map(function(p){return'<dt>'+p[1]+'</dt><dd>'+p[2]+'</dd>'}).join('')+'</dl></details>';
+   h+=(data.members.length>6?'<div class="bar"><input id="find" type="search" placeholder="Search name or email" aria-label="Search team" value="'+esc(find)+'"></div>':'')+'<div id="list">'+cards()+'</div>';
   }else{
-   h+='<div class="log" style="margin-top:12px">'+(data.events.length?data.events.map(function(e){return'<div><span class="'+(e.ok?'':'bad')+'"><b>'+esc(e.email||'Someone')+'</b> '+(KIND[e.kind]||esc(e.kind))+'</span><small>'+when(e.at)+'<br>'+esc(e.device||'')+'</small></div>'}).join(''):'<div><span style="color:var(--m)">Sign-ins will show here.</span></div>')+'</div>'+
-    (data.connected?'<p style="padding:14px 16px"><button class="btn red" data-do="disconnect">Switch off all team access</button></p>':'');
+   h+='<div class="log">'+(data.events.length?data.events.map(function(e){return'<div><span class="'+(e.ok?'':'bad')+'"><b>'+esc(e.email||'Someone')+'</b> '+(KIND[e.kind]||esc(e.kind))+'</span><small>'+when(e.at)+'<br>'+esc(e.device||'')+'</small></div>'}).join(''):'<div><span style="color:var(--m)">Sign-ins will show here.</span></div>')+'</div>'+
+    (data.connected?'<p style="padding:14px 0"><button class="btn red" data-do="disconnect">Switch off all team access</button></p>':'');
   }
-  $('out').innerHTML=h;$('add').hidden=$('invite').hidden=false;
+  $('out').innerHTML=h+'</div>';$('add').hidden=$('invite').hidden=false;
+  try{if(parent!==window&&parent.JPWaiting)parent.JPWaiting({team:data.members.filter(function(m){return m.status==='pending'}).length})}catch(e){}
  }
  $('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b||!data)return;tab=b.dataset.tab;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});draw()});
  $('out').addEventListener('input',function(e){if(e.target.id==='find'){find=e.target.value;$('list').innerHTML=cards()}});
- $('out').addEventListener('click',function(e){var c=e.target.closest('[data-f]');if(c){filter=c.dataset.f;draw()}});
  async function load(){
   try{data=await call({action:'overview'});draw()}
   catch(e){$('out').innerHTML='<p class="empty">'+esc(e.message)+'<br><br><a class="btn" href="/admin/">Owner sign in</a> <button class="btn" data-do="reload">Try again</button></p>'}
@@ -157,13 +157,21 @@ dialog .send{width:100%;margin-top:20px;min-height:48px}
  function temp(){var a='abcdefghjkmnpqrstuvwxyz23456789';return Array.from(crypto.getRandomValues(new Uint8Array(10)),function(x){return a[x%a.length]}).join('')}
  function ask(html,onOk){
   var d=$('dlg');d.innerHTML='<button class="x" type="button" data-close aria-label="Close">×</button><form novalidate>'+html+'<p id="derr" role="alert"></p><button class="btn gold send" type="submit">'+onOk[0]+'</button></form>';
-  d.querySelector('form').onsubmit=async function(e){e.preventDefault();var b=d.querySelector('.send');b.disabled=true;try{await onOk[1](d);d.close();load()}catch(x){d.querySelector('#derr').textContent=x.message;b.disabled=false}};
+  d.querySelector('form').onsubmit=async function(e){e.preventDefault();var b=d.querySelector('.send');b.disabled=true;try{await onOk[1](d);d.close();await load();if(after){var g=after;after=null;g()}}catch(x){d.querySelector('#derr').textContent=x.message;b.disabled=false}};
   d.showModal();
  }
- var down=null;$('dlg').addEventListener('pointerdown',function(e){down=e.target});
+ var after=null,down=null;$('dlg').addEventListener('pointerdown',function(e){down=e.target});
  $('dlg').addEventListener('click',function(e){if(e.target.closest('[data-close]'))return this.close();var r=this.getBoundingClientRect();if(e.target===this&&down===this&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))this.close()});
- $('add').onclick=function(){ask('<h3>Add a member</h3><label class="l" for="an">Name</label><input class="in" id="an" maxlength="60" autocomplete="off"><label class="l" for="ae">Email</label><input class="in" id="ae" type="email" autocomplete="off"><label class="l" for="ap">Temporary password</label><input class="in" id="ap" value="'+temp()+'" autocomplete="off"><p class="ask">Send it to them. They choose their own at first sign-in.</p><span class="l">Can open</span>'+chips([],'data-new'),
-  ['Add member',async function(d){await call({action:'add',name:d.querySelector('#an').value,email:d.querySelector('#ae').value,password:d.querySelector('#ap').value,perms:[].map.call(d.querySelectorAll('[data-new]:checked'),function(i){return i.value})});toast('Added. Send them the sign-in link and password.')}])};
+ $('add').onclick=function(){ask('<h3>Add a member</h3><label class="l" for="an">Name</label><input class="in" id="an" maxlength="60" autocomplete="off"><label class="l" for="ae">Email</label><input class="in" id="ae" type="email" autocomplete="off"><label class="l" for="ap">Password (8 or more characters)</label><input class="in" id="ap" value="'+temp()+'" autocomplete="off"><p class="ask">Next you can send it to them on WhatsApp or email.</p><span class="l">Can open</span>'+chips([],'data-new'),
+  ['Add member',async function(d){var n={name:d.querySelector('#an').value.trim(),email:d.querySelector('#ae').value.trim(),password:d.querySelector('#ap').value};await call({action:'add',name:n.name,email:n.email,password:n.password,perms:[].map.call(d.querySelectorAll('[data-new]:checked'),function(i){return i.value})});after=function(){sendTo(n,n.password,'Added')}}])};
+ async function secret(m){return shown[m.id]||(await call({action:'password',id:m.id})).password}
+ async function copy(t,done){try{await navigator.clipboard.writeText(t);toast(done)}catch(e){JPDialog.prompt('Copy this.',{title:'Copy',value:t,confirmText:'Done'})}}
+ /* a ready message with the link, email and password */
+ function sendTo(m,p,title){
+  var link=location.origin+'/admin/team-login.html',t='Hi '+m.name.split(' ')[0]+', you can now open JP Studio.\n\nSign in here: '+link+'\nEmail: '+m.email+'\nPassword: '+(p||'the one you chose when you asked for access')+'\n\n— Jashwanth';
+  var d=$('dlg');d.innerHTML='<button class="x" type="button" data-close aria-label="Close">×</button><h3>'+(title||'Send sign-in details')+'</h3><p class="ask">Send this to '+esc(m.name)+'.</p><div class="sendmsg">'+esc(t)+'</div><div class="three"><a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t)+'">WhatsApp</a><a class="btn" href="mailto:'+esc(m.email)+'?subject='+encodeURIComponent('Your JP Studio sign-in')+'&body='+encodeURIComponent(t)+'">Email</a><button class="btn" type="button" id="cm">Copy</button></div>';
+  d.querySelector('#cm').onclick=function(){copy(t,'Copied')};d.showModal();
+ }
  async function copyLink(){var u=location.origin+'/admin/team-login.html';try{await navigator.clipboard.writeText(u);toast('Sign-in link copied')}catch(e){JPDialog.prompt('Copy this link and send it.',{title:'Sign-in link',value:u,confirmText:'Done'})}}
  $('invite').onclick=copyLink;
  $('out').addEventListener('change',async function(e){
@@ -177,8 +185,12 @@ dialog .send{width:100%;margin-top:20px;min-height:48px}
  $('out').addEventListener('click',async function(e){
   var b=e.target.closest('[data-do]');if(!b)return;var a=b.dataset.do,c=b.closest('[data-id]'),m=c&&data.members.find(function(x){return x.id===c.dataset.id});
   if(a==='reload')return load();
-  if(a==='copy')return copyLink();
-  if(a==='reset')return ask('<h3>New password for '+esc(m.name)+'</h3><label class="l" for="rp">Temporary password (send it to them)</label><input class="in" id="rp" value="'+temp()+'" autocomplete="off">',['Set password',async function(d){await call({action:'reset',id:m.id,password:d.querySelector('#rp').value});toast('Password changed')}]);
+  if(a==='show'&&shown[m.id]){delete shown[m.id];$('list').innerHTML=cards();return}
+  if(a==='show'||a==='copypass'||a==='send'){b.disabled=true;try{
+    var p=m.has_password?await secret(m):'';
+    if(a==='show'){shown[m.id]=p;$('list').innerHTML=cards()}else if(a==='copypass')await copy(p,'Password copied');else sendTo(m,p);
+   }catch(x){toast(x.message)}b.disabled=false;return}
+  if(a==='reset')return ask('<h3>New password for '+esc(m.name)+'</h3><label class="l" for="rp">Password (8 or more characters)</label><input class="in" id="rp" value="'+temp()+'" autocomplete="off">',['Save password',async function(d){var v=d.querySelector('#rp').value;await call({action:'reset',id:m.id,password:v});delete shown[m.id];if(m.status==='active')after=function(){sendTo(m,v,'Password changed')};else toast('Password changed')}]);
   if(a==='revoke'&&!await JPDialog.confirm(m.name+' will be signed out at once and can’t sign in until you allow it again.',{title:'Turn off access?',confirmText:'Turn off',danger:true}))return;
   if(a==='remove'&&!await JPDialog.confirm(m.name+' will be removed from your team list.',{title:m.status==='pending'?'Decline request?':'Remove member?',confirmText:m.status==='pending'?'Decline':'Remove',danger:true}))return;
   if(a==='disconnect'&&!await JPDialog.confirm('Your team will not be able to load or save anything until you switch it on again.',{title:'Switch off team access?',confirmText:'Switch off',danger:true}))return;
@@ -188,9 +200,9 @@ dialog .send{width:100%;margin-top:20px;min-height:48px}
    if(m)body.id=m.id;
    if(a==='approve'){body.perms=m.perms;if(!m.perms.length&&!await JPDialog.confirm('No sections are switched on. They can sign in but will see nothing yet.',{title:'Approve without access?',confirmText:'Approve'})){b.disabled=false;return}}
    if(a==='connectkey'){body.key=$('key').value.trim();if(!body.key)throw new Error('Paste the key first.')}
-   await call(body);
+   await call(body);if(a==='remove'||a==='revoke')delete shown[m.id];
    toast({approve:'Approved',restore:'Access given back',revoke:'Access turned off',signout:'Signed out',remove:'Removed',connect:'Team access is on',connectkey:'Team access is on',disconnect:'Team access is off'}[a]||'Saved');
-   await load();
+   await load();if(a==='approve'){var w=m.has_password?await secret(m).catch(function(){return''}):'';sendTo(m,w,'Approved')}
   }catch(x){toast(x.message);b.disabled=false}
  });
  load();
