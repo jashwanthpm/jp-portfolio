@@ -35,20 +35,21 @@ h3{font:500 25px 'Cormorant Garamond',serif}
 .acts{display:flex;gap:8px;margin-top:auto}.acts .btn{flex:1;min-height:42px}
 .empty{grid-column:1/-1;text-align:center;color:var(--m);padding:34px 16px;border:1px dashed var(--l2);border-radius:var(--r)}
 
-/* one small card per person: who, password, and Off / View / Edit for each section */
-.wrap{max-width:1240px;margin:0 auto;padding:12px 16px 0}
-.h{display:flex;align-items:baseline;gap:7px;margin:18px 0 9px;font:500 12.5px Inter,sans-serif;color:var(--m)}.h:first-child{margin-top:2px}.h small{font-size:12px;opacity:.7}
-.key{color:var(--m);font-size:12px;margin:0 0 12px}.key b{color:var(--fg);font-weight:500}
-.wrap .list{padding:0;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));align-items:start}
+/* the list only shows who is in the team, what they do and what they can open; tapping a person opens everything that can be changed */
+.wrap{max-width:1080px;margin:0 auto;padding:12px 16px 0}
+.h{display:flex;align-items:baseline;gap:7px;margin:18px 0 8px;font:500 12.5px Inter,sans-serif;color:var(--m)}.h:first-child{margin-top:4px}.h small{font-size:12px;opacity:.7}
 .wrap .bar{padding:0 0 10px}.wrap .bar input{min-height:38px;font-size:13px}.wrap .panel{margin:0 0 14px}.wrap .log{margin:0}
-.card{gap:0;padding:14px}.card.wait{border-color:#6d5a3a}.card.off .who{opacity:.65}
-.who{display:flex;align-items:center;gap:10px;min-width:0}
-.who div{flex:1;min-width:0}.who b{display:block;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.who small{display:block;color:var(--m);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
-.who em{flex:none;align-self:flex-start;font-style:normal;color:var(--m);font-size:11.5px;padding-top:2px}
-.pw{display:flex;align-items:center;gap:4px;margin-top:11px;padding:0 4px 0 11px;min-height:36px;border-radius:9px;background:var(--p2);font-size:12.5px}
+.people{background:var(--p);border:1px solid var(--l);border-radius:var(--r);overflow:hidden}.people.wait{border-color:#6d5a3a}
+.pr{display:grid;grid-template-columns:32px minmax(130px,1fr) minmax(0,2.4fr) 104px 14px;align-items:center;gap:4px 14px;width:100%;min-height:62px;padding:10px 14px;border:0;background:none;text-align:left;cursor:pointer}
+.pr+.pr{border-top:1px solid var(--l)}.pr:hover{background:var(--p2)}.pr:focus-visible{outline:2px solid var(--a);outline-offset:-2px}
+.pr .n{min-width:0}.pr .n b{display:block;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.pr .n small{display:block;color:var(--m);font-size:12px;overflow-wrap:anywhere}
+.pr .t{color:var(--m);font-size:11.5px;text-align:right;white-space:nowrap}.pr .go{width:14px;height:14px;fill:none;stroke:var(--m);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.people.off .pr .n,.people.off .av{opacity:.6}
+.can{display:flex;flex-wrap:wrap;gap:5px;min-width:0}.can span{padding:2px 9px;border:1px solid var(--l2);border-radius:99px;font-size:11.5px;color:var(--fg);white-space:nowrap}.can i{font-style:normal;color:var(--m);margin-left:5px}.can .e i{color:var(--a)}.can em{font-style:normal;color:var(--m);font-size:12px}
+.pw{display:flex;align-items:center;gap:4px;padding:0 4px 0 11px;min-height:36px;border-radius:9px;background:var(--p2);font-size:12.5px}
 .pw>span{color:var(--m);flex:none}.pw code{flex:1;min-width:0;padding:4px 6px;font:500 12.5px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;user-select:all}.pw code.dots{letter-spacing:.14em;color:var(--m);user-select:none}.pw code.none{font:400 12.5px Inter,sans-serif;color:var(--m);user-select:none}
 .pw button,.quiet button{min-height:36px;padding:0 7px;border:0;background:none;cursor:pointer;color:#d9bd8b;font-size:12.5px}.pw button:hover,.quiet button:hover{color:var(--fg)}
-.perms{margin-top:8px}
+.perms{margin-top:2px}
 .perm{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;border:0;padding:0;margin:0;min-width:0;font-size:13px}.perm+.perm{border-top:1px solid var(--l)}
 .lv{display:grid;grid-template-columns:repeat(3,50px);flex:none;padding:2px;border-radius:8px;background:var(--p2)}
 .lv label{position:relative;display:block}.lv label.w{grid-column:span 2}.lv input{position:absolute;inset:-4px 0;width:100%;height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer}
@@ -56,8 +57,11 @@ h3{font:500 25px 'Cormorant Garamond',serif}
 .lv input:hover+span{color:var(--fg)}
 .lv input:checked+span{background:var(--l2);color:var(--fg)}.lv .v input:checked+span{background:#3a2f1e;color:#e4c791}.lv .e input:checked+span{background:var(--a);color:#17120b;font-weight:600}
 .lv input:focus-visible+span{outline:2px solid var(--a);outline-offset:1px}.lv input:disabled+span{opacity:.6}
-.card .acts{margin-top:10px}.card .acts .btn{min-height:38px}.card .acts .gold{flex:2 1 auto}
-.quiet{display:flex;flex-wrap:wrap;gap:0 6px;margin:6px -7px -7px;border-top:0}.quiet .red{color:#ff9d8a;margin-left:auto}
+.ph{display:flex;align-items:center;gap:11px;margin:0 40px 0 0}.ph h3{margin:0;line-height:1.15;overflow-wrap:anywhere}.ph small{display:block;color:var(--m);font-size:12px;overflow-wrap:anywhere}
+#dlg .l{display:flex;justify-content:space-between;margin:14px 0 6px}.ok{color:var(--ok)}
+.rq{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.rq button{min-height:28px;padding:0 10px;border:1px solid var(--l2);border-radius:99px;background:none;color:var(--m);font-size:12px;cursor:pointer}.rq button:hover{color:var(--fg)}.rq button.on{border-color:var(--a);color:#e4c791}
+#dlg .acts{margin-top:12px}#dlg .acts .btn{min-height:38px}#dlg .acts .gold{flex:2 1 auto}
+.quiet{display:flex;flex-wrap:wrap;gap:0 6px;margin:8px -7px -8px}.quiet .red{color:#ff9d8a;margin-left:auto}
 .sendmsg{margin-top:10px;padding:12px;border-radius:10px;background:var(--p2);white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.three .btn{min-height:38px}
 .btn.red{color:#ff9d8a}.acts{flex-wrap:wrap}.acts .btn{flex:1 1 auto}
 .panel{margin:0 16px 12px;background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:16px}
@@ -79,7 +83,7 @@ dialog .l{display:block;margin:11px 0 5px;font-size:12px;color:var(--m)}
 dialog .send{width:100%;margin-top:14px;min-height:40px}
 #derr{color:#ff9d8a;font-size:13px;margin-top:10px}#derr:empty{display:none}
 #toast{position:fixed;left:50%;bottom:calc(18px + var(--sa));transform:translateX(-50%);background:var(--fg);color:#16110b;border-radius:99px;padding:10px 18px;font-size:13px;font-weight:500;z-index:30;width:max-content;max-width:92vw;text-align:center}
-@media(max-width:620px){.top,.appnav{padding-left:12px;padding-right:12px}.brand small,.hm{display:none}.brand b{white-space:nowrap}.bar{padding-left:12px;padding-right:12px}.list{padding-left:12px;padding-right:12px;grid-template-columns:minmax(0,1fr)}.wrap{padding:12px 12px 0}.wrap .bar,.wrap .list{padding-left:0;padding-right:0}input.in{font-size:16px}.perm{min-height:42px}.lv{grid-template-columns:repeat(3,54px)}.lv span{height:30px}.guide{padding-left:0}.top .btn{padding:0 11px}}
+@media(max-width:620px){.top,.appnav{padding-left:12px;padding-right:12px}.brand small,.hm{display:none}.brand b{white-space:nowrap}.bar{padding-left:12px;padding-right:12px}.list{padding-left:12px;padding-right:12px;grid-template-columns:minmax(0,1fr)}.wrap{padding:12px 12px 0}.wrap .bar,.wrap .list{padding-left:0;padding-right:0}input.in{font-size:16px}.pr{grid-template-columns:32px minmax(0,1fr) auto 14px;gap:8px 11px;padding:12px}.pr .can{grid-column:2/-1;grid-row:2}.rq button{min-height:34px}.perm{min-height:42px}.lv{grid-template-columns:repeat(3,54px)}.lv span{height:30px}.guide{padding-left:0}.top .btn{padding:0 11px}}
 </style></head><body>
 <header class="top">
  <a class="brand" href="/admin/all/"><span><b>Team access</b><small>Who can open your studio</small></span></a>
@@ -95,7 +99,7 @@ dialog .send{width:100%;margin-top:14px;min-height:40px}
  var PERMS=[['enquiries','Enquiries'],['quotes','Quotations'],['payments','Payments'],['gallery','Galleries'],['website','Website'],['culling','Culling']];
  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function tok(){try{return localStorage.getItem('jp_tok')||''}catch(e){return ''}}
- var tt;function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true},3200)}
+ var tt;var te=$('toast');function toast(t){var e=te;($('dlg').open?$('dlg'):document.body).appendChild(e);e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true},3200)}
  async function call(body){
   var r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok()},body:JSON.stringify(body)}),d=await r.json().catch(function(){return{}});
   if(!r.ok)throw new Error(d.error||'Request failed. Try again.');return d;
@@ -113,28 +117,44 @@ dialog .send{width:100%;margin-top:14px;min-height:40px}
   var p=shown[m.id];
   return'<div class="pw"><span>Password</span><code class="'+(p?'':'dots')+'">'+(p?esc(p):'••••••••')+'</code><button type="button" data-do="show">'+(p?'Hide':'Show')+'</button><button type="button" data-do="copypass">Copy</button></div>';
  }
- function card(m){
-  var live=data.sessions.filter(function(s){return s.member_id===m.id}),wait=m.status==='pending',off=m.status==='revoked';
-  var sub=wait?when(m.created_at):m.last_login?when(m.last_login):'Not signed in yet';
-  return'<article class="card'+(wait?' wait':off?' off':'')+'" data-id="'+esc(m.id)+'">'+
-   '<div class="who"><span class="av">'+esc(m.name.charAt(0).toUpperCase())+'</span><div><b>'+esc(m.name)+'</b><small>'+esc(m.email)+'</small></div><em'+(m.last_login&&!wait?' title="Last signed in'+(live[0]?', '+esc(live[0].device):'')+'"':'')+'>'+esc(sub)+'</em></div>'+
-   (off?'<div class="acts"><button class="btn gold" data-do="restore">Give access again</button><button class="btn red" data-do="remove">Remove</button></div>':
-   pass(m)+levels(m.perms,m.id)+
-   (wait?'<div class="acts"><button class="btn gold" data-do="approve">Approve</button><button class="btn red" data-do="remove">Decline</button></div>':
-   '<div class="quiet"><button type="button" data-do="send">Send details</button><button type="button" data-do="reset">New password</button>'+(live.length?'<button type="button" data-do="signout">Sign out</button>':'')+'<button type="button" class="red" data-do="revoke">Turn off</button></div>'))+'</article>';
+ var ROLES=['Photographer','Videographer','Editor','Manager','Assistant'],openId='';
+ function roleBox(v){return'<label class="l" for="role">Role<span class="ok" id="rs"></span></label><input class="in" id="role" maxlength="40" autocomplete="off" placeholder="What they do in your team" value="'+esc(v||'')+'"><div class="rq">'+ROLES.map(function(x){return'<button type="button" data-role="'+x+'"'+(x===v?' class="on"':'')+'>'+x+'</button>'}).join('')+'</div>'}
+ function can(m){var h=PERMS.map(function(p){var e=m.perms.indexOf(p[0])>=0,v=m.perms.indexOf(p[0]+':view')>=0;return e?'<span class="e">'+p[1]+(p[0]==='culling'?'':'<i>Edit</i>')+'</span>':v?'<span>'+p[1]+'<i>View</i></span>':''}).join('');return h||'<em>No access yet</em>'}
+ function row(m){
+  var wait=m.status==='pending',off=m.status==='revoked';
+  return'<button type="button" class="pr" data-open="'+esc(m.id)+'"><span class="av">'+esc(m.name.charAt(0).toUpperCase())+'</span><span class="n"><b>'+esc(m.name)+'</b><small>'+esc(m.role||m.email)+'</small></span>'+
+   '<span class="can">'+(wait?'<em>Tap to choose access and approve</em>':off?'<em>Can’t sign in</em>':can(m))+'</span><span class="t">'+(wait?when(m.created_at):m.last_login?when(m.last_login):off?'':'Not signed in yet')+'</span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>';
  }
+ /* one person: role, password, access and the rest, all in one small pop-up */
+ function person(id){
+  var m=data.members.find(function(x){return x.id===id}),d=$('dlg');if(!m){openId='';if(d.open)d.close();return}openId=id;
+  var live=data.sessions.filter(function(s){return s.member_id===m.id}),wait=m.status==='pending',off=m.status==='revoked',at=d.open?d.scrollTop:0;
+  d.innerHTML='<button class="x" type="button" data-close aria-label="Close">×</button><div data-id="'+esc(m.id)+'"><div class="ph"><span class="av">'+esc(m.name.charAt(0).toUpperCase())+'</span><div><h3>'+esc(m.name)+'</h3><small>'+esc(m.email)+'</small>'+(m.last_login?'<small>Last signed in '+when(m.last_login)+(live[0]?', '+esc(live[0].device):'')+'</small>':'')+'</div></div>'+
+   (off?'<div class="acts"><button class="btn gold" data-do="restore">Give access again</button><button class="btn red" data-do="remove">Remove</button></div>':
+   roleBox(m.role)+'<span class="l">Access<span class="ok" id="ps"></span></span>'+levels(m.perms,m.id)+'<span class="l">Sign-in</span>'+pass(m)+
+   (wait?'<div class="acts"><button class="btn gold" data-do="approve">Approve</button><button class="btn red" data-do="remove">Decline</button></div>':
+   '<div class="quiet"><button type="button" data-do="send">Send details</button><button type="button" data-do="reset">New password</button>'+(live.length?'<button type="button" data-do="signout">Sign out</button>':'')+'<button type="button" class="red" data-do="revoke">Turn off</button></div>'))+'</div>';
+  if(!d.open)d.showModal();d.scrollTop=at;
+ }
+ function said(id,t){var e=$(id);if(e){e.textContent=t;clearTimeout(e._t);e._t=setTimeout(function(){e.textContent=''},2200)}}
+ async function saveRole(m){
+  var v=$('role').value.replace(/\s+/g,' ').trim();document.querySelectorAll('[data-role]').forEach(function(b){b.classList.toggle('on',b.dataset.role===v)});
+  if(v===(m.role||''))return;var old=m.role;m.role=v;if(m.status==='pending')return;
+  try{await call({action:'role',id:m.id,role:v});said('rs','Saved');relist()}catch(x){m.role=old;toast(x.message)}
+ }
+ function relist(){if($('list'))$('list').innerHTML=cards()}
  var KIND={request:'asked for access',login:'signed in',logout:'signed out',failed:'had a wrong password',approved:'was approved',revoked:'had access turned off'};
  var tab='team',find='';
  function cards(){
-  var q=find.toLowerCase(),g=function(st){return data.members.filter(function(m){return m.status===st&&(!q||(m.name+' '+m.email).toLowerCase().indexOf(q)>=0)})},h='';
-  [['pending','Asking for access'],['active','Your team'],['revoked','Access turned off']].forEach(function(s){var l=g(s[0]);if(l.length)h+='<h2 class="h">'+s[1]+' <small>'+l.length+'</small></h2><div class="list">'+l.map(card).join('')+'</div>'});
+  var q=find.toLowerCase(),g=function(st){return data.members.filter(function(m){return m.status===st&&(!q||(m.name+' '+m.email+' '+(m.role||'')).toLowerCase().indexOf(q)>=0)})},h='';
+  [['pending','Asking for access'],['active','Your team'],['revoked','Access turned off']].forEach(function(s){var l=g(s[0]);if(l.length)h+='<h2 class="h">'+s[1]+' <small>'+l.length+'</small></h2><div class="people'+(s[0]==='pending'?' wait':s[0]==='revoked'?' off':'')+'">'+l.map(row).join('')+'</div>'});
   return h||'<p class="empty">'+(data.members.length?'No one matches.':'No one yet. Add a member, or send the sign-in link so they can ask for access.')+'</p>';
  }
  function draw(){
   var h='<div class="wrap">';
   if(!data.connected)h+='<section class="panel setup"><h3>One step before your team can work</h3><p>Their changes are saved with your GitHub key. It is stored encrypted on your server, and they never see it.</p><button class="btn gold" data-do="connect">Use my current key</button><details><summary>Use a separate key instead</summary><p>Make a GitHub token limited to your <b>jp-portfolio</b> repository with “Contents: read and write”, and paste it here.</p><div class="inline"><input class="in" type="password" id="key" autocomplete="off" placeholder="Paste the key"><button class="btn" data-do="connectkey">Save key</button></div></details></section>';
   if(tab==='team'){
-   h+=(data.members.length>6?'<div class="bar"><input id="find" type="search" placeholder="Search name or email" aria-label="Search team" value="'+esc(find)+'"></div>':'')+(data.members.length?'<p class="key"><b>View</b> can only look. <b>Edit</b> can look and change.</p>':'')+'<div id="list">'+cards()+'</div>';
+   h+=(data.members.length>6?'<div class="bar"><input id="find" type="search" placeholder="Search name, email or role" aria-label="Search team" value="'+esc(find)+'"></div>':'')+'<div id="list">'+cards()+'</div>';
   }else{
    h+='<div class="log">'+(data.events.length?data.events.map(function(e){return'<div><span class="'+(e.ok?'':'bad')+'"><b>'+esc(e.email||'Someone')+'</b> '+(KIND[e.kind]||esc(e.kind))+'</span><small>'+when(e.at)+'<br>'+esc(e.device||'')+'</small></div>'}).join(''):'<div><span style="color:var(--m)">Sign-ins will show here.</span></div>')+'</div>'+
     (data.connected?'<p style="padding:14px 0"><button class="btn red" data-do="disconnect">Switch off all team access</button></p>':'');
@@ -150,55 +170,62 @@ dialog .send{width:100%;margin-top:14px;min-height:40px}
  }
  function temp(){var a='abcdefghjkmnpqrstuvwxyz23456789';return Array.from(crypto.getRandomValues(new Uint8Array(10)),function(x){return a[x%a.length]}).join('')}
  function ask(html,onOk){
-  var d=$('dlg');d.innerHTML='<button class="x" type="button" data-close aria-label="Close">×</button><form novalidate>'+html+'<p id="derr" role="alert"></p><button class="btn gold send" type="submit">'+onOk[0]+'</button></form>';
+  var d=$('dlg');openId='';d.innerHTML='<button class="x" type="button" data-close aria-label="Close">×</button><form novalidate>'+html+'<p id="derr" role="alert"></p><button class="btn gold send" type="submit">'+onOk[0]+'</button></form>';
   d.querySelector('form').onsubmit=async function(e){e.preventDefault();var b=d.querySelector('.send');b.disabled=true;try{await onOk[1](d);d.close();await load();if(after){var g=after;after=null;g()}}catch(x){d.querySelector('#derr').textContent=x.message;b.disabled=false}};
-  d.showModal();
+  if(!d.open)d.showModal();
  }
  var after=null,down=null;$('dlg').addEventListener('pointerdown',function(e){down=e.target});
  $('dlg').addEventListener('click',function(e){if(e.target.closest('[data-close]'))return this.close();var r=this.getBoundingClientRect();if(e.target===this&&down===this&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))this.close()});
- $('add').onclick=function(){ask('<h3>Add a member</h3><label class="l" for="an">Name</label><input class="in" id="an" maxlength="60" autocomplete="off"><label class="l" for="ae">Email</label><input class="in" id="ae" type="email" autocomplete="off"><label class="l" for="ap">Password (8 or more characters)</label><input class="in" id="ap" value="'+temp()+'" autocomplete="off"><p class="ask">Next you can send it to them on WhatsApp or email.</p><span class="l">Access</span>'+levels([],'new'),
-  ['Add member',async function(d){var n={name:d.querySelector('#an').value.trim(),email:d.querySelector('#ae').value.trim(),password:d.querySelector('#ap').value};await call({action:'add',name:n.name,email:n.email,password:n.password,perms:picked(d)});after=function(){sendTo(n,n.password,'Added')}}])};
+ $('add').onclick=function(){ask('<h3>Add a member</h3><label class="l" for="an">Name</label><input class="in" id="an" maxlength="60" autocomplete="off"><label class="l" for="ae">Email</label><input class="in" id="ae" type="email" autocomplete="off"><label class="l" for="ap">Password (8 or more characters)</label><input class="in" id="ap" value="'+temp()+'" autocomplete="off"><p class="ask">Next you can send it to them on WhatsApp or email.</p>'+roleBox('')+'<span class="l">Access</span>'+levels([],'new'),
+  ['Add member',async function(d){var n={name:d.querySelector('#an').value.trim(),email:d.querySelector('#ae').value.trim(),password:d.querySelector('#ap').value};await call({action:'add',name:n.name,email:n.email,password:n.password,role:d.querySelector('#role').value,perms:picked(d)});after=function(){sendTo(n,n.password,'Added')}}])};
  async function secret(m){return shown[m.id]||(await call({action:'password',id:m.id})).password}
- async function copy(t,done){try{await navigator.clipboard.writeText(t);toast(done)}catch(e){JPDialog.prompt('Copy this.',{title:'Copy',value:t,confirmText:'Done'})}}
+ async function copy(t,done){try{await navigator.clipboard.writeText(t);toast(done)}catch(e){$('dlg').close();JPDialog.prompt('Copy this.',{title:'Copy',value:t,confirmText:'Done'})}}
  /* a ready message with the link, email and password */
  function sendTo(m,p,title){
   var link=location.origin+'/admin/team-login.html',t='Hi '+m.name.split(' ')[0]+', you can now open JP Studio.\n\nSign in here: '+link+'\nEmail: '+m.email+'\nPassword: '+(p||'the one you chose when you asked for access')+'\n\n— Jashwanth';
-  var d=$('dlg');d.innerHTML='<button class="x" type="button" data-close aria-label="Close">×</button><h3>'+(title||'Send sign-in details')+'</h3><p class="ask">Send this to '+esc(m.name)+'.</p><div class="sendmsg">'+esc(t)+'</div><div class="three"><a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t)+'">WhatsApp</a><a class="btn" href="mailto:'+esc(m.email)+'?subject='+encodeURIComponent('Your JP Studio sign-in')+'&body='+encodeURIComponent(t)+'">Email</a><button class="btn" type="button" id="cm">Copy</button></div>';
-  d.querySelector('#cm').onclick=function(){copy(t,'Copied')};d.showModal();
+  var d=$('dlg');openId='';d.innerHTML='<button class="x" type="button" data-close aria-label="Close">×</button><h3>'+(title||'Send sign-in details')+'</h3><p class="ask">Send this to '+esc(m.name)+'.</p><div class="sendmsg">'+esc(t)+'</div><div class="three"><a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t)+'">WhatsApp</a><a class="btn" href="mailto:'+esc(m.email)+'?subject='+encodeURIComponent('Your JP Studio sign-in')+'&body='+encodeURIComponent(t)+'">Email</a><button class="btn" type="button" id="cm">Copy</button></div>';
+  d.querySelector('#cm').onclick=function(){copy(t,'Copied')};if(!d.open)d.showModal();
  }
  async function copyLink(){var u=location.origin+'/admin/team-login.html';try{await navigator.clipboard.writeText(u);toast('Sign-in link copied')}catch(e){JPDialog.prompt('Copy this link and send it.',{title:'Sign-in link',value:u,confirmText:'Done'})}}
  $('invite').onclick=copyLink;
- $('out').addEventListener('change',async function(e){
-  var i=e.target.closest('[data-perm]');if(!i)return;var c=i.closest('[data-id]'),m=data.members.find(function(x){return x.id===c.dataset.id});
-  var perms=picked(c);
+ $('dlg').addEventListener('close',function(){openId=''});
+ $('dlg').addEventListener('change',async function(e){
+  var c=e.target.closest('[data-id]');if(!c)return;var m=data.members.find(function(x){return x.id===c.dataset.id}),i=e.target;
+  if(i.id==='role')return saveRole(m);if(!i.matches('[data-perm]'))return;
+  var perms=picked(c),all=c.querySelectorAll('[data-perm]');
   if(m.status==='pending'){m.perms=perms;return}
-  c.querySelectorAll('input').forEach(function(x){x.disabled=true});
-  try{await call({action:'perms',id:m.id,perms:perms});m.perms=perms;toast('Saved')}catch(x){toast(x.message);$('list').innerHTML=cards();return}
-  c.querySelectorAll('input').forEach(function(x){x.disabled=false});i.focus({preventScroll:true});
+  all.forEach(function(x){x.disabled=true});
+  try{await call({action:'perms',id:m.id,perms:perms});m.perms=perms;said('ps','Saved');relist()}catch(x){if(openId===m.id)person(m.id);toast(x.message);return}
+  all.forEach(function(x){x.disabled=false});i.focus({preventScroll:true});
  });
- $('out').addEventListener('click',async function(e){
+ $('dlg').addEventListener('click',function(e){var b=e.target.closest('[data-role]');if(!b)return;var i=$('role');i.value=i.value===b.dataset.role?'':b.dataset.role;var c=b.closest('[data-id]');if(c)saveRole(data.members.find(function(x){return x.id===c.dataset.id}));else document.querySelectorAll('[data-role]').forEach(function(x){x.classList.toggle('on',x.dataset.role===i.value)})});
+ $('out').addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b)person(b.dataset.open)});
+ $('out').addEventListener('click',act);$('dlg').addEventListener('click',act);
+ /* the question opens on the page, so the person's pop-up steps aside; Cancel brings it back */
+ async function sure(m,t,o){$('dlg').close();var y=await JPDialog.confirm(t,o);if(!y&&m)person(m.id);return y}
+ async function act(e){
   var b=e.target.closest('[data-do]');if(!b)return;var a=b.dataset.do,c=b.closest('[data-id]'),m=c&&data.members.find(function(x){return x.id===c.dataset.id});
   if(a==='reload')return load();
-  if(a==='show'&&shown[m.id]){delete shown[m.id];$('list').innerHTML=cards();return}
+  if(a==='show'&&shown[m.id]){delete shown[m.id];person(m.id);return}
   if(a==='show'||a==='copypass'||a==='send'){b.disabled=true;try{
     var p=m.has_password?await secret(m):'';
-    if(a==='show'){shown[m.id]=p;$('list').innerHTML=cards()}else if(a==='copypass')await copy(p,'Password copied');else sendTo(m,p);
+    if(a==='show'){shown[m.id]=p;person(m.id)}else if(a==='copypass')await copy(p,'Password copied');else sendTo(m,p);
    }catch(x){toast(x.message)}b.disabled=false;return}
   if(a==='reset')return ask('<h3>New password for '+esc(m.name)+'</h3><label class="l" for="rp">Password (8 or more characters)</label><input class="in" id="rp" value="'+temp()+'" autocomplete="off">',['Save password',async function(d){var v=d.querySelector('#rp').value;await call({action:'reset',id:m.id,password:v});delete shown[m.id];if(m.status==='active')after=function(){sendTo(m,v,'Password changed')};else toast('Password changed')}]);
-  if(a==='revoke'&&!await JPDialog.confirm(m.name+' will be signed out at once and can’t sign in until you allow it again.',{title:'Turn off access?',confirmText:'Turn off',danger:true}))return;
-  if(a==='remove'&&!await JPDialog.confirm(m.name+' will be removed from your team list.',{title:m.status==='pending'?'Decline request?':'Remove member?',confirmText:m.status==='pending'?'Decline':'Remove',danger:true}))return;
-  if(a==='disconnect'&&!await JPDialog.confirm('Your team will not be able to load or save anything until you switch it on again.',{title:'Switch off team access?',confirmText:'Switch off',danger:true}))return;
+  if(a==='revoke'&&!await sure(m,m.name+' will be signed out at once and can’t sign in until you allow it again.',{title:'Turn off access?',confirmText:'Turn off',danger:true}))return;
+  if(a==='remove'&&!await sure(m,m.name+' will be removed from your team list.',{title:m.status==='pending'?'Decline request?':'Remove member?',confirmText:m.status==='pending'?'Decline':'Remove',danger:true}))return;
+  if(a==='disconnect'&&!await sure(m,'Your team will not be able to load or save anything until you switch it on again.',{title:'Switch off team access?',confirmText:'Switch off',danger:true}))return;
   b.disabled=true;
   try{
    var body={action:a==='connectkey'?'connect':a};
    if(m)body.id=m.id;
-   if(a==='approve'){body.perms=m.perms;if(!m.perms.length&&!await JPDialog.confirm('No sections are switched on. They can sign in but will see nothing yet.',{title:'Approve without access?',confirmText:'Approve'})){b.disabled=false;return}}
+   if(a==='approve'){body.perms=m.perms;body.role=$('role').value;if(!m.perms.length&&!await sure(m,'No sections are switched on. They can sign in but will see nothing yet.',{title:'Approve without access?',confirmText:'Approve'})){b.disabled=false;return}}
    if(a==='connectkey'){body.key=$('key').value.trim();if(!body.key)throw new Error('Paste the key first.')}
    await call(body);if(a==='remove'||a==='revoke')delete shown[m.id];
    toast({approve:'Approved',restore:'Access given back',revoke:'Access turned off',signout:'Signed out',remove:'Removed',connect:'Team access is on',connectkey:'Team access is on',disconnect:'Team access is off'}[a]||'Saved');
-   await load();if(a==='approve'){var w=m.has_password?await secret(m).catch(function(){return''}):'';sendTo(m,w,'Approved')}
+   await load();if(a==='remove')$('dlg').close();else if(m&&a!=='approve'&&openId===m.id)person(m.id);if(a==='approve'){var w=m.has_password?await secret(m).catch(function(){return''}):'';sendTo(m,w,'Approved')}
   }catch(x){toast(x.message);b.disabled=false}
- });
+ }
  load();
 })();
 </script>

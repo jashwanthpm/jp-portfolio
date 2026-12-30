@@ -44,6 +44,8 @@ async function newPassword(pass: unknown, keep: boolean) {
 }
 const cleanEmail = (v: unknown) => { const e = String(v ?? "").trim().toLowerCase(); if (e.length > 160 || !/^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(e)) throw deny("Enter a valid email address.", 400); return e; };
 const cleanName = (v: unknown) => { const n = String(v ?? "").replace(/[<>"]/g, "").trim().slice(0, 60); if (!n) throw deny("Enter your name.", 400); return n; };
+/* what they do in the team: only a label, it gives no access */
+const cleanRole = (v: unknown) => String(v ?? "").replace(/[<>"]/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
 /* Each section is off, view only ("gallery:view") or view and edit ("gallery"). Culling is only on or off. */
 const cleanPerms = (v: unknown) => PERMS.flatMap((p) => !Array.isArray(v) ? [] : v.includes(p) ? [p] : p !== "culling" && v.includes(p + ":view") ? [p + ":view"] : []);
 
@@ -179,7 +181,7 @@ async function actions(req: Request, b: Record<string, unknown>) {
   const id = String(b.id || "");
   if (a === "overview") {
     const [mm, ss, ev] = await Promise.all([
-      db.from("team_members").select("id,name,email,status,perms,must_change,created_at,approved_at,last_login,pass_box").order("created_at", { ascending: false }),
+      db.from("team_members").select("id,name,email,role,status,perms,must_change,created_at,approved_at,last_login,pass_box").order("created_at", { ascending: false }),
       db.from("team_sessions").select("member_id,device,last_seen,expires_at").gt("expires_at", new Date().toISOString()).order("last_seen", { ascending: false }),
       db.from("team_events").select("at,email,kind,device,ok").order("at", { ascending: false }).limit(40),
     ]);
@@ -201,7 +203,7 @@ async function actions(req: Request, b: Record<string, unknown>) {
   if (a === "disconnect") { await db.from("team_secrets").delete().eq("k", "github"); return J({ ok: true }); }
   if (a === "add") {
     const email = cleanEmail(b.email), name = cleanName(b.name), pass = await newPassword(b.password, true);
-    const { error } = await db.from("team_members").insert({ email, name, ...pass, status: "active", perms: cleanPerms(b.perms), must_change: false, approved_at: new Date().toISOString() });
+    const { error } = await db.from("team_members").insert({ email, name, role: cleanRole(b.role), ...pass, status: "active", perms: cleanPerms(b.perms), must_change: false, approved_at: new Date().toISOString() });
     if (error) throw deny(error.code === "23505" ? "Someone with that email is already in your team list." : error.message, 400);
     return J({ ok: true });
   }
@@ -216,10 +218,14 @@ async function actions(req: Request, b: Record<string, unknown>) {
   if (a === "approve" || a === "restore") {
     const patch: Record<string, unknown> = { status: "active", approved_at: new Date().toISOString() };
     if (b.perms !== undefined) patch.perms = cleanPerms(b.perms);
+    if (b.role !== undefined) patch.role = cleanRole(b.role);
     await db.from("team_members").update(patch).eq("id", id);
     await log(req, "approved", m);
   } else if (a === "perms") {
     await db.from("team_members").update({ perms: cleanPerms(b.perms) }).eq("id", id);
+  } else if (a === "role") {
+    const { error } = await db.from("team_members").update({ role: cleanRole(b.role) }).eq("id", id);
+    if (error) throw error;
   } else if (a === "revoke") {
     await db.from("team_members").update({ status: "revoked" }).eq("id", id);
     await db.from("team_sessions").delete().eq("member_id", id);
@@ -394,4 +400,3 @@ Deno.serve(async (req) => {
     return J({ error: "Something went wrong. Please try again." }, 500);
   }
 });
-
