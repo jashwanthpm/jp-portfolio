@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<script src="/assets/team.js?v=20261224f"></script>
+<script src="/assets/team.js?v=20261230"></script>
 <script src="/assets/admin-guard.js?v=20261224f"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Team access | JP Studio</title>
@@ -23,68 +23,63 @@ h3{font:500 25px 'Cormorant Garamond',serif}
 .appnav{display:flex;gap:3px;padding:7px 14px 0;background:var(--p);border-bottom:1px solid var(--l)}
 .appnav button{border:0;border-bottom:2px solid transparent;background:none;color:var(--m);padding:10px 13px 11px;font-size:12.5px;cursor:pointer}
 .appnav button.on{color:var(--fg);border-bottom-color:var(--a)}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px 16px 4px}
-.kpi{background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:11px 14px;min-width:0}
-.kpi small{display:flex;align-items:center;gap:7px;color:var(--m);font-size:11.5px}.kpi small i{width:7px;height:7px;border-radius:50%;background:var(--d)}
-.kpi b{display:block;font:600 27px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{display:flex;gap:10px;padding:10px 16px}
 .bar input{flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--l2);background:var(--p);font-size:16px}
 .bar select{min-height:44px;padding:0 10px;border-radius:11px;border:1px solid var(--l2);background:var(--p);font-size:13px}
-.chips{display:flex;gap:7px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
-.chip{flex:none;min-height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--l);background:none;color:var(--m);cursor:pointer;font-size:12.5px}
-.chip.on{background:var(--fg);color:#16110b;border-color:var(--fg)}.chip span{opacity:.6;margin-left:4px}
 .list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));padding:0 16px}
 .card{background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:14px;min-width:0;display:flex;flex-direction:column;gap:9px}
 .row{display:flex;justify-content:space-between;gap:10px;align-items:center;min-width:0}
 .nm{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;min-width:0}.nm span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;background:var(--p3);flex:none}
-.pill{flex:none;font-size:11.5px;background:var(--p2);border-radius:99px;padding:3px 10px;display:inline-flex;align-items:center;gap:6px}.pill i{width:7px;height:7px;border-radius:50%;background:var(--d)}
 .ln{color:var(--m);font-size:12.5px}
-.track{height:7px;border-radius:9px;background:var(--l);overflow:hidden}.track i{display:block;height:100%;background:var(--ok)}
 .acts{display:flex;gap:8px;margin-top:auto}.acts .btn{flex:1;min-height:42px}
 .empty{grid-column:1/-1;text-align:center;color:var(--m);padding:34px 16px;border:1px dashed var(--l2);border-radius:var(--r)}
 
-/* one calm card per person: who, password, what they can open */
-.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 0}
-.h{display:flex;align-items:baseline;gap:10px;margin:22px 0 12px;font:500 25px/1.2 'Cormorant Garamond',serif}.h:first-child{margin-top:2px}.h small{font:400 13px Inter,sans-serif;color:var(--m)}
-.wrap .list{padding:0;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));align-items:start}
-.wrap .bar{padding:0 0 4px}.wrap .panel{margin:0 0 18px}.wrap .log{margin:0}
-.card{gap:0;padding:20px}.card.wait{border-color:var(--a)}.card.off .who{opacity:.65}
-.who{display:flex;align-items:center;gap:13px;min-width:0}
-.who .av{width:44px;height:44px;font:600 20px 'Cormorant Garamond',serif}
-.who div{flex:1;min-width:0}.who b{display:block;font-size:16px;overflow-wrap:anywhere}.who small{display:block;color:var(--m);font-size:13px;overflow-wrap:anywhere}
-.seg{margin-top:16px;padding-top:16px;border-top:1px solid var(--l)}.seg>p:first-child{color:var(--m);font-size:13px;margin-bottom:9px}
-.pw{display:flex;align-items:center;gap:8px}.pw code{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;padding:4px 14px;border-radius:10px;background:var(--p2);font:500 15px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;user-select:all}.pw code.dots{letter-spacing:.18em;color:var(--m);user-select:none}.pw code.none{font:400 13px/1.4 Inter,sans-serif;color:var(--m);user-select:none}.pw .btn{min-height:44px}
-.perms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.perm{position:relative;display:block}.perm input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.perm span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;border:1px solid var(--l2);border-radius:10px;background:var(--p2);color:var(--m);font-size:13.5px;font-weight:500;pointer-events:none;transition:.15s}
-.perm input:hover+span{border-color:var(--a)}
-.perm input:checked+span{background:var(--a);border-color:var(--a);color:#17120b}
-.perm input:focus-visible+span{outline:2px solid var(--a);outline-offset:2px}.perm input:disabled+span{opacity:.5}
-.card .acts{margin-top:18px}.card .acts .btn{min-height:46px;font-size:14px}.card .acts .gold{flex:2 1 auto}
-.quiet{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px}.quiet button{min-height:44px;padding:0;border:0;background:none;cursor:pointer;color:#d9bd8b;font-size:13.5px}.quiet .red{color:#ff9d8a}
-.sendmsg{margin-top:12px;padding:14px;border-radius:11px;background:var(--p2);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55}.three{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:14px}.three .btn{min-height:46px}
+/* one small card per person: who, password, and Off / View / Edit for each section */
+.wrap{max-width:1240px;margin:0 auto;padding:12px 16px 0}
+.h{display:flex;align-items:baseline;gap:7px;margin:18px 0 9px;font:500 12.5px Inter,sans-serif;color:var(--m)}.h:first-child{margin-top:2px}.h small{font-size:12px;opacity:.7}
+.key{color:var(--m);font-size:12px;margin:0 0 12px}.key b{color:var(--fg);font-weight:500}
+.wrap .list{padding:0;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));align-items:start}
+.wrap .bar{padding:0 0 10px}.wrap .bar input{min-height:38px;font-size:13px}.wrap .panel{margin:0 0 14px}.wrap .log{margin:0}
+.card{gap:0;padding:14px}.card.wait{border-color:#6d5a3a}.card.off .who{opacity:.65}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.who div{flex:1;min-width:0}.who b{display:block;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.who small{display:block;color:var(--m);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.who em{flex:none;align-self:flex-start;font-style:normal;color:var(--m);font-size:11.5px;padding-top:2px}
+.pw{display:flex;align-items:center;gap:4px;margin-top:11px;padding:0 4px 0 11px;min-height:36px;border-radius:9px;background:var(--p2);font-size:12.5px}
+.pw>span{color:var(--m);flex:none}.pw code{flex:1;min-width:0;padding:4px 6px;font:500 12.5px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;user-select:all}.pw code.dots{letter-spacing:.14em;color:var(--m);user-select:none}.pw code.none{font:400 12.5px Inter,sans-serif;color:var(--m);user-select:none}
+.pw button,.quiet button{min-height:36px;padding:0 7px;border:0;background:none;cursor:pointer;color:#d9bd8b;font-size:12.5px}.pw button:hover,.quiet button:hover{color:var(--fg)}
+.perms{margin-top:8px}
+.perm{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;border:0;padding:0;margin:0;min-width:0;font-size:13px}.perm+.perm{border-top:1px solid var(--l)}
+.lv{display:grid;grid-template-columns:repeat(3,50px);flex:none;padding:2px;border-radius:8px;background:var(--p2)}
+.lv label{position:relative;display:block}.lv label.w{grid-column:span 2}.lv input{position:absolute;inset:-4px 0;width:100%;height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer}
+.lv span{display:grid;place-items:center;height:26px;border-radius:6px;color:var(--m);font-size:12px;pointer-events:none;transition:background .15s,color .15s}
+.lv input:hover+span{color:var(--fg)}
+.lv input:checked+span{background:var(--l2);color:var(--fg)}.lv .v input:checked+span{background:#3a2f1e;color:#e4c791}.lv .e input:checked+span{background:var(--a);color:#17120b;font-weight:600}
+.lv input:focus-visible+span{outline:2px solid var(--a);outline-offset:1px}.lv input:disabled+span{opacity:.6}
+.card .acts{margin-top:10px}.card .acts .btn{min-height:38px}.card .acts .gold{flex:2 1 auto}
+.quiet{display:flex;flex-wrap:wrap;gap:0 6px;margin:6px -7px -7px;border-top:0}.quiet .red{color:#ff9d8a;margin-left:auto}
+.sendmsg{margin-top:10px;padding:12px;border-radius:10px;background:var(--p2);white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.three .btn{min-height:38px}
 .btn.red{color:#ff9d8a}.acts{flex-wrap:wrap}.acts .btn{flex:1 1 auto}
 .panel{margin:0 16px 12px;background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:16px}
 .panel.setup{border-color:#6d5a3a}.panel p{color:var(--m);font-size:13px;margin:4px 0 12px;max-width:62ch}
 .panel details{margin-top:12px;color:var(--m);font-size:13px}.panel summary{cursor:pointer;min-height:32px}
 .inline{display:flex;gap:8px;flex-wrap:wrap}.inline .in{flex:1;min-width:200px}
-.in{width:100%;min-height:46px;padding:0 13px;border-radius:11px;border:1px solid var(--l2);background:var(--p2);font-size:16px}
+.in{width:100%;min-height:38px;padding:0 11px;border-radius:9px;border:1px solid var(--l2);background:var(--p2);font-size:13px}
 .log{margin:0 16px;background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:0 14px}
 .log div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--l);font-size:13px}.log div:first-child{border-top:0}
 .log span{min-width:0;overflow-wrap:anywhere}.log small{color:var(--m);flex:none;text-align:right;font-size:11.5px}.log .bad{color:#ff9d8a}
 .guide{padding:4px 16px 0;color:var(--m);font-size:12.5px}.guide summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
 .guide dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}.guide dt{color:var(--fg)}
-dialog{width:min(480px,100vw);max-height:92dvh;margin:auto;padding:20px;overflow:auto;background:var(--p);color:var(--fg);border:1px solid var(--l2);border-radius:20px}
+dialog{width:min(420px,calc(100vw - 24px));max-height:82dvh;margin:auto;padding:16px;overflow:auto;background:var(--p);color:var(--fg);border:1px solid var(--l2);border-radius:16px}
 dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
-dialog h3{margin:0 44px 8px 0}
-dialog .x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--l2);background:none;font-size:20px;line-height:1;cursor:pointer}
-dialog .l{display:block;margin:14px 0 6px;font-size:12px;color:var(--m)}
-.ask{color:var(--m);font-size:13px}dialog .ask{padding-top:8px}
-dialog .send{width:100%;margin-top:20px;min-height:48px}
+dialog h3{margin:0 40px 4px 0;font-size:21px}
+dialog .x{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;border:1px solid var(--l2);background:none;font-size:20px;line-height:1;cursor:pointer}
+dialog .l{display:block;margin:11px 0 5px;font-size:12px;color:var(--m)}
+.ask{color:var(--m);font-size:13px}dialog .ask{padding-top:6px;font-size:12.5px}
+dialog .send{width:100%;margin-top:14px;min-height:40px}
 #derr{color:#ff9d8a;font-size:13px;margin-top:10px}#derr:empty{display:none}
 #toast{position:fixed;left:50%;bottom:calc(18px + var(--sa));transform:translateX(-50%);background:var(--fg);color:#16110b;border-radius:99px;padding:10px 18px;font-size:13px;font-weight:500;z-index:30;width:max-content;max-width:92vw;text-align:center}
-@media(max-width:620px){.top,.appnav{padding-left:12px;padding-right:12px}.brand small,.hm{display:none}.brand b{white-space:nowrap}.kpis,.bar{padding-left:12px;padding-right:12px}.chips{padding-left:12px;padding-right:12px}.list{padding-left:12px;padding-right:12px;grid-template-columns:minmax(0,1fr)}.wrap{padding:14px 12px 0}.wrap .bar,.wrap .list{padding-left:0;padding-right:0}.card{padding:18px 16px}.perm span{font-size:13px}.guide{padding-left:0}.top .btn{padding:0 11px}dialog{margin:auto 0 0;max-width:100vw;border-radius:20px 20px 0 0}}
+@media(max-width:620px){.top,.appnav{padding-left:12px;padding-right:12px}.brand small,.hm{display:none}.brand b{white-space:nowrap}.bar{padding-left:12px;padding-right:12px}.list{padding-left:12px;padding-right:12px;grid-template-columns:minmax(0,1fr)}.wrap{padding:12px 12px 0}.wrap .bar,.wrap .list{padding-left:0;padding-right:0}input.in{font-size:16px}.perm{min-height:42px}.lv{grid-template-columns:repeat(3,54px)}.lv span{height:30px}.guide{padding-left:0}.top .btn{padding:0 11px}}
 </style></head><body>
 <header class="top">
  <a class="brand" href="/admin/all/"><span><b>Team access</b><small>Who can open your studio</small></span></a>
@@ -97,13 +92,7 @@ dialog .send{width:100%;margin-top:20px;min-height:48px}
 <script>
 (function(){
  var FN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/team',$=function(i){return document.getElementById(i)},data=null;
- var PERMS=[
-  ['enquiries','Enquiries','See, add, update and delete leads'],
-  ['quotes','Quotations','Create and send quotations; includes seeing enquiries'],
-  ['payments','Payments','See amounts and record money received'],
-  ['gallery','Galleries','Upload and publish client galleries'],
-  ['website','Website','Change the text and photos on your site'],
-  ['culling','Culling','Shows Culling Master in their menu (that page has no lock of its own)']];
+ var PERMS=[['enquiries','Enquiries'],['quotes','Quotations'],['payments','Payments'],['gallery','Galleries'],['website','Website'],['culling','Culling']];
  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function tok(){try{return localStorage.getItem('jp_tok')||''}catch(e){return ''}}
  var tt;function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true},3200)}
@@ -112,22 +101,27 @@ dialog .send{width:100%;margin-top:20px;min-height:48px}
   if(!r.ok)throw new Error(d.error||'Request failed. Try again.');return d;
  }
  function when(t){if(!t)return'never';var m=Math.round((Date.now()-new Date(t))/60000);if(m<1)return'just now';if(m<60)return m+' min ago';if(m<1440)return Math.round(m/60)+' hr ago';return new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
- function chips(on,attr){return'<div class="perms">'+PERMS.map(function(p){return'<label class="perm" title="'+esc(p[2])+'"><input type="checkbox" '+attr+' value="'+p[0]+'"'+(on.indexOf(p[0])>=0?' checked':'')+'><span>'+p[1]+'</span></label>'}).join('')+'</div>'}
+ /* Off, View (look only) or Edit (look and change). Culling only opens a page, so it is Off or On. */
+ function levels(on,id){return'<div class="perms">'+PERMS.map(function(p){
+  var k=p[0],now=on.indexOf(k)>=0?k:on.indexOf(k+':view')>=0?k+':view':'';
+  function o(v,t,c){return'<label class="'+c+'"><input type="radio" data-perm name="'+esc(id)+'-'+k+'" value="'+v+'" aria-label="'+p[1]+': '+t+'"'+(now===v?' checked':'')+'><span>'+t+'</span></label>'}
+  return'<div class="perm" role="radiogroup" aria-label="'+p[1]+'">'+p[1]+'<div class="lv">'+o('','Off','o')+(k==='culling'?o(k,'On','e w'):o(k+':view','View','v')+o(k,'Edit','e'))+'</div></div>'}).join('')+'</div>'}
+ function picked(box){return[].map.call(box.querySelectorAll('[data-perm]:checked'),function(i){return i.value}).filter(Boolean)}
  var shown={}; /* passwords opened on this screen; forgotten when the page closes */
  function pass(m){
-  if(!m.has_password)return'<div class="seg"><p>Password</p><div class="pw"><code class="none">Chosen before passwords were shown here</code><button type="button" class="btn" data-do="reset">Set a new one</button></div></div>';
+  if(!m.has_password)return'<div class="pw"><span>Password</span><code class="none">not saved</code><button type="button" data-do="reset">Set a new one</button></div>';
   var p=shown[m.id];
-  return'<div class="seg"><p>Password</p><div class="pw"><code class="'+(p?'':'dots')+'">'+(p?esc(p):'••••••••')+'</code><button type="button" class="btn" data-do="show">'+(p?'Hide':'Show')+'</button><button type="button" class="btn" data-do="copypass">Copy</button></div></div>';
+  return'<div class="pw"><span>Password</span><code class="'+(p?'':'dots')+'">'+(p?esc(p):'••••••••')+'</code><button type="button" data-do="show">'+(p?'Hide':'Show')+'</button><button type="button" data-do="copypass">Copy</button></div>';
  }
  function card(m){
   var live=data.sessions.filter(function(s){return s.member_id===m.id}),wait=m.status==='pending',off=m.status==='revoked';
-  var sub=wait?'Asked '+when(m.created_at):m.last_login?'Last signed in '+when(m.last_login)+(live[0]?', '+live[0].device:''):'Has not signed in yet';
+  var sub=wait?when(m.created_at):m.last_login?when(m.last_login):'Not signed in yet';
   return'<article class="card'+(wait?' wait':off?' off':'')+'" data-id="'+esc(m.id)+'">'+
-   '<div class="who"><span class="av">'+esc(m.name.charAt(0).toUpperCase())+'</span><div><b>'+esc(m.name)+'</b><small>'+esc(m.email)+'</small><small>'+esc(sub)+'</small></div></div>'+
+   '<div class="who"><span class="av">'+esc(m.name.charAt(0).toUpperCase())+'</span><div><b>'+esc(m.name)+'</b><small>'+esc(m.email)+'</small></div><em'+(m.last_login&&!wait?' title="Last signed in'+(live[0]?', '+esc(live[0].device):'')+'"':'')+'>'+esc(sub)+'</em></div>'+
    (off?'<div class="acts"><button class="btn gold" data-do="restore">Give access again</button><button class="btn red" data-do="remove">Remove</button></div>':
-   pass(m)+'<div class="seg"><p>'+(wait?'Tap what they can open, then approve':'Can open')+'</p>'+chips(m.perms,'data-perm')+'</div>'+
+   pass(m)+levels(m.perms,m.id)+
    (wait?'<div class="acts"><button class="btn gold" data-do="approve">Approve</button><button class="btn red" data-do="remove">Decline</button></div>':
-   '<div class="acts"><button class="btn" data-do="send">Send sign-in details</button></div><div class="quiet"><button type="button" data-do="reset">New password</button>'+(live.length?'<button type="button" data-do="signout">Sign out</button>':'')+'<button type="button" class="red" data-do="revoke">Turn off access</button></div>'))+'</article>';
+   '<div class="quiet"><button type="button" data-do="send">Send details</button><button type="button" data-do="reset">New password</button>'+(live.length?'<button type="button" data-do="signout">Sign out</button>':'')+'<button type="button" class="red" data-do="revoke">Turn off</button></div>'))+'</article>';
  }
  var KIND={request:'asked for access',login:'signed in',logout:'signed out',failed:'had a wrong password',approved:'was approved',revoked:'had access turned off'};
  var tab='team',find='';
@@ -140,7 +134,7 @@ dialog .send{width:100%;margin-top:20px;min-height:48px}
   var h='<div class="wrap">';
   if(!data.connected)h+='<section class="panel setup"><h3>One step before your team can work</h3><p>Their changes are saved with your GitHub key. It is stored encrypted on your server, and they never see it.</p><button class="btn gold" data-do="connect">Use my current key</button><details><summary>Use a separate key instead</summary><p>Make a GitHub token limited to your <b>jp-portfolio</b> repository with “Contents: read and write”, and paste it here.</p><div class="inline"><input class="in" type="password" id="key" autocomplete="off" placeholder="Paste the key"><button class="btn" data-do="connectkey">Save key</button></div></details></section>';
   if(tab==='team'){
-   h+=(data.members.length>6?'<div class="bar"><input id="find" type="search" placeholder="Search name or email" aria-label="Search team" value="'+esc(find)+'"></div>':'')+'<div id="list">'+cards()+'</div>';
+   h+=(data.members.length>6?'<div class="bar"><input id="find" type="search" placeholder="Search name or email" aria-label="Search team" value="'+esc(find)+'"></div>':'')+(data.members.length?'<p class="key"><b>View</b> can only look. <b>Edit</b> can look and change.</p>':'')+'<div id="list">'+cards()+'</div>';
   }else{
    h+='<div class="log">'+(data.events.length?data.events.map(function(e){return'<div><span class="'+(e.ok?'':'bad')+'"><b>'+esc(e.email||'Someone')+'</b> '+(KIND[e.kind]||esc(e.kind))+'</span><small>'+when(e.at)+'<br>'+esc(e.device||'')+'</small></div>'}).join(''):'<div><span style="color:var(--m)">Sign-ins will show here.</span></div>')+'</div>'+
     (data.connected?'<p style="padding:14px 0"><button class="btn red" data-do="disconnect">Switch off all team access</button></p>':'');
@@ -162,8 +156,8 @@ dialog .send{width:100%;margin-top:20px;min-height:48px}
  }
  var after=null,down=null;$('dlg').addEventListener('pointerdown',function(e){down=e.target});
  $('dlg').addEventListener('click',function(e){if(e.target.closest('[data-close]'))return this.close();var r=this.getBoundingClientRect();if(e.target===this&&down===this&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))this.close()});
- $('add').onclick=function(){ask('<h3>Add a member</h3><label class="l" for="an">Name</label><input class="in" id="an" maxlength="60" autocomplete="off"><label class="l" for="ae">Email</label><input class="in" id="ae" type="email" autocomplete="off"><label class="l" for="ap">Password (8 or more characters)</label><input class="in" id="ap" value="'+temp()+'" autocomplete="off"><p class="ask">Next you can send it to them on WhatsApp or email.</p><span class="l">Can open</span>'+chips([],'data-new'),
-  ['Add member',async function(d){var n={name:d.querySelector('#an').value.trim(),email:d.querySelector('#ae').value.trim(),password:d.querySelector('#ap').value};await call({action:'add',name:n.name,email:n.email,password:n.password,perms:[].map.call(d.querySelectorAll('[data-new]:checked'),function(i){return i.value})});after=function(){sendTo(n,n.password,'Added')}}])};
+ $('add').onclick=function(){ask('<h3>Add a member</h3><label class="l" for="an">Name</label><input class="in" id="an" maxlength="60" autocomplete="off"><label class="l" for="ae">Email</label><input class="in" id="ae" type="email" autocomplete="off"><label class="l" for="ap">Password (8 or more characters)</label><input class="in" id="ap" value="'+temp()+'" autocomplete="off"><p class="ask">Next you can send it to them on WhatsApp or email.</p><span class="l">Access</span>'+levels([],'new'),
+  ['Add member',async function(d){var n={name:d.querySelector('#an').value.trim(),email:d.querySelector('#ae').value.trim(),password:d.querySelector('#ap').value};await call({action:'add',name:n.name,email:n.email,password:n.password,perms:picked(d)});after=function(){sendTo(n,n.password,'Added')}}])};
  async function secret(m){return shown[m.id]||(await call({action:'password',id:m.id})).password}
  async function copy(t,done){try{await navigator.clipboard.writeText(t);toast(done)}catch(e){JPDialog.prompt('Copy this.',{title:'Copy',value:t,confirmText:'Done'})}}
  /* a ready message with the link, email and password */
@@ -176,11 +170,11 @@ dialog .send{width:100%;margin-top:20px;min-height:48px}
  $('invite').onclick=copyLink;
  $('out').addEventListener('change',async function(e){
   var i=e.target.closest('[data-perm]');if(!i)return;var c=i.closest('[data-id]'),m=data.members.find(function(x){return x.id===c.dataset.id});
-  var perms=[].map.call(c.querySelectorAll('[data-perm]:checked'),function(x){return x.value});
+  var perms=picked(c);
   if(m.status==='pending'){m.perms=perms;return}
   c.querySelectorAll('input').forEach(function(x){x.disabled=true});
-  try{await call({action:'perms',id:m.id,perms:perms});m.perms=perms;toast('Saved')}catch(x){i.checked=!i.checked;toast(x.message)}
-  c.querySelectorAll('input').forEach(function(x){x.disabled=false});
+  try{await call({action:'perms',id:m.id,perms:perms});m.perms=perms;toast('Saved')}catch(x){toast(x.message);$('list').innerHTML=cards();return}
+  c.querySelectorAll('input').forEach(function(x){x.disabled=false});i.focus({preventScroll:true});
  });
  $('out').addEventListener('click',async function(e){
   var b=e.target.closest('[data-do]');if(!b)return;var a=b.dataset.do,c=b.closest('[data-id]'),m=c&&data.members.find(function(x){return x.id===c.dataset.id});

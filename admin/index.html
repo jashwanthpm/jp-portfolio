@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script>try{var _t=(localStorage.getItem('jp_tok')||'').trim();if(_t&&_t.indexOf('jpt_'))localStorage.setItem('jp_who','owner')}catch(e){}</script><script src="/assets/team.js?v=20261224f"></script>
+<html lang="en"><head><script>try{var _t=(localStorage.getItem('jp_tok')||'').trim();if(_t&&_t.indexOf('jpt_'))localStorage.setItem('jp_who','owner')}catch(e){}</script><script src="/assets/team.js?v=20261230"></script>
 <script src="/assets/admin-guard.js?v=20261224f"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -40,7 +40,9 @@ nav h6{font:italic 500 16px var(--serif);color:var(--gold);padding:12px 10px 4px
 .foot button{flex:1;height:40px;display:grid;place-items:center;border-radius:11px;color:var(--muted)}.foot button:hover{background:var(--panel2);color:var(--gold2)}
 .work{display:flex;flex-direction:column;min-width:0;min-height:0}
 .bar{display:none;height:60px;flex:none}
-#load{height:2px;flex:none;background:var(--gold);visibility:hidden}.busy #load{visibility:visible;animation:p 1s ease-in-out infinite alternate}@keyframes p{from{opacity:.2}}
+@media(min-width:900px){.home .bar{display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--line);background:var(--bg)}.bar .ib{display:none}.bar b{font:500 21px/1.2 var(--serif)}}
+/* the loading line lies on top, so it never pushes a tool below the line under the name */
+.work{position:relative}#load{position:absolute;z-index:2;top:0;left:0;right:0;height:2px;pointer-events:none;background:var(--gold);visibility:hidden}.busy #load{visibility:visible;animation:p 1s ease-in-out infinite alternate}@keyframes p{from{opacity:.2}}
 /* a free limit is close: one quiet line above the tool, in the colour of how serious it is */
 #warn{--c:#e6b455;display:flex;flex:none;align-items:center;gap:10px;padding:7px 8px 7px 16px;background:var(--panel);border-bottom:1px solid var(--c);font-size:13px}#warn.high{--c:#ec8b5a}#warn.over{--c:#ec6f62}
 #warn i{width:8px;height:8px;flex:none;border-radius:50%;background:var(--c)}#warn p{flex:1;min-width:0}#warn a{flex:none;color:var(--gold2);font-weight:500;padding:8px 6px}#warn a:hover{text-decoration:underline}#warn button{width:38px;height:38px;flex:none;font-size:20px;line-height:1;color:var(--muted);border-radius:10px}#warn button:hover{color:var(--fg);background:var(--panel2)}
@@ -171,7 +173,7 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
       var tab=a.hasAttribute('data-newtab')||new URL(a.href).origin!==location.origin;
       if(tab){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target');a.removeAttribute('rel');var x=a.querySelector('.ext');if(x)x.remove()}
     });
-    $('new').hidden=!!(window.JPTEAM&&!JPTEAM.has('enquiries'));badge();counts();
+    $('new').hidden=!!(window.JPTEAM&&!JPTEAM.edit('enquiries'));badge();counts();
     return true;
   }
   /* numbers beside Enquiries and Team access. The tools themselves send their number the moment it changes. */
@@ -230,15 +232,21 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
    +'#jpmenu{display:none;width:38px;height:38px;flex:none;place-items:center;padding:0;border:1px solid #2a251f;border-radius:11px;background:none;color:#a1978a;cursor:pointer}'
    +'#jpmenu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}'
    +'#jpmenu{position:relative}#jpmenu.dot::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#c9a46a;border:2px solid #0c0b0a;box-sizing:border-box}'
-   +'html.jpm #jpmenu{display:grid}html.jpm .jphead{gap:8px!important;padding-left:10px!important;padding-right:10px!important}html.jpm .jphead .brand b,html.jpm .jphead .brand{font-size:20px}'
+   +'html.jpm #jpmenu{display:grid}html.jpm .jphead{gap:8px!important;padding-left:10px!important;padding-right:10px!important}html.jpm .jphead .brand b,html.jpm .jphead .brand,html.jpcull.jpm .jphead .brand span{font-size:20px!important}'
+   /* one title size, one starting point, one button height, in every tool */
+   +'.jphead{padding-left:16px!important;padding-right:16px!important;align-items:center!important}.jphead .brand{display:flex!important;align-items:center!important;margin-top:0!important;margin-bottom:0!important;padding:0!important}.jphead .brand small{display:none!important}'
+   +'.jphead .brand,.jphead .brand b{font:500 21px/1.2 "Cormorant Garamond",Georgia,serif!important;letter-spacing:0!important;color:#f1ece4}'
+   +'.jphead>button:not(#jpmenu),.jphead .btn,.jphead .primary,.jphead .pri{height:38px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important}'
+   +'@media(min-width:1021px){.jphead .rail .rb{min-height:0!important;height:59px!important;box-sizing:border-box}}'
+   +'.jpcull .jphead{justify-content:flex-start!important}.jpcull .jphead .top-r{margin-left:auto!important}.jpcull .jphead .brand b{display:none}.jpcull .jphead .brand span{font:500 21px/1.2 "Cormorant Garamond",Georgia,serif!important;letter-spacing:0!important;text-transform:none!important;color:#f1ece4!important}'
    /* narrow phones: the title gives way so Publish is never cut off */
    +'html.jpm .jphead .brand{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}'
-   +'@media(max-width:400px){html.jpm .jphead{gap:6px!important}html.jpm .jphead .brand b,html.jpm .jphead .brand{font-size:17px}html.jpm .jphead button.primary,html.jpm .jphead #save,html.jpm .jphead #pub{padding-left:10px!important;padding-right:10px!important;font-size:12px!important;white-space:nowrap}html.jpm .jphead .bw{display:none}}';
+   +'@media(max-width:400px){html.jpm .jphead{gap:6px!important}html.jpm .jphead .brand b,html.jpm .jphead .brand,html.jpcull.jpm .jphead .brand span{font-size:18px!important}html.jpm .jphead button.primary,html.jpm .jphead #save,html.jpm .jphead #pub{padding-left:10px!important;padding-right:10px!important;font-size:12px!important;white-space:nowrap}html.jpm .jphead .bw{display:none}}';
   function oneHeader(doc,path){
     var head=path===HOME?null:doc.querySelector('header.top,div.top');
-    document.body.classList.toggle('own',!!head);
+    document.body.classList.toggle('own',!!head);document.body.classList.toggle("home",path===HOME);
     if(!head)return;
-    head.classList.add('jphead');
+    head.classList.add('jphead');doc.documentElement.classList.toggle('jpcull',/culling-master/.test(path));
     var st=doc.createElement('style');st.textContent=HEAD;doc.head.appendChild(st);
     var b=doc.createElement('button');b.id='jpmenu';b.type='button';b.setAttribute('aria-label','Open menu');
     b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';

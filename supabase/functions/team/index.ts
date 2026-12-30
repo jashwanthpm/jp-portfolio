@@ -44,7 +44,8 @@ async function newPassword(pass: unknown, keep: boolean) {
 }
 const cleanEmail = (v: unknown) => { const e = String(v ?? "").trim().toLowerCase(); if (e.length > 160 || !/^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(e)) throw deny("Enter a valid email address.", 400); return e; };
 const cleanName = (v: unknown) => { const n = String(v ?? "").replace(/[<>"]/g, "").trim().slice(0, 60); if (!n) throw deny("Enter your name.", 400); return n; };
-const cleanPerms = (v: unknown) => PERMS.filter((p) => Array.isArray(v) && v.includes(p));
+/* Each section is off, view only ("gallery:view") or view and edit ("gallery"). Culling is only on or off. */
+const cleanPerms = (v: unknown) => PERMS.flatMap((p) => !Array.isArray(v) ? [] : v.includes(p) ? [p] : p !== "culling" && v.includes(p + ":view") ? [p + ":view"] : []);
 
 function device(req: Request) {
   const u = req.headers.get("user-agent") || "";
@@ -102,8 +103,11 @@ async function member(req: Request): Promise<Member> {
   if (Date.now() - new Date(s.last_seen).getTime() > 300000) await db.from("team_sessions").update({ last_seen: new Date().toISOString() }).eq("id", s.id);
   return { ...m, session: s.id };
 }
-const has = (m: Member, ...p: string[]) => p.some((x) => m.perms.includes(x));
-function need(m: Member, ...p: string[]) { if (!has(m, ...p)) throw deny("You don't have access to this. Ask Jashwanth to turn it on."); }
+const has = (m: Member, ...p: string[]) => p.some((x) => m.perms.includes(x)); // may change it
+const sees = (m: Member, ...p: string[]) => p.some((x) => m.perms.includes(x) || m.perms.includes(x + ":view"));
+const NO = "You don't have access to this. Ask Jashwanth to turn it on.";
+function see(m: Member, ...p: string[]) { if (!sees(m, ...p)) throw deny(NO); }
+function need(m: Member, ...p: string[]) { if (!has(m, ...p)) throw deny(sees(m, ...p) ? "You can view this, but not change it." : NO); }
 async function startSession(req: Request, m: { id: string; email: string }) {
   const token = "jpt_" + rand(32);
   await db.from("team_sessions").delete().eq("member_id", m.id).lt("expires_at", new Date().toISOString());
@@ -166,7 +170,7 @@ async function actions(req: Request, b: Record<string, unknown>) {
     const n = async (q: PromiseLike<{ count: number | null; error: unknown }>) => { const { count, error } = await q; if (error) throw error; return count || 0; };
     const [team, enquiries] = await Promise.all([
       m ? 0 : n(db.from("team_members").select("id", { count: "exact", head: true }).eq("status", "pending")),
-      m && !has(m, "enquiries") ? 0 : n(db.from("enquiries").select("id", { count: "exact", head: true }).eq("status", "new").eq("notification_dismissed", false)),
+      m && !sees(m, "enquiries") ? 0 : n(db.from("enquiries").select("id", { count: "exact", head: true }).eq("status", "new").eq("notification_dismissed", false)),
     ]);
     return J({ team, enquiries });
   }
@@ -235,7 +239,7 @@ async function actions(req: Request, b: Record<string, unknown>) {
 const relay = async (r: Response) => new Response(r.status === 204 ? null : await r.arrayBuffer(), { status: r.status, headers: { ...cors, "Content-Type": r.headers.get("content-type") || "application/json", "Cache-Control": "no-store" } });
 
 async function github(req: Request, m: Member, target: string, key: string) {
-  need(m, "gallery", "website");
+  (req.method === "GET" ? see : need)(m, "gallery", "website");
   const u = new URL("https://x" + target);
   const base = `/repos/${REPO}`;
   if (u.pathname !== base && !u.pathname.startsWith(base + "/")) throw deny("Not allowed.");
@@ -261,7 +265,7 @@ async function github(req: Request, m: Member, target: string, key: string) {
     if (body.branch !== BR) throw deny("Not allowed.");
     const safePath = "/contents/" + path.split("/").map(encodeURIComponent).join("/");
     if (method === "PUT") {
-      await checkFile(path, async () => new TextDecoder().decode(Uint8Array.from(atob(String(body.content || "").replace(/\s/g, "")), (c) => c.charCodeAt(0))), readMain);
+      await checkFile(path, async () => new TextDecoder().decode(Uint8Array.from(atob(String(body.content || "").replace(/\s/g, "")), (c) => c.charCodeAt(0))), readMain, !has(m, "gallery"));
       return relay(await gh(safePath, { method, body: JSON.stringify({ message: `${String(body.message || "Update").slice(0, 200)} (by ${m.name})`, content: body.content, sha: body.sha, branch: BR }) }));
     }
     if (method === "DELETE") {
@@ -289,7 +293,7 @@ async function github(req: Request, m: Member, target: string, key: string) {
       if (before.get(path) === v) continue;
       if (!v.startsWith("100644 ")) throw deny("Not allowed: " + path);
       cleanPath(path, false);
-      await checkFile(path, async () => (await readMain(path, sha_)) ?? "", readMain);
+      await checkFile(path, async () => (await readMain(path, sha_)) ?? "", readMain, !has(m, "gallery"));
     }
     for (const path of before.keys()) if (!after.has(path)) checkDelete(path);
     return relay(await gh(rest, { method, body: JSON.stringify({ sha: sha_, force: false }) }));
@@ -309,11 +313,11 @@ async function enquiries(req: Request, m: Member, q: URLSearchParams, key: strin
     return await r.json() as { id: string; client_name: string; quote_no: string; status: string; payload: Record<string, unknown> }[];
   };
   if (action === "auth_check") return J({ ok: true });
-  if (action === "version") { need(m, "enquiries", "quotes", "payments"); return relay(await call(new URLSearchParams({ action }), "GET")); }
+  if (action === "version") { see(m, "enquiries", "quotes", "payments"); return relay(await call(new URLSearchParams({ action }), "GET")); }
   if (action === "quote_list") {
-    need(m, "quotes", "payments");
+    see(m, "quotes", "payments");
     const rows = await quotes();
-    if (!has(m, "payments")) for (const r of rows) if (r.payload) { delete r.payload.pays; delete r.payload.payAt; }
+    if (!sees(m, "payments")) for (const r of rows) if (r.payload) { delete r.payload.pays; delete r.payload.payAt; }
     return J(rows);
   }
   if (action === "quote_save") {
@@ -335,7 +339,7 @@ async function enquiries(req: Request, m: Member, q: URLSearchParams, key: strin
   }
   if (action === "quote_delete") { need(m, "quotes"); return relay(await call(q)); }
   if (action) throw deny("Not allowed.");
-  if (req.method === "GET") { need(m, "enquiries", "quotes", "payments"); return relay(await call(q)); }
+  if (req.method === "GET") { see(m, "enquiries", "quotes", "payments"); return relay(await call(q)); }
   if (has(m, "enquiries")) return relay(await call(q, req.method, body));
   const raw = body ? JSON.parse(body) : {};
   if (req.method === "POST") { need(m, "quotes"); return relay(await call(q, "POST", body)); }
@@ -346,7 +350,7 @@ async function enquiries(req: Request, m: Member, q: URLSearchParams, key: strin
     if (!fine) throw deny("You don't have access to change that.");
     return relay(await call(q, "PATCH", body));
   }
-  throw deny("You don't have access to delete enquiries.");
+  throw deny(sees(m, "enquiries") ? "You can view enquiries, but not change them." : "You don't have access to delete enquiries.");
 }
 
 async function proxy(req: Request, url: URL) {
@@ -358,7 +362,7 @@ async function proxy(req: Request, url: URL) {
   if (gh) return github(req, m, gh, key);
   const pkg = url.searchParams.get("pkg");
   if (pkg) {
-    need(m, "quotes", "website");
+    (req.method === "GET" ? see : need)(m, "quotes", "website");
     if (!/^\/pkg(\/library|\/links(\/[A-Za-z0-9]{6,12}(\/active)?)?)?$/.test(pkg)) throw deny("Not allowed.");
     return relay(await fetch("https://q.sakkhi.co.in" + pkg, { method: req.method, headers: { Origin: SITE, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: ["GET", "DELETE"].includes(req.method) ? undefined : await req.text() }));
   }
@@ -366,7 +370,7 @@ async function proxy(req: Request, url: URL) {
   const q = new URLSearchParams(url.searchParams.get("q") || "");
   if (fn === "jp-enquiries") return enquiries(req, m, q, key);
   if (fn === "gallery") {
-    need(m, "gallery");
+    (req.method === "GET" ? see : need)(m, "gallery");
     if (req.method === "GET") return relay(await fetch(`${URL_}/functions/v1/gallery?${q}`, { headers: { "x-gh-token": key } }));
     const body = await req.text();
     if (JSON.parse(body).action !== "sharefav") throw deny("Not allowed.");

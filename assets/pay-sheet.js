@@ -79,16 +79,16 @@ function shell(title,sub,body,foot){
 /* opts: name, sub, total, list, onSave(list) -> may be async and may throw */
 function open(o){
  const list=o.list||[],total=Math.round(o.total),paid=list.reduce((n,p)=>n+(Number(p.a)||0),0),due=Math.max(0,total-paid),pc=n=>total?Math.min(100,n/total*100):0;
- const full=total>0&&!due;
+ const full=total>0&&!due,ro=!!(window.JPTEAM&&!JPTEAM.edit('payments')); /* ro: may look, not record */
  const kinds=['Advance','Second payment','Final payment','Payment'],ways=['UPI','Cash','Bank transfer','Other'];
  let kind=!list.length?'Advance':list.length===1?'Second payment':'Payment',way=(list[list.length-1]||{}).m||'UPI',touched=false;
  const seg=(id,opts,on)=>`<div class="p-seg" data-seg="${id}">${opts.map(v=>`<button type="button" aria-pressed="${v===on}">${v}</button>`).join('')}</div>`;
  const quick=[['Full balance',due],['Half',Math.round(total/2)]].filter(([,v],i)=>v>0&&v<=due&&!(i===1&&v===due)).map(([l,v])=>`<button type="button" data-amt="${v}">${l} · ${inr(v)}</button>`).join('')+[5000,10000].filter(v=>v<due).map(v=>`<button type="button" data-amt="${v}">${inr(v)}</button>`).join('');
- const history=list.length?`<h4>Received so far</h4>${list.map((p,i)=>`<div class="p-row"><span class="dot"></span><div>${esc(p.n)}<small>${esc(nice(p.d))} · ${esc(p.m)}</small></div><b>${inr(p.a)}</b><button type="button" class="rm" data-psrm="${i}">Remove</button></div>`).join('')}`:'';
- const form=full?`<div class="p-done">✓ Fully paid</div></div><div class="col">`:`<div class="p-amount"><label for="ps-amt">Amount received</label><div class="money"><span>₹</span><input id="ps-amt" inputmode="numeric" autocomplete="off" placeholder="0"></div><div class="after" aria-live="polite"></div></div><div class="p-quick">${quick}</div></div><div class="col">
+ const history=list.length?`<h4>Received so far</h4>${list.map((p,i)=>`<div class="p-row"><span class="dot"></span><div>${esc(p.n)}<small>${esc(nice(p.d))} · ${esc(p.m)}</small></div><b>${inr(p.a)}</b>${ro?'':`<button type="button" class="rm" data-psrm="${i}">Remove</button>`}</div>`).join('')}`:'';
+ const form=ro?`${full?'<div class="p-done">✓ Fully paid</div>':''}</div><div class="col">${list.length?'':'<h4>No payments yet</h4>'}`:full?`<div class="p-done">✓ Fully paid</div></div><div class="col">`:`<div class="p-amount"><label for="ps-amt">Amount received</label><div class="money"><span>₹</span><input id="ps-amt" inputmode="numeric" autocomplete="off" placeholder="0"></div><div class="after" aria-live="polite"></div></div><div class="p-quick">${quick}</div></div><div class="col">
  <h4>Paid by</h4>${seg('way',ways,way)}<h4>This is the</h4>${seg('kind',kinds,kind)}<h4>Received on</h4><input class="date" type="date" value="${today()}" aria-label="Date received">`;
  const d=shell(o.name,o.sub||'',`<div class="col"><div class="p-sum"><div><small>Total</small><b>${inr(total)}</b></div><div><small>Paid</small><b>${inr(paid)}</b></div><div><small>Balance</small><b>${inr(due)}</b></div></div><div class="p-track"><i class="was" style="width:${pc(paid)}%"></i><i class="now" style="width:0"></i></div>${form}${history}</div>`,
-  `<p class="err" role="alert"></p><button type="button" class="save" ${full?'':'disabled'}>${full?'Done':'Enter an amount'}</button>`);
+  `<p class="err" role="alert"></p><button type="button" class="save" ${full||ro?'':'disabled'}>${full||ro?'Done':'Enter an amount'}</button>`);
  d.classList.add('two');
  const q=s=>d.querySelector(s),amt=q('#ps-amt'),save=q('.save'),err=q('.err');
  const value=()=>amt?Number(amt.value.replace(/\D/g,''))||0:0;
@@ -112,7 +112,7 @@ function open(o){
   const press=(id,v)=>d.querySelectorAll(`[data-seg=${id}] button`).forEach(b=>b.setAttribute('aria-pressed',b.textContent===v));
   d.querySelectorAll('[data-seg] button').forEach(b=>b.onclick=()=>{const id=b.parentNode.dataset.seg;if(id==='way')way=b.textContent;else{kind=b.textContent;touched=true}press(id,b.textContent)});
  }
- save.onclick=()=>{if(full){d.close();return}const a=value();if(a)commit([...list,{a,n:kind,m:way,d:q('.date').value||today()}])};
+ save.onclick=()=>{if(full||ro){d.close();return}const a=value();if(a)commit([...list,{a,n:kind,m:way,d:q('.date').value||today()}])};
  d.querySelectorAll('[data-psrm]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap to remove';return}commit(list.filter((_,i)=>i!==+b.dataset.psrm))});
 }
 window.PaySheet={open,shell,close:()=>dlg&&dlg.close()};

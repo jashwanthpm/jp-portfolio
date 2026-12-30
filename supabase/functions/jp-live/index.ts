@@ -1,6 +1,6 @@
 // Instant publishing for the JP website.
 // Only someone whose GitHub key can push to the portfolio repository may write here
-// or a signed-in team member with Gallery or Website access may write here.
+// or a signed-in team member who may edit Galleries or the Website may write here. View-only members can read it.
 // Visitors never call this: they read with the jp_live_head / jp_live_content functions.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -17,14 +17,16 @@ const MAX = 6 * 1024 * 1024;
 
 /* The GitHub check takes a moment, so a key that passed is trusted for five minutes. */
 const good = new Map<string, number>();
-async function allowed(token: string): Promise<"" | "owner" | "team"> {
+type Who = "" | "owner" | "team" | "site" | "view"; // site: may edit the website but not the client galleries
+async function allowed(token: string): Promise<Who> {
   if (!token || token.length > 300) return "";
   const k = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)))].map((x) => x.toString(16).padStart(2, "0")).join("");
   if (token.startsWith("jpt_")) {
     if (!/^jpt_[0-9a-f]{64}$/.test(token)) return "";
     const { data: s } = await db.from("team_sessions").select("expires_at,team_members(status,perms,must_change)").eq("token_hash", k).maybeSingle();
     const m = s?.team_members as unknown as { status: string; perms: string[]; must_change: boolean } | undefined;
-    return s && m && new Date(s.expires_at).getTime() > Date.now() && m.status === "active" && !m.must_change && m.perms.some((p) => p === "gallery" || p === "website") ? "team" : "";
+    if (!s || !m || new Date(s.expires_at).getTime() <= Date.now() || m.status !== "active" || m.must_change) return "";
+    return m.perms.includes("gallery") ? "team" : m.perms.includes("website") ? "site" : m.perms.some((p) => p === "gallery:view" || p === "website:view") ? "view" : "";
   }
   if ((good.get(k) || 0) > Date.now()) return "owner";
   const r = await fetch("https://api.github.com/repos/jashwanthpm/jp-portfolio", { headers: { Authorization: "Bearer " + token, "User-Agent": "jp-live" } });
@@ -73,6 +75,7 @@ Deno.serve(async (req) => {
       return J(data || { rev: 0, synced: true, git_sha: null });
     }
     if (req.method !== "POST") return J({ error: "Method not allowed" }, 405);
+    if (who === "view") return J({ error: "You can view this, but not change it." }, 403);
 
     // GitHub now holds this version as well.
     if (url.searchParams.get("synced")) {
@@ -91,13 +94,14 @@ Deno.serve(async (req) => {
     // Never let a broken or half-empty save replace the website.
     if (!d || typeof d !== "object" || Array.isArray(d) || !Array.isArray(d.clients) || typeof d.name !== "string" || !Array.isArray(d.heroPics)) return J({ error: "The website content looks incomplete, so it was not published." }, 400);
 
-    if (who === "team") {
+    if (who !== "owner") {
       const bad = await addsCode(d);
       if (bad) return J({ error: "Code is not allowed in website text: " + bad.slice(0, 60) }, 403);
     }
 
-    const { data: cur, error: e1 } = await db.from("jp_live").select("rev").eq("id", "content").maybeSingle();
+    const { data: cur, error: e1 } = await db.from("jp_live").select(who === "site" ? "rev,data" : "rev").eq("id", "content").maybeSingle() as { data: { rev: number; data?: Record<string, unknown> } | null; error: unknown };
     if (e1) throw e1;
+    if (who === "site" && cur?.data) d.clients = cur.data.clients; // galleries stay exactly as they are
     if (cur && cur.rev !== base) return J({ error: "Someone published just now.", rev: cur.rev }, 409);
     const rev = Math.max(Date.now(), (cur?.rev || 0) + 1);
     d._rev = rev;

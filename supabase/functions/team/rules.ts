@@ -41,13 +41,23 @@ function strings(v: unknown, out: string[] = []) {
   return out;
 }
 
-export async function checkFile(path: string, next: () => Promise<string>, readMain: (p: string) => Promise<string | null>) {
+// Empty values and share-preview marks are ignored: the editors fill those in by themselves.
+function tidy(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(tidy);
+  if (!v || typeof v !== "object") return v;
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tidy(x)]).filter(([k, x]) => !(["ogImg", "ogv", "ogs", "stubSig"].includes(k as string) || x === null || x === undefined || x === "" || x === false || (typeof x === "object" && !Object.keys(x as object).length))).sort(([a], [b]) => (a as string) < (b as string) ? -1 : 1));
+}
+
+// keepGalleries: this person may change the website, but not the client galleries.
+export async function checkFile(path: string, next: () => Promise<string>, readMain: (p: string) => Promise<string | null>, keepGalleries = false) {
   if (isImage(path)) return;
   if (path === "content.json") {
     let data: unknown;
     try { data = JSON.parse(await next()); } catch { throw new Deny("The website content could not be read, so it was not saved."); }
     if (!data || typeof data !== "object" || Array.isArray(data)) throw new Deny("Not allowed.");
-    const before = new Set(strings(JSON.parse((await readMain(path)) || "{}")));
+    const now = JSON.parse((await readMain(path)) || "{}");
+    if (keepGalleries && JSON.stringify(tidy(now.clients || [])) !== JSON.stringify(tidy((data as Record<string, unknown>).clients || []))) throw new Deny("You can view galleries, but not change them.");
+    const before = new Set(strings(now));
     const bad = strings(data).find((s) => !before.has(s) && RISKY.some((r) => r.test(s)));
     if (bad) throw new Deny("Code is not allowed in website text: " + bad.slice(0, 60));
     return;

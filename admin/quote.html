@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script src="/assets/team.js?v=20261224f"></script><script src="/assets/admin-guard.js?v=20261224f"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Quotation Studio</title>
+<!doctype html><html lang="en"><head><script src="/assets/team.js?v=20261230"></script><script src="/assets/admin-guard.js?v=20261224f"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0b0a"><title>Quotation Studio</title>
 <link rel="icon" type="image/png" sizes="256x256" href="/images/favicon-1791284648615.png"><link rel="apple-touch-icon" href="/images/favicon-1791284648615.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -266,6 +266,9 @@ html.jpm .jphead #lib{flex:none!important;width:auto!important;height:38px!impor
 html.jpm .jphead #lib .t{display:none!important}
 html.jpm .jphead #wa{flex:none!important;width:auto!important;height:38px!important;min-width:0!important;padding:0 11px!important}
 @media(max-width:380px){html.jpm .jphead .modes button{font-size:10.5px!important}html.jpm .jphead #wa{padding:0 9px!important}html.jpm .jphead #lib{padding:0 7px!important}}
+
+/* view only: everything can be read, nothing can be changed */
+html.ro .lk,html.ro #pkpickcard,html.ro #paycard button,html.ro #nw,html.ro #wa,html.ro #cp,html.ro .sv,html.ro [data-rm]{display:none!important}html.ro .ed :is(input,select,textarea,button),html.ro .pkw :is(input,select,textarea,button:not([data-pt])){pointer-events:none}html.ro .ed :is(input,select,textarea){opacity:.8}
 </style><script src="/assets/live.js?v=20261228"></script></head><body>
 <header class="top">
  <div class="brand"><div><b>Quotation Studio</b><small>Create &amp; send quotes</small></div></div><a class="btn ghost" id="allToolsLink" href="all/" title="All tools dashboard">All tools</a>
@@ -387,7 +390,8 @@ let previewUpdate=0;async function upd(){const version=++previewUpdate,c=calc();
 const sched=()=>{shareUrl='';st.link='';$('#svt').textContent='Saving…';clearTimeout(tmr);tmr=setTimeout(upd,300)};
 function upsert(){if(!String(st.f.c).trim()&&!st.items.some(x=>String(x[0]).trim()))return;keepPays(st,J('q_lib',[]).find(x=>x.id==st.id)?.st);st.updatedAt=new Date().toISOString();const eid=String(st.enqId||''),lib=J('q_lib',[]).filter(x=>x.id!=st.id&&x.n!=st.f.n&&!(eid&&x.st&&String(x.st.enqId||'')===eid));const item={id:st.id,n:st.f.n,c:st.f.c,t:st.f.t,total:calc().tot,rev:st.rev||0,was:(st.hist&&st.hist.length)?st.hist[st.hist.length-1].total:0,at:today(),sent:st.sent,updatedAt:st.updatedAt,st:JSON.parse(JSON.stringify(st))};lib.unshift(item);LS.set('q_lib',JSON.stringify(lib.slice(0,200)));$('#lc').textContent=Math.min(lib.length+1,200);scheduleQuoteCloud(item)}
 let qCloudTimer=null,qCloudBusy=false;
-async function saveQuoteCloud(item){if(!window.ENQDB||!ENQDB.session()||!item||!item.st)return;await ENQDB.quoteSave({id:item.id,client_name:item.c||'',quote_no:item.n||'',status:item.sent?'sent':'draft',payload:item.st})}
+const RO=!!(window.JPTEAM&&!JPTEAM.edit('quotes'));
+async function saveQuoteCloud(item){if(RO)return;if(!window.ENQDB||!ENQDB.session()||!item||!item.st)return;await ENQDB.quoteSave({id:item.id,client_name:item.c||'',quote_no:item.n||'',status:item.sent?'sent':'draft',payload:item.st})}
 function scheduleQuoteCloud(item){clearTimeout(qCloudTimer);qCloudTimer=setTimeout(async()=>{if(qCloudBusy){scheduleQuoteCloud(item);return}qCloudBusy=true;try{await saveQuoteCloud(item)}catch(e){console.warn('Quotation cloud sync failed:',e);$('#svt').textContent='Saved on this device · cloud sync failed'}finally{qCloudBusy=false}},850)}
 async function pullQuoteCloud(){
  if(!window.ENQDB||!ENQDB.session())return;
@@ -415,7 +419,7 @@ function refText(){const r=st.rev||0,n=String(st.f.n||'');if(r<1)return n;const 
 let enqSyncTimer=null,enqSyncBusy=false;
 function scheduleEnquirySync(){clearTimeout(enqSyncTimer);enqSyncTimer=setTimeout(()=>{if(!enqSyncBusy)syncEnquiry(false).catch(e=>toast('Enquiries sync: '+e.message))},900)}
 async function markSent(){const was=st.sent;st.sent=true;if(!was){pill();upd()}try{await syncEnquiry(false);return ''}catch(e){return e.message||'Enquiry sync failed'}}
-async function syncEnquiry(required=false){
+async function syncEnquiry(required=false){if(RO)return false;
  const name=String(st.f.c||'').trim(),ph=String(st.f.ph||'').trim();
  if(!name||!ph){if(required)throw new Error(!name?'Add the client name before sending.':'Add the client WhatsApp number before sending.');return false}
  if(!window.ENQDB||!ENQDB.session()){if(required)throw new Error('Please open Studio Admin and sign in before sending this quotation.');return false}
@@ -764,7 +768,7 @@ $('#rv').onclick=async()=>{const r=st.rev||0,c=calc();
  if(fromEnquiry)toast('Enquiry details loaded — build your quote');
 })();
 </script>
-<script src="/assets/pay-sheet.js?v=20261228-old"></script>
+<script src="/assets/pay-sheet.js?v=20261230"></script>
 <script>
 /* Payments: stored inside each quotation, so they sync with it. */
 function keepPays(to,from){if(to&&from&&(from.payAt||0)>(to.payAt||0)){to.pays=from.pays;to.payAt=from.payAt}}

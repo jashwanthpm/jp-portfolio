@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/assets/team.js?v=20261224f"></script><script src="/assets/admin-guard.js?v=20261224f"></script>
+<head><script src="/assets/team.js?v=20261230"></script><script src="/assets/admin-guard.js?v=20261224f"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -303,7 +303,7 @@ function renderJourney(){
 function renderAll(){renderNav();renderGrid();renderChips();renderCont();renderJourney()}
 renderAll();
 if(window.JPTEAM){
- document.querySelectorAll('.newbtn').forEach(function(b){if(!JPTEAM.has('enquiries'))b.style.display='none'});
+ document.querySelectorAll('.newbtn').forEach(function(b){if(!JPTEAM.edit('enquiries'))b.style.display='none'});
  document.querySelectorAll('.sidefoot a').forEach(function(a){a.textContent='Sign out';a.href='#';a.onclick=function(e){e.preventDefault();JPTEAM.signOut()}});
  var note=document.querySelector('.greet p'),none=!TOOLS.some(function(t){return NEEDS[t.id]});
  if(note&&(none||/denied/.test(location.search)))note.textContent=none?'No sections are switched on for you yet. Ask Jashwanth to give you access.':'You don\u2019t have access to that section. Ask Jashwanth if you need it.';
