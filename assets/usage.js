@@ -6,12 +6,18 @@ window.JPUsage=(function(){
  var get=function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  var tok=function(){try{return String(localStorage.getItem('jp_tok')||'').trim()}catch(e){return''}},owner=function(){var t=tok();return!!t&&!/^jpt_/.test(t)};
  var NAME={supabase:'Supabase',cloudflare:'Cloudflare',github:'GitHub'},RANK={over:0,high:1,watch:2,ok:3,unknown:4};
+ /* the words shown for Cloudflare: photos and videos share the same storage and limits */
+ var WORDS={cf_requests:['Requests today','Every visit to your Cloudflare links today: gallery photos and videos, favourites downloads, quotation links, Ludo and Sakkhi. Automatic internet bots are counted here too. Starts again every day at 5:30 am.'],
+  cf_storage:['Photos and videos stored','Photos and videos saved in Cloudflare for your galleries. The ones that stay in Google Drive are not counted here.'],
+  cf_writes:['Photo and video uploads','Times a photo or video was saved to Cloudflare this month. Automatic checks are counted too, so this is higher than your number of files.'],
+  cf_reads:['Photo and video views','Times a photo or video was opened from Cloudflare this month. One video play can count a few times.']};
+ function words(d){all(d).forEach(function(i){var w=WORDS[i.id];if(w){i.name=w[0];i.help=w[1]}});return d}
  function load(fresh){
   if(!owner())return Promise.reject(new Error('Only the owner can see this.'));
-  var c=get(KEY);if(!fresh&&c&&c.at&&Date.now()-Date.parse(c.at)<HALF)return Promise.resolve(c);
-  return fetch(FN+(fresh?'?fresh=1':''),{headers:{'x-gh-token':tok()},cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'Usage could not be checked.');set(KEY,j);return j})});
+  var c=get(KEY);if(!fresh&&c&&c.at&&Date.now()-Date.parse(c.at)<HALF)return Promise.resolve(words(c));
+  return fetch(FN+(fresh?'?fresh=1':''),{headers:{'x-gh-token':tok()},cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'Usage could not be checked.');set(KEY,j);return words(j)})});
  }
- function save(gb){return fetch(FN,{method:'POST',headers:{'x-gh-token':tok(),'content-type':'application/json'},body:JSON.stringify({egress:gb})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'It could not be saved. Please try again.');set(KEY,j);return j})})}
+ function save(gb){return fetch(FN,{method:'POST',headers:{'x-gh-token':tok(),'content-type':'application/json'},body:JSON.stringify({egress:gb})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'It could not be saved. Please try again.');set(KEY,j);return words(j)})})}
  function trim(n,d){return n.toFixed(d).replace(/\.0+$|(\.\d*?)0+$/,'$1')}
  function num(v,unit){
   if(v===null||v===undefined)return'Not known';
