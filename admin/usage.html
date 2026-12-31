@@ -17,30 +17,31 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}[hidden]{
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;min-height:58px;padding:env(safe-area-inset-top,0px) 16px 0;background:var(--p);border-bottom:1px solid var(--l)}
 .brand{margin-right:auto;min-width:0}.brand b{display:block;font:500 22px/1.1 var(--serif)}.brand small{display:block;font-size:11px;color:var(--m)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--l2);background:var(--p2);cursor:pointer;font-weight:500;font-size:13px;white-space:nowrap}.btn:hover{border-color:var(--a)}.btn:disabled{opacity:.55;cursor:default}
-main{max-width:1180px;margin:0 auto;padding:18px 16px}
-.sum{--c:var(--ok);display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid var(--l);border-left:3px solid var(--c);border-radius:var(--r);background:var(--p)}
-.sum h1{font:500 30px/1.15 var(--serif);text-wrap:balance}.sum p{color:var(--m);margin-top:5px;max-width:68ch}
-.sum ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:8px}.sum li{display:flex;gap:10px;align-items:baseline}
-.dot{width:9px;height:9px;flex:none;border-radius:50%;background:var(--c)}.sum>.dot{width:12px;height:12px;margin-top:11px}
-.svc{margin-top:28px}.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}.sh h2{font:500 25px/1.2 var(--serif)}.sh span{color:var(--m);font-size:12.5px}.sh a{margin-left:auto;color:var(--a);font-size:12.5px;padding:8px 0}.sh a:hover{text-decoration:underline}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
-.card{--c:var(--ok);display:flex;flex-direction:column;background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:15px 16px;min-width:0}
-.over,.l-over{--c:var(--bad)}.high,.l-high{--c:var(--high)}.watch,.l-watch{--c:var(--warn)}.unknown,.l-unknown{--c:var(--m)}
-.card.over,.card.high,.card.watch{border-color:var(--c)}
-.hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.hd h3{font:600 13.5px/1.4 inherit;font-family:inherit}
-.tag{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:11.5px;color:var(--c)}.tag .dot{width:7px;height:7px}
-.val{margin:9px 0 8px;font:500 29px/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums}.val small{font:13px Inter,system-ui,sans-serif;color:var(--m)}
-.meter{height:7px;border-radius:9px;background:var(--l);overflow:hidden}.meter i{display:block;height:100%;border-radius:9px;background:var(--c)}
-.pc{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:12px;color:var(--m)}
-.help{margin-top:9px;padding-top:9px;border-top:1px solid var(--l);font-size:12px;color:var(--m)}.pace{color:var(--c);font-size:12px;margin-top:7px}
-.setup{background:var(--p);border:1px dashed var(--l2);border-radius:var(--r);padding:18px;margin-bottom:10px}.setup h3{font:500 21px/1.2 var(--serif)}.setup p{color:var(--m);margin-top:5px;max-width:70ch}
-.setup ol{margin:12px 0 0;padding-left:20px;display:grid;gap:7px;max-width:75ch}.setup a{color:var(--a);text-decoration:underline;text-underline-offset:3px}.setup code{font:12.5px ui-monospace,Menlo,monospace;background:var(--p3);padding:2px 6px;border-radius:6px}
-.note{color:var(--m);font-size:12.5px;margin-top:10px;max-width:80ch}.empty{color:var(--m);text-align:center;padding:48px 16px}
-.wide{grid-column:1/-1}.lead{margin-top:8px}.ent{margin-top:14px;padding:14px;border-radius:11px;background:var(--p2)}.ent label{display:block;font-size:13px;margin-bottom:10px}.ent a{color:var(--a);text-decoration:underline;text-underline-offset:3px}.ent div{display:flex;align-items:center;gap:9px}.ent input{width:120px;min-height:44px;padding:0 13px;border-radius:10px;border:1px solid var(--l2);background:var(--bg);color:var(--fg);font:16px Inter,system-ui,sans-serif}.ent input:focus{outline:2px solid var(--a);outline-offset:1px}.ent .btn{min-height:44px}.err{color:var(--bad);font-size:12.5px}.err:not(:empty){margin-top:8px}
-@media(max-width:620px){main{padding:12px}.top{padding-left:12px;padding-right:12px}.brand small{display:none}.grid{grid-template-columns:minmax(0,1fr)}.sum{padding:16px;gap:12px}.sum h1{font-size:26px}.sh a{margin-left:0;width:100%;padding:2px 0 0}}
+main{max-width:1060px;margin:0 auto;padding:22px 16px}
+.over,.l-over{--c:var(--bad)}.high,.l-high{--c:var(--high)}.watch,.l-watch{--c:var(--warn)}.ok,.l-ok{--c:var(--ok)}.unknown,.l-unknown{--c:var(--m)}
+.dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--c)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 20px;padding:4px 2px 18px}.sum h1{font:500 27px/1.15 var(--serif);text-wrap:balance}.sum h1.bad{color:var(--c)}.sum time{font-size:12.5px;color:var(--m)}
+.sum ul{flex-basis:100%;list-style:none;padding:0;margin-top:8px;display:grid;gap:7px}.sum li{display:flex;gap:10px;align-items:baseline;font-size:13.5px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--p);border:1px solid var(--l);border-radius:var(--r);padding:20px;min-width:0}.card.over,.card.high,.card.watch{border-color:var(--c)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}.hd h2{font:500 21px/1.2 var(--serif)}.hd h2 a{display:block;padding:6px 0;margin:-6px 0}.hd h2 span{margin-left:6px;font:12px Inter,system-ui,sans-serif;color:var(--m)}.hd h2 a:hover span{color:var(--a)}
+.tag{display:inline-flex;align-items:center;gap:7px;flex:none;font-size:12.5px;color:var(--c)}
+.big{margin:22px 0 4px;font:500 54px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}.big.s{font-size:34px;line-height:54px}.of{font-size:13px;color:var(--m)}
+.meter{height:4px;margin-top:14px;border-radius:9px;background:var(--l);overflow:hidden}.meter i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.pace{margin-top:9px;font-size:12.5px;color:var(--c)}
+.card>ul{list-style:none;padding:0;margin-top:20px;border-top:1px solid #211d19}.card>ul>li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;font-size:12.5px;border-bottom:1px solid #211d19}.card>ul>li:last-child{border:0;margin-bottom:-10px}.card>ul>li>span:last-child{color:var(--m);text-align:right;font-variant-numeric:tabular-nums}.card>ul>li.bad>span:last-child{color:var(--c)}
+.up{margin-left:10px;padding:8px 0;border:0;background:none;color:var(--a);font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.setup{margin-top:14px;font-size:12.5px}.setup h3{font:500 18px/1.2 var(--serif)}.setup p{color:var(--m);margin-top:5px}.setup ol{margin:12px 0 0;padding-left:18px;display:grid;gap:7px}.setup a{color:var(--a);text-decoration:underline;text-underline-offset:3px}.setup code{font:12px ui-monospace,Menlo,monospace;background:var(--p3);padding:2px 6px;border-radius:6px}
+.note{color:var(--m);font-size:12px;margin:14px 2px 0;max-width:90ch}.empty{color:var(--m);text-align:center;padding:48px 16px}
+dialog{width:min(400px,calc(100vw - 32px));margin:auto;padding:20px;border:1px solid var(--l2);border-radius:16px;background:var(--p);color:var(--fg)}dialog::backdrop{background:#000a}dialog h2{font:500 22px/1.2 var(--serif)}dialog p{margin-top:8px;font-size:13px;color:var(--m)}dialog p a{color:var(--a);text-decoration:underline;text-underline-offset:3px}
+.in{display:flex;align-items:center;gap:9px;margin-top:16px}.in input{flex:1;min-width:0;min-height:44px;padding:0 13px;border-radius:10px;border:1px solid var(--l2);background:var(--bg);color:var(--fg);font:16px Inter,system-ui,sans-serif}.in input:focus{outline:2px solid var(--a);outline-offset:1px}dialog .err{color:var(--bad)}dialog .err:empty{display:none}
+.ac{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.btn.go{border-color:var(--a);background:var(--a);color:#17120b}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr);gap:10px}.card{padding:16px}.big{margin-top:14px;font-size:42px}.big.s{font-size:30px;line-height:42px}.card>ul{margin-top:16px}}
+@media(max-width:620px){main{padding:16px 12px}.top{padding-left:12px;padding-right:12px}.brand small{display:none}.sum h1{font-size:24px}}
 </style></head><body>
 <header class="top"><a class="brand" href="/admin/all/"><b>Usage &amp; limits</b><small>How close you are to each free limit</small></a><button class="btn" id="again" type="button">Check now</button></header>
 <main id="out" aria-live="polite"><p class="empty">Checking your usage…</p></main>
+<dialog id="dl" aria-labelledby="dh"><form id="ent" novalidate><h2 id="dh">Data sent out this month</h2><p>Open <a href="https://supabase.com/dashboard/org/icfnlaunhmjjazhpzbrb/usage" target="_blank" rel="noopener">Supabase usage ↗</a>, choose the current month and All projects, and look at Egress. Type how much is used so far, not the 5 GB limit. Update it about once a week.</p><div class="in"><input id="gb" type="text" inputmode="decimal" autocomplete="off" placeholder="for example 0.35" aria-label="Used so far, in GB" aria-describedby="gbe"><span>GB</span></div><p id="gbe" class="err" role="alert"></p><div class="ac"><button class="btn" type="button" id="dx">Cancel</button><button class="btn go" type="submit" id="ds">Save</button></div></form></dialog>
 <script src="/assets/usage.js?v=3"></script>
 <script>
 (function(){
@@ -51,38 +52,29 @@ var LINK={supabase:['Open Supabase usage','https://supabase.com/dashboard/org/ic
 var SECRETS='https://supabase.com/dashboard/project/kcihpkcpmklzytbsekhy/functions/secrets';
 var SETUP={
  cloudflare:'<h3>Connect Cloudflare</h3><p>This needs a key that can only read your statistics.</p><ol><li>Open <a href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener">Cloudflare API tokens</a>, choose Create Token, then a custom token called “JP usage”.</li><li>Give it one permission: <b>Account</b>, <b>Account Analytics</b>, <b>Read</b>.</li><li>Copy the token. Open <a href="'+SECRETS+'" target="_blank" rel="noopener">Edge Function secrets</a> and add it with the name <code>USAGE_CF_KEY</code>.</li><li>Come back here and press Check now.</li></ol>'};
-/* the monthly data figure, typed in from Supabase's own page */
-function egress(i){
- var l=i.used===null?'unknown':i.level,w=Math.min(100,i.pct||0);
- return'<article class="card wide '+(i.remind&&U.RANK[l]>2?'watch':l)+'"><div class="hd"><h3>'+esc(i.name)+'</h3><span class="tag"><i class="dot"></i>'+(i.used===null?'Not filled in yet':WORD[l])+'</span></div>'
-  +(i.used===null?'<p class="lead">This is the limit that went over in December.</p>':'<div class="val">'+U.num(i.used,i.unit)+' <small>of '+U.num(i.limit,i.unit)+'</small></div><div class="meter" role="meter" aria-label="'+esc(i.name)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(w)+'"><i style="width:'+(i.used?'max(3px,'+w+'%)':'0')+'"></i></div><div class="pc"><span>'+U.pct(i)+' used on '+U.day(i.asOf)+'</span><span>Starts again '+U.day(i.resets)+'</span></div>'+(i.forecast>i.limit&&l==='watch'?'<p class="pace">At this pace, about '+U.num(i.forecast,i.unit)+' by '+U.day(i.resets)+'.</p>':''))
-  +'<form class="ent" id="ent"><label for="gb">'+(i.remind?'It has been a week. ':'')+'This number does not come by itself. Open <a href="'+LINK.supabase[1]+'" target="_blank" rel="noopener">Supabase usage ↗</a>, choose the current month and All projects, and look at Egress. Type how much is <b>used so far</b>, not the 5 GB limit:</label><div><input id="gb" type="text" inputmode="decimal" autocomplete="off" placeholder="for example 0.35" aria-describedby="gbe"><span>GB</span><button class="btn" type="submit">Save</button></div><p id="gbe" class="err" role="alert"></p></form>'
-  +'<p class="help">'+esc(i.help)+' Supabase does not share this number with other apps for your account yet, so please update it about once a week. You will be reminded here, and warned if the pace is too high.</p></article>';
-}
-function card(i){
- if(i.manual)return egress(i);
- var l=i.level||'unknown',w=Math.min(100,i.pct||0),when=!i.resets?'Total right now':'Starts again '+(i.svc==='cloudflare'&&i.id==='cf_requests'?'at 5:30 am':U.day(i.resets));
- if(i.error)return'<article class="card unknown"><div class="hd"><h3>'+esc(i.name)+'</h3><span class="tag"><i class="dot"></i>Not known</span></div><p class="help">'+esc(i.error)+'</p></article>';
- if(i.used===null)return'<article class="card unknown"><div class="hd"><h3>'+esc(i.name)+'</h3><span class="tag"><i class="dot"></i>Not known</span></div><p class="help">'+esc(i.help)+'</p></article>';
- return'<article class="card '+l+'"><div class="hd"><h3>'+esc(i.name)+'</h3><span class="tag"><i class="dot"></i>'+WORD[l]+'</span></div>'
-  +'<div class="val">'+U.num(i.used,i.unit)+' <small>of '+U.num(i.limit,i.unit)+'</small></div>'
-  +'<div class="meter" role="meter" aria-label="'+esc(i.name)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(w)+'"><i style="width:'+(i.used?'max(3px,'+w+'%)':'0')+'"></i></div>'
-  +'<div class="pc"><span>'+U.pct(i)+' used</span><span>'+when+'</span></div>'
-  +(l==='watch'&&i.forecast>i.limit?'<p class="pace">At this pace, about '+U.num(i.forecast,i.unit)+' by '+U.day(i.resets)+'.</p>':'')
-  +'<p class="help">'+esc(i.help)+'</p></article>';
+var egress=null,short=function(i){return i.name.replace(' (egress)','').replace(/: JP Portfolio$/,'').replace('Website updates this hour','Updates this hour')};
+var per=function(i){return i.used===null||i.error?'Not known':(i.used?U.num(i.used,i.unit):'0')+' of '+U.num(i.limit,i.unit)};
+var upd=function(i){return i.manual?'<button class="up" type="button" data-up>'+(i.used===null?'Add':'Update')+'</button>':''};
+/* one card for each service: the limit that is closest is the big number, the others are lines */
+function card(k,s){
+ var L=s.items.map(function(i){var l=i.error||i.used===null?'unknown':i.level||'unknown';return Object.assign({},i,{lv:i.remind&&U.RANK[l]>2?'watch':l})}).sort(function(a,b){return(a.used==null)-(b.used==null)||U.RANK[a.level]-U.RANK[b.level]||(b.pct||0)-(a.pct||0)}),t=L[0]&&L[0].used!=null&&!L[0].error?L[0]:null,rest=t?L.slice(1):L;
+ var miss=L.some(function(i){return i.manual&&i.used===null}),lv=s.state==='off'||s.state==='error'?'unknown':L.map(function(i){return i.lv}).sort(function(a,b){return U.RANK[a]-U.RANK[b]})[0]||'unknown';if(miss&&U.RANK[lv]>2)lv='unknown';
+ var w=t?Math.min(100,t.pct||0):0,word=s.state==='off'?'Not connected':s.state==='error'?'Not checked':miss&&lv==='unknown'?'Number missing':lv==='watch'&&!L.some(function(i){return i.level==='watch'})?'Update needed':WORD[lv],h='<article class="card '+lv+'"><div class="hd"><h2><a href="'+LINK[k][1]+'" target="_blank" rel="noopener" aria-label="'+LINK[k][0]+'">'+U.NAME[k]+'<span aria-hidden="true">↗</span></a></h2><span class="tag"><i class="dot"></i>'+word+'</span></div>';
+ if(t)h+='<div class="'+(t.pct>0&&t.pct<1?'big s':'big')+'">'+(t.pct>0&&t.pct<1?'Under 1%':U.pct(t))+'</div><p class="of">'+esc(short(t))+', '+per(t)+upd(t)+'</p><div class="meter l-'+t.lv+'" role="meter" aria-label="'+esc(short(t))+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(w)+'"><i style="width:'+(t.used?'max(3px,'+w+'%)':'0')+'"></i></div>'+(t.level==='watch'&&t.forecast>t.limit?'<p class="pace">At this pace, about '+U.num(t.forecast,t.unit)+' by '+U.day(t.resets)+'.</p>':'');
+ if(rest.length)h+='<ul>'+rest.map(function(i){return'<li class="l-'+i.lv+(U.RANK[i.lv]<3?' bad':'')+'"><span>'+esc(short(i))+upd(i)+'</span><span>'+per(i)+'</span></li>'}).join('')+'</ul>';
+ if(s.state==='off')h+='<div class="setup">'+(SETUP[k]||'')+'</div>';
+ else if(s.state==='error')h+='<div class="setup"><p>'+esc(s.error||'It could not be checked. Press Check now to try again.')+'</p>'+(SETUP[k]?'<p>Make a new key with these steps. Saving it under the same name replaces the old one.</p>'+SETUP[k].slice(SETUP[k].indexOf('<ol>')):'')+'</div>';
+ else if(k==='supabase'&&s.error)h+='<p class="pace" style="color:var(--m)">'+esc(s.error)+'</p>';
+ return h+'</article>';
 }
 function draw(d){
- var bad=U.alerts(d),S=d.services,off=Object.keys(U.NAME).filter(function(k){return k==='supabase'?S[k].items.some(function(i){return i.manual&&i.used===null}):S[k].state!=='on'}),top=bad[0]?bad[0].level:off.length?'unknown':'ok';
- var title=bad.length?(bad[0].level==='over'?'You are over a limit':bad[0].level==='high'?'You are close to a limit':'Something to keep an eye on'):off.length?'Fine so far, but something is missing':'Everything is within your free limits';
- var names=off.map(function(k){return U.NAME[k]}).join(' and ');
- var sub=(bad.length?'':off.length?'':'You will see a warning here and at the top of the studio from 70% of any limit. ')+(off.length?'There can be no warnings for '+names+' until '+(off.length>1?'they are':'it is')+' filled in below. ':'')+'Checked at '+new Date(d.at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'.';
- out.innerHTML='<section class="sum l-'+top+'"><i class="dot"></i><div><h1>'+title+'</h1>'+(bad.length?'<ul>'+bad.map(function(i){return'<li class="l-'+i.level+'"><i class="dot"></i><span>'+esc(U.say(i))+'</span></li>'}).join('')+'</ul>':'')+'<p>'+esc(sub)+'</p></div></section>'
-  +Object.keys(U.NAME).map(function(k){var s=S[k],items=s.items.slice().sort(function(a,b){return(b.manual?1:0)-(a.manual?1:0)||U.RANK[a.level]-U.RANK[b.level]});
-   return'<section class="svc"><div class="sh"><h2>'+U.NAME[k]+'</h2><span>'+(k==='supabase'?'JP Portfolio and the Sakkhi app share these limits. This month: '+U.day(d.cycle.start)+' to '+U.day(d.cycle.end):k==='cloudflare'?'All your Cloudflare services together':'Your website files')+'</span><a href="'+LINK[k][1]+'" target="_blank" rel="noopener">'+LINK[k][0]+' ↗</a></div>'
-    +(k==='supabase'&&s.error?'<p class="note" style="margin:0 0 10px">'+esc(s.error)+'</p>':'')+(s.state==='off'?'<div class="setup">'+SETUP[k]+'</div>':s.state==='error'?'<div class="setup"><h3>'+U.NAME[k]+' could not be checked</h3><p>'+esc(s.error)+'</p>'+(SETUP[k]?'<p>Make a new key with these steps. Saving it under the same name replaces the old one.</p>'+SETUP[k].slice(SETUP[k].indexOf('<ol>')):'')+'</div>':'')
-    +'<div class="grid">'+items.map(card).join('')+'</div>'
-    +(k==='github'?'<p class="note">GitHub also suggests staying under 100 GB of website visits a month, but it does not share that number, so it cannot be shown or warned about here. Photos in Google Drive do not count towards it.</p>':'')+'</section>'}).join('');
+ var bad=U.alerts(d),S=d.services,off=Object.keys(U.NAME).filter(function(k){return k==='supabase'?S[k].items.some(function(i){return i.manual&&i.used===null}):S[k].state!=='on'}),top=bad[0]?bad[0].level:'ok';egress=(S.supabase.items||[]).filter(function(i){return i.manual})[0]||null;
+ var title=bad.length?(bad[0].level==='over'?'You are over a limit':bad[0].level==='high'?'You are close to a limit':bad[0].only?'Time to update one number':'Something to keep an eye on'):off.length?'Fine so far, but '+off.map(function(k){return U.NAME[k]}).join(' and ')+' is not complete':'Everything is within your free limits';
+ out.innerHTML='<div class="sum l-'+top+'"><h1'+(bad.length?' class="bad"':'')+'>'+title+'</h1><time>Checked at '+new Date(d.at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'</time>'+(bad.length?'<ul>'+bad.map(function(i){return'<li class="l-'+i.level+'"><i class="dot"></i><span>'+esc(U.say(i))+'</span></li>'}).join('')+'</ul>':'')+'</div><div class="cards">'+Object.keys(U.NAME).map(function(k){return card(k,S[k])}).join('')+'</div><p class="note">You get a warning here and at the top of the studio from 70% of any limit. Supabase is shared with the Sakkhi app. GitHub does not share its visits number, so it is not shown.</p>';
 }
+var dl=document.getElementById('dl');
+out.addEventListener('click',function(e){if(!e.target.closest('[data-up]'))return;var f=document.getElementById('gb');f.value=egress&&egress.used?String(+(egress.used/1e9).toFixed(3)):'';delete f.dataset.sure;document.getElementById('gbe').textContent='';dl.showModal();f.focus();f.select()});
+document.getElementById('dx').onclick=function(){dl.close()};dl.onclick=function(e){if(e.target===dl){var r=dl.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dl.close()}};
 function go(fresh){
  again.disabled=true;again.textContent='Checking…';
  return U.load(fresh).then(function(d){draw(d);try{parent!==window&&parent.JPUsageBar&&parent.JPUsageBar(d)}catch(e){}}).catch(function(e){
@@ -90,10 +82,10 @@ function go(fresh){
   out.innerHTML='<p class="empty"></p>';out.firstChild.textContent=e instanceof TypeError?'Could not connect. Check your internet and press Check now.':e.message;
  }).then(function(){again.disabled=false;again.textContent='Check now'});
 }
-out.addEventListener('submit',function(e){if(e.target.id!=='ent')return;e.preventDefault();var f=document.getElementById('gb'),m=document.getElementById('gbe'),b=e.target.querySelector('button'),v=parseFloat(f.value.replace(',','.'));if(/mb/i.test(f.value))v=v/1000;
+dl.addEventListener('submit',function(e){e.preventDefault();var f=document.getElementById('gb'),m=document.getElementById('gbe'),b=document.getElementById('ds'),v=parseFloat(f.value.replace(',','.'));if(/mb/i.test(f.value))v=v/1000;
  if(!isFinite(v)||v<0||v>1000){m.textContent='Type the number in GB, for example 1.25.';f.focus();return}
  if(v>=5&&f.dataset.sure!==String(v)){f.dataset.sure=String(v);m.textContent='5 GB is the full limit. Type how much is used so far. If '+v+' GB is really used, press Save again.';f.focus();return}
- b.disabled=true;b.textContent='Saving…';m.textContent='';U.save(v).then(function(d){draw(d);try{parent!==window&&parent.JPUsageBar&&parent.JPUsageBar(d)}catch(x){}}).catch(function(x){m.textContent=x instanceof TypeError?'Could not connect. Check your internet and try again.':x.message;b.disabled=false;b.textContent='Save'})});
+ b.disabled=true;b.textContent='Saving…';m.textContent='';U.save(v).then(function(d){b.disabled=false;b.textContent='Save';dl.close();draw(d);try{parent!==window&&parent.JPUsageBar&&parent.JPUsageBar(d)}catch(x){}}).catch(function(x){m.textContent=x instanceof TypeError?'Could not connect. Check your internet and try again.':x.message;b.disabled=false;b.textContent='Save'})});
 again.onclick=function(){go(true)};go(false);
 })();
 </script></body></html>
