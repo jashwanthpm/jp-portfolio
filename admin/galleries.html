@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en"><head><script src="/assets/team.js?v=20261231a"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Studio — Gallery manager</title>
+<html lang="en"><head><script src="/assets/team.js?v=20261231a"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Studio — Gallery manager</title><link rel="preload" href="/assets/fonts/studio.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/studio-font.css?v=1">
 <link rel="icon" href="../images/favicon-1791284648615.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e0d0c;--rail:#121110;--p:#171513;--p2:#1f1c19;--p3:#27231f;--line:#302a25;--line2:#26221e;--fg:#efe9df;--muted:#9d9387;--gold:#c9a46a;--red:#ff8f80;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif}
+:root{--bg:#0e0d0c;--rail:#121110;--p:#171513;--p2:#1f1c19;--p3:#27231f;--line:#302a25;--line2:#26221e;--fg:#efe9df;--muted:#9d9387;--gold:#c9a46a;--red:#ff8f80;--serif:'JP Studio',Inter,sans-serif;--client:'Cormorant Garamond',Georgia,serif}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.5 'Inter',-apple-system,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -319,7 +319,7 @@ i.vbd{position:absolute;left:50%;top:50%;width:42px;height:42px;display:grid;pla
 .pvh{position:relative;overflow:hidden;background:var(--p2)}.pvh img{width:100%;height:100%;object-fit:cover;display:block}
 .pvh:after{content:'';position:absolute;inset:0;background:linear-gradient(#0e0d0c33,#0e0d0cbb)}
 .pvt,.pvt2{text-align:center;padding:16px}.pvt{position:absolute;inset:0;display:grid;place-content:center;z-index:1}
-.pvt small,.pvt2 small{color:#e6dccb;letter-spacing:.2em;font-size:9px}.pvt h3,.pvt2 h3{font:400 clamp(24px,4vw,44px)/1.05 var(--serif);margin:4px 0 0}
+.pvt small,.pvt2 small{color:#e6dccb;letter-spacing:.2em;font-size:9px}.pvt h3,.pvt2 h3{font:400 clamp(24px,4vw,44px)/1.05 var(--client);margin:4px 0 0}
 .pvg{padding:14px}.pvg img{background:var(--p2)}
 @media(max-width:1100px){.dz{grid-template-columns:1fr}.dzc{position:static}}
 
@@ -380,7 +380,7 @@ i.vbd{position:absolute;left:50%;top:50%;width:42px;height:42px;display:grid;pla
 .wmmark{position:absolute;transform:translate(-50%,-50%);pointer-events:none;height:auto;max-width:none;outline:1px dashed #ffffff55;outline-offset:2px}
 .wmpos{display:grid;grid-template-columns:repeat(3,44px);gap:6px;margin:12px 0}.wmpos button{padding:8px 0;font-size:14px}
 .pvpage{background:var(--pb,#0e0d0c)!important;color:var(--pf,#efe9df)}
-.pvt h3,.pvt2 h3{font-family:var(--pfont,var(--serif))!important;text-transform:var(--pcase,none)}
+.pvt h3,.pvt2 h3{font-family:var(--pfont,var(--client))!important;text-transform:var(--pcase,none)}
 .pvs-left .pvt{place-content:end start;text-align:left;padding:6%}
 .pvs-novel{background:var(--pb)}.pvs-novel img{position:absolute;left:46%;top:0;width:54%!important;height:100%}.pvs-novel:after{display:none}.pvs-novel .pvt{right:54%}.pvs-novel h3,.pvs-novel small,.pvs-vintage h3,.pvs-vintage small{color:var(--pf)!important}
 .pvs-vintage{background:var(--pb);padding:5% 5% 0}.pvs-vintage img{height:70%!important;object-fit:cover}.pvs-vintage:after{display:none}.pvs-vintage .pvt{inset:auto 0 2% 0;position:absolute}
@@ -438,7 +438,7 @@ i.vbd{position:absolute;left:50%;top:50%;width:42px;height:42px;display:grid;pla
 .card:hover{border-color:var(--gold)}
 .card .tags{z-index:2;top:10px;left:10px;right:52px;flex-wrap:wrap}
 .card .cardinfo{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px}
-.cardinfo small{font:italic 500 15px var(--serif);color:#e4c791;margin:0 0 2px}
+.cardinfo small{font:12px Inter,sans-serif;color:#e4c791;margin:0 0 2px}
 .cardinfo h3{font-size:23px;white-space:normal;line-height:1.05;color:#f6f1e8}.cardinfo p{color:#d8d0c4;margin-top:4px}
 .card .cdots{z-index:3;top:9px;right:9px}
 @media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card .cardinfo{padding:10px}.cardinfo h3{font-size:19px}.card .tag{font-size:10px;padding:1px 7px}}
@@ -490,7 +490,7 @@ i.vbd{position:absolute;left:50%;top:50%;width:42px;height:42px;display:grid;pla
 .stage{display:flex;flex-direction:column;min-height:0;background:radial-gradient(90% 70% at 50% 40%,#221e19,#0c0b0a)}
 .devsw{display:flex;align-items:center;gap:6px;padding:10px 14px}
 .devsw button{border-radius:99px;padding:6px 15px;font-size:12.5px}.devsw button.on{background:var(--fg);color:#17120b;border-color:var(--fg)}
-.devsw span{margin-left:auto;font:italic 400 15px var(--serif);color:var(--muted)}
+.devsw span{margin-left:auto;font:12px Inter,sans-serif;color:var(--muted)}
 #dzpv{flex:1;min-height:0}
 #livepv{position:fixed;z-index:5;overflow:hidden}
 .lvdev{position:absolute;left:50%;top:50%;transform-origin:center;background:#0d0c0b;box-shadow:0 30px 70px #000a;border:1px solid #ffffff1f;border-radius:14px;overflow:hidden;box-sizing:content-box}
@@ -522,7 +522,7 @@ i.vbd{position:absolute;left:50%;top:50%;width:42px;height:42px;display:grid;pla
 .lookc:hover{border-color:#8a7048}.lookc.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .lkv{display:block;padding:6px;background:var(--lb);color:var(--lf)}
 .lkc{display:block;position:relative;height:84px;overflow:hidden;background:#6b6055}.lkc img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72)}
-.lkc em{position:absolute;left:6px;right:6px;top:50%;transform:translateY(-50%);text-align:center;color:#f6f1e8;font:500 18px/1.2 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lkc em{position:absolute;left:6px;right:6px;top:50%;transform:translateY(-50%);text-align:center;color:#f6f1e8;font:500 18px/1.2 var(--client);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lkv.story .lkc{height:106px;background:var(--lb)}.lkv.story .lkc img{position:absolute;right:0;top:0;width:54%;filter:none}
 .lkv.story .lkc em{left:8px;right:56%;text-align:left;color:var(--lf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;font-size:14px}
 .lkv.story .lkg{display:none}
@@ -656,7 +656,7 @@ i.vbd{position:absolute;left:50%;top:50%;width:42px;height:42px;display:grid;pla
 @media(max-width:700px){
  .top{padding:0 14px}.top .rail{margin:0;padding:0 4px}.top #bell{margin-left:auto}.top>.sp{display:none}
  .glist{padding:18px 14px 90px}.glist h1.big{font-size:34px}
- .glist .pagehead .sp{display:none}.glist .search{order:1;flex:1;width:auto}.glist .pagehead .primary{order:2}.glist .seg{order:3;flex:1 0 100%;gap:20px;overflow-x:auto;scrollbar-width:none}.glist .seg button{white-space:nowrap;flex:none}
+ .glist .pagehead>div:first-child{flex:1 0 100%}.glist .pagehead .sp{display:none}.glist .search{order:1;flex:1;width:auto}.glist .pagehead .primary{order:2}.glist .seg{order:3;flex:1 0 100%;gap:20px;overflow-x:auto;scrollbar-width:none}.glist .seg button{white-space:nowrap;flex:none}
  .glist .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
  .glist .cardinfo h3{font-size:20px}.glist .card .cardinfo{padding:9px 30px 0 1px}.glist .card .tag{font-size:11px;padding:2px 8px}.glist .card .cdots{bottom:8px}
  .ghead{padding:12px 14px 0;gap:10px}.gback{width:38px;height:38px}.gthumb{width:38px;height:46px}.gid .cname{font-size:28px;margin:-4px 0 0}.gmeta{font-size:12.5px;gap:9px}.gmeta .cdate{width:auto;font-size:12.5px;min-width:54px}.gmeta .mode{display:none}
@@ -755,7 +755,7 @@ input[type=file]{padding:6px 10px;color:var(--muted)}input[type=file]::file-sele
 
 html.ro #save,html.ro [data-act=newclient]{display:none!important}
 .tag.toff,.mode.moff{color:#ffb3a4!important;border-color:#6b3a31}.card.isoff .cardimg img{opacity:.38;filter:saturate(.4)}@media(max-width:700px){.gmeta .mode.moff{display:inline-block}.gmeta:has(.moff)>:not(.moff){display:none}}.swrow>button{flex:none;white-space:nowrap}
-</style><link rel="stylesheet" href="/admin/signin.css?v=2"><link rel="stylesheet" href="/assets/looks.css?v=20261229e"><script src="/assets/looks.js?v=20261229e"></script><script src="gallery-people.js?v=20261231a"></script><script src="gallery-finder.js?v=3"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
+</style><link rel="stylesheet" href="/admin/signin.css?v=3"><link rel="stylesheet" href="/assets/looks.css?v=20261229e"><script src="/assets/looks.js?v=20261229e"></script><script src="gallery-people.js?v=20270101a"></script><script src="gallery-finder.js?v=3"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
 
 <header class="top">
   <div class="brand">Gallery manager</div>
@@ -881,7 +881,7 @@ function cardsHTML(cl=false){
 }
 function viewClients(cl=false){
   const f=[['all','All'],['web','Website'],['client','Client sharing'],['pin','PIN']];
-  return `<div class="page glist" style="max-width:none"><div class="pagehead"><div><h1 class="big">Your <em>galleries</em></h1><p class="muted">${D.clients.filter(c=>c.type!=='client').length} on your website, ${D.clients.filter(c=>c.type==='client').length} for client sharing.</p></div><div class="sp"></div>
+  return `<div class="page glist" style="max-width:none"><div class="pagehead"><div><h1 class="vh">Galleries</h1><p class="muted">${D.clients.filter(c=>c.type!=='client').length} on your website, ${D.clients.filter(c=>c.type==='client').length} for client sharing.</p></div><div class="sp"></div>
     <input class="search" id="q" placeholder="Search galleries…" value="${esc(q)}" aria-label="Search galleries">
     <div class="seg">${f.map(([k,t])=>`<button data-act="filter" data-v="${k}" class="${filter===k?'on':''}">${t}</button>`).join('')}</div>
     <button class="primary" data-act="newclient">＋ New gallery</button></div>
@@ -1205,7 +1205,7 @@ function copyNames(paths){
 function viewPortfolio(){
   const cx=ctx(),k=pKey(),opts=arrays();if(!opts.includes(k))opts.push(k);
   const src=opts.length>1?`<label>Source <select id="pkey">${opts.map(o=>`<option ${o===k?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`:`Source: content.json › ${esc(k)}`;
-  return `<div class="page"><div class="pagehead"><div><h1 class="big">Your <em>portfolio</em></h1><p class="muted">${cx.list.length} pictures on your public site. ${src}</p></div><div class="sp"></div><button data-act="pop" data-p="grid">Size</button><button data-act="drive">Add from Drive</button><button class="primary" data-act="upload">Upload pictures</button></div>
+  return `<div class="page"><div class="pagehead"><div><h1 class="vh">Portfolio</h1><p class="muted">${cx.list.length} pictures on your public site. ${src}</p></div><div class="sp"></div><button data-act="pop" data-p="grid">Size</button><button data-act="drive">Add from Drive</button><button class="primary" data-act="upload">Upload pictures</button></div>
     ${hintBar('Drag pictures to reorder. Drag near the top or bottom edge to scroll. Click one to open it.')}${gridHTML(cx)}</div>`;
 }
 
@@ -1221,7 +1221,7 @@ async function loadStorage(){
   storLoading=false;if(view==='storage')render();
 }
 function viewStorage(){
-  if(!tree){loadStorage();return '<div class="page"><h1 class="big">Your <em>storage</em></h1><p class="muted">Measuring your files…</p></div>'}
+  if(!tree){loadStorage();return '<div class="page"><h1 class="vh">Storage</h1><p class="muted">Measuring your files…</p></div>'}
   const total=tree.reduce((a,t)=>a+(t.size||0),0),used=repoKB?repoKB*1024:total,seen=new Set();
   let port=0;pArr().map(srcOf).map(norm).filter(Boolean).forEach(p=>{if(!seen.has(p)){seen.add(p);port+=sizeMap[p]||0}});
   let cl=0;D.clients.forEach(c=>[...c.photos,c.cover].filter(Boolean).map(norm).forEach(p=>{if(!seen.has(p)){seen.add(p);cl+=sizeMap[p]||0}}));
@@ -1230,7 +1230,7 @@ function viewStorage(){
   const segs=[['Client galleries',cl,'#c9a46a'],['Portfolio',port,'#e6d3ab'],['Other site images',oi,'#8a7a66'],['Code and other files',other,'#5b5148'],['Git history',hist,'#3a332d']];
   const pct=Math.min(100,used/LIMIT*100),driveN=[...D.clients.flatMap(c=>c.photos),...pArr().map(srcOf)].filter(isDrive).length;
   const rows=D.clients.map(c=>{let s=0;new Set([...c.photos,c.cover].filter(Boolean).map(norm)).forEach(p=>s+=sizeMap[p]||0);return{c,s}}).sort((a,b)=>b.s-a.s),mx=Math.max(1,rows[0]?.s||1);
-  return `<div class="page"><div class="pagehead"><div><h1 class="big">Your <em>storage</em></h1><p class="muted">Your photos live in your GitHub repository. GitHub recommends keeping a repository under about 1 GB.</p></div></div>
+  return `<div class="page"><div class="pagehead"><div><h1 class="vh">Storage</h1><p class="muted">Your photos live in your GitHub repository. GitHub recommends keeping a repository under about 1 GB.</p></div></div>
     ${storErr?`<p style="color:var(--red)">${esc(storErr)}</p>`:''}
     <div class="panel"><div class="big2">${fmt(used)} <span class="muted" style="font:13px -apple-system,system-ui,sans-serif">of 1 GB, ${pct.toFixed(1)}% used</span></div>
       <div class="meter" role="img" aria-label="${pct.toFixed(0)} percent of storage used">${segs.map(([n,v,col])=>`<b style="width:${v/LIMIT*100}%;background:${col}" title="${n}"></b>`).join('')}</div>

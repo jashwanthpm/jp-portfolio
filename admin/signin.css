@@ -6,7 +6,7 @@
 .jsi-c{display:flex;flex-direction:column;min-width:0;padding:clamp(28px,5vh,52px) clamp(28px,6vw,104px)}
 .jsi-b{display:flex;align-items:baseline;gap:12px;color:var(--mu);font-size:13.5px}.jsi-b b{color:var(--fg);font:500 27px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}.jsi-b b i{font-style:normal;color:var(--go)}
 .jsi-m{width:100%;max-width:430px;margin:auto 0;padding:44px 0}
-.jsi h1{margin:0;padding:0;color:var(--fg);font:500 clamp(42px,4.3vw,66px)/1.02 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.jsi h1{margin:0;padding:0;color:var(--fg);font:500 clamp(38px,3.4vw,50px)/1.12 'JP Studio',Inter,sans-serif;letter-spacing:-.02em;text-wrap:balance}
 .jsi .jsi-s{margin:16px 0 34px;color:var(--mu);font-size:15px;max-width:38ch}
 .jsi label{display:block;margin:0 0 2px;color:var(--mu);font-size:13px;font-weight:400}
 .jsi-i{position:relative;margin-bottom:20px}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0c0b0a">
-<title>JP Studio</title>
+<title>JP Studio</title><link rel="preload" href="/assets/fonts/studio.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/studio-font.css?v=1">
 <link rel="manifest" href="/admin/app.webmanifest">
 <link rel="icon" href="/images/favicon-1791284648615.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 <style>
 /* same sidebar as All tools; the chosen tool opens beside it */
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-:root{color-scheme:dark;--bg:#0c0b0a;--side:#100e0c;--panel:#161310;--panel2:#1c1814;--panel3:#241f19;--line:#2a251f;--line2:#3a3228;--fg:#f1ece4;--muted:#a1978a;--faint:#6f665b;--gold:#c9a46a;--gold2:#e4c791;--serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,-apple-system,system-ui,sans-serif;--w:272px}
+:root{color-scheme:dark;--bg:#0c0b0a;--side:#100e0c;--panel:#161310;--panel2:#1c1814;--panel3:#241f19;--line:#2a251f;--line2:#3a3228;--fg:#f1ece4;--muted:#a1978a;--faint:#6f665b;--gold:#c9a46a;--gold2:#e4c791;--serif:'JP Studio',Inter,sans-serif;--sans:Inter,-apple-system,system-ui,sans-serif;--w:272px}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:8px}
@@ -23,12 +23,12 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 /* the brand row is as tall as every tool header, so one line runs across the screen */
 .top{display:flex;flex:none;align-items:center;gap:11px;height:60px;margin:0 -12px 12px;padding:0 14px 0 16px;border-bottom:1px solid var(--line)}
 .mark{width:40px;height:40px;flex:none;border-radius:12px;object-fit:cover;border:1px solid var(--line2)}
-.top div{min-width:0;flex:1}.top b{display:block;font:600 21px/1.1 var(--serif);white-space:nowrap}.top small{display:block;font:italic 500 14px var(--serif);color:var(--gold2)}
+.top div{min-width:0;flex:1}.top b{display:block;font:600 21px/1.1 var(--serif);white-space:nowrap}.top small{display:block;font:400 11.5px var(--sans);color:var(--gold2)}
 .ib{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;color:var(--muted)}.ib:hover{color:var(--gold2);border-color:var(--line2)}
 .act{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:42px;padding:0 14px;border-radius:99px;font-size:13px;margin-bottom:8px}
 .act.gold{background:var(--gold);color:#1a140c;font-weight:600}.act.ghost{justify-content:flex-start;background:var(--bg);border:1px solid var(--line);color:var(--muted)}.act.ghost:hover{border-color:var(--gold)}
 nav{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#80643e transparent}
-nav h6{font:italic 500 16px var(--serif);color:var(--gold);padding:12px 10px 4px;display:flex;align-items:center;gap:10px}nav h6::after{content:'';flex:1;height:1px;background:var(--line)}
+nav h6{font:500 11.5px var(--sans);color:var(--gold);padding:12px 10px 4px;display:flex;align-items:center;gap:10px}nav h6::after{content:'';flex:1;height:1px;background:var(--line)}
 .ni{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 8px;border-radius:13px;border:1px solid transparent;color:#d4cabc;font-size:13.5px;white-space:nowrap;margin-bottom:2px}
 .ni span:not(.n):not(.ext){overflow:hidden;text-overflow:ellipsis}
 .ni:hover{background:var(--panel);border-color:var(--line);color:var(--fg)}
@@ -231,17 +231,17 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
   var narrow=matchMedia('(max-width:899px)');
   var HEAD='html,body{background-color:#0c0b0a!important}'
    +'.jphead{box-sizing:border-box!important;height:60px!important;min-height:60px!important;padding-top:0!important;padding-bottom:0!important;background:#0c0b0a!important;border-bottom:1px solid #2a251f!important}'
-   +'.jphead .brand,.jphead .brand b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:22px;white-space:nowrap}'
+   +'.jphead .brand,.jphead .brand b{font-family:"JP Studio",Inter,sans-serif;font-weight:500;font-size:22px;white-space:nowrap}'
    +'#jpmenu{display:none;width:38px;height:38px;flex:none;place-items:center;padding:0;border:1px solid #2a251f;border-radius:11px;background:none;color:#a1978a;cursor:pointer}'
    +'#jpmenu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}'
    +'#jpmenu{position:relative}#jpmenu.dot::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#c9a46a;border:2px solid #0c0b0a;box-sizing:border-box}'
    +'html.jpm #jpmenu{display:grid}html.jpm .jphead{gap:8px!important;padding-left:10px!important;padding-right:10px!important}html.jpm .jphead .brand b,html.jpm .jphead .brand,html.jpcull.jpm .jphead .brand span{font-size:20px!important}'
    /* one title size, one starting point, one button height, in every tool */
    +'.jphead{padding-left:16px!important;padding-right:16px!important;align-items:center!important}.jphead .brand{display:flex!important;align-items:center!important;margin-top:0!important;margin-bottom:0!important;padding:0!important}.jphead .brand small{display:none!important}'
-   +'.jphead .brand,.jphead .brand b{font:500 21px/1.2 "Cormorant Garamond",Georgia,serif!important;letter-spacing:0!important;color:#f1ece4}'
+   +'.jphead .brand,.jphead .brand b{font:500 21px/1.2 "JP Studio",Inter,sans-serif!important;letter-spacing:0!important;color:#f1ece4}'
    +'.jphead>button:not(#jpmenu),.jphead .btn,.jphead .primary,.jphead .pri{height:38px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important}'
    +'@media(min-width:1021px){.jphead .rail .rb{min-height:0!important;height:59px!important;box-sizing:border-box}}'
-   +'.jpcull .jphead{justify-content:flex-start!important}.jpcull .jphead .top-r{margin-left:auto!important}.jpcull .jphead .brand b{display:none}.jpcull .jphead .brand span{font:500 21px/1.2 "Cormorant Garamond",Georgia,serif!important;letter-spacing:0!important;text-transform:none!important;color:#f1ece4!important}'
+   +'.jpcull .jphead{justify-content:flex-start!important}.jpcull .jphead .top-r{margin-left:auto!important}.jpcull .jphead .brand b{display:none}.jpcull .jphead .brand span{font:500 21px/1.2 "JP Studio",Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#f1ece4!important}'
    /* narrow phones: the title gives way so Publish is never cut off */
    +'html.jpm .jphead .brand{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}'
    +'@media(max-width:400px){html.jpm .jphead{gap:6px!important}html.jpm .jphead .brand b,html.jpm .jphead .brand,html.jpcull.jpm .jphead .brand span{font-size:18px!important}html.jpm .jphead button.primary,html.jpm .jphead #save,html.jpm .jphead #pub{padding-left:10px!important;padding-right:10px!important;font-size:12px!important;white-space:nowrap}html.jpm .jphead .bw{display:none}}';
