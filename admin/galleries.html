@@ -856,10 +856,40 @@ html.ro .gpub{display:none!important}
 .mnav{z-index:2}@media(max-width:700px){.ingal .selbar{gap:6px;padding:7px 8px 7px 12px;font-size:12.5px}.ingal .selbar button{padding:8px 9px}.ingal .selbar [data-act=copynames]{display:none}}
 /* the large photo stays inside its own space, never over the buttons */
 @media(max-width:900px){.mstage{overflow:hidden}.mstage>img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);max-height:none}}
+
+/* ===== gallery list: covers with the name on them, nothing around ===== */
+.top i{font-style:normal}.bcount{color:var(--muted);font-size:13px;margin-left:-4px}
+.lsearch,#lnew{display:none}.inlist .lsearch{display:flex}.inlist #lnew{display:block;height:38px;min-height:38px;padding:0 16px;font-weight:500;white-space:nowrap}
+.lsearch button{width:38px;height:38px;min-height:38px;padding:0;display:grid;place-items:center;background:none;border-color:var(--line)}.lsearch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.lsearch input{display:none;width:230px;height:38px;font-size:13.5px}.lsearch.on button{display:none}.lsearch.on input{display:block}
+html.ro #lnew{display:none!important}
+.glist{padding:22px 28px 60px!important}
+.glist .cards{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px}
+.glist .card{position:relative;display:block;aspect-ratio:4/5;border-radius:13px;overflow:hidden;outline-offset:3px}
+.glist .card .cardimg,.glist .card:hover .cardimg{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.glist .card .cardimg img{transition:none}.glist .card:hover .cardimg img{transform:none}
+.glist .card::after{display:block;content:'';position:absolute;inset:0;z-index:1;border-radius:13px;background:linear-gradient(#0000 48%,#0b0a09b8);box-shadow:inset 0 0 0 1px #ffffff1c;pointer-events:none;transition:box-shadow .15s}
+.glist .card:hover::after,.glist .card:focus-visible::after{box-shadow:inset 0 0 0 2px var(--gold)}
+.glist .card .cardinfo{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 17px 14px}
+.glist .cardinfo h3{font-size:17px!important;font-weight:400!important;color:#f6f1e8}.glist .cardinfo p{margin:1px 0 0;color:#dbd1c4}
+.ctr{position:absolute;z-index:3;right:10px;top:10px;display:flex;gap:6px;opacity:0;transition:opacity .15s}.card:hover .ctr,.card:focus-within .ctr{opacity:1}
+.glist .card .ctr button{position:static;display:grid;place-items:center;width:36px;height:36px;min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:#0b0a09a8;color:#fff;font-size:16px;opacity:1}.glist .card .ctr button:hover{background:#0b0a09e0;color:var(--gold)}
+.ctr svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.glist .card .tags{z-index:2;right:96px}
+@media(hover:none){.ctr{opacity:1}.glist .card .ctr .cdots{display:none}.glist .card .tags{right:54px}}
+@media(max-width:700px){
+ .glist{padding:12px 12px 40px!important}.glist .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.glist .card .cardinfo{padding:0 13px 12px}.glist .cardinfo h3{font-size:16px!important}
+ .inlist .top{gap:8px!important}.inlist #deploybtn{display:none!important}.inlist .top #bell{margin-left:0}.inlist .lsearch{margin-left:auto}.inlist .top>.sp{display:none}
+ .inlist .top:has(#save:not(:disabled),#save.busy) #lnew{display:none}
+ .lsearch.on{position:absolute;left:54px;right:10px;z-index:4;background:var(--bg)}.lsearch.on input{width:100%;height:42px;font-size:16px}
+}
+@media(max-width:430px){.inlist #save i{display:none}}@media(max-width:360px){.inlist #lnew i{display:none}}
+#q::-webkit-search-cancel-button{filter:grayscale(1) brightness(2);cursor:pointer}
+.top:has(#save:not(:disabled),#save.busy) #lnew{background:var(--p3);border-color:var(--line);color:var(--fg)}
 </style><link rel="stylesheet" href="/admin/signin.css?v=3"><link rel="stylesheet" href="/assets/looks.css?v=20261229e"><script src="/assets/looks.js?v=20261229e"></script><script src="gallery-people.js?v=20270101a"></script><script src="gallery-finder.js?v=3"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
 
 <header class="top">
-  <div class="brand" id="brand">Client galleries</div>
+  <div class="brand" id="brand">Client galleries</div><span class="bcount" id="bcount" aria-label="Number of galleries"></span>
   <nav class="rail" aria-label="Sections">
     <button class="rb" data-go="clients"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Client galleries</button>
     <button class="rb" data-go="website">Website galleries</button>
@@ -870,10 +900,11 @@ html.ro .gpub{display:none!important}
   <div class="sp"></div>
   <span class="dot" id="dot"></span><span class="status" id="status">Connect to your Studio</span>
   <span class="repo" id="repo"></span>
+  <div class="lsearch" id="lsearch"><button id="lsb" type="button" aria-label="Search galleries" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button><input id="q" type="search" placeholder="Search galleries" aria-label="Search galleries" autocomplete="off"></div>
   <button id="bell" class="bellb" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b id="bellc" hidden>0</b></button><button id="deploybtn" title="See what is live and what is still being copied">All changes live</button>
   <a class="tlink" href="all/">All tools ↗</a><a class="tlink" href="editor.html">Site editor ↗</a>
   <a class="tlink" href="../" target="_blank">View site ↗</a>
-  <button id="save" class="primary" disabled>Publish changes</button>
+  <button id="save" class="primary" disabled>Publish<i> changes</i></button><button id="lnew" class="primary" type="button">New<i> gallery</i></button>
 </header>
 
 <div class="shell">
@@ -954,7 +985,7 @@ function route(){
   else view=['portfolio','storage','settings'].includes(h)?h:'clients';
   const mk=h==='new'||h==='newweb';
   if(view==='client')scope=isCloud?'client':'web';else if(view==='clients'){scope=h==='website'||h==='newweb'?'web':'client';if(mk)history.replaceState(null,'',location.pathname+location.search+'#'+homeOf())}
-  sSec='home';
+  sSec='home';if(q&&view!=='client'){q='';$('#q').value='';$('#lsearch').classList.remove('on')}
   big=-1;actSel='';actQ='';picked.clear();photoIdx=-1;panelOpen=false;if(pendingTab&&view==='client'){gTab=pendingTab;if(gTab==='activity'&&isCloud)loadActivity();pendingTab=''}renderModal();render(true);if(mk)newClient();
   if(was==='client'&&view==='clients')$('#view').scrollTop=listTop[scope]||0;
 }
@@ -969,7 +1000,7 @@ function render(reset){
   if(!D)return;
   const keep=['#view','.gmain2','.dzc','.gpanel'].map(s=>[s,$(s)?.scrollTop||0]),slid=['.looks','.tab-design .secnav'].map(s=>[s,$(s)?.scrollLeft||0]);
   document.body.classList.toggle('ingal',view==='client');
-  $$('.rb').forEach(b=>b.classList.toggle('on',b.dataset.go===areaOf()));$('#brand').textContent=AREAN[areaOf()];try{parent!==self&&parent.JPArea&&parent.JPArea(areaOf(),view==='client')}catch(e){}
+  $$('.rb').forEach(b=>b.classList.toggle('on',b.dataset.go===areaOf()));$('#brand').textContent=AREAN[areaOf()];document.body.classList.toggle('inlist',view==='clients');$('#bcount').textContent=view==='clients'?D.clients.filter(c=>(c.type==='client')===(scope==='client')).length:'';try{parent!==self&&parent.JPArea&&parent.JPArea(areaOf(),view==='client')}catch(e){}
   $('#view').innerHTML=view==='client'?viewClient():view==='portfolio'?viewPortfolio():view==='storage'?viewStorage():view==='settings'?viewSettings():viewClients();
   if(!reset)keep.forEach(([s,t])=>{const e=$(s);if(e)e.scrollTop=t});
   slid.forEach(([s,x])=>{const e=$(s);if(e)e.scrollLeft=x});
@@ -985,16 +1016,12 @@ function cardsHTML(cl=false){
     return `<a class="card${c.off?' isoff':''}" href="#${cl?'cloud':'client'}/${encodeURIComponent(c.slug)}">
       <div class="cardimg">${cv?`<img loading="lazy" src="${esc(tsrc(cv,900))}" style="object-position:${focusOf(cv)}" alt="">`:'<div class="noimg">No cover yet</div>'}</div>
       <div class="tags">${c.off?'<span class="tag toff">Unpublished</span>':''}${c.private&&!c.off&&c.type!=='client'?'<span class="tag">Hidden</span>':''}${c.pinHash?'<span class="tag">PIN</span>':''}</div>
-      <button class="cdots" data-act="cardmenu" data-slug="${esc(c.slug)}" aria-label="Gallery options">⋯</button>
-      <div class="cardinfo"><h3>${esc(c.name||'Untitled gallery')}</h3><p>${c.photos.length} photos${c.date?' · '+esc(c.date):''}</p></div>
-      <button class="cshare" data-act="cardshare" data-slug="${esc(c.slug)}">Share</button>
+      <span class="ctr"><button class="cshare" data-act="cardshare" data-slug="${esc(c.slug)}" aria-label="Share ${esc(c.name||'gallery')}" title="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 4l4 3.5M5 12v7h14v-7"/></svg></button><button class="cdots" data-act="cardmenu" data-slug="${esc(c.slug)}" aria-label="More for ${esc(c.name||'gallery')}" title="More">⋯</button></span>
+      <div class="cardinfo"><h3>${esc(c.name||'Untitled gallery')}</h3><p>${c.photos.length} photo${c.photos.length===1?'':'s'}${c.date?' · '+esc(c.date):''}</p></div>
     </a>`}).join('');
 }
 function viewClients(cl=false){
-  const n=D.clients.filter(c=>(c.type==='client')===(scope==='client')).length;
-  return `<div class="page glist" style="max-width:none"><div class="pagehead"><div><h1 class="vh">${AREAN[homeOf()]}</h1><p class="muted">${n} ${n===1?'gallery':'galleries'}${scope==='web'?' on your website':', opened only with their link'}</p></div><div class="sp"></div>
-    <input class="search" id="q" placeholder="Search" value="${esc(q)}" aria-label="Search galleries">
-    <button class="primary" data-act="newclient">New gallery</button></div>
+  return `<div class="page glist" style="max-width:none"><h1 class="vh">${AREAN[homeOf()]}</h1>
     <div class="cards" id="cards">${cardsHTML()}</div></div>`;
 }
 
@@ -1493,6 +1520,10 @@ async function act(a,el){
   else if(a==='delclient'){if(await JPR2.askDelete(c)){const i=D.clients.findIndex(x=>x.slug===c.slug);if(i>=0){D.clients.splice(i,1);mark();go(homeOf());toast('Gallery removed. Press Publish changes to finish.')}}}
 }
 const V=$('#view');
+/* search opens from its icon and closes again when it is empty */
+{const box=$('#lsearch'),inp=$('#q'),open=on=>{box.classList.toggle('on',on);$('#lsb').setAttribute('aria-expanded',on)},draw=()=>{q=inp.value;if($('#cards'))$('#cards').innerHTML=cardsHTML()};
+ $('#lsb').onclick=()=>{open(true);inp.focus()};inp.oninput=draw;inp.onblur=()=>{if(!inp.value)open(false)};
+ inp.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();inp.value='';draw();inp.blur();open(false)}};$('#lnew').onclick=()=>newClient()}
 V.addEventListener('click',e=>{
   const a=e.target.closest('[data-act]');if(a){e.preventDefault();act(a.dataset.act,a);return}
   const th=e.target.closest('.th');if(th){const k=+th.dataset.k;if(e.shiftKey&&lastPick>=0){for(let i=Math.min(lastPick,k);i<=Math.max(lastPick,k);i++)picked.add(i);render()}else if(e.metaKey||e.ctrlKey||picked.size)togglePick(k);else openPhoto(k)}
@@ -1504,7 +1535,6 @@ V.addEventListener('input',e=>{
   if(t.id==='skey'){localStorage.setItem('gm_gkey',t.value.trim());D.cloudSettings=D.cloudSettings||{};D.cloudSettings.driveKey=t.value.trim();mark();return}
   if(t.id==='brandName'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.companyName=t.value;mark();return}if(t.id==='brandLink'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.link=t.value.trim();mark();return}
   if(t.id==='actq'){actQ=t.value.trim().toLowerCase();$('#plist').innerHTML=peopleHTML();const k=$('#pcard');if(k){const h=personHTML(CUR());if(h)k.innerHTML=h}return}
-  if(t.id==='q'){q=t.value;$('#cards').innerHTML=cardsHTML();return}
   if(view!=='client'||cur<0)return;const c=CUR();
   if(t.id==='nameIn'){c.name=t.value;mark();refreshPv();const d=$('[data-f="name"]');if(d)d.value=t.value;return}
   if(t.id==='dateIn'){c.date=t.value;mark();refreshPv();const d=$('[data-f="date"]');if(d)d.value=t.value;return}
@@ -1950,7 +1980,7 @@ async function publish(){
     else{$('#status').textContent=dirty?'Changes not published':'Saved. Live in about a minute';toast('Supabase could not be reached, so this went through GitHub. It will be live in about a minute.')}
     render();deployDraw();JPR2.purge(data);
   }catch(e){$('#status').textContent='Publish failed';toast(e.message)}
-  finally{$('#save').disabled=!dirty;$('#save').classList.remove('busy');$('#save').textContent='Publish changes'}
+  finally{$('#save').disabled=!dirty;$('#save').classList.remove('busy');$('#save').innerHTML='Publish<i> changes</i>'}
 }
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 addEventListener('keydown',e=>{
