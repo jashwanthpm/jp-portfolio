@@ -87,6 +87,22 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
 .foot{border-top-color:var(--line)}.foot button{color:var(--faint)}
 @media(min-width:900px){.mini .ni,.mini .act{justify-content:center;padding:0}.mini .ni svg{width:18px;height:18px;padding:0}}
 @media(max-width:899px){.ni{min-height:44px}.act{min-height:42px}}
+/* ---- the area switcher: one list of four, and the menu below shows only the chosen one ---- */
+.top{position:relative;gap:4px}
+#sw{display:flex;align-items:center;gap:11px;flex:1;min-width:0;height:46px;margin-left:-8px;padding:0 8px;border-radius:12px;text-align:left}
+#sw:hover,#sw[aria-expanded=true]{background:var(--panel)}
+#sw div{flex:1;min-width:0}#sw b{font:500 15px/1.3 var(--sans);overflow:hidden;text-overflow:ellipsis}#sw small{font-size:12px;line-height:1.3}
+#sw>svg{width:16px;height:16px;color:var(--muted);transition:transform .18s}#sw[aria-expanded=true]>svg{transform:rotate(180deg)}
+#sw{position:relative}#sw.dot::after{content:'';position:absolute;left:33px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+#areas{position:fixed;z-index:5;width:300px;padding:6px;border:1px solid var(--line2);border-radius:16px;background:var(--panel);box-shadow:0 24px 60px #000c}
+#areas button{display:flex;align-items:center;gap:13px;width:100%;min-height:58px;padding:0 12px;border-radius:11px;text-align:left}
+#areas button:hover{background:var(--panel2)}#areas button[aria-checked=true]{background:var(--panel3)}
+#areas svg{width:20px;height:20px;color:var(--muted)}#areas [aria-checked=true] svg{color:var(--gold)}
+#areas span{flex:1;min-width:0}#areas b{display:block;font-weight:500;font-size:14px}#areas small{display:block;color:var(--muted);font-size:12.5px}
+#areas em{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--gold);color:#1a140c;font:600 11px/20px var(--sans);text-align:center}
+nav section{display:none}nav section.cur{display:block;margin-top:6px}nav section>h6:not(.live){display:none}
+@media(min-width:900px){.mini #sw{flex:none;margin:0;padding:3px;height:auto}.mini #sw>svg,.mini #sw div{display:none}.mini #sw.dot::after{left:29px;top:0}}
+@media(max-width:899px){#sw{height:50px}#areas{width:min(276px,calc(86vw - 24px))}}
 #set{width:min(380px,calc(100vw - 32px));margin:auto;padding:22px;border:1px solid var(--line2);border-radius:18px;background:var(--panel);color:var(--fg)}
 #set::backdrop{background:#000b;backdrop-filter:blur(3px)}
 #set h3{font:500 28px var(--serif);margin-bottom:4px}#set p{color:var(--muted);font-size:13px}
@@ -95,10 +111,10 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
 <body>
 <div class="shell" id="shell">
  <aside class="side">
-  <div class="top"><img class="mark" src="/images/favicon-1791284648615.png" alt=""><div><b>Jashwanth JP</b><small>Private studio</small></div><button class="ib" id="fold" aria-label="Fold the menu"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button></div>
-  <a class="act gold" id="new" href="/admin/enquiries.html?new=1" title="New enquiry"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><b>New enquiry</b></a>
-  <button class="act ghost" id="find" type="button" title="Search tools"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><b style="font-weight:400">Search tools</b></button>
-  <nav id="nav" aria-label="Tools"><a class="ni" href="/admin/all/"><span>All tools</span></a></nav>
+  <div class="top"><button id="sw" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="areas"><img class="mark" src="/images/favicon-1791284648615.png" alt=""><div><b id="swn">Studio</b><small>Jashwanth JP</small></div><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><button class="ib" id="fold" aria-label="Fold the menu"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button></div>
+  <a class="act gold" id="new" href="/admin/enquiries.html?new=1" title="New enquiry" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><b>New enquiry</b></a>
+  <button class="act ghost" id="find" type="button" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><b style="font-weight:400">Search</b></button>
+  <nav id="nav" aria-label="Tools"><a class="ni" href="/admin/all/"><span>Home</span></a></nav>
   <div class="foot">
    <button id="reload" type="button" title="Reload this page" aria-label="Reload this page"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4v7h-7"/></svg></button>
    <button id="pop" type="button" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v6H4V5h6"/></svg></button>
@@ -106,13 +122,14 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
   </div>
  </aside>
  <main class="work">
-  <header class="bar"><button class="ib" id="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b id="title">All tools</b><button class="ib" id="pop2" aria-label="Open in a new tab"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v6H4V5h6"/></svg></button></header>
+  <header class="bar"><button class="ib" id="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b id="title">Home</b><button class="ib" id="pop2" aria-label="Open in a new tab"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v6H4V5h6"/></svg></button></header>
   <div id="load"></div>
   <div id="warn" role="status" hidden><i></i><p></p><a href="/admin/usage.html">See details</a><button type="button" aria-label="Hide this warning for a day">×</button></div>
   <iframe id="view" name="view" title="Selected tool" allow="clipboard-write; web-share; fullscreen"></iframe>
  </main>
 </div>
 <div id="scrim"></div>
+<div id="areas" role="menu" aria-label="Choose what to work on" hidden></div>
 <dialog id="set"><h3>Settings</h3><p id="help">Install JP Studio on this device, or sign out.</p>
 <button id="install">Install as app</button><button id="out">Sign out</button><button id="close">Close</button></dialog>
 <script src="/assets/usage.js?v=3"></script>
@@ -126,7 +143,7 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
   $('fold').onclick=function(){var on=!shell.classList.contains('mini');fold(on);ls.set('jp_side',on?'mini':'')};
   $('menu').onclick=function(){drawer(true)};
   $('scrim').onclick=function(){drawer(false)};
-  addEventListener('keydown',function(e){if(e.key==='Escape')drawer(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('areas').hidden){pick(false);$('sw').focus()}else drawer(false)}});
 
   /* short addresses: /admin/#enquiries, /admin/#quotations … (an inner page hash follows a slash) */
   var MAP={tools:HOME,enquiries:'/admin/enquiries.html',quotations:'/admin/quote.html',packages:'/admin/quote.html?view=packages',payments:'/admin/payments.html',gallery:'/admin/galleries.html',team:'/admin/team.html',usage:'/admin/usage.html',website:'/admin/editor.html'};
@@ -153,18 +170,54 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
     return '#'+u;
   }
   function here(){try{var l=view.contentWindow.location;return l.pathname+l.search+l.hash}catch(e){return HOME}}
-  function show(u){drawer(false);if(u===here())return;document.body.classList.add('busy');view.src=u}
+  function show(u){drawer(false);if(u===here())return;
+    var n=new URL(u,location.origin),o=new URL(here(),location.origin);
+    if(n.hash&&n.pathname===o.pathname&&n.search===o.search){view.contentWindow.location.hash=n.hash;return}
+    document.body.classList.add('busy');view.src=u}
   view.src=toPath(location.hash.slice(1));
   addEventListener('hashchange',function(){var u=toPath(location.hash.slice(1));if(u!==here())show(u)});
 
+  /* which item is open. One file holds all gallery screens, so it says itself which one is showing. */
+  var gal='clients',isGal=function(p){return/\/admin\/galleries(\.html)?$/.test(p)};
+  window.JPArea=function(k){gal=k;mark(view.contentWindow.location.pathname)};
   function mark(path){
-    var name='';
+    var name='',cur=null;
     nav.querySelectorAll('a').forEach(function(a){
-      var on=new URL(a.href).pathname.replace(/\.html$/,'')===path.replace(/\.html$/,'')&&packs(new URL(a.href))===packs(new URL(here(),location.origin));a.classList.toggle('on',on);
-      if(on){a.setAttribute('aria-current','page');name=(a.querySelector('span')||a).textContent}else a.removeAttribute('aria-current');
+      var x=new URL(a.href),on=x.origin===location.origin&&a.target!=='_blank'&&x.pathname.replace(/\.html$/,'')===path.replace(/\.html$/,'')&&packs(x)===packs(new URL(here(),location.origin))&&(!isGal(path)||x.hash==='#'+gal);a.classList.toggle('on',on);
+      if(on){a.setAttribute('aria-current','page');name=(a.querySelector('span')||a).textContent;cur=a.closest('section')}else a.removeAttribute('aria-current');
     });
+    setArea(cur?cur.dataset.area:ls.get('jp_area'));
     return name;
   }
+  /* ---- the switcher ---- */
+  var area='',NEW={journey:['New enquiry','/admin/enquiries.html?new=1','enquiries']};
+  function sections(){return[].slice.call(nav.querySelectorAll('section'))}
+  function setArea(id){
+    var S=sections(),s=S.filter(function(x){return x.dataset.area===id})[0]||S[0];if(!s)return;
+    area=s.dataset.area;ls.set('jp_area',area);S.forEach(function(x){x.classList.toggle('cur',x===s)});
+    $('swn').textContent=s.dataset.name;$('sw').title=s.dataset.name;
+    var n=NEW[area],b=$('new'),may=n&&!(window.JPTEAM&&!JPTEAM.edit(n[2]));b.hidden=!may;if(may){b.href=n[1];b.title=n[0];b.querySelector('b').textContent=n[0]}
+    counts();
+  }
+  function pick(on){
+    var m=$('areas');if(on===undefined)on=m.hidden;m.hidden=!on;$('sw').setAttribute('aria-expanded',on);if(!on)return;
+    m.innerHTML='';sections().forEach(function(s){
+      var b=document.createElement('button'),n=waiting(s.dataset.area);b.type='button';b.setAttribute('role','menuitemradio');b.setAttribute('aria-checked',s.dataset.area===area);b.dataset.area=s.dataset.area;
+      b.innerHTML=s.querySelector('.aic').innerHTML+'<span><b></b><small></small></span>'+(n?'<em>'+(n>99?'99+':n)+'</em>':'');b.querySelector('b').textContent=s.dataset.name;b.querySelector('small').textContent=s.dataset.sub;m.appendChild(b)});
+    var r=$('sw').getBoundingClientRect();m.style.left=Math.max(8,r.left)+'px';m.style.top=r.bottom+6+'px';
+    var c=m.querySelector('[aria-checked=true]');if(c)c.focus({preventScroll:true});
+  }
+  $('sw').onclick=function(e){e.stopPropagation();pick()};
+  document.addEventListener('click',function(e){if(!$('areas').hidden&&!$('areas').contains(e.target))pick(false)});
+  addEventListener('blur',function(){pick(false)});
+  $('areas').onkeydown=function(e){var d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(!d)return;e.preventDefault();var B=[].slice.call(this.children),i=B.indexOf(document.activeElement);B[(i+d+B.length)%B.length].focus()};
+  /* choosing an area opens its first screen */
+  $('areas').onclick=function(e){
+    var b=e.target.closest('button');if(!b)return;var k=b.dataset.area;pick(false);
+    var s=sections().filter(function(x){return x.dataset.area===k})[0],a=[].filter.call(s.querySelectorAll('a'),function(x){return x.target!=='_blank'})[0];
+    if(k===area&&nav.querySelector('section.cur .on')){drawer(false);return}
+    if(a){var u=new URL(a.href);show(u.pathname+u.search+u.hash)}
+  };
   /* The menu is copied from All tools, so new tools show up here automatically. */
   function build(doc){
     var src=doc.getElementById('nav');
@@ -176,7 +229,7 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
       var tab=a.hasAttribute('data-newtab')||new URL(a.href).origin!==location.origin;
       if(tab){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target');a.removeAttribute('rel');var x=a.querySelector('.ext');if(x)x.remove()}
     });
-    $('new').hidden=!!(window.JPTEAM&&!JPTEAM.edit('enquiries'));badge();counts();
+    setArea(area||ls.get('jp_area'));badge();
     return true;
   }
   /* numbers beside Enquiries and Team access. The tools themselves send their number the moment it changes. */
@@ -188,9 +241,10 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
       if(!c){c=document.createElement('em');c.className='cnt';a.appendChild(c)}
       c.textContent=n>99?'99+':n;c.setAttribute('aria-label',n+' '+(n===1?k[2]:k[3]));c.title=n+' '+(n===1?k[2]:k[3]);
     });
-    var any=wait.team+wait.enquiries>0;$('menu').classList.toggle('dot',any);
+    var any=wait.team+wait.enquiries>0;$('menu').classList.toggle('dot',any);$('sw').classList.toggle('dot',sections().some(function(x){return x.dataset.area!==area&&waiting(x.dataset.area)>0}));
     try{var b=view.contentDocument.getElementById('jpmenu');if(b)b.classList.toggle('dot',any)}catch(e){}
   }
+  function waiting(id){return id==='journey'?wait.enquiries:id==='studio'?wait.team:0}
   window.JPWaiting=function(d){for(var k in d)if(k in wait)wait[k]=+d[k]||0;counts()};
   function askWaiting(){
     var t=(ls.get('jp_tok')||'').trim();if(!t||document.hidden||Date.now()-asked<20e3)return;asked=Date.now();
@@ -223,7 +277,7 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
     function focus(){var b=view.contentDocument.getElementById('srchbtn');if(b)b.click()}
     drawer(false);
     if(view.contentWindow.location.pathname===HOME)return focus();
-    view.addEventListener('load',focus,{once:true});show(HOME);
+    view.addEventListener('load',function(){setTimeout(focus,60)},{once:true});show(HOME);
   };
 
   /* A tool with its own header uses it as the only header: same height and colour as the menu,
@@ -291,8 +345,8 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
       else if(a.target==='_blank'||a.target==='_top')a.target='_self';
     },true);
     var name=mark(path)||doc.title.split(/[|—·]/)[0].trim()||'JP Studio';
-    $('title').textContent=name;document.title=name==='All tools'?'JP Studio':name+' | JP Studio';
-    var keep=function(){history.replaceState(null,'','/admin/'+toHash(here()))};keep();
+    $('title').textContent=name;document.title=name==='Home'?'JP Studio':name+' | JP Studio';
+    var keep=function(){history.replaceState(null,'','/admin/'+toHash(here()));if(isGal(view.contentWindow.location.pathname)){var n=mark(view.contentWindow.location.pathname);if(n)document.title=n+' | JP Studio'}};keep();
     view.contentWindow.addEventListener('hashchange',keep);
   });
 

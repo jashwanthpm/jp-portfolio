@@ -755,12 +755,48 @@ input[type=file]{padding:6px 10px;color:var(--muted)}input[type=file]::file-sele
 
 html.ro #save,html.ro [data-act=newclient]{display:none!important}
 .tag.toff,.mode.moff{color:#ffb3a4!important;border-color:#6b3a31}.card.isoff .cardimg img{opacity:.38;filter:saturate(.4)}@media(max-width:700px){.gmeta .mode.moff{display:inline-block}.gmeta:has(.moff)>:not(.moff){display:none}}.swrow>button{flex:none;white-space:nowrap}
+
+/* ===== January 2027: less on every screen. Publish appears only when there is something to publish. ===== */
+[hidden]{display:none!important}
+.top>.dot,.top>.status,.top>.repo{display:none}html.framed .top .rail{display:none!important}
+@media(max-width:1020px){html.framed .top{flex-wrap:nowrap}}
+#deploybtn{display:block!important;border:0;background:none;color:var(--muted);padding:0 4px}#deploybtn:hover{color:var(--fg)}
+#save:disabled:not(.busy){display:none}.top:has(#save:not(:disabled),#save.busy) #deploybtn{display:none!important}
+.top{gap:0 14px}.top #bell{margin-left:0}
+.glist .cards{grid-template-columns:repeat(auto-fill,minmax(228px,1fr))}
+.glist .card .cardinfo{padding:12px 2px 0}.glist .cardinfo h3{font:500 15.5px/1.4 Inter,sans-serif!important}
+.glist .card .cshare{display:block;width:calc(100% - 46px);height:38px;margin-top:10px;font-size:13px;font-weight:500;background:none}
+.glist .card .cshare:hover{background:var(--p2)}
+.glist .card .cdots{top:auto;bottom:0;right:0;width:38px;height:38px;border:1px solid var(--line);border-radius:11px;color:var(--fg)}
+.gid .cname{font-size:26px!important;margin:0;line-height:1.3}
+.gbar{gap:0}.ptool{flex-wrap:nowrap}.ptool .rolls{flex:1;min-width:0;padding:0;align-items:center}.ptool .gsearch{flex:none;width:170px!important}.ptool>button{flex:none!important}
+.srow2.roll{min-height:42px;font-size:13px}.srow2.roll .sn{flex:none}.srow2.roll.on{padding-right:6px}.addroll{min-height:42px;border-color:transparent;background:none;color:var(--muted)}.addroll:hover{color:var(--fg);border-color:var(--line)}
+.popline{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px}.popline input{width:110px}
+.pop>button{min-height:42px}
+.page .pagehead select{height:42px;min-width:170px}
+.tab-design .secnav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.sone{max-width:720px}.sgrp{margin-bottom:26px}.sgrp h3{margin:0 0 9px 2px;font:400 13px/1.4 Inter,sans-serif;color:var(--muted)}
+.sgb{border:1px solid var(--line2);border-radius:16px;background:var(--p);overflow:hidden}
+.sr{display:flex;align-items:center;gap:14px;padding-right:18px}.sr+.sr{border-top:1px solid var(--line2)}.sr:has(button.srb:hover){background:var(--p2)}
+.sone .srb{flex:1;min-width:0;min-height:64px!important;display:flex;align-items:center;gap:12px;padding:10px 0 10px 18px;border:0;border-radius:0;background:none;text-align:left;font-weight:400}
+.srb span{flex:1;min-width:0}.srb b{display:block;font-weight:500;font-size:14.5px}.srb small{display:block;margin:2px 0 0;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srb i{font-style:normal;font-size:19px;color:var(--muted)}
+.sone .sback{margin:0 0 16px -4px;padding:0 4px;border:0;background:none;color:var(--muted);min-height:36px!important}.sone .sback:hover{color:var(--fg)}
+.sdel{border:0;padding:0 4px;color:var(--red)}
+@media(max-width:700px){
+ .glist .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.glist .card .cardinfo{padding:10px 1px 0}
+ .glist .pagehead .primary{order:2}.gid .cname{font-size:25px!important}
+ .gthumb{display:none}.ghead{grid-template-columns:auto minmax(0,1fr) auto!important}.gback{grid-column:1;grid-row:1}.gid{grid-column:2;grid-row:1}.gacts{grid-column:3;grid-row:1}.top #bell{margin-left:auto}
+ .ptool{flex-wrap:wrap}.ptool .rolls{flex:1 0 100%;order:-1}.ptool .gsearch{flex:1!important;width:auto!important;min-width:0}
+ .gmain2 .sr{padding-right:14px}.sone .srb{padding-left:14px}
+}
+@media(max-width:380px){#deploybtn{font-size:12px}}
 </style><link rel="stylesheet" href="/admin/signin.css?v=3"><link rel="stylesheet" href="/assets/looks.css?v=20261229e"><script src="/assets/looks.js?v=20261229e"></script><script src="gallery-people.js?v=20270101a"></script><script src="gallery-finder.js?v=3"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
 
 <header class="top">
-  <div class="brand">Gallery manager</div>
+  <div class="brand" id="brand">Client galleries</div>
   <nav class="rail" aria-label="Sections">
-    <button class="rb" data-go="clients"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Galleries</button>
+    <button class="rb" data-go="clients"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Client galleries</button>
+    <button class="rb" data-go="website">Website galleries</button>
     <button class="rb" data-go="portfolio"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Portfolio</button>
     <button class="rb" data-go="storage"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Storage</button>
     <button class="rb" data-go="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
@@ -768,7 +804,7 @@ html.ro #save,html.ro [data-act=newclient]{display:none!important}
   <div class="sp"></div>
   <span class="dot" id="dot"></span><span class="status" id="status">Connect to your Studio</span>
   <span class="repo" id="repo"></span>
-  <button id="bell" class="bellb" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b id="bellc" hidden>0</b></button><button id="deploybtn" title="See what is live and what is still being copied">Live</button>
+  <button id="bell" class="bellb" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b id="bellc" hidden>0</b></button><button id="deploybtn" title="See what is live and what is still being copied">All changes live</button>
   <a class="tlink" href="all/">All tools ↗</a><a class="tlink" href="editor.html">Site editor ↗</a>
   <a class="tlink" href="../" target="_blank">View site ↗</a>
   <button id="save" class="primary" disabled>Publish changes</button>
@@ -802,7 +838,7 @@ const fmt=b=>b>=1024**3?(b/1024**3).toFixed(2)+' GB':b>=1024**2?(b/1024**2).toFi
 function setf(o,k,v){const ks=k.split('.');const last=ks.pop();ks.forEach(x=>o=o[x]=o[x]||{});o[last]=v}
 
 let token=localStorage.getItem('jp_tok')||'',D=null,sha='',dirty=false;
-let view='clients',cur=-1,q='',filter='all',fit=localStorage.getItem('gm_fit')==='square'?'square':'full';
+let view='clients',cur=-1,q='',scope='client',fit=localStorage.getItem('gm_fit')==='square'?'square':'full';
 let big=-1,picked=new Set(),photoIdx=-1,dragFrom=-1,panelOpen=false;
 let lastPick=-1,gq='',setDrag=-1,popEl=null,dSec='looks',sSec='general',aSec='all',favRows=[],pendingTab='',feed=null,seenAt=+localStorage.getItem('gm_seen')||0,clearedAt=+localStorage.getItem('gm_cleared')||0;
 let gTab='photos',actData=null,actFor='',actErr='',favGroups=[];
@@ -847,9 +883,15 @@ function route(){
   const h=location.hash.slice(1)||'clients';
   setIdx=0;isCloud=false;gTab='photos';gq='';closePop();
   if(h.startsWith('client/')){const slug=decodeURIComponent(h.slice(7));cur=D.clients.findIndex(c=>c.slug===slug);view=cur<0?'clients':'client';isCloud=cur>=0&&D.clients[cur].type==='client'}
-  else view=['clients','portfolio','storage','settings'].includes(h)?h:'clients';
-  big=-1;actSel='';actQ='';picked.clear();photoIdx=-1;panelOpen=false;if(pendingTab&&view==='client'){gTab=pendingTab;if(gTab==='activity'&&isCloud)loadActivity();pendingTab=''}renderModal();render(true);
+  else view=['portfolio','storage','settings'].includes(h)?h:'clients';
+  const mk=h==='new'||h==='newweb';
+  if(view==='client')scope=isCloud?'client':'web';else if(view==='clients'){scope=h==='website'||h==='newweb'?'web':'client';if(mk)history.replaceState(null,'',location.pathname+location.search+'#'+homeOf())}
+  sSec='home';
+  big=-1;actSel='';actQ='';picked.clear();photoIdx=-1;panelOpen=false;if(pendingTab&&view==='client'){gTab=pendingTab;if(gTab==='activity'&&isCloud)loadActivity();pendingTab=''}renderModal();render(true);if(mk)newClient();
 }
+/* client galleries and website galleries are two separate lists */
+const homeOf=()=>scope==='web'?'website':'clients',areaOf=()=>view==='client'||view==='clients'?homeOf():view;
+const AREAN={clients:'Client galleries',website:'Website galleries',portfolio:'Portfolio pictures',storage:'Storage',settings:'Gallery settings'};
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 addEventListener('hashchange',()=>D&&route());
 
@@ -858,7 +900,7 @@ function render(reset){
   if(!D)return;
   const keep=['#view','.gmain2','.dzc'].map(s=>[s,$(s)?.scrollTop||0]),slid=['.rolls','.looks','.tab-design .secnav'].map(s=>[s,$(s)?.scrollLeft||0]);
   document.body.classList.toggle('ingal',view==='client');
-  $$('.rb').forEach(b=>b.classList.toggle('on',b.dataset.go===(view==='client'?'clients':view)));
+  $$('.rb').forEach(b=>b.classList.toggle('on',b.dataset.go===areaOf()));$('#brand').textContent=AREAN[areaOf()];try{parent!==self&&parent.JPArea&&parent.JPArea(areaOf())}catch(e){}
   $('#view').innerHTML=view==='client'?viewClient():view==='portfolio'?viewPortfolio():view==='storage'?viewStorage():view==='settings'?viewSettings():viewClients();
   if(!reset)keep.forEach(([s,t])=>{const e=$(s);if(e)e.scrollTop=t});
   slid.forEach(([s,x])=>{const e=$(s);if(e)e.scrollLeft=x});
@@ -866,25 +908,24 @@ function render(reset){
 }
 
 function cardsHTML(cl=false){
-  const LST=D.clients,ql=q.toLowerCase();
-  const items=LST.map((c,i)=>({c,i})).filter(({c})=>((c.name||'')+' '+(c.slug||'')).toLowerCase().includes(ql))
-    .filter(({c})=>filter==='all'||(filter==='web'&&c.type!=='client')||(filter==='client'&&c.type==='client')||(filter==='pin'&&c.pinHash));
-  if(!items.length)return `<div class="empty" style="grid-column:1/-1"><h2>${LST.length?'No galleries match':'No galleries yet'}</h2><p>${LST.length?'Try a different search or filter.':'Create your first client gallery to start adding photos.'}</p>${LST.length?'':`<button class="primary" data-act="newclient">New gallery</button>`}</div>`;
+  const LST=D.clients.filter(c=>(c.type==='client')===(scope==='client')),ql=q.toLowerCase();
+  const items=LST.map((c,i)=>({c,i})).filter(({c})=>((c.name||'')+' '+(c.slug||'')).toLowerCase().includes(ql));
+  if(!items.length)return `<div class="empty" style="grid-column:1/-1"><h2>${LST.length?'No galleries match':'No galleries yet'}</h2><p>${LST.length?'Try a different name.':'Make your first gallery, then add photos.'}</p>${LST.length?'':`<button class="primary" data-act="newclient">New gallery</button>`}</div>`;
   return items.map(({c})=>{
     const cv=c.cover||c.photos[0];
     return `<a class="card${c.off?' isoff':''}" href="#${cl?'cloud':'client'}/${encodeURIComponent(c.slug)}">
       <div class="cardimg">${cv?`<img loading="lazy" src="${esc(tsrc(cv,900))}" style="object-position:${focusOf(cv)}" alt="">`:'<div class="noimg">No cover yet</div>'}</div>
-      <div class="tags"><span class="tag ${c.type==='client'?'tl':'tw'}">${c.type==='client'?'Client sharing':'On website'}</span>${c.off?'<span class="tag toff">Unpublished</span>':''}${c.private&&!c.off?'<span class="tag">Hidden</span>':''}${c.pinHash?'<span class="tag">PIN</span>':''}</div>
+      <div class="tags">${c.off?'<span class="tag toff">Unpublished</span>':''}${c.private&&!c.off&&c.type!=='client'?'<span class="tag">Hidden</span>':''}${c.pinHash?'<span class="tag">PIN</span>':''}</div>
       <button class="cdots" data-act="cardmenu" data-slug="${esc(c.slug)}" aria-label="Gallery options">⋯</button>
       <div class="cardinfo"><h3>${esc(c.name||'Untitled gallery')}</h3><p>${c.photos.length} photos${c.date?' · '+esc(c.date):''}</p></div>
+      <button class="cshare" data-act="cardshare" data-slug="${esc(c.slug)}">Share</button>
     </a>`}).join('');
 }
 function viewClients(cl=false){
-  const f=[['all','All'],['web','Website'],['client','Client sharing'],['pin','PIN']];
-  return `<div class="page glist" style="max-width:none"><div class="pagehead"><div><h1 class="vh">Galleries</h1><p class="muted">${D.clients.filter(c=>c.type!=='client').length} on your website, ${D.clients.filter(c=>c.type==='client').length} for client sharing.</p></div><div class="sp"></div>
-    <input class="search" id="q" placeholder="Search galleries…" value="${esc(q)}" aria-label="Search galleries">
-    <div class="seg">${f.map(([k,t])=>`<button data-act="filter" data-v="${k}" class="${filter===k?'on':''}">${t}</button>`).join('')}</div>
-    <button class="primary" data-act="newclient">＋ New gallery</button></div>
+  const n=D.clients.filter(c=>(c.type==='client')===(scope==='client')).length;
+  return `<div class="page glist" style="max-width:none"><div class="pagehead"><div><h1 class="vh">${AREAN[homeOf()]}</h1><p class="muted">${n} ${n===1?'gallery':'galleries'}${scope==='web'?' on your website':', opened only with their link'}</p></div><div class="sp"></div>
+    <input class="search" id="q" placeholder="Search" value="${esc(q)}" aria-label="Search galleries">
+    <button class="primary" data-act="newclient">New gallery</button></div>
     <div class="cards" id="cards">${cardsHTML()}</div></div>`;
 }
 
@@ -948,14 +989,14 @@ const NROW=(act,key,cur,t,sub,bd)=>`<button class="nrow ${cur===key?'on':''}" da
 const ICO=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
 /* folders are shown as rolls of film across the top of the photos */
 function rollsHTML(c){
-  return `<div class="rolls">`+c.sets.map((x,i)=>`<div class="srow2 roll ${i===setIdx?'on':''}" data-act="set" data-i="${i}" draggable="true" title="Drag to reorder folders. Drop a photo here to move it."><span class="sn">${esc(x.name)}</span><small>${x.photos.length}</small><button class="dots" data-act="setdrive" data-i="${i}" aria-label="Add from Google Drive" title="Add from Google Drive">☁</button><button class="dots" data-act="setmenu" data-i="${i}" aria-label="Folder options">⋯</button></div>`).join('')+`<button class="roll addroll" data-act="addset">＋ Folder</button></div>`;
+  return `<div class="rolls">`+c.sets.map((x,i)=>`<div class="srow2 roll ${i===setIdx?'on':''}" data-act="set" data-i="${i}" draggable="true" title="Drag to reorder folders. Drop a photo here to move it."><span class="sn">${esc(x.name)}</span><small>${x.photos.length}</small><button class="dots" data-act="setmenu" data-i="${i}" aria-label="Folder options">⋯</button></div>`).join('')+`<button class="roll addroll" data-act="addset">New folder</button></div>`;
 }
 /* the menu inside Design, Settings and Activity: every section visible at once */
 const SI={looks:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/>',cover:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',type:'<path d="M5 7V5h14v2M12 5v14M9 19h6"/>',color:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',look:'<rect x="3" y="3" width="8" height="10"/><rect x="13" y="3" width="8" height="6"/><rect x="3" y="15" width="8" height="6"/><rect x="13" y="11" width="8" height="10"/>',crop:'<path d="M6 2v16h16M2 6h16v16"/>',link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',general:'<path d="M4 7h16M4 12h16M4 17h10"/>',privacy:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',download:'<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>',finder:'<circle cx="10.5" cy="9" r="3"/><path d="M5 17c.6-2.8 2.7-4.3 5.5-4.3 1.2 0 2.3.3 3.2.8"/><circle cx="17" cy="17" r="3"/><path d="m19.2 19.2 2.3 2.3"/>',watermark:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',favorites:'<path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/>',email:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
 function sectionNav(c){
   const bd=on=>`<em class="onb ${on?'on':''}">${on?'ON':'OFF'}</em>`;
   let act_,cur_,rows;
-  if(gTab==='design'){act_='dsec';cur_=dSec;rows=[['looks','Looks'],['cover','Cover'],['type','Fonts'],['color','Colour'],['look','Grid'],['crop','Crop'],['link','Sharing']]}
+  if(gTab==='design'){act_='dsec';cur_=dSec;rows=[['looks','Looks'],['cover','Cover'],['type','Fonts'],['color','Colour'],['look','Grid']]}
   else if(gTab==='settings'){act_='ssec';cur_=sSec;rows=[['general','General','Name, date and links'],['privacy','Privacy','PIN and visibility'],['download','Download','Quality, PIN and access',bd((c.download||'off')!=='off')],['watermark','Watermark','Photos and downloads',bd(!!(c.wmOn||c.wmDl))]].concat(isCloud?[['finder','Find photos','With a selfie',bd(!!c.finder)],['favorites','Favorites','Client picks and limits',bd(c.favorites!==false)],['email','Client registration','Name, email and phone',bd(!!(c.emailGate||c.askName||c.askEmail||c.askPhone))]]:[])}
   else return '';
   return `<nav class="secnav">`+rows.map(r=>`<button class="nrow ${cur_===r[0]?'on':''}" data-act="${act_}" data-s="${r[0]}">${ICO(SI[r[0]])}<span><b>${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:''}</span>${r[3]||''}</button>`).join('')+'</nav>';
@@ -981,16 +1022,42 @@ function designControlsOld(c){
     <div class="field"><label>Space between photos: <span id="gapval">${gapOf(L)}</span> px</label><input type="range" min="0" max="48" data-f="lay.gap" value="${gapOf(L)}" style="accent-color:var(--gold)"></div>`;
   return `<h2 class="sh">Link preview</h2><p class="hp">How the link looks when it is shared.</p>`+SW('Use the cover for link previews','ogOn',c.ogOn!==false,'Shown on WhatsApp, Instagram and in messages.')+`<div class="lp">${cv?`<img src="${esc(tsrc(cv,700))}" style="object-position:${focusOf(cv)}" alt="">`:''}<div><b>${esc(c.name||'Gallery')}</b><small style="margin:0">${esc(location.host)}</small></div></div>`;
 }
+const SROW=(s,t,d,sw)=>`<div class="sr"><button class="srb" data-act="ssec" data-s="${s}"><span><b>${t}</b><small>${d}</small></span>${sw?'':'<i>›</i>'}</button>${sw||''}</div>`;
+const SSW=(k,on,l)=>`<label class="sw"><input type="checkbox" ${k==='dlsw'?'id="dlsw"':`data-c="${k}"`} aria-label="${l}" ${on?'checked':''}><i></i></label>`;
+function settingsHome(c){
+  const dl=c.download||'off',dq={std:'Web size',high:'High resolution',orig:'Full quality'}[dl]||dl,w=wmCfg();
+  const ask=[(c.askName??!!c.emailGate)&&'name',(c.askEmail??!!c.emailGate)&&'email',c.askPhone&&'phone'].filter(Boolean).join(', ');
+  const group=(t,x)=>`<section class="sgrp"><h3>${t}</h3><div class="sgb">${x}</div></section>`;
+  return group('Who can open it',
+      `<div class="sr"><div class="srb"><span><b>${c.off?'Unpublished':'Published'}</b><small>${c.off?'Clients see that it is no longer available':isCloud?'Anyone with the link can open it':'It is on your website'}</small></span></div><button data-act="goff" class="${c.off?'primary':''}">${c.off?'Publish':'Unpublish'}</button></div>`
+      +SROW('privacy','PIN',c.pinHash?'On. They type it to open the gallery':'Off')
+      +(isCloud?'':SROW('privacy','Show on the Galleries page',c.private?'Hidden. Only the link opens it':'Visitors can find it',`<label class="sw"><input type="checkbox" id="showsw" aria-label="Show on the Galleries page" ${c.private?'':'checked'}><i></i></label>`)+SROW('privacy','Show on the home page',c.onHome?'Yes':'No',SSW('onHome',c.onHome,'Show on the home page'))))
+    +group('What they can do',
+      SROW('download','Download photos',dl==='off'?'Off':dq+(c.dlPinHash?', with a PIN':''),SSW('dlsw',dl!=='off','Download photos'))
+      +(isCloud?SROW('favorites','Pick favorites',c.favorites===false?'Off':c.favLimit?'Up to '+c.favLimit+' photos':'As many as they like',SSW('favorites',c.favorites!==false,'Pick favorites'))
+        +SROW('finder','Find my photos with a selfie',c.finder?'On':'Off')
+        +SROW('email','Ask who they are',ask?'Before a download or favorite: '+ask:'Off'):''))
+    +group('How it goes out',
+      SROW('general','Message, story and link',esc(shareUrl(c).replace(/^https?:\/\//,'')))
+      +SROW('link','Cover picture in the link preview',c.ogOn===false?'Off':'Shown in WhatsApp and Instagram',SSW('ogOn',c.ogOn!==false,'Cover picture in the link preview'))
+      +SROW('watermark','Watermark',!(w&&w.src)?'Not added yet':[c.wmOn&&'on photos',c.wmDl&&'on downloads'].filter(Boolean).join(' and ').replace(/^o/,'O')||'Off'))
+    +`<button class="ghost danger sdel" data-act="delclient">Delete this gallery</button>`;
+}
 function settingsForm(c){
+  if(sSec==='home')return settingsHome(c);
+  const back='<button class="sback" data-act="ssec" data-s="home">‹ All settings</button>';
+  if(sSec==='link'){const o=dSec;dSec='link';const h=designControlsOld(c);dSec=o;return back+h}
+  return back+settingsPart(c);
+}
+function settingsPart(c){
   const url=shareUrl(c),H=(t,d)=>`<h2 class="sh">${t}</h2><p class="hp">${d}</p>`,card=x=>`<div class="scard">${x}</div>`;
   if(sSec==='finder'&&isCloud)return ffHTML(c);
   const sec=['general','privacy','download','watermark'].concat(isCloud?['favorites','email']:[]).includes(sSec)?sSec:'general';
-  if(sec==='general')return H('General Settings','Name, event date and links.')+card(`<div class="swrow"><span><b>${c.off?'Unpublished':'Published'}</b><small>${c.off?'Clients see that this gallery is no longer available.':'Anyone with the link can open this gallery'+(c.pinHash?' with the PIN.':'.')}</small></span><button data-act="goff" class="${c.off?'primary':''}">${c.off?'Publish':'Unpublish'}</button></div>`)+card(`<div class="two">${F('Gallery name','name',c.name||'')}${F('Event date','date',c.date||'')}</div>${F('Short story','story',c.story||'',true)}${F('WhatsApp message','shareMessage',c.shareMessage||defaultGalleryShare,true)}<small>Personalize the message before sharing. Use {gallery} for the gallery name, {url} for its link, {pin} for the client PIN and {downloadPin} for the download PIN. PIN lines are included only when that protection is enabled.</small>`)
+  if(sec==='general')return H('Message, story and link','What people read, and the address they open.')+card(`<div class="two">${F('Gallery name','name',c.name||'')}${F('Event date','date',c.date||'')}</div>${F('Short story','story',c.story||'',true)}${F('WhatsApp message','shareMessage',c.shareMessage||defaultGalleryShare,true)}<small>Personalize the message before sharing. Use {gallery} for the gallery name, {url} for its link, {pin} for the client PIN and {downloadPin} for the download PIN. PIN lines are included only when that protection is enabled.</small>`)
     +(isCloud&&window.JPR2&&JPR2.pilot()?card(SW('Store new photos in Cloudflare','r2On',JPR2.wants(c),'Photos already in this gallery stay where they are.')):'')
     +(isCloud?card(SW('Show file names','showFileNames',!!c.showFileNames,'Display each photo’s original file name below it in the shared gallery.')):'')
     +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><button data-act="pop" data-p="share">Send as a message</button><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
-    +(isCloud?card(`<div class="field"><label>Logo link</label><input data-f="homeUrl" value="${esc(c.homeUrl||'')}" placeholder="https://jp.sakkhi.co.in"><small>Visitors who click your JP. logo on the client gallery go to this page. Leave empty to use your website home.</small></div>`):'')
-    +card(`<div class="swrow"><span><b>Delete this gallery</b><small>${JPR2.deleteNote(c)}</small></span><button class="ghost danger" data-act="delclient">Delete</button></div>`);
+    +(isCloud?card(`<div class="field"><label>Logo link</label><input data-f="homeUrl" value="${esc(c.homeUrl||'')}" placeholder="https://jp.sakkhi.co.in"><small>Visitors who click your JP. logo on the client gallery go to this page. Leave empty to use your website home.</small></div>`):'');
   if(sec==='privacy')return H('Privacy','Control who can open this gallery.')+card(`<div class="swrow"><span><b>PIN protection</b><small>${c.pinHash?'Visitors must enter a PIN to open this gallery.':'Anyone with the link can open this gallery.'}</small></span><span class="pill ${c.pinHash?'g':''}">${c.pinHash?'Protected':'Open'}</span></div><div class="field"><label>${c.pinHash?'Set a new PIN':'Choose a PIN'}</label><div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="4–10 characters"><button class="primary" data-act="setpin">${c.pinHash?'Change':'Set'} PIN</button></div></div>${c.pinHash?'<button class="ghost danger" data-act="rmpin">Remove PIN protection</button>':''}`)
     +(isCloud?'':card(SW('Hide from the public galleries page','private',c.private,'The direct link keeps working.')+SW('Show on the home page','onHome',c.onHome)));
   if(sec==='download'){const cur=c.download||'off',on=cur!=='off',o=isCloud?[['std','Standard','Web size'],['orig','Original','Full quality']]:[['std','Standard','Web size'],['high','High','High resolution'],['orig','Original','Original files']];
@@ -1003,22 +1070,22 @@ function settingsForm(c){
 function viewClient(){
   const cx=ctx(),c=cx.c,cv=c.cover||c.photos[0],I=ICO;
   if(isCloud&&!actCache[c.slug])fetchActivity(c.slug).catch(()=>{});
-  const tools=`<button class="tb" data-act="pop" data-p="sort" aria-label="Sort">${I('<path d="M3 6h13M3 12h9M3 18h5M18 8v10m0 0-3-3m3 3 3-3"/>')}<span>Sort</span></button><button class="tb popsize" data-act="pop" data-p="grid" aria-label="Thumbnail size">${I('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>')}<span>Size</span></button><label class="size insize">Size<input type="range" id="size" min="1" max="5" value="${size}" aria-label="Photo size"></label><button data-act="drive">Add from Drive</button><button class="primary" data-act="upload">Upload</button>`;
+  const tools=`<button data-act="pop" data-p="look">View</button><button class="primary" data-act="pop" data-p="add">Add photos</button>`;
   const tabs=[['photos','Photos'],['design','Design'],['settings','Settings'],['activity','Activity']].map(([t,l])=>`<button data-act="gtab" data-t="${t}" class="${gTab===t?'on':''}">${I(GI[t])}<span>${l}</span></button>`).join('');
   let body;
-  const few=gTab==='photos'&&c.sets.length<4,slot=gTab==='photos'&&cx.list.length?`<aside class="slot gbig" id="gbig" aria-label="Chosen photo">${bigHTML(cx)}</aside>`:gTab==='design'?`<aside class="slot dzc">${sectionNav(c)}<div class="dzbody">${designControls(c)}</div></aside>`:gTab==='activity'&&actReady(c)?`<aside class="slot pcard ${actSel?'open':''}" id="pcard" aria-label="Client details">${personHTML(c)}</aside>`:coverCard(c);
-  if(gTab==='photos')body=`${few?'':rollsHTML(c)}<div class="ptool"><input class="gsearch" id="gq" placeholder="Search in ${esc(c.sets[Math.min(setIdx,c.sets.length-1)].name)}" value="${esc(gq)}" aria-label="Search photos"><span class="muted keyhint">⌘A selects all</span><div class="sp"></div>${tools}</div>${gridHTML(cx)}`;
+  const slot=gTab==='photos'&&cx.list.length?`<aside class="slot gbig" id="gbig" aria-label="Chosen photo">${bigHTML(cx)}</aside>`:gTab==='design'?`<aside class="slot dzc">${sectionNav(c)}<div class="dzbody">${designControls(c)}</div></aside>`:gTab==='activity'&&actReady(c)?`<aside class="slot pcard ${actSel?'open':''}" id="pcard" aria-label="Client details">${personHTML(c)}</aside>`:coverCard(c);
+  if(gTab==='photos')body=`<div class="ptool">${rollsHTML(c)}<input class="gsearch" id="gq" placeholder="Search" value="${esc(gq)}" aria-label="Search photos">${tools}</div>${gridHTML(cx)}`;
   else if(gTab==='design')body=`<div class="studio"><div class="stage"><div class="devsw">${[['phone','Phone'],['web','Laptop']].map(([v,l])=>`<button data-act="dev" data-v="${v}" class="${pvDev===v?'on':''}">${l}</button>`).join('')}<span>Live page, as your client sees it</span></div><div id="dzpv"></div></div></div>`;
   else if(gTab==='activity')body=activityHTML(c);
-  else body=`<div class="split">${sectionNav(c)}<div class="splitmain"><div class="sform">${settingsForm(c)}</div></div></div>`;
+  else body=`<div class="sform sone">${settingsForm(c)}</div>`;
   return `<div class="gpage hasbig tab-${gTab}">
   <header class="ghead">
     <button class="gback" data-act="back" aria-label="Back to galleries">‹</button>
     <button class="gthumb" data-act="pickcover" title="Change cover" aria-label="Change cover">${cv?`<img src="${esc(tsrc(cv,200))}" style="object-position:${focusOf(cv)}" alt="">`:'＋'}<span>Cover</span></button>
     <div class="gid"><input id="nameIn" class="cname" value="${esc(c.name)}" placeholder="Gallery name" aria-label="Gallery name">
-      <div class="gmeta"><input id="dateIn" class="cdate" value="${esc(c.date||'')}" placeholder="Add date" aria-label="Date"><span>${c.photos.length} photos</span><span class="mode ${isCloud?'cl':'ws'}">${isCloud?'Client':'Website'}</span>${c.off?'<span class="mode moff">Unpublished</span>':''}</div></div>
+      <div class="gmeta"><input id="dateIn" class="cdate" value="${esc(c.date||'')}" placeholder="Add date" aria-label="Date"><span>${c.photos.length} photos</span>${c.off?'<span class="mode moff">Unpublished</span>':''}</div></div>
     <div class="gacts"><button data-act="viewlive">Preview</button><button class="primary" data-act="pop" data-p="share">Share</button><button class="gmore" data-act="pop" data-p="more" aria-label="More options">⋯</button></div>
-    <div class="gbar"><nav class="gtabs">${tabs}</nav>${few?rollsHTML(c):''}</div>
+    <div class="gbar"><nav class="gtabs">${tabs}</nav></div>
   </header>
   <div class="gwork gmain2">${body}</div>${slot}</div>`;
 }
@@ -1097,12 +1164,11 @@ function openPop(btn,html,key,w=230){
 function popFor(el){
   const p=el.dataset.p,c=view==='client'?CUR():null;
   const H={
-    add:`<button data-act="upload">Upload from computer</button><button data-act="drive">Import from Google Drive</button><label class="opt"><input type="checkbox" id="optim" ${optim()?'checked':''}> Resize big photos on upload</label>`,
-    sort:'<button data-act="sortaz">Name A to Z</button><button data-act="sortza">Name Z to A</button><button data-act="sortrev">Reverse order</button>',
-    grid:`<label class="size" style="padding:10px 12px">Size<input type="range" id="size" min="1" max="5" value="${size}" aria-label="Thumbnail size"></label>`,
-    more:`<button data-act="selectall">Select all photos</button><button data-act="copyall">Copy all file names</button><button data-act="fixshapes">Fix photo shapes</button><label class="opt"><input type="checkbox" id="optim" ${optim()?'checked':''}> Resize big photos on upload</label>${c?`<button data-act="goff">${c.off?'Publish gallery':'Unpublish gallery'}</button>`:''}<button data-act="delclient" style="color:var(--red)">Delete gallery</button>`,
+    add:`<button data-act="drive">From Google Drive</button><button data-act="upload">From this device</button><label class="opt"><input type="checkbox" id="optim" ${optim()?'checked':''}> Resize big photos on upload</label>`,
+    look:`<label class="size popline">Photo size<input type="range" id="size" min="1" max="5" value="${size}" aria-label="Photo size"></label><button data-act="sortaz">Sort by name, A to Z</button><button data-act="sortza">Sort by name, Z to A</button><button data-act="sortrev">Reverse the order</button>`,
+    more:`${c?'<button data-act="viewlive">Open as the client sees it ↗</button><button data-act="copyshare">Copy link</button>':''}<button data-act="selectall">Select all photos</button><button data-act="copyall">Copy all file names</button><button data-act="fixshapes">Fix photo shapes</button>${c?`<button data-act="goff">${c.off?'Publish gallery':'Unpublish gallery'}</button>`:''}<button data-act="delclient" style="color:var(--red)">Delete gallery</button>`,
   }[p];
-  if(H)openPop(el,H,p,p==='share'?330:p==='grid'?200:240);
+  if(H)openPop(el,H,p,p==='share'?330:250);
 }
 document.addEventListener('click',e=>{
   if(popEl&&!popEl.contains(e.target)&&!e.target.closest('[data-act="pop"],[data-act="setmenu"],#bell'))closePop();
@@ -1204,9 +1270,10 @@ function copyNames(paths){
 }
 function viewPortfolio(){
   const cx=ctx(),k=pKey(),opts=arrays();if(!opts.includes(k))opts.push(k);
-  const src=opts.length>1?`<label>Source <select id="pkey">${opts.map(o=>`<option ${o===k?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`:`Source: content.json › ${esc(k)}`;
-  return `<div class="page"><div class="pagehead"><div><h1 class="vh">Portfolio</h1><p class="muted">${cx.list.length} pictures on your public site. ${src}</p></div><div class="sp"></div><button data-act="pop" data-p="grid">Size</button><button data-act="drive">Add from Drive</button><button class="primary" data-act="upload">Upload pictures</button></div>
-    ${hintBar('Drag pictures to reorder. Drag near the top or bottom edge to scroll. Click one to open it.')}${gridHTML(cx)}</div>`;
+  const PN={portfolio:'Portfolio page',heroPics:'Home page slideshow',aboutPics:'About page',offbeatPics:'Offbeat page',igItems:'Instagram strip'};
+  const src=opts.length>1?`<select id="pkey" aria-label="Pictures shown on">${opts.map(o=>`<option value="${esc(o)}" ${o===k?'selected':''}>${esc(PN[o]||o)}</option>`).join('')}</select>`:'';
+  return `<div class="page"><div class="pagehead"><div><h1 class="vh">Portfolio pictures</h1><p class="muted">${cx.list.length} pictures. Drag to change the order.</p></div><div class="sp"></div>${src}<button data-act="pop" data-p="look">View</button><button class="primary" data-act="pop" data-p="add">Add photos</button></div>
+    ${gridHTML(cx)}</div>`;
 }
 
 /* ---------- storage ---------- */
@@ -1254,7 +1321,7 @@ async function act(a,el){
  if(a==='brandLogoRemove'){D.galleryBrand=D.galleryBrand||{};D.galleryBrand.logo='';mark();render();toast('Logo removed. Publish to update client galleries.');return}
 
   const cx=['client','portfolio'].includes(view)?ctx():null,c=view==='client'?CUR():null;
-  if(a==='back')go('clients');
+  if(a==='back')go(homeOf());
   else if(a==='bigopen')openPhoto(bigAt(cx));
   else if(a==='bigcover'){big=bigAt(cx);c.cover=cx.list[big];c.ogs='';mark();render();toast('Cover updated. Publish to apply.')}
   else if(a==='bigdl')dlOne(cx.list[bigAt(cx)]);
@@ -1327,7 +1394,6 @@ async function act(a,el){
   else if(a==='pickcover')pickCover();
   else if(a==='laystyle'){c.lay=c.lay||{};c.lay.style=el.dataset.v;mark();render()}
   else if(a==='copylink')navigator.clipboard.writeText(location.origin+'/g/'+c.slug+'/').then(()=>toast('Gallery link copied'));
-  else if(a==='filter'){filter=el.dataset.v;render()}
   else if(a==='fit'){fit=el.dataset.v;localStorage.setItem('gm_fit',fit);render()}
   else if(a==='pick')togglePick(+el.dataset.k);
   else if(a==='clearpick'){picked.clear();render()}
@@ -1349,7 +1415,7 @@ async function act(a,el){
     mark();toast('PIN set. Publish to apply.');render();
   }
   else if(a==='rmpin'){if(await JPDialog.confirm('Anyone with the link can open this gallery without a PIN.',{title:'Remove the PIN?',confirmText:'Remove PIN',danger:true})){delete c.pinHash;delete c.pinSalt;localStorage.removeItem(pinKey(c));mark();render()}}
-  else if(a==='delclient'){if(await JPR2.askDelete(c)){const i=D.clients.findIndex(x=>x.slug===c.slug);if(i>=0){D.clients.splice(i,1);mark();go('clients');toast('Gallery removed. Press Publish changes to finish.')}}}
+  else if(a==='delclient'){if(await JPR2.askDelete(c)){const i=D.clients.findIndex(x=>x.slug===c.slug);if(i>=0){D.clients.splice(i,1);mark();go(homeOf());toast('Gallery removed. Press Publish changes to finish.')}}}
 }
 const V=$('#view');
 V.addEventListener('click',e=>{
@@ -1389,6 +1455,7 @@ V.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='brandLogoFile'){if(t.files&&t.files[0])uploadBrandLogo(t.files[0]);return}
   if(t.id==='dlsw'){const c=CUR();if(t.checked)c.download=c.dlq||(isCloud?'orig':'std');else{c.dlq=c.download;c.download='off'}mark();render();return}
+  if(t.id==='showsw'){CUR().private=!t.checked;mark();render();return}
   if(t.id==='optim')localStorage.setItem('gm_opt',t.checked?'1':'0');
   else if(t.id==='pkey'){localStorage.setItem('gm_pkey',t.value);render()}
   else if(t.dataset.c&&view==='client'){const c=CUR();if(['askName','askEmail','askPhone'].includes(t.dataset.c)){c.askName=c.askName??!!c.emailGate;c.askEmail=c.askEmail??!!c.emailGate;c.askPhone=!!c.askPhone}c[t.dataset.c]=t.checked;if(['askName','askEmail','askPhone'].includes(t.dataset.c))c.emailGate=!!(c.askName||c.askEmail||c.askPhone);mark();render()}
@@ -1540,9 +1607,9 @@ function viewSettings(){
   return `<div class="page"><div class="pagehead"><div><h1 class="big">Gallery <em>settings</em></h1><p class="muted">Everything that applies to all your galleries.</p></div></div><div class="setpage"><nav class="setnav">${rows.map(([k,t,d])=>`<button class="snrow ${stSec===k?'on':''}" data-act="stsec" data-s="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}</nav><section class="setbody">${stSec==='brand'?brandPanel():stSec==='watermark'?wmPanel():stSec==='drive'?drivePanel():stSec==='r2'?JPR2.panel():bookPanel(stSec)}</section></div></div>`;
 }
 function newClient(){
-  const d=$('#dlg');let type='web',look='default';
+  const d=$('#dlg');let type=scope,look='default';
   d.innerHTML=`<div class="dbox newg"><h2>New gallery</h2>
-  <div class="typ"><button data-t="web" class="on"><b>Website gallery</b><small>Shown on your website. Visitors can browse it from your Galleries page.</small></button><button data-t="client"><b>Client sharing</b><small>Private link only, never on your website. Folders, email before download and original-quality downloads.</small></button></div>
+  <div class="typ"><button data-t="client" class="${type==='client'?'on':''}"><b>For a client</b><small>Opens only with the link. They can download and pick favorites.</small></button><button data-t="web" class="${type==='web'?'on':''}"><b>For my website</b><small>Everyone can see it on your Galleries page.</small></button></div>
   <div class="field"><label>Client or gallery name</label><input id="ncn" placeholder="For example, Priya and Arjun"></div><div class="field"><label>Date</label><input id="ncd" placeholder="For example, March 2026"></div><div id="nct" hidden></div><div class="actions"><button class="ghost" id="ncx">Cancel</button><button class="primary" id="ncc">Create gallery</button></div></div>`;
   d.classList.add('on');$('#ncn').focus();
   const close=()=>d.classList.remove('on');
@@ -1551,6 +1618,7 @@ function newClient(){
   const sample=(D.clients.find(c=>c.type!=='client'&&(c.cover||c.photos[0]))||{}),pic=sample.cover||(sample.photos||[])[0];
   const themes=()=>{const b=$('#nct');b.hidden=type!=='client';if(b.hidden)return;ensureFonts();const nm=esc($('#ncn').value.trim()||'Priya & Arjun');
     b.innerHTML=`<b class="nth">Theme</b><small>You can change it any time in Design.</small><div class="looks">${LOOKS_CLIENT().map(([k,n,t,dz])=>{if(LKS.includes(k)){const on=k===look;return `<button type="button" class="lookc ${on?'on':''}" data-look="${k}" aria-pressed="${on}" aria-label="${n}. ${t}">${lookMini(k,{...sample,dz:{},date:$('#ncd').value||'December 2026'},SCHEMES[dz.scheme],$('#ncn').value.trim()||'Priya & Arjun')}<span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`}const big=k==='big',sc=SCHEMES[dz.scheme]||SCHEMES.dark,f=FONTS[dz.font],on=k===look;return `<button type="button" class="lookc ${on?'on':''}" data-look="${k}" aria-pressed="${on}" style="--lb:${sc.bg};--lf:${sc.fg}"><span class="lkv ${big?'big':'story'}"><span class="lkc">${pic?`<img src="${esc(tsrc(pic,420))}" style="object-position:${focusOf(pic)}" alt="">`:''}<em style="${f?`font-family:'${f[0]}',${f[1]};`:''}${dz.tsize==='s'?'font-size:12px':''}">${big?nm.replace(/\s(&amp;|and|\+)\s/i,' $1<br>'):nm}</em></span></span><span class="lkt"><b>${n}${on?'<u>✓</u>':''}</b><small>${t}</small></span></button>`}).join('')}</div>`};
+  themes();
   $('#nct').onclick=e=>{const b=e.target.closest('[data-look]');if(!b)return;look=b.dataset.look;themes();const n=$(`#nct [data-look="${look}"]`);n&&n.focus({preventScroll:true})};
   let nt;$('#ncn').oninput=()=>{if(type==='client'){clearTimeout(nt);nt=setTimeout(()=>{const y=d.querySelector('.newg').scrollTop;themes();d.querySelector('.newg').scrollTop=y},250)}};
   const make=()=>{
@@ -1836,7 +1904,7 @@ function deployDraw(){const s=JPStore.state,row=(ok,t,d)=>`<div class="dprow ${o
   const wait=dirty?row('wait','Changes not published yet','Press Publish changes. They go live in about a second.'):row('ok',liveAt?'Live on your website':'Your website is up to date',liveAt?'Published at '+new Date(liveAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(liveSecs?', in '+liveSecs+' seconds':''):'Everything you saved is live.');
   const copy={copying:row('run','Saving a copy in GitHub','This runs by itself. You can keep working or close this.'),failed:row('bad','The GitHub copy is waiting','Your changes are live. The copy will be tried again by itself.'),done:row('ok','Copy saved in GitHub','WhatsApp link previews for new galleries follow in about a minute.')}[s]||row('ok','Copy saved in GitHub','Nothing is waiting.');
   $('#deploylist').innerHTML=wait+copy;
-  $('#deploybtn').textContent=dirty?'Not published':s==='copying'?'Live, saving copy…':s==='failed'?'Live, copy waiting':'Live'}
+  $('#deploybtn').textContent=dirty?'Not published':'All changes live'}
 JPStore.on(deployDraw);
 $('#deploybtn').onclick=()=>{$('#deploypanel').classList.add('on');deployDraw()};
 $('#deployclose').onclick=()=>$('#deploypanel').classList.remove('on');
@@ -1900,8 +1968,9 @@ function designControls(c){
   if(dSec==='cover'){const sb=dsub.cover;let b;
     if(sb==='style')b=`<p class="hp">How the gallery opens.</p><div class="otiles four2">${COVERS.map(([v,t])=>TL('dz.cover',v,d.cover||(isCloud?'story':'center'),cvSvg(v),t)).join('')}</div>`;
     else if(sb==='photo')b=`${cv?`<img class="dzimg" src="${esc(tsrc(cv,700))}" alt="Cover">`:'<div class="covph2" style="aspect-ratio:3/2;border-radius:8px">No cover yet</div>'}<div class="actions"><button class="primary" data-act="pickcover">${cv?'Change cover':'Choose cover'}</button></div>`+SW('Show large cover','showCover',c.showCover!==false,'Turn off to start straight with the photos.');
+    else if(sb==='crop')b=coverBody(c);
     else b=`<p class="hp">How tall the cover is.</p><div class="otiles three">${[['full','Full screen',34],['tall','Tall',24],['half','Half',15]].map(([v,t,h])=>TL('coverSize',v,c.coverSize||'full',MSVG([[2,2,56,h],[2,h+5,17,8],[21,h+5,17,8],[40,h+5,17,8]].filter(r=>r[1]<42),2),t)).join('')}</div>`;
-    return `<h2 class="sh">Cover</h2>`+SUBT('cover',[['style','Style'],['photo','Photo'],['size','Size']])+b}
+    return `<h2 class="sh">Cover</h2>`+SUBT('cover',[['style','Style'],['photo','Photo'],['size','Size'],['crop','Crop']])+b}
   if(dSec==='type'){let b;
     if(dsub.type==='font')b=`<p class="hp">The font for the gallery title and name.</p><div class="otiles four2">${TL('dz.font','',d.font||'','<span class="fsamp">Aa</span>','Default')}${Object.entries(FONTS).map(([k,[f,n]])=>TL('dz.font',k,d.font||'',`<span class="fsamp" style="font-family:'${f}',serif">Aa</span>`,n)).join('')}</div>`;
     else b=`<div class="lbl">Title case</div><div class="otiles">${TL('dz.tcase','normal',d.tcase||'normal','','Normal')}${TL('dz.tcase','upper',d.tcase||'normal','','UPPERCASE')}</div><div class="lbl">Title size</div><div class="otiles three">${[['s','Small'],['m','Medium'],['l','Large']].map(([v,t])=>TL('dz.tsize',v,d.tsize||'m','',t)).join('')}</div>`;
