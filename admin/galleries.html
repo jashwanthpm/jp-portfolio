@@ -1224,8 +1224,9 @@ const clAsk=async b=>{let r;try{r=await fetch(CLFN+(b?'':'?id='+CUR().cpin),{cac
 const loadHid=c=>{if(!c.cpin||HID[c.cpin]&&Date.now()-HID[c.cpin].t<60000)return;HID[c.cpin]={t:Date.now(),s:(HID[c.cpin]||{}).s||new Set()};clAsk().then(j=>{HID[c.cpin]={t:Date.now(),s:new Set(j.hidden)};if(view==='client'&&CUR()===c&&(gTab==='photos'||gTab==='settings')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))render()}).catch(()=>{})};
 const hidN=c=>c.cpin&&HID[c.cpin]?c.photos.filter(p=>HID[c.cpin].s.has(p)).length:0;
 const newPin=not=>{for(;;){const p=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);if(p!==not)return p}};
-async function saveGuestPin(c,v){localStorage.setItem(pinKey(c),v);const salt=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join(''),dg=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+v));c.pinSalt=salt;c.pinHash=Array.from(new Uint8Array(dg)).map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function saveClientPin(c,v){const id=c.cpin||crypto.randomUUID();await clAsk({action:'setpin',id,pin:v});c.cpin=id;localStorage.setItem(cpinKey(c),v)}
+async function saveGuestPin(c,v){localStorage.setItem(pinKey(c),v);const salt=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join(''),dg=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+v));c.pinSalt=salt;c.pinHash=Array.from(new Uint8Array(dg)).map(x=>x.toString(16).padStart(2,'0')).join('');pinNum(c)}
+async function saveClientPin(c,v){const id=c.cpin||crypto.randomUUID();await clAsk({action:'setpin',id,pin:v});c.cpin=id;localStorage.setItem(cpinKey(c),v);pinNum(c)}
+const pinNum=c=>{const n=k=>/^\d+$/.test(localStorage.getItem(k)||'');if((!c.pinHash||n(pinKey(c)))&&(!c.cpin||n(cpinKey(c))))c.pinNum=true;else delete c.pinNum};
 const pinOk=v=>v.length>=4&&v.length<=10;
 async function pinAct(a,c){
   if(window.JPTEAM&&!JPTEAM.edit('gallery')){JPTEAM.no();return}
