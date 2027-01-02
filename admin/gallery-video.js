@@ -2,7 +2,7 @@
 (()=>{'use strict';
 const HOST='https://video.sakkhi.co.in';let pill=null,run=0;
 function show(t,s,busy){if(!t){if(pill)pill.remove();pill=null;return}
- if(!pill){pill=document.createElement('div');pill.setAttribute('role','status');pill.style.cssText='position:fixed;left:16px;bottom:16px;z-index:60;width:min(330px,calc(100vw - 32px));padding:12px 14px;border:1px solid #ffffff24;border-radius:12px;background:#171513;color:#efe9df;font:13px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px #0007';pill.innerHTML='<b style="display:block;font-weight:500"></b><small style="display:block;color:#b8afa4"></small>';document.body.appendChild(pill)}
+ if(!pill){pill=document.createElement('div');pill.setAttribute('role','status');pill.style.cssText='position:fixed;left:16px;bottom:16px;z-index:60;width:min(330px,calc(100vw - 32px));padding:12px 14px;border:1px solid #ffffff24;border-radius:12px;background:#1e2022;color:#eceded;font:13px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px #0007';pill.innerHTML='<b style="display:block;font-weight:500"></b><small style="display:block;color:#a3a6a9"></small>';document.body.appendChild(pill)}
  pill.querySelector('b').textContent=t;pill.querySelector('small').textContent=s||'';pill.style.borderColor=busy?'#ffffff24':'#c9a46a'}
 const used=d=>{const live=new Set((d.clients||[]).flatMap(c=>[...(c.photos||[]),...(c.sets||[]).flatMap(s=>s.photos||[])]));return Object.entries(d.videos||{}).filter(([s])=>live.has(s)).map(x=>x[1])};
 const waiting=async ids=>(await Promise.all(ids.map(id=>fetch(HOST+'/status/'+encodeURIComponent(id),{cache:'no-store'}).then(r=>r.json()).then(j=>j.video&&j.clip?null:id).catch(()=>null)))).filter(Boolean);

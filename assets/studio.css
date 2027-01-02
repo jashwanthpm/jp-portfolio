@@ -1,0 +1,99 @@
+/* JP Studio: one look for every private tool. Loaded after each tool's own styles.
+   Neutral graphite, so photographs keep their true colour. Gold is only for the main action and what is chosen.
+   Client pages never load this file. */
+:root{--panel-r:10px}
+*{scrollbar-width:thin;scrollbar-color:#4b4e51 transparent!important}
+*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent!important}
+*::-webkit-scrollbar-thumb{background:#4b4e51!important;border:2px solid #17181a!important}
+*::-webkit-scrollbar-thumb:hover{background:#6d7175!important}
+::selection{background:#c9a46a;color:#17120b}
+
+/* ---- buttons, tabs and fields ---- */
+.btn{border-radius:8px}
+.btn:not(.pri):not(.gold):not(.go):hover{border-color:#6d7175;background:#2f3234}
+.top{background:var(--bg)}
+.appnav{background:var(--bg);padding-top:2px;gap:6px}
+.appnav button{font-size:13.5px;padding:12px 10px 13px}
+.chip{border-radius:8px}
+.seg{border-radius:8px}
+
+/* ---- Enquiries: one line for each person ---- */
+#kpis{display:none}
+#chips.chips{gap:4px;padding-top:4px;padding-bottom:12px}
+#chips .chip{border-color:transparent;font-size:13px;min-height:34px;padding:0 11px}
+#chips .chip:hover{background:var(--p2);color:var(--fg)}
+#chips .chip.on{background:var(--p3);color:var(--fg);border-color:transparent}
+#chips .chip em{margin-left:1px;font-variant-numeric:tabular-nums}
+.app .bar{padding-top:14px}
+.app .stat{font-size:13px;padding-bottom:6px;gap:22px}
+.app .search input,.app .srt{background-color:var(--p)}.app .search svg{top:50%;transform:translateY(-50%)}
+.list{display:block!important;border-top:1px solid var(--l)}
+.list .card,.list .card.paid-highlight{display:grid;grid-template-columns:minmax(190px,1.15fr) minmax(200px,1.5fr) minmax(150px,1fr) 128px;grid-template-areas:"who what side state" "who last side state";align-items:center;gap:2px 22px;padding:13px 10px;border:0;border-bottom:1px solid var(--l);border-radius:0;background:none;box-shadow:none;transform:none}
+.list .card:hover,.list .card.paid-highlight:hover{background:var(--p);transform:none;box-shadow:none}
+.list .card:focus-visible{outline:2px solid var(--a);outline-offset:-2px;border-radius:6px;box-shadow:none}
+.list .who{grid-area:who;display:flex;align-items:center;gap:12px;min-width:0}
+.list .who .nt{min-width:0}.list .who b{display:block;font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .who small{display:block;color:var(--m);font-size:12.5px}
+.list .av{background:var(--p3);color:var(--fg);font-weight:500}
+.list .what{grid-area:what;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .last{grid-area:last;color:var(--m);font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.list .last b{font-weight:400;color:inherit}
+.list .side{grid-area:side;text-align:right;min-width:0;font-size:13px;color:var(--m)}
+.list .side b{display:block;font-weight:500;font-size:14.5px;color:var(--fg);font-variant-numeric:tabular-nums}
+.list .side .warn{color:#e9b160}.list .side .late{color:#f09a8a}
+.list .sb{grid-area:state;justify-self:start;background:none;padding:0;font-size:13px;gap:8px;font-weight:400;color:var(--fg)}
+.board .col{border-radius:10px}.board .col h3{font:500 13px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--fg)}
+.board .card,.board .card.paid-highlight{display:grid;gap:5px;border:0;border-radius:8px;background:var(--p2);box-shadow:none;padding:12px}
+.board .card:hover{background:var(--p3)}.board .who{display:flex;gap:10px;align-items:center;min-width:0}.board .who b{display:block;font-weight:500}.board .who small,.board .what,.board .last,.board .side{color:var(--m);font-size:12.5px}.board .last b{font-weight:400}.board .side b{color:var(--fg);font-weight:500;margin-right:8px}.board .side .warn{color:#e9b160}.board .side .late{color:#f09a8a}
+.sec h4{font:500 14px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--fg)}
+@media(max-width:1180px){.list .card,.list .card.paid-highlight{grid-template-columns:minmax(170px,1.1fr) minmax(170px,1.4fr) minmax(120px,.9fr) 112px;gap:2px 16px}}
+@media(max-width:800px){
+ .list .card,.list .card.paid-highlight{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who state" "what what" "last last" "side side";gap:3px 12px;padding:14px 2px}
+ .list .sb{justify-self:end}.list .what,.list .last{padding-left:46px;white-space:normal}
+ .list .side{padding-left:46px;text-align:left}.list .side b{display:inline;margin-right:10px}
+ .list .card .who b{font-size:15.5px}
+ #chips.chips{padding-left:12px;scroll-padding-left:12px}.app .stat{gap:16px;font-size:12.5px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+}
+
+/* ---- Quotations: plain headings, ruled sections ---- */
+.ed .card .num{display:none}
+.ed .ch h3{font:500 15px Inter,sans-serif;letter-spacing:0;text-transform:none}
+.ed .scroll{padding:0 20px 28px}
+.ed .scroll>.card{border:0;border-bottom:1px solid var(--l);border-radius:0;background:none;padding:22px 0;margin:0}
+.ed .scroll>.card:last-child{border-bottom:0}
+.ed .ih{letter-spacing:0;text-transform:none;font-size:12px}
+.ed .pkpc{border-radius:10px;border-color:var(--l)}.ed .pkpc .pr{color:var(--fg);font-weight:500}.ed .pkpc .tg{border:0;padding:0;text-transform:none;letter-spacing:0;font-size:12px;color:var(--a)}
+.ed label{font-size:12.5px}.seg2{border-radius:9px}.seg2 button.on{background:var(--l2);color:var(--fg)}
+.pv .stage,.pkw{background:var(--bg)}.sec2 h4{font:500 14px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--fg)}
+.pkcol{border:0;background:none;padding:6px 0}.pkcard,.plk{border-radius:10px;background:var(--p);border-color:transparent}.pkcard:hover{border-color:var(--l2)}.pkcard-p{color:var(--fg)}
+
+#paycard .btn{margin-top:10px}
+
+/* ---- Payments, Usage and Team: sections on the page, not boxes in boxes ---- */
+#out .box{border-color:transparent;border-radius:var(--panel-r)}
+#out .box.late{border-color:transparent}
+#out .bh{min-height:52px;font-size:14px}#out .bh h2{font-size:15px;font-weight:500}
+#out .sum>div+div{border-left:1px solid var(--l)}
+#out .r .who b{font-weight:500;font-size:14.5px}
+.serif,.sum b,.tot b{font-weight:500!important}
+main#out{max-width:1180px}#out .cards{gap:0;border-top:1px solid var(--l)}
+#out .cards>.card{border:0;border-radius:0;background:none;padding:26px 28px}
+#out .cards>.card:first-child{padding-left:2px}#out .cards>.card+.card{border-left:1px solid var(--l)}
+#out .cards .meter{height:6px}#out .cards .card.ok .meter i{background:#c9cbcd}
+#out .cards .big{font-size:60px}
+.people,.people.wait,.panel,.panel.setup,.log{border-color:transparent;border-radius:var(--panel-r)}
+.pr .n b{font-weight:500;font-size:14.5px}.can span{border:0;padding:0;border-radius:0;font-size:13px}.can{gap:4px 18px}
+@media(max-width:900px){#out .cards>.card,#out .cards>.card:first-child{padding:22px 2px}#out .cards>.card+.card{border-left:0;border-top:1px solid var(--l)}}
+@media(max-width:860px){#out .sum>div:nth-child(odd){border-left:0}#out .sum>div:nth-child(n+3){border-top:1px solid var(--l)}}
+
+/* ---- Website editor ---- */
+#rail button{border-color:transparent;border-radius:8px;font-size:13px}
+#rail button.on{background:var(--p3);color:var(--fg);border-color:transparent;font-weight:500}
+details.card{border-color:transparent;border-radius:var(--panel-r)}details.card[open]{border-color:var(--l)}
+details.card .ct b{font-weight:500}.view{background:var(--bg)}
+
+/* ---- Gallery manager ---- */
+.glist .card .cardimg,.glist .cardimg{border-radius:6px}
+.glist .card .tag{border-radius:5px;background:#17181ad9;border-color:transparent}
+.glist .cardinfo h3{font-weight:500}
+.scard,.panel{border-color:transparent}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
