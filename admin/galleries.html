@@ -790,6 +790,28 @@ html.ro #save,html.ro [data-act=newclient]{display:none!important}
  .gmain2 .sr{padding-right:14px}.sone .srb{padding-left:14px}
 }
 @media(max-width:380px){#deploybtn{font-size:12px}}
+/* an open gallery fills the screen: one row with back, name, sections and actions */
+.ingal .top{display:none!important}
+.gback{display:grid;place-items:center;background:none;font-size:26px}.gback:hover{background:var(--p2)}
+.gacts .gpub,.gacts .gstat{display:none}
+body:has(#save:not(:disabled),#save.busy) .gpub{display:block}
+body:has(#save.busy) .gpub{pointer-events:none}body:has(#save.busy) .gpub span{display:none}body:has(#save.busy) .gpub::after{content:'Publishing…'}
+.gacts .gshare{background:var(--gold);border-color:var(--gold);color:#17120b;font-weight:600}
+body:has(#save:not(:disabled),#save.busy) .gacts .gshare{background:var(--p3);border-color:var(--line);color:var(--fg);font-weight:500}
+html.ro .gpub{display:none!important}
+@media(min-width:1080px){
+ .gpage.hasbig .ghead{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)!important;grid-template-rows:auto;align-items:center;gap:0 14px;padding:0 26px 0 18px;min-height:72px;border-bottom:1px solid var(--line2)}
+ .ghead .gid{display:block}.ghead .gid .cname{display:block}.ghead .gmeta{margin-top:0;padding-left:0}
+ .ghead .gbar{grid-column:3;grid-row:1;align-self:stretch;border:0}.ghead .gtabs{align-self:stretch;gap:30px!important}.ghead .gtabs button{padding:0 2px!important;margin:0 0 -1px!important}.ghead .gtabs svg{display:none}
+ .ghead .gacts{grid-column:4;grid-row:1;justify-self:end}
+ .gpage.hasbig .slot{grid-row:2!important}
+ .gacts .gstat{display:block;border:0;background:none;color:var(--muted);padding:0 8px;font-weight:400}.gacts .gstat:hover{color:var(--fg)}
+ body:has(#save:not(:disabled),#save.busy) .gacts .gstat{display:none}
+ .gpage .gwork{padding-top:20px}
+}
+@media(min-width:1080px) and (max-width:1320px){.gacts .gstat{display:none}.ghead .gtabs{gap:20px!important}}
+@media(max-width:1079px){.ghead{padding-top:max(12px,env(safe-area-inset-top))}}
+.gpub i{font-style:normal}@media(max-width:700px){.gacts .gprev{display:none}.gpub i{display:none}body:has(#save:not(:disabled),#save.busy) .gacts .gshare{display:none}}
 </style><link rel="stylesheet" href="/admin/signin.css?v=3"><link rel="stylesheet" href="/assets/looks.css?v=20261229e"><script src="/assets/looks.js?v=20261229e"></script><script src="gallery-people.js?v=20270101a"></script><script src="gallery-finder.js?v=3"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
 
 <header class="top">
@@ -879,7 +901,9 @@ function ctx(){
 }
 
 /* ---------- routing ---------- */
+let listTop={};
 function route(){
+  if(view==='clients'&&$('#cards'))listTop[scope]=$('#view').scrollTop;const was=view;
   const h=location.hash.slice(1)||'clients';
   setIdx=0;isCloud=false;gTab='photos';gq='';closePop();
   if(h.startsWith('client/')){const slug=decodeURIComponent(h.slice(7));cur=D.clients.findIndex(c=>c.slug===slug);view=cur<0?'clients':'client';isCloud=cur>=0&&D.clients[cur].type==='client'}
@@ -888,6 +912,7 @@ function route(){
   if(view==='client')scope=isCloud?'client':'web';else if(view==='clients'){scope=h==='website'||h==='newweb'?'web':'client';if(mk)history.replaceState(null,'',location.pathname+location.search+'#'+homeOf())}
   sSec='home';
   big=-1;actSel='';actQ='';picked.clear();photoIdx=-1;panelOpen=false;if(pendingTab&&view==='client'){gTab=pendingTab;if(gTab==='activity'&&isCloud)loadActivity();pendingTab=''}renderModal();render(true);if(mk)newClient();
+  if(was==='client'&&view==='clients')$('#view').scrollTop=listTop[scope]||0;
 }
 /* client galleries and website galleries are two separate lists */
 const homeOf=()=>scope==='web'?'website':'clients',areaOf=()=>view==='client'||view==='clients'?homeOf():view;
@@ -900,7 +925,7 @@ function render(reset){
   if(!D)return;
   const keep=['#view','.gmain2','.dzc'].map(s=>[s,$(s)?.scrollTop||0]),slid=['.rolls','.looks','.tab-design .secnav'].map(s=>[s,$(s)?.scrollLeft||0]);
   document.body.classList.toggle('ingal',view==='client');
-  $$('.rb').forEach(b=>b.classList.toggle('on',b.dataset.go===areaOf()));$('#brand').textContent=AREAN[areaOf()];try{parent!==self&&parent.JPArea&&parent.JPArea(areaOf())}catch(e){}
+  $$('.rb').forEach(b=>b.classList.toggle('on',b.dataset.go===areaOf()));$('#brand').textContent=AREAN[areaOf()];try{parent!==self&&parent.JPArea&&parent.JPArea(areaOf(),view==='client')}catch(e){}
   $('#view').innerHTML=view==='client'?viewClient():view==='portfolio'?viewPortfolio():view==='storage'?viewStorage():view==='settings'?viewSettings():viewClients();
   if(!reset)keep.forEach(([s,t])=>{const e=$(s);if(e)e.scrollTop=t});
   slid.forEach(([s,x])=>{const e=$(s);if(e)e.scrollLeft=x});
@@ -1081,10 +1106,9 @@ function viewClient(){
   return `<div class="gpage hasbig tab-${gTab}">
   <header class="ghead">
     <button class="gback" data-act="back" aria-label="Back to galleries">‹</button>
-    <button class="gthumb" data-act="pickcover" title="Change cover" aria-label="Change cover">${cv?`<img src="${esc(tsrc(cv,200))}" style="object-position:${focusOf(cv)}" alt="">`:'＋'}<span>Cover</span></button>
     <div class="gid"><input id="nameIn" class="cname" value="${esc(c.name)}" placeholder="Gallery name" aria-label="Gallery name">
       <div class="gmeta"><input id="dateIn" class="cdate" value="${esc(c.date||'')}" placeholder="Add date" aria-label="Date"><span>${c.photos.length} photos</span>${c.off?'<span class="mode moff">Unpublished</span>':''}</div></div>
-    <div class="gacts"><button data-act="viewlive">Preview</button><button class="primary" data-act="pop" data-p="share">Share</button><button class="gmore" data-act="pop" data-p="more" aria-label="More options">⋯</button></div>
+    <div class="gacts"><button class="gstat" data-act="gstat" title="See what is live">All changes live</button><button class="gprev" data-act="viewlive">Preview</button><button class="gshare" data-act="pop" data-p="share">Share</button><button class="primary gpub" data-act="gpub"><span>Publish<i> changes</i></span></button><button class="gmore" data-act="pop" data-p="more" aria-label="More options">⋯</button></div>
     <div class="gbar"><nav class="gtabs">${tabs}</nav></div>
   </header>
   <div class="gwork gmain2">${body}</div>${slot}</div>`;
@@ -1322,6 +1346,8 @@ async function act(a,el){
 
   const cx=['client','portfolio'].includes(view)?ctx():null,c=view==='client'?CUR():null;
   if(a==='back')go(homeOf());
+  else if(a==='gpub')$('#save').click();
+  else if(a==='gstat')$('#deploybtn').click();
   else if(a==='bigopen')openPhoto(bigAt(cx));
   else if(a==='bigcover'){big=bigAt(cx);c.cover=cx.list[big];c.ogs='';mark();render();toast('Cover updated. Publish to apply.')}
   else if(a==='bigdl')dlOne(cx.list[bigAt(cx)]);

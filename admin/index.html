@@ -103,6 +103,8 @@ nav h6{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase
 nav section{display:none}nav section.cur{display:block;margin-top:6px}nav section>h6:not(.live){display:none}
 @media(min-width:900px){.mini #sw{flex:none;margin:0;padding:3px;height:auto}.mini #sw>svg,.mini #sw div{display:none}.mini #sw.dot::after{left:29px;top:0}}
 @media(max-width:899px){#sw{height:50px}#areas{width:min(276px,calc(86vw - 24px))}}
+/* an open gallery takes the whole screen; its back arrow brings the menu back */
+.focus .shell{grid-template-columns:minmax(0,1fr)}.focus .side,.focus #scrim{display:none}
 #set{width:min(380px,calc(100vw - 32px));margin:auto;padding:22px;border:1px solid var(--line2);border-radius:18px;background:var(--panel);color:var(--fg)}
 #set::backdrop{background:#000b;backdrop-filter:blur(3px)}
 #set h3{font:500 28px var(--serif);margin-bottom:4px}#set p{color:var(--muted);font-size:13px}
@@ -179,7 +181,9 @@ nav section{display:none}nav section.cur{display:block;margin-top:6px}nav sectio
 
   /* which item is open. One file holds all gallery screens, so it says itself which one is showing. */
   var gal='clients',isGal=function(p){return/\/admin\/galleries(\.html)?$/.test(p)};
-  window.JPArea=function(k){gal=k;mark(view.contentWindow.location.pathname)};
+  function focus(on){document.body.classList.toggle('focus',!!on);if(on)drawer(false)}
+  focus(/^#gallery\/client\//.test(location.hash));
+  window.JPArea=function(k,open){gal=k;focus(open);mark(view.contentWindow.location.pathname)};
   function mark(path){
     var name='',cur=null;
     nav.querySelectorAll('a').forEach(function(a){
@@ -332,6 +336,7 @@ nav section{display:none}nav section.cur{display:block;margin-top:6px}nav sectio
     document.body.classList.remove('busy');
     var doc,path;try{doc=view.contentDocument;path=view.contentWindow.location.pathname;if(!doc||!doc.body||path==='blank')return}catch(e){return}
     if(path==='/admin/team-login.html'){location.replace(here());return}
+    if(!isGal(path))focus(false);
     oneHeader(doc,path);freshen(doc,path);counts();if(usage)JPUsageBar(usage);
     if(path===HOME){
       var st=doc.createElement('style');st.textContent='.side,.mtop{display:none!important}.app{display:block!important}';doc.head.appendChild(st);
