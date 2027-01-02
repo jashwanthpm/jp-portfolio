@@ -812,6 +812,50 @@ html.ro .gpub{display:none!important}
 @media(min-width:1080px) and (max-width:1320px){.gacts .gstat{display:none}.ghead .gtabs{gap:20px!important}}
 @media(max-width:1079px){.ghead{padding-top:max(12px,env(safe-area-inset-top))}}
 .gpub i{font-style:normal}@media(max-width:700px){.gacts .gprev{display:none}.gpub i{display:none}body:has(#save:not(:disabled),#save.busy) .gacts .gshare{display:none}}
+
+/* ===== one gallery: cover, sections and folders together in one side panel ===== */
+.ghead .gbar{display:none}
+.gcv{position:relative;height:190px;flex:none;border-radius:14px;overflow:hidden;background:var(--p2)}.gcv img{width:100%;height:100%;object-fit:cover;display:block}
+.gcv button{position:absolute;left:10px;bottom:10px;height:36px;padding:0 13px;border-radius:10px;border-color:#ffffff24;background:#0e0d0cd9;font-size:12.5px;font-weight:500}.gcv.none{height:110px;border:1px dashed var(--line)}
+.gsec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.gsec button{display:grid;justify-items:center;gap:6px;padding:10px 0;border:0;border-radius:12px;background:none;color:var(--muted);font-size:12px}.gsec button:hover{color:var(--fg)}
+.gsec svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.gsec .on,.gsec .on:hover{color:var(--gold)}
+.gpanel{display:none}.gpanel .on{background:var(--p2)}
+.gpanel .gsec{margin-top:12px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.gpanel h3{margin:16px 0 6px 13px;font:400 13px/1.4 Inter,sans-serif;color:var(--muted)}
+.gf{gap:8px;min-height:44px;margin-bottom:2px;padding:0 6px 0 13px;border:0!important;border-radius:12px;color:#cfc5b8}.gf:hover{background:var(--p)}.gf.on{color:var(--fg)}
+.gf .sn{flex:1;min-width:0;height:44px;padding:0;border:0;background:none;text-align:left;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gf.on .sn{font-weight:500;background:none}
+.gf small{margin:0;font-size:13px}.gf .dots{width:32px;height:32px;padding:0;border-radius:9px;opacity:.55}.gf:hover .dots,.gf .dots:focus-visible{opacity:1}
+.gf.dropt{background:#c9a46a2e}.gfnew{height:44px;padding:0 13px;border:0;background:none;color:var(--muted);font-size:14px}.gfnew:hover{color:var(--gold)}
+.gttl{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;overflow:hidden}.gttl b{font:500 17px/1.4 Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gttl small{margin:0;font-size:13px;white-space:nowrap}
+.gpick,.gcv.phone{display:none}
+.pop .pf{display:flex;align-items:center;gap:12px}.pf span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.pf small{margin:0}.pf.on{color:var(--gold)}.pop hr{margin:6px 10px}.pop{max-height:min(70dvh,560px);overflow:auto}
+@media(min-width:1080px){
+ .gpage,.gpage.hasbig{display:grid;grid-template-columns:clamp(248px,21vw,300px) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}
+ .gpage.hasbig{grid-template-columns:clamp(248px,21vw,300px) minmax(0,1fr) clamp(320px,28vw,430px)!important}
+ .gpage .ghead,.gpage.hasbig .ghead{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-rows:auto;align-items:center;gap:0 14px;padding:0 26px 0 18px;min-height:72px;border-bottom:1px solid var(--line2)}
+ .gpage .ghead .gacts{grid-column:3}
+ .gpanel{display:flex;flex-direction:column;align-items:stretch;grid-column:1;grid-row:2;min-height:0;overflow:auto;padding:18px;border-right:1px solid var(--line2)}.gpanel .gfnew{text-align:left;flex:none}.gf{flex:none}
+ .gpage .gwork,.gpage.hasbig .gwork{grid-column:2;grid-row:2;min-width:0;margin:0;padding:20px 26px 90px}
+ .gpage.hasbig .slot{grid-column:3;grid-row:2!important;margin:20px 26px 24px 0}
+ .gpage.tab-design .gwork{padding:16px 20px 24px}
+ .gbot{display:none}.sone{max-width:760px}
+}
+@media(max-width:1079px){
+ .ghead{padding-bottom:12px!important;border-bottom:1px solid var(--line2)}
+ .gcv.phone{display:block;height:clamp(140px,22vw,220px);margin-bottom:12px}
+ .gbot{flex:none;padding:5px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line2);background:var(--bg)}.gbot button{padding:8px 0;gap:4px}
+ .ingal .selbar{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px);overflow-x:auto}.ingal .selbar>*{flex:none;white-space:nowrap}.ingal .toast{bottom:calc(140px + env(safe-area-inset-bottom))}
+ .gwork{padding-bottom:30px!important}
+ .gttl{display:none}.gpick{display:flex;align-items:center;gap:8px;min-width:0;margin-right:auto;padding:0!important;border:0;background:none!important}
+ .gpick b{font:500 16.5px Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gpick small{margin:0;font-size:13px}.gpick svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--gold);stroke-width:2}
+ .ptool{flex-wrap:nowrap}.ptool>.gpick{flex:0 1 auto!important}
+}
+@media(max-width:700px){.ptool .gsearch{display:none}}
+@media(max-width:1079px){.gpage .ghead{grid-template-rows:auto}}
+.mnav{z-index:2}@media(max-width:700px){.ingal .selbar{gap:6px;padding:7px 8px 7px 12px;font-size:12.5px}.ingal .selbar button{padding:8px 9px}.ingal .selbar [data-act=copynames]{display:none}}
+/* the large photo stays inside its own space, never over the buttons */
+@media(max-width:900px){.mstage{overflow:hidden}.mstage>img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);max-height:none}}
 </style><link rel="stylesheet" href="/admin/signin.css?v=3"><link rel="stylesheet" href="/assets/looks.css?v=20261229e"><script src="/assets/looks.js?v=20261229e"></script><script src="gallery-people.js?v=20270101a"></script><script src="gallery-finder.js?v=3"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
 
 <header class="top">
@@ -923,7 +967,7 @@ addEventListener('hashchange',()=>D&&route());
 /* ---------- render ---------- */
 function render(reset){
   if(!D)return;
-  const keep=['#view','.gmain2','.dzc'].map(s=>[s,$(s)?.scrollTop||0]),slid=['.rolls','.looks','.tab-design .secnav'].map(s=>[s,$(s)?.scrollLeft||0]);
+  const keep=['#view','.gmain2','.dzc','.gpanel'].map(s=>[s,$(s)?.scrollTop||0]),slid=['.looks','.tab-design .secnav'].map(s=>[s,$(s)?.scrollLeft||0]);
   document.body.classList.toggle('ingal',view==='client');
   $$('.rb').forEach(b=>b.classList.toggle('on',b.dataset.go===areaOf()));$('#brand').textContent=AREAN[areaOf()];try{parent!==self&&parent.JPArea&&parent.JPArea(areaOf(),view==='client')}catch(e){}
   $('#view').innerHTML=view==='client'?viewClient():view==='portfolio'?viewPortfolio():view==='storage'?viewStorage():view==='settings'?viewSettings():viewClients();
@@ -1012,9 +1056,10 @@ function panelHTML(c){
 }
 const NROW=(act,key,cur,t,sub,bd)=>`<button class="nrow ${cur===key?'on':''}" data-act="${act}" data-s="${key}"><span><b>${t}</b><small>${sub}</small></span>${bd||''}<i>›</i></button>`;
 const ICO=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
-/* folders are shown as rolls of film across the top of the photos */
+/* folders are a list in the side panel */
 function rollsHTML(c){
-  return `<div class="rolls">`+c.sets.map((x,i)=>`<div class="srow2 roll ${i===setIdx?'on':''}" data-act="set" data-i="${i}" draggable="true" title="Drag to reorder folders. Drop a photo here to move it."><span class="sn">${esc(x.name)}</span><small>${x.photos.length}</small><button class="dots" data-act="setmenu" data-i="${i}" aria-label="Folder options">⋯</button></div>`).join('')+`<button class="roll addroll" data-act="addset">New folder</button></div>`;
+  const on=i=>gTab==='photos'&&i===setIdx;
+  return c.sets.map((x,i)=>`<div class="srow2 gf ${on(i)?'on':''}" data-act="set" data-i="${i}" draggable="true" title="Drag to change the order. Drop a photo here to move it."><button class="sn" data-act="set" data-i="${i}" ${on(i)?'aria-current="true"':''}>${esc(x.name)}</button><small>${x.photos.length}</small><button class="dots" data-act="setmenu" data-i="${i}" aria-label="Options for ${esc(x.name)}">⋯</button></div>`).join('')+`<button class="gfnew" data-act="addset">New folder</button>`;
 }
 /* the menu inside Design, Settings and Activity: every section visible at once */
 const SI={looks:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/>',cover:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',type:'<path d="M5 7V5h14v2M12 5v14M9 19h6"/>',color:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',look:'<rect x="3" y="3" width="8" height="10"/><rect x="13" y="3" width="8" height="6"/><rect x="3" y="15" width="8" height="6"/><rect x="13" y="11" width="8" height="10"/>',crop:'<path d="M6 2v16h16M2 6h16v16"/>',link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',general:'<path d="M4 7h16M4 12h16M4 17h10"/>',privacy:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',download:'<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>',finder:'<circle cx="10.5" cy="9" r="3"/><path d="M5 17c.6-2.8 2.7-4.3 5.5-4.3 1.2 0 2.3.3 3.2.8"/><circle cx="17" cy="17" r="3"/><path d="m19.2 19.2 2.3 2.3"/>',watermark:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',favorites:'<path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/>',email:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
@@ -1098,20 +1143,22 @@ function viewClient(){
   const tools=`<button data-act="pop" data-p="look">View</button><button class="primary" data-act="pop" data-p="add">Add photos</button>`;
   const tabs=[['photos','Photos'],['design','Design'],['settings','Settings'],['activity','Activity']].map(([t,l])=>`<button data-act="gtab" data-t="${t}" class="${gTab===t?'on':''}">${I(GI[t])}<span>${l}</span></button>`).join('');
   let body;
-  const slot=gTab==='photos'&&cx.list.length?`<aside class="slot gbig" id="gbig" aria-label="Chosen photo">${bigHTML(cx)}</aside>`:gTab==='design'?`<aside class="slot dzc">${sectionNav(c)}<div class="dzbody">${designControls(c)}</div></aside>`:gTab==='activity'&&actReady(c)?`<aside class="slot pcard ${actSel?'open':''}" id="pcard" aria-label="Client details">${personHTML(c)}</aside>`:coverCard(c);
-  if(gTab==='photos')body=`<div class="ptool">${rollsHTML(c)}<input class="gsearch" id="gq" placeholder="Search" value="${esc(gq)}" aria-label="Search photos">${tools}</div>${gridHTML(cx)}`;
+  const slot=gTab==='design'?`<aside class="slot dzc">${sectionNav(c)}<div class="dzbody">${designControls(c)}</div></aside>`:gTab==='activity'&&actReady(c)?`<aside class="slot pcard ${actSel?'open':''}" id="pcard" aria-label="Client details">${personHTML(c)}</aside>`:'';
+  const fo=c.sets[Math.min(setIdx,c.sets.length-1)],nf=fo.photos.length,at=cv?(D.focus||{})[cv]||(ratioOf(cv)<1?'50% 30%':'50% 50%'):'',pic=w=>cv?`<img src="${esc(tsrc(cv,w))}" style="object-position:${at}" alt="">`:'';
+  const cover=`<div class="gcv ${cv?'':'none'}">${pic(900)}<button data-act="${c.photos.length?'pickcover':'upload'}">${cv?'Change cover':c.photos.length?'Choose a cover':'Add photos'}</button></div>`;
+  if(gTab==='photos')body=`${cv?cover.replace('gcv','gcv phone'):''}<div class="ptool"><div class="gttl"><b>${esc(fo.name)}</b><small>${nf} photo${nf===1?'':'s'}</small></div><button class="gpick" data-act="pop" data-p="folders" aria-haspopup="menu"><b>${esc(fo.name)}</b><small>${nf}</small>${CHEV}</button><input class="gsearch" id="gq" placeholder="Search" value="${esc(gq)}" aria-label="Search photos">${tools}</div>${gridHTML(cx)}`;
   else if(gTab==='design')body=`<div class="studio"><div class="stage"><div class="devsw">${[['phone','Phone'],['web','Laptop']].map(([v,l])=>`<button data-act="dev" data-v="${v}" class="${pvDev===v?'on':''}">${l}</button>`).join('')}<span>Live page, as your client sees it</span></div><div id="dzpv"></div></div></div>`;
   else if(gTab==='activity')body=activityHTML(c);
   else body=`<div class="sform sone">${settingsForm(c)}</div>`;
-  return `<div class="gpage hasbig tab-${gTab}">
+  return `<div class="gpage ${slot?'hasbig':''} tab-${gTab}">
   <header class="ghead">
     <button class="gback" data-act="back" aria-label="Back to galleries">‹</button>
     <div class="gid"><input id="nameIn" class="cname" value="${esc(c.name)}" placeholder="Gallery name" aria-label="Gallery name">
       <div class="gmeta"><input id="dateIn" class="cdate" value="${esc(c.date||'')}" placeholder="Add date" aria-label="Date"><span>${c.photos.length} photos</span>${c.off?'<span class="mode moff">Unpublished</span>':''}</div></div>
     <div class="gacts"><button class="gstat" data-act="gstat" title="See what is live">All changes live</button><button class="gprev" data-act="viewlive">Preview</button><button class="gshare" data-act="pop" data-p="share">Share</button><button class="primary gpub" data-act="gpub"><span>Publish<i> changes</i></span></button><button class="gmore" data-act="pop" data-p="more" aria-label="More options">⋯</button></div>
-    <div class="gbar"><nav class="gtabs">${tabs}</nav></div>
   </header>
-  <div class="gwork gmain2">${body}</div>${slot}</div>`;
+  <aside class="gpanel" aria-label="This gallery">${cover}<nav class="gsec" aria-label="Sections">${tabs}</nav><h3>Folders</h3>${rollsHTML(c)}</aside>
+  <div class="gwork gmain2">${body}</div>${slot}<nav class="gsec gbot" aria-label="Sections">${tabs}</nav></div>`;
 }
 
 /* the big photo beside the grid */
@@ -1189,6 +1236,7 @@ function popFor(el){
   const p=el.dataset.p,c=view==='client'?CUR():null;
   const H={
     add:`<button data-act="drive">From Google Drive</button><button data-act="upload">From this device</button><label class="opt"><input type="checkbox" id="optim" ${optim()?'checked':''}> Resize big photos on upload</label>`,
+    folders:c?c.sets.map((x,i)=>`<button class="pf ${i===setIdx?'on':''}" data-act="set" data-i="${i}"><span>${esc(x.name)}</span><small>${x.photos.length}</small></button>`).join('')+'<hr><button data-act="addset">New folder</button><button data-act="renset">Rename this folder</button><button data-act="delset" style="color:var(--red)">Delete this folder</button>':'',
     look:`<label class="size popline">Photo size<input type="range" id="size" min="1" max="5" value="${size}" aria-label="Photo size"></label><button data-act="sortaz">Sort by name, A to Z</button><button data-act="sortza">Sort by name, Z to A</button><button data-act="sortrev">Reverse the order</button>`,
     more:`${c?'<button data-act="viewlive">Open as the client sees it ↗</button><button data-act="copyshare">Copy link</button>':''}<button data-act="selectall">Select all photos</button><button data-act="copyall">Copy all file names</button><button data-act="fixshapes">Fix photo shapes</button>${c?`<button data-act="goff">${c.off?'Publish gallery':'Unpublish gallery'}</button>`:''}<button data-act="delclient" style="color:var(--red)">Delete gallery</button>`,
   }[p];
@@ -1393,7 +1441,7 @@ async function act(a,el){
   else if(a==='feedgo'){pendingTab='activity';go('client/'+encodeURIComponent(el.dataset.s))}
   else if(a==='setval'){const k=el.dataset.k;let v=el.dataset.v;if(k.startsWith('lay.')&&k!=='lay.style'&&k!=='lay.frame')v=+v;if(k==='dz.scheme'&&v==='custom'){const d=c.dz=c.dz||{};if(!d.bg)Object.assign(d,(({bg,fg,acc})=>({bg,fg,acc}))(schOf(c,d)))}setf(c,k,v);mark();render()}
   else if(a==='copylr'||a==='copydl'||a==='copyfavall'){const L=a==='copylr'?favGroups[+el.dataset.i].files:a==='copydl'?dlFiles:[...new Set(favGroups.flatMap(g=>g.files))];navigator.clipboard.writeText(L.map(x=>fname(x).replace(/\.[^.]+$/,'')).join(', ')).then(()=>toast(L.length+' names copied for Lightroom'))}
-  else if(a==='setmenu'){const i=+el.dataset.i;closePop();setIdx=i;render();const b=$(`.dots[data-act="setmenu"][data-i="${i}"]`);if(b)openPop(b,'<button data-act="upload">Upload to this folder</button><button data-act="drive">Add from Google Drive</button><button data-act="renset">Rename folder</button><button data-act="delset" style="color:var(--red)">Delete folder</button>','setmenu',230)}
+  else if(a==='setmenu'){const i=+el.dataset.i;closePop();if(setIdx!==i||gTab!=='photos'){setIdx=i;gTab='photos';gq='';picked.clear()}render();const b=$(`.dots[data-act="setmenu"][data-i="${i}"]`);if(b)openPop(b,'<button data-act="upload">Upload to this folder</button><button data-act="drive">Add from Google Drive</button><button data-act="renset">Rename folder</button><button data-act="delset" style="color:var(--red)">Delete folder</button>','setmenu',230)}
   else if(a==='setdrive'){setIdx=+el.dataset.i;render();driveDialog()}
   else if(a==='dsec'){dSec=el.dataset.s;render(true)}
   else if(a.startsWith('ff'))ffAct(a);
@@ -1410,12 +1458,13 @@ async function act(a,el){
   else if(a==='upload')$('#files').click();
   else if(a==='drive')driveDialog();
   else if(a==='newclient')newClient();
-  else if(a==='addset'){const n=((await JPDialog.prompt('',{title:'New folder',placeholder:'For example, Haldi or Reception',confirmText:'Add folder'}))||'').trim();if(n){c.sets.push({id:'s'+Date.now().toString(36),name:n,photos:[]});setIdx=c.sets.length-1;mark();render()}}
-  else if(a==='set'){setIdx=+el.dataset.i;big=-1;picked.clear();render()}
+  else if(a==='addset'){const n=((await JPDialog.prompt('',{title:'New folder',placeholder:'For example, Haldi or Reception',confirmText:'Add folder'}))||'').trim();if(n){c.sets.push({id:'s'+Date.now().toString(36),name:n,photos:[]});setIdx=c.sets.length-1;gTab='photos';picked.clear();mark();render()}}
+  else if(a==='set'){setIdx=+el.dataset.i;gTab='photos';gq='';big=-1;picked.clear();render(true)}
   else if(a==='renset'){const st=c.sets[setIdx],n=((await JPDialog.prompt('',{title:'Rename folder',value:st.name,confirmText:'Rename'}))||'').trim();if(n){st.name=n;mark();render()}}
   else if(a==='delset'){if(c.sets.length<2){toast('A gallery needs at least one folder');return}const fold=c.sets[setIdx];if(await JPR2.askRemove(fold.photos,'this gallery',fold.name)){const i=c.sets.indexOf(fold);if(i>=0){c.sets.splice(i,1);setIdx=0;mark();if(fold.photos.includes(c.cover)&&!c.photos.includes(c.cover))c.cover=c.photos[0]||'';render()}}}
   else if(a==='dlsel'){[...picked].forEach((k,i)=>setTimeout(()=>dlOne(cx.list[k]),i*700))}
   else if(a==='dlone')dlOne(cx.list[photoIdx]);
+  else if(a==='mname')copyNames([cx.list[photoIdx]]);
   else if(a==='copyshare'){navigator.clipboard.writeText(shareUrl(c)).then(()=>toast('Client link copied'))}
   else if(a==='pickcover')pickCover();
   else if(a==='laystyle'){c.lay=c.lay||{};c.lay.style=el.dataset.v;mark();render()}
@@ -1446,9 +1495,8 @@ async function act(a,el){
 const V=$('#view');
 V.addEventListener('click',e=>{
   const a=e.target.closest('[data-act]');if(a){e.preventDefault();act(a.dataset.act,a);return}
-  const th=e.target.closest('.th');if(th){const k=+th.dataset.k;if(e.shiftKey&&lastPick>=0){for(let i=Math.min(lastPick,k);i<=Math.max(lastPick,k);i++)picked.add(i);render()}else if(e.metaKey||e.ctrlKey||picked.size)togglePick(k);else if(view==='client'&&wide())showBig(k);else openPhoto(k)}
+  const th=e.target.closest('.th');if(th){const k=+th.dataset.k;if(e.shiftKey&&lastPick>=0){for(let i=Math.min(lastPick,k);i<=Math.max(lastPick,k);i++)picked.add(i);render()}else if(e.metaKey||e.ctrlKey||picked.size)togglePick(k);else openPhoto(k)}
 });
-V.addEventListener('dblclick',e=>{const th=e.target.closest('.th');if(th&&view==='client'&&wide()&&!picked.size&&!e.target.closest('.chk'))openPhoto(+th.dataset.k)});
 V.addEventListener('input',e=>{
   const t=e.target,f=t.dataset.f;
   if(t.id==='size'){size=+t.value;localStorage.setItem('gm_size',size);const g=$('.grid');if(g)g.style.setProperty('--col',colOf()+'px');layout();return}
@@ -1553,9 +1601,9 @@ function renderModal(){
   const isC=cx.kind==='client',cov=isC&&cx.c.cover===p,n=cx.list.length;
   m.classList.add('on');
   m.innerHTML=`<div class="mstage"><button class="mnav l" data-m="prev" aria-label="Previous photo" ${photoIdx===0?'disabled':''}>‹</button><img src="${esc(imgUrl(p))}" alt="Photo ${photoIdx+1}"><button class="mnav r" data-m="next" aria-label="Next photo" ${photoIdx===n-1?'disabled':''}>›</button>${(D.videos||{})[p]?`<iframe class="mvid" src="https://drive.google.com/file/d/${esc(D.videos[p])}/preview" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe>`:''}</div>
-  <aside class="mside"><div class="dh"><h2>Photo ${photoIdx+1} of ${n}</h2><button class="x" data-m="close" aria-label="Close">✕</button></div>
-  ${isC?`<button class="primary" data-m="cover" style="width:100%" ${cov?'disabled':''}>${cov?'This is the cover':'Set as cover'}</button><small>Adjust the crop from Cover and thumbnail in the gallery settings.</small>`:''}
-  <button data-act="dlone" style="width:100%;margin-top:12px">Download original</button><div class="actions"><button data-m="earlier" ${photoIdx===0?'disabled':''}>Move earlier</button><button data-m="later" ${photoIdx===n-1?'disabled':''}>Move later</button></div><hr>
+  <aside class="mside"><div class="dh"><div style="min-width:0"><h2>Photo ${photoIdx+1} of ${n}</h2><small style="margin:0;overflow-wrap:anywhere">${esc(fname(p))}</small></div><button class="x" data-m="close" aria-label="Close">✕</button></div>
+  ${isC?`<button class="primary" data-m="cover" style="width:100%" ${cov?'disabled':''}>${cov?'This is the cover':'Set as cover'}</button><small>To move the crop, open Design, then Cover.</small>`:''}
+  <button data-act="dlone" style="width:100%;margin-top:12px">Download</button><button data-act="mname" style="width:100%;margin-top:8px">Copy file name</button><div class="actions"><button data-m="earlier" ${photoIdx===0?'disabled':''}>Move earlier</button><button data-m="later" ${photoIdx===n-1?'disabled':''}>Move later</button></div><hr>
   <button class="danger" data-m="remove" style="width:100%">Remove from ${isC?'gallery':'portfolio'}</button>
   <small>${JPR2.removeNote(cx.list[photoIdx])}</small></aside>`;
 }
