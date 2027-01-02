@@ -886,6 +886,47 @@ html.ro #lnew{display:none!important}
 @media(max-width:430px){.inlist #save i{display:none}}@media(max-width:360px){.inlist #lnew i{display:none}}
 #q::-webkit-search-cancel-button{filter:grayscale(1) brightness(2);cursor:pointer}
 .top:has(#save:not(:disabled),#save.busy) #lnew{background:var(--p3);border-color:var(--line);color:var(--fg)}
+
+/* ===== Design, Settings and Activity inside a gallery ===== */
+/* Design: text tabs under the sections; no repeated title */
+.gdz .secnav,.tab-design .gdz .secnav{display:flex!important;justify-content:space-between;gap:4px;position:static;margin:4px 0 0;padding:0 2px;border:0;border-bottom:1px solid var(--line2);background:none;overflow:visible}
+.tab-design .gdz .secnav .nrow,.tab-design .gdz .secnav .nrow.on{flex:none;width:auto;min-height:42px;margin-bottom:-1px;padding:0 3px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);justify-content:center}
+.tab-design .gdz .secnav .nrow.on{color:var(--fg);border-bottom-color:var(--gold)}.tab-design .gdz .secnav .nrow:hover{color:var(--fg)}
+.gdz .secnav svg{display:none}.tab-design .gdz .secnav .nrow b{font:400 13.5px Inter,sans-serif}
+.tab-design .gdz .dzbody{padding:14px 0 24px}.gdz .dzbody>.sh{display:none}.gdz .dzbody>.hp{display:block!important;margin:0 0 14px;font-size:13px}
+.gdz .lookc .lkt small{display:none}.gdz .lkt{padding:9px 11px 10px}.gdz .lkt b{font:400 13.5px/1.3 Inter,sans-serif}
+.gdz .subtabs{margin:0 0 14px}
+@media(min-width:1080px){
+ .gpage,.gpage.hasbig,.gpage.tab-design{grid-template-columns:clamp(288px,22vw,330px) minmax(0,1fr)!important}
+ .gpanel .gdz .on{background:none}.gpanel .gdz .lookc.on,.gpanel .gdz .otile.on{background:var(--p2)}.gpanel .gdz .chip.on{background:var(--gold)}.gpanel .gdz .subtabs .on{background:var(--p3)}
+ .tab-design .gpanel .gsec{border-bottom:0;padding-bottom:4px}
+ .gpage.tab-design .gwork{padding:16px 26px 22px}.tab-design .studio{grid-template-columns:minmax(0,1fr)!important}.tab-design .stage{background:none}.tab-design .devsw{padding:0 0 12px}
+}
+/* Settings: list and details side by side */
+.sform:has(.stwo){max-width:none}.stwo{display:grid;grid-template-columns:minmax(330px,.85fr) minmax(0,1fr);gap:26px;align-items:start;max-width:1180px}
+.sr.on,.sr.on:has(button.srb:hover){background:#211c16}.sr.on .srb b{color:#e9cf9f}.sr.on .srb i{color:var(--gold)}
+.stwo .srb{min-height:60px!important;flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:9px 0 9px 18px;border:0;border-radius:0;background:none;text-align:left;font-weight:400}.stwo .sgrp{margin-bottom:22px}
+.sdet{position:sticky;top:0;margin-top:28px;padding:22px 24px 24px;border:1px solid var(--line2);border-radius:16px;background:var(--p)}
+.sdet .sh{margin:0;font:500 17px/1.4 Inter,sans-serif}.sdet .hp{margin:3px 0 0;font-size:13px}
+.sdet .scard{margin:18px 0 0;padding:18px 0 0;border:0;border-top:1px solid var(--line2);border-radius:0;background:none}
+.sdet .scard .swrow:first-child{padding-top:0}.sdet .ffc .scard:first-child{margin-top:18px}
+/* Activity */
+.anum{display:flex;align-items:center;gap:10px;margin-bottom:20px}.anum>div{flex:1;display:flex;gap:10px}
+.anum>div button{display:flex;align-items:baseline;gap:10px;min-height:58px;padding:0 20px;border:1px solid var(--line2);border-radius:14px;background:var(--p);color:var(--muted)}.anum>div b{font:400 25px/58px Inter,sans-serif;color:var(--fg)}.anum>div span{font-size:13.5px}
+.anum>div .on{border-color:var(--gold);color:var(--fg)}.anum>button{background:none}
+.atwo{display:grid;grid-template-columns:minmax(290px,.62fr) minmax(0,1fr);gap:20px;align-items:start;max-width:1320px}.alist input{width:100%;height:42px;margin-bottom:10px}
+.atwo .prow{grid-template-columns:34px minmax(0,1fr) auto;min-height:64px;gap:4px 13px;padding:10px 16px 10px 14px}.atwo .prow .av{width:34px;height:34px;font-weight:400}.atwo .pwho b{font-weight:500;font-size:14.5px}.atwo .pwho small{margin-top:1px;font-size:12.5px}.atwo .prow.cur .av{background:var(--gold);color:#17120b}
+.phead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 18px}.phead h3,.pcard .phead h3{margin:0 0 4px;font:500 19px/1.3 Inter,sans-serif}.phead p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.phead .pbtn{margin:0}
+.pcard section{margin-top:22px;padding-top:20px}.pcard .pline{align-items:center;gap:8px 12px;margin:0 0 12px;justify-content:flex-start}.pcard h4{margin:0;font-size:14.5px}.pcard .pline>span{flex:1;min-width:90px;color:var(--muted)}.pcard .pline .pbtn{margin:0;gap:6px}.pcard .pline .pbtn button{height:34px;min-height:34px;padding:0 12px;font-size:12.5px;font-weight:400;background:none}
+.pth{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}.pth img{aspect-ratio:4/5;border-radius:9px}
+.pdl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:9px 0}.pdl b{font-weight:400}.pdl span{color:var(--muted);font-size:13px}.pdl small{margin:0 0 0 auto;font-size:12.5px}
+.anil{max-width:430px;margin:12vh auto 0;text-align:center}.anil h2{margin:0 0 8px;font:500 18px/1.4 Inter,sans-serif}.anil p{margin:0 0 20px;color:var(--muted);line-height:1.6}.anil button+button{margin-left:8px}
+@media(min-width:1080px){.atwo .pcard{position:sticky;top:0;max-height:calc(100dvh - 200px);padding:24px}}
+@media(max-width:1079px){
+ .atwo{display:block}.atwo .pcard{z-index:20;background:var(--bg);padding:22px 18px 40px}.atwo .phead{padding-right:54px}
+ .tab-design .slot .gdz .secnav{position:sticky;top:0;z-index:2;background:var(--bg);padding:0 16px}.tab-design .slot .gdz .dzbody{padding:14px 14px 30px}
+ .anum{flex-wrap:wrap}.anum>div{flex:1 0 100%;gap:8px}.anum>div button{flex:1;display:block;padding:9px 4px 10px;text-align:center}.anum>div b{display:block;font-size:22px;line-height:1.3}.anum>div span{font-size:12.5px}.anum>button{flex:1}
+}
 </style><link rel="stylesheet" href="/admin/signin.css?v=3"><link rel="stylesheet" href="/assets/looks.css?v=20261229e"><script src="/assets/looks.js?v=20261229e"></script><script src="gallery-people.js?v=20270101a"></script><script src="gallery-finder.js?v=3"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
 
 <header class="top">
@@ -1119,7 +1160,8 @@ function designControlsOld(c){
     <div class="field"><label>Space between photos: <span id="gapval">${gapOf(L)}</span> px</label><input type="range" min="0" max="48" data-f="lay.gap" value="${gapOf(L)}" style="accent-color:var(--gold)"></div>`;
   return `<h2 class="sh">Link preview</h2><p class="hp">How the link looks when it is shared.</p>`+SW('Use the cover for link previews','ogOn',c.ogOn!==false,'Shown on WhatsApp, Instagram and in messages.')+`<div class="lp">${cv?`<img src="${esc(tsrc(cv,700))}" style="object-position:${focusOf(cv)}" alt="">`:''}<div><b>${esc(c.name||'Gallery')}</b><small style="margin:0">${esc(location.host)}</small></div></div>`;
 }
-const SROW=(s,t,d,sw)=>`<div class="sr"><button class="srb" data-act="ssec" data-s="${s}"><span><b>${t}</b><small>${d}</small></span>${sw?'':'<i>›</i>'}</button>${sw||''}</div>`;
+const SROW=(s,t,d,sw)=>`<div class="sr ${wide()&&sSec===s?'on':''}"><button class="srb" data-act="ssec" data-s="${s}" ${wide()&&sSec===s?'aria-current="true"':''}><span><b>${t}</b><small>${d}</small></span>${sw?'':'<i>›</i>'}</button>${sw||''}</div>`;
+const SPLAIN=(t,d,sw)=>`<div class="sr"><div class="srb"><span><b>${t}</b><small>${d}</small></span></div>${sw}</div>`;
 const SSW=(k,on,l)=>`<label class="sw"><input type="checkbox" ${k==='dlsw'?'id="dlsw"':`data-c="${k}"`} aria-label="${l}" ${on?'checked':''}><i></i></label>`;
 function settingsHome(c){
   const dl=c.download||'off',dq={std:'Web size',high:'High resolution',orig:'Full quality'}[dl]||dl,w=wmCfg();
@@ -1128,7 +1170,7 @@ function settingsHome(c){
   return group('Who can open it',
       `<div class="sr"><div class="srb"><span><b>${c.off?'Unpublished':'Published'}</b><small>${c.off?'Clients see that it is no longer available':isCloud?'Anyone with the link can open it':'It is on your website'}</small></span></div><button data-act="goff" class="${c.off?'primary':''}">${c.off?'Publish':'Unpublish'}</button></div>`
       +SROW('privacy','PIN',c.pinHash?'On. They type it to open the gallery':'Off')
-      +(isCloud?'':SROW('privacy','Show on the Galleries page',c.private?'Hidden. Only the link opens it':'Visitors can find it',`<label class="sw"><input type="checkbox" id="showsw" aria-label="Show on the Galleries page" ${c.private?'':'checked'}><i></i></label>`)+SROW('privacy','Show on the home page',c.onHome?'Yes':'No',SSW('onHome',c.onHome,'Show on the home page'))))
+      +(isCloud?'':SPLAIN('Show on the Galleries page',c.private?'Hidden. Only the link opens it':'Visitors can find it',`<label class="sw"><input type="checkbox" id="showsw" aria-label="Show on the Galleries page" ${c.private?'':'checked'}><i></i></label>`)+SPLAIN('Show on the home page',c.onHome?'Yes':'No',SSW('onHome',c.onHome,'Show on the home page'))))
     +group('What they can do',
       SROW('download','Download photos',dl==='off'?'Off':dq+(c.dlPinHash?', with a PIN':''),SSW('dlsw',dl!=='off','Download photos'))
       +(isCloud?SROW('favorites','Pick favorites',c.favorites===false?'Off':c.favLimit?'Up to '+c.favLimit+' photos':'As many as they like',SSW('favorites',c.favorites!==false,'Pick favorites'))
@@ -1136,15 +1178,19 @@ function settingsHome(c){
         +SROW('email','Ask who they are',ask?'Before a download or favorite: '+ask:'Off'):''))
     +group('How it goes out',
       SROW('general','Message, story and link',esc(shareUrl(c).replace(/^https?:\/\//,'')))
-      +SROW('link','Cover picture in the link preview',c.ogOn===false?'Off':'Shown in WhatsApp and Instagram',SSW('ogOn',c.ogOn!==false,'Cover picture in the link preview'))
+      +SROW('link','Cover in the link preview',c.ogOn===false?'Off':'Shown in WhatsApp and Instagram',SSW('ogOn',c.ogOn!==false,'Cover picture in the link preview'))
       +SROW('watermark','Watermark',!(w&&w.src)?'Not added yet':[c.wmOn&&'on photos',c.wmDl&&'on downloads'].filter(Boolean).join(' and ').replace(/^o/,'O')||'Off'))
     +`<button class="ghost danger sdel" data-act="delclient">Delete this gallery</button>`;
 }
+function settingsDetail(c){
+  if(sSec==='link'){const o=dSec;dSec='link';const h=designControlsOld(c);dSec=o;return h}
+  return settingsPart(c);
+}
 function settingsForm(c){
+  if(wide()){if(sSec==='home')sSec='general';return `<div class="stwo"><div>${settingsHome(c)}</div><div class="sdet">${settingsDetail(c)}</div></div>`}
   if(sSec==='home')return settingsHome(c);
   const back='<button class="sback" data-act="ssec" data-s="home">‹ All settings</button>';
-  if(sSec==='link'){const o=dSec;dSec='link';const h=designControlsOld(c);dSec=o;return back+h}
-  return back+settingsPart(c);
+  return back+settingsDetail(c);
 }
 function settingsPart(c){
   const url=shareUrl(c),H=(t,d)=>`<h2 class="sh">${t}</h2><p class="hp">${d}</p>`,card=x=>`<div class="scard">${x}</div>`;
@@ -1155,8 +1201,7 @@ function settingsPart(c){
     +(isCloud?card(SW('Show file names','showFileNames',!!c.showFileNames,'Display each photo’s original file name below it in the shared gallery.')):'')
     +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><button data-act="pop" data-p="share">Send as a message</button><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
     +(isCloud?card(`<div class="field"><label>Logo link</label><input data-f="homeUrl" value="${esc(c.homeUrl||'')}" placeholder="https://jp.sakkhi.co.in"><small>Visitors who click your JP. logo on the client gallery go to this page. Leave empty to use your website home.</small></div>`):'');
-  if(sec==='privacy')return H('Privacy','Control who can open this gallery.')+card(`<div class="swrow"><span><b>PIN protection</b><small>${c.pinHash?'Visitors must enter a PIN to open this gallery.':'Anyone with the link can open this gallery.'}</small></span><span class="pill ${c.pinHash?'g':''}">${c.pinHash?'Protected':'Open'}</span></div><div class="field"><label>${c.pinHash?'Set a new PIN':'Choose a PIN'}</label><div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="4–10 characters"><button class="primary" data-act="setpin">${c.pinHash?'Change':'Set'} PIN</button></div></div>${c.pinHash?'<button class="ghost danger" data-act="rmpin">Remove PIN protection</button>':''}`)
-    +(isCloud?'':card(SW('Hide from the public galleries page','private',c.private,'The direct link keeps working.')+SW('Show on the home page','onHome',c.onHome)));
+  if(sec==='privacy')return H('Privacy','Control who can open this gallery.')+card(`<div class="swrow"><span><b>PIN protection</b><small>${c.pinHash?'Visitors must enter a PIN to open this gallery.':'Anyone with the link can open this gallery.'}</small></span><span class="pill ${c.pinHash?'g':''}">${c.pinHash?'Protected':'Open'}</span></div><div class="field"><label>${c.pinHash?'Set a new PIN':'Choose a PIN'}</label><div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="4–10 characters"><button class="primary" data-act="setpin">${c.pinHash?'Change':'Set'} PIN</button></div></div>${c.pinHash?'<button class="ghost danger" data-act="rmpin">Remove PIN protection</button>':''}`);
   if(sec==='download'){const cur=c.download||'off',on=cur!=='off',o=isCloud?[['std','Standard','Web size'],['orig','Original','Full quality']]:[['std','Standard','Web size'],['high','High','High resolution'],['orig','Original','Original files']];
     return H('Download','Let visitors download photos.')+card(`<label class="swrow"><span><b>Download</b><small>${on?'Visitors can download photos.':'Downloads are turned off.'}</small></span><span class="sw"><input type="checkbox" id="dlsw" ${on?'checked':''}><i></i></span></label>`)+(on?card(`<div class="lbl" style="margin-top:0">Download size</div><div class="otiles three">${o.map(([v,t,d])=>TL('download',v,cur,'',t,d)).join('')}</div>`):'')+(on?card(dlPinCard(c)):'')}
   if(sec==='watermark'){const w=wmCfg();return H('Watermark','Protect your photos with your own watermark.')+(w&&w.src?card(SW('Show watermark on photos','wmOn',c.wmOn,'Overlays your watermark on photos in the gallery and in the big photo view.')+SW('Add watermark to downloads','wmDl',c.wmDl,'Downloads are saved as JPG with the watermark baked in. Turn off to let visitors download clean originals.')):card('<b>No watermark yet</b><small>Upload a PNG and set its position once in Settings, then turn it on for each gallery here.</small><div class="actions"><button class="primary" data-go="settings">Open watermark settings</button></div>'))}
@@ -1170,13 +1215,13 @@ function viewClient(){
   const tools=`<button data-act="pop" data-p="look">View</button><button class="primary" data-act="pop" data-p="add">Add photos</button>`;
   const tabs=[['photos','Photos'],['design','Design'],['settings','Settings'],['activity','Activity']].map(([t,l])=>`<button data-act="gtab" data-t="${t}" class="${gTab===t?'on':''}">${I(GI[t])}<span>${l}</span></button>`).join('');
   let body;
-  const slot=gTab==='design'?`<aside class="slot dzc">${sectionNav(c)}<div class="dzbody">${designControls(c)}</div></aside>`:gTab==='activity'&&actReady(c)?`<aside class="slot pcard ${actSel?'open':''}" id="pcard" aria-label="Client details">${personHTML(c)}</aside>`:'';
+  const dz=gTab==='design'?`<div class="gdz">${sectionNav(c)}<div class="dzbody">${designControls(c)}</div></div>`:'',slot=dz&&!wide()?`<aside class="slot dzc">${dz}</aside>`:'';
   const fo=c.sets[Math.min(setIdx,c.sets.length-1)],nf=fo.photos.length,at=cv?(D.focus||{})[cv]||(ratioOf(cv)<1?'50% 30%':'50% 50%'):'',pic=w=>cv?`<img src="${esc(tsrc(cv,w))}" style="object-position:${at}" alt="">`:'';
   const cover=`<div class="gcv ${cv?'':'none'}">${pic(900)}<button data-act="${c.photos.length?'pickcover':'upload'}">${cv?'Change cover':c.photos.length?'Choose a cover':'Add photos'}</button></div>`;
   if(gTab==='photos')body=`${cv?cover.replace('gcv','gcv phone'):''}<div class="ptool"><div class="gttl"><b>${esc(fo.name)}</b><small>${nf} photo${nf===1?'':'s'}</small></div><button class="gpick" data-act="pop" data-p="folders" aria-haspopup="menu"><b>${esc(fo.name)}</b><small>${nf}</small>${CHEV}</button><input class="gsearch" id="gq" placeholder="Search" value="${esc(gq)}" aria-label="Search photos">${tools}</div>${gridHTML(cx)}`;
   else if(gTab==='design')body=`<div class="studio"><div class="stage"><div class="devsw">${[['phone','Phone'],['web','Laptop']].map(([v,l])=>`<button data-act="dev" data-v="${v}" class="${pvDev===v?'on':''}">${l}</button>`).join('')}<span>Live page, as your client sees it</span></div><div id="dzpv"></div></div></div>`;
   else if(gTab==='activity')body=activityHTML(c);
-  else body=`<div class="sform sone">${settingsForm(c)}</div>`;
+  else body=`<div class="sform ${wide()?'':'sone'}">${settingsForm(c)}</div>`;
   return `<div class="gpage ${slot?'hasbig':''} tab-${gTab}">
   <header class="ghead">
     <button class="gback" data-act="back" aria-label="Back to galleries">‹</button>
@@ -1184,7 +1229,7 @@ function viewClient(){
       <div class="gmeta"><input id="dateIn" class="cdate" value="${esc(c.date||'')}" placeholder="Add date" aria-label="Date"><span>${c.photos.length} photos</span>${c.off?'<span class="mode moff">Unpublished</span>':''}</div></div>
     <div class="gacts"><button class="gstat" data-act="gstat" title="See what is live">All changes live</button><button class="gprev" data-act="viewlive">Preview</button><button class="gshare" data-act="pop" data-p="share">Share</button><button class="primary gpub" data-act="gpub"><span>Publish<i> changes</i></span></button><button class="gmore" data-act="pop" data-p="more" aria-label="More options">⋯</button></div>
   </header>
-  <aside class="gpanel" aria-label="This gallery">${cover}<nav class="gsec" aria-label="Sections">${tabs}</nav><h3>Folders</h3>${rollsHTML(c)}</aside>
+  <aside class="gpanel" aria-label="This gallery">${cover}<nav class="gsec" aria-label="Sections">${tabs}</nav>${dz?(wide()?dz:''):`<h3>Folders</h3>${rollsHTML(c)}`}</aside>
   <div class="gwork gmain2">${body}</div>${slot}<nav class="gsec gbot" aria-label="Sections">${tabs}</nav></div>`;
 }
 
@@ -1325,32 +1370,30 @@ const shown=()=>people.filter(p=>(aSec==='download'?p.got:aSec==='favorites'?p.n
 function peopleHTML(){
   const L=shown(),cur=(L.find(p=>p.k===actSel)||L[0]||{}).k;
   if(!L.length)return `<div class="anone">${actQ?'No one matches your search.':aSec==='favorites'?'No one has marked favorites yet. When a client taps the heart on a photo, it shows here.':aSec==='download'?'No one has downloaded yet.':'No one has left their details yet.'}</div>`;
-  return L.map(p=>{const did=[p.whole?'Whole gallery':'',...p.sets,p.files.length||(!p.whole&&!p.sets.length&&p.singles.length)?nPh(p.files.length||p.singles.length):''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')+(p.nf?`<span aria-label="${p.nf} favorites">${HEART}${p.nf}</span>`:'');
-    return `<button class="prow ${p.k===cur?'cur':''}" data-act="person" data-k="${esc(p.k)}"><i class="av" aria-hidden="true">${esc(p.label.trim().charAt(0).toUpperCase())}</i><span class="pwho"><b>${esc(p.label)}</b><small>${esc([p.phone,p.name||p.phone?p.email:''].filter(Boolean).join(' · ')||(p.k==='guest'||!p.name?'No name given':'No phone or email'))}</small></span>
-    <span class="pdid">${did||'<em>Nothing downloaded yet</em>'}</span><span class="pwhen" title="${esc(clock(p.last))}">${dayLabel(p.last)}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`}).join('');
+  return L.map(p=>{const got=p.got?'Downloaded '+(p.whole?'the whole gallery':p.sets.length?esc(p.sets.join(', ')):nPh(p.files.length||p.singles.length)):'',did=[got,p.nf?p.nf+' favorite'+(p.nf===1?'':'s'):''].filter(Boolean).join(', ');
+    return `<button class="prow ${p.k===cur?'cur':''}" data-act="person" data-k="${esc(p.k)}"><i class="av" aria-hidden="true">${esc(p.label.trim().charAt(0).toUpperCase())}</i><span class="pwho"><b>${esc(p.label)}</b><small>${did||'Only looked'}</small></span><span class="pwhen" title="${esc(clock(p.last))}">${dayLabel(p.last)}</span></button>`}).join('');
 }
 function personHTML(c){
   const L=shown(),p=L.find(x=>x.k===actSel)||L[0];if(!p)return '';
-  const wa=p.phone?String(p.phone).replace(/\D/g,''):'',num=wa.length===10?'91'+wa:wa,th=(L,n)=>`<div class="pth">${L.slice(0,n).map(x=>`<img loading="lazy" src="${esc(tsrc(x,240))}" title="${esc(fname(x))}" alt="${esc(fname(x))}">`).join('')}</div>`;
-  const lim=c.favLimit>0?' of '+c.favLimit:'';
+  const wa=p.phone?String(p.phone).replace(/\D/g,''):'',num=wa.length===10?'91'+wa:wa,th=L=>`<div class="pth">${L.slice(0,60).map(x=>`<img loading="lazy" src="${esc(tsrc(x,400))}" title="${esc(fname(x))}" alt="${esc(fname(x))}">`).join('')}</div>`+(L.length>60?`<p class="pnone">And ${L.length-60} more.</p>`:'');
   const zip={};p.zips.forEach(e=>{const k=e.set_name&&!/^(entire|whole) gallery$/i.test(e.set_name)?e.set_name:'Whole gallery';(zip[k]=zip[k]||[]).push(e)});
-  return `<button class="pclose" data-act="personclose" aria-label="Close">✕</button><i class="av big">${esc(p.label.trim().charAt(0).toUpperCase())}</i><h3>${esc(p.label)}</h3>
-  <p class="pcon">${[p.phone,p.name||p.phone?p.email:''].filter(Boolean).map(esc).join('<br>')||'No phone or email given'}</p>
-  ${num||p.email?`<div class="pbtn">${num?`<a class="btn2" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="tel:+${num}">Call</a>`:''}${p.email?`<a class="btn2" href="mailto:${esc(p.email)}">Email</a>`:''}</div>`:''}
-  <section><h4>${DOWN}Downloaded</h4>${p.got?Object.entries(zip).map(([k,E])=>`<div class="pline"><b>${esc(k)}</b><span>${nPh(E[0].n||0)}, ${E[0].resolution==='web'?'web size':'original'}${E.length>1?', '+E.length+' times':''}</span><small>${E.slice(0,4).map(e=>dayLabel(e.created_at)+' '+clock(e.created_at)).join(' · ')}${E.length>4?' · and earlier':''}</small></div>`).join('')
-    +(p.files.length?`<div class="pline"><b>${nPh(p.files.length)} one by one</b><button class="lnk" data-act="personcopy">Copy file names</button></div>${th(p.files,60)}`:p.singles.length?`<div class="pline"><b>${nPh(p.singles.length)} one by one</b></div>`:''):'<p class="pnone">Nothing downloaded yet.</p>'}</section>
-  <section><h4>${HEART}Favorites</h4>${p.lists.length?p.lists.map(l=>`<div class="pline"><b>${esc(l.name||'Favorites')}</b><span>${l.items.length}${lim} photos</span></div>${th(l.items.map(x=>x.file),60)}<div class="pbtn"><button data-act="favcopy" data-i="${l.i}">Copy file names</button><button data-act="favshare" data-i="${l.i}">Copy link</button><button data-act="favopen" data-i="${l.i}">Open ↗</button><button data-act="favexport" data-i="${l.i}">Export</button></div>`).join(''):'<p class="pnone">No favorites marked yet.</p>'}</section>
-  <p class="pfoot">First seen ${dt(p.first)}</p>`;
+  const con=[p.phone,p.name||p.phone?p.email:''].filter(Boolean).map(esc).join(' · ');
+  return `<button class="pclose" data-act="personclose" aria-label="Close">✕</button>
+  <header class="phead"><div><h3>${esc(p.label)}</h3><p>${con||'No phone or email given'}</p><p>First opened ${dt(p.first)}</p></div>${num||p.email?`<div class="pbtn">${num?`<a class="btn2" href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="tel:+${num}">Call</a>`:''}${p.email?`<a class="btn2" href="mailto:${esc(p.email)}">Email</a>`:''}</div>`:''}</header>
+  ${p.lists.map(l=>`<section><div class="pline"><h4>${esc(l.name||'Favorites')}</h4><span>${l.items.length}${c.favLimit>0?' of '+c.favLimit:''} favorite${l.items.length===1?'':'s'}</span><div class="pbtn"><button data-act="favcopy" data-i="${l.i}" title="For Lightroom or Capture One">Copy file names</button><button data-act="favshare" data-i="${l.i}">Copy link</button><button data-act="favopen" data-i="${l.i}">Open ↗</button><button data-act="favexport" data-i="${l.i}">Export</button></div></div>${th(l.items.map(x=>x.file))}</section>`).join('')||'<section><h4>Favorites</h4><p class="pnone">None marked yet.</p></section>'}
+  <section><div class="pline"><h4>Downloads</h4>${p.files.length?'<span></span><div class="pbtn"><button data-act="personcopy">Copy file names</button></div>':''}</div>${p.got?Object.entries(zip).map(([k,E])=>`<div class="pdl"><b>${esc(k)}</b><span>${nPh(E[0].n||0)}, ${E[0].resolution==='web'?'web size':'original'}</span><small>${E.slice(0,4).map(e=>dayLabel(e.created_at)+' '+clock(e.created_at)).join(' · ')}${E.length>4?' · and earlier':''}</small></div>`).join('')
+    +(p.singles.length?`<div class="pdl"><b>One by one</b><span>${nPh(p.files.length||p.singles.length)}</span><small></small></div>${p.files.length?th(p.files):''}`:''):'<p class="pnone">Nothing downloaded yet.</p>'}</section>`;
 }
 function activityHTML(c){
-  const wrap=h=>`<div class="act">${h}</div>`;
-  if(!isCloud)return wrap('<div class="anone">Downloads and favorites are tracked for client sharing galleries.</div>');
-  if(actErr)return wrap(`<div class="anone">Could not load activity. ${esc(actErr)}<br><button data-act="actreload">Try again</button></div>`);
-  if(!actData||actFor!==c.slug)return wrap('<div class="askel"></div><div class="askel"></div><div class="askel"></div>');
+  const none=(t,d,b='')=>`<div class="anil"><h2>${t}</h2><p>${d}</p>${b}</div>`;
+  if(!isCloud)return none('Activity is for client galleries','Downloads and favorites are counted only in galleries you share with a client.');
+  if(actErr)return none('This did not load',esc(actErr),'<button data-act="actreload">Try again</button>');
+  if(!actData||actFor!==c.slug)return '<div class="act"><div class="askel"></div><div class="askel"></div><div class="askel"></div></div>';
   buildPeople(c);if(!['all','download','favorites'].includes(aSec))aSec='all';
-  const nd=people.filter(p=>p.got).length,nf=people.filter(p=>p.nf).length;
-  const ask=[['all','Everyone',people.length],['download','Downloaded',nd],['favorites','Favorites',nf]];
-  return `<div class="act2"><div class="alist"><div class="atop"><div class="achips" role="group" aria-label="Show">${ask.map(([k,l,n])=>`<button class="${aSec===k?'on':''}" data-act="asec" data-s="${k}">${l}<b>${n}</b></button>`).join('')}</div>${people.length>8||actQ?`<input id="actq" placeholder="Search clients…" value="${esc(actQ)}" aria-label="Search clients">`:''}<div class="sp"></div><button data-act="actreload">${actBusy?'Updating…':'Refresh'}</button><button data-act="actexport">Export</button></div><div id="plist">${peopleHTML()}</div></div></div>`;
+  if(!people.length)return none('No visitors yet','When your client opens the gallery and leaves a name, you see here what they downloaded and which photos they loved.',`<button class="primary" data-act="pop" data-p="share">Share gallery</button><button data-act="actreload">${actBusy?'Updating…':'Refresh'}</button>`);
+  const ask=[['all',people.length===1?'Person':'People',people.length],['download','Downloaded',people.filter(p=>p.got).length],['favorites','Picked favorites',people.filter(p=>p.nf).length]];
+  return `<div class="anum"><div role="group" aria-label="Show">${ask.map(([k,l,n])=>`<button class="${aSec===k?'on':''}" data-act="asec" data-s="${k}" aria-pressed="${aSec===k}"><b>${n}</b><span>${l}</span></button>`).join('')}</div><button data-act="actreload">${actBusy?'Updating…':'Refresh'}</button><button data-act="actexport">Export</button></div>
+  <div class="atwo"><div class="alist">${people.length>8||actQ?`<input id="actq" placeholder="Search people" value="${esc(actQ)}" aria-label="Search people">`:''}<div id="plist">${peopleHTML()}</div></div><div class="pcard ${actSel?'open':''}" id="pcard" aria-label="Client details">${personHTML(c)}</div></div>`;
 }
 function copyNames(paths){
   if(!paths.length){toast('Select photos first');return}
@@ -1473,7 +1516,7 @@ async function act(a,el){
   else if(a==='dsec'){dSec=el.dataset.s;render(true)}
   else if(a.startsWith('ff'))ffAct(a);
   else if(a==='goff')setOff(c,!c.off);
-  else if(a==='ssec'){sSec=el.dataset.s;render(true)}
+  else if(a==='ssec'){sSec=el.dataset.s;render(!wide())}
   else if(a==='asec'){aSec=el.dataset.s;actSel='';render(true)}
   else if(a==='sortaz'||a==='sortza'||a==='sortrev'){if(a==='sortrev')cx.arr.reverse();else{const k=a==='sortaz'?1:-1;cx.arr.sort((x,y)=>k*fname(srcOf(x)).localeCompare(fname(srcOf(y)),undefined,{numeric:true,sensitivity:'base'}))}picked.clear();mark();render();toast('Order updated. Publish to apply.')}
   else if(a==='copyall')copyNames(cx.list);
@@ -1589,7 +1632,7 @@ function layout(){
   rs.forEach((r,i)=>{row.push(i);sum+=r;const gaps=gap*(row.length-1);if(sum*H+gaps>=W)place((W-gaps)/sum)});
   if(row.length){const gaps=gap*(row.length-1);place(Math.min(H,(W-gaps)/sum))}
 }
-let lt;addEventListener('resize',()=>{clearTimeout(lt);lt=setTimeout(layout,80)});
+let lt,wasWide=innerWidth>=1080;addEventListener('resize',()=>{clearTimeout(lt);lt=setTimeout(()=>{if(wide()!==wasWide){wasWide=wide();if(D&&view==='client'&&gTab!=='photos'){render();return}}layout()},80)});
 /* fallback for photos with no saved size: learn it when the image loads */
 let rsave;
 addEventListener('load',e=>{
