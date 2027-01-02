@@ -943,7 +943,10 @@ html.ro #lnew{display:none!important}
  .gpage.hasbig.tab-design .gwork{grid-column:3;padding:16px 22px 22px}
  .tab-settings .sform{max-width:none}.tab-settings .sdet{position:static;max-width:760px;margin:0;padding:24px 26px 26px}
 }
-</style><link rel="stylesheet" href="/admin/signin.css?v=3"><link rel="stylesheet" href="/assets/looks.css?v=20261229e"><script src="/assets/looks.js?v=20261229e"></script><script src="gallery-people.js?v=20270103a"></script><script src="gallery-finder.js?v=3"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.pbtns button{width:100%;min-width:0;padding-inline:6px}.pinfo{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.pinfo h3{margin:0 0 10px;font:400 14px/1.4 Inter,sans-serif;color:var(--fg)}.pinfo dl+h3,.pinfo p+h3{margin-top:20px}.pinfo p{margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--muted)}
+.pi4{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line)}.pi4>div{padding:11px 13px 10px;background:var(--p2,#1f1d1a)}.pi4>div:last-child:nth-child(odd){grid-column:1/-1}.pi4 b{display:block;font:400 17px/1.3 Inter,sans-serif;font-variant-numeric:tabular-nums}.pi4 span{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+.pinfo dl{margin:0}.pinfo dl>div{display:flex;justify-content:space-between;gap:18px;padding:7px 0;font-size:13px;line-height:1.4}.pinfo dt{flex:none;color:var(--muted)}.pinfo dd{margin:0;text-align:right;overflow-wrap:anywhere}
+</style><link rel="stylesheet" href="/admin/signin.css?v=3"><link rel="stylesheet" href="/assets/looks.css?v=20261229e"><script src="/assets/looks.js?v=20261229e"></script><script src="gallery-people.js?v=20270103a"></script><script src="photo-info.js?v=20270103a"></script><script src="gallery-finder.js?v=3"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
 
 <header class="top">
   <div class="brand" id="brand">Client galleries</div><span class="bcount" id="bcount" aria-label="Number of galleries"></span>
@@ -1723,16 +1726,17 @@ V.addEventListener('drop',e=>{
 function openPhoto(k){photoIdx=k;renderModal()}
 function renderModal(){
   const m=$('#modal');
-  if(photoIdx<0||!['client','portfolio'].includes(view)){m.classList.remove('on');m.innerHTML='';return}
+  if(photoIdx<0||!['client','portfolio'].includes(view)){m.classList.remove('on');m.innerHTML='';PhotoInfo.hide();return}
   const cx=ctx(),p=cx.list[photoIdx];if(!p){photoIdx=-1;return renderModal()}
   const isC=cx.kind==='client',cov=isC&&cx.c.cover===p,n=cx.list.length;
   m.classList.add('on');
   m.innerHTML=`<div class="mstage"><button class="mnav l" data-m="prev" aria-label="Previous photo" ${photoIdx===0?'disabled':''}>‹</button><img src="${esc(imgUrl(p))}" alt="Photo ${photoIdx+1}"><button class="mnav r" data-m="next" aria-label="Next photo" ${photoIdx===n-1?'disabled':''}>›</button>${(D.videos||{})[p]?`<iframe class="mvid" src="https://drive.google.com/file/d/${esc(D.videos[p])}/preview" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe>`:''}</div>
   <aside class="mside"><div class="dh"><div style="min-width:0"><h2>Photo ${photoIdx+1} of ${n}</h2><small style="margin:0;overflow-wrap:anywhere">${esc(fname(p))}</small></div><button class="x" data-m="close" aria-label="Close">✕</button></div>
   ${isC?`<button class="primary" data-m="cover" style="width:100%" ${cov?'disabled':''}>${cov?'This is the cover':'Set as cover'}</button><small>To move the crop, open Design, then Cover.</small>`:''}
-  <button data-act="dlone" style="width:100%;margin-top:12px">Download</button><button data-act="mname" style="width:100%;margin-top:8px">Copy file name</button><div class="actions"><button data-m="earlier" ${photoIdx===0?'disabled':''}>Move earlier</button><button data-m="later" ${photoIdx===n-1?'disabled':''}>Move later</button></div><hr>
+  <div class="pbtns"><button data-act="dlone">Download</button><button data-act="mname">Copy name</button><button data-m="earlier" ${photoIdx===0?'disabled':''}>Move earlier</button><button data-m="later" ${photoIdx===n-1?'disabled':''}>Move later</button></div>${(D.videos||{})[p]?'':'<section class="pinfo" id="pinfo" aria-label="Photo details"></section>'}<hr>
   <button class="danger" data-m="remove" style="width:100%">Remove from ${isC?'gallery':'portfolio'}</button>
   <small>${JPR2.removeNote(cx.list[photoIdx])}</small></aside>`;
+  PhotoInfo.show($('#pinfo'),p,(D.hi||{})[p]);
 }
 $('#modal').addEventListener('click',async e=>{
   const b=e.target.closest('[data-m]');if(!b)return;const a=b.dataset.m,cx=ctx();
