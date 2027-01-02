@@ -34,7 +34,7 @@ async function allowed(token: string): Promise<"" | "edit" | "view"> {
 }
 
 class Bad extends Error {}
-type Gal = { slug: string; name: string; date?: string; cover?: string; photos: string[]; sets?: { id: string; name: string; photos: string[] }[]; download?: string; wmOn?: boolean; wmDl?: boolean; finder?: boolean; off?: boolean; names?: Record<string, string> };
+type Gal = { slug: string; cpin?: string; name: string; date?: string; cover?: string; photos: string[]; sets?: { id: string; name: string; photos: string[] }[]; download?: string; wmOn?: boolean; wmDl?: boolean; finder?: boolean; off?: boolean; names?: Record<string, string> };
 type Site = { clients: Gal[]; cloud?: Gal[]; hi?: Record<string, string>; names?: Record<string, string>; dims?: Record<string, number[]>; videos?: Record<string, string>; focus?: Record<string, string>; phone?: string; cloudSettings?: { watermark?: unknown } };
 let site: Site | null = null, siteAt = 0;
 async function content(fresh = false): Promise<Site> {
@@ -115,7 +115,13 @@ Deno.serve(async (req) => {
       await Promise.all([db.from("team_attempts").insert({ key: who }), db.from("team_attempts").delete().like("key", "face:%").lt("at", new Date(Date.now() - 3600000).toISOString())]);
       const { data, error } = await db.rpc("jp_face_find", { p_slug: x.s.slug, p_v: v, p_min: 0.4 });
       if (error) throw error;
-      const ok = open(x.c, x.g, x.s.skip_folders), std = !x.g.download || ["std", "off"].includes(x.g.download);
+      const ok = open(x.c, x.g, x.s.skip_folders);
+      /* the separate guest link never shows what the client has hidden from guests */
+      if (!b.g && x.g.cpin) {
+        const H = await all<{ file: string }>((a, z) => db.from("gallery_hidden").select("file").eq("id", x.g.cpin!).order("file").range(a, z));
+        H.forEach((h) => ok.delete(h.file));
+      }
+      const std = !x.g.download || ["std", "off"].includes(x.g.download);
       const photos = (data as { photo: string; score: number }[]).filter((r) => ok.has(r.photo)).map((r) => ({
         p: r.photo, sure: r.score >= 0.5, ...(b.g ? {} : { size: x.c.dims?.[r.photo] || null }),
         ...(!b.g && x.s.can_download ? { o: std ? r.photo : x.c.hi?.[r.photo] || r.photo, n: String(x.g.names?.[r.photo] || x.c.names?.[r.photo] || "").split(/[\\/]/).pop() } : {}),

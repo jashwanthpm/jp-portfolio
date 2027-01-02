@@ -927,7 +927,23 @@ html.ro #lnew{display:none!important}
  .tab-design .slot .gdz .secnav{position:sticky;top:0;z-index:2;background:var(--bg);padding:0 16px}.tab-design .slot .gdz .dzbody{padding:14px 14px 30px}
  .anum{flex-wrap:wrap}.anum>div{flex:1 0 100%;gap:8px}.anum>div button{flex:1;display:block;padding:9px 4px 10px;text-align:center}.anum>div b{display:block;font-size:22px;line-height:1.3}.anum>div span{font-size:12.5px}.anum>button{flex:1}
 }
-</style><link rel="stylesheet" href="/admin/signin.css?v=3"><link rel="stylesheet" href="/assets/looks.css?v=20261229e"><script src="/assets/looks.js?v=20261229e"></script><script src="gallery-people.js?v=20270101a"></script><script src="gallery-finder.js?v=3"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
+
+/* ===== Design and Settings: a list in the left panel, like the folders ===== */
+.gl{display:flex;align-items:center;gap:10px;flex:none;width:100%;min-height:44px;margin-bottom:2px;padding:0 13px;border:0;border-radius:12px;background:none;color:#cfc5b8;text-align:left;font-size:14px}
+.gl:hover{background:var(--p)}.gl.on,.gpanel .gl.on{background:var(--p2);color:var(--fg);font-weight:500}.gl span{flex:1;min-width:0}.gl small{margin:0;font-size:12.5px;font-weight:400;white-space:nowrap}.gl.on small{color:var(--gold)}
+.tab-settings .gpanel .gl{min-height:40px}.tab-settings .gpanel h3:not(:nth-of-type(1)){margin-top:14px}
+.tab-design .gpanel .gsec{border-bottom:1px solid var(--line2);padding-bottom:12px;margin-bottom:12px}
+.pinr{display:flex;align-items:center;gap:16px}.pinr>span{flex:1;min-width:0}.pinr b{display:block;font-weight:500;font-size:14.5px}.pinr small{margin:2px 0 0;font-size:13px}.pinr em{flex:none;padding:7px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:#e9cf9f;font:500 16px/1.3 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.06em}.pinr em.no{border:0;background:none;padding:0;color:var(--muted);font-size:13.5px;font-weight:400;letter-spacing:0}.pinr>button{flex:none}
+.scard .pinw{margin:10px 0 0;color:#e9cf9f}.scard:has(.pinr)>.row{margin-top:13px}.scard .row .danger{padding:0 10px}
+.hidm{position:absolute;left:8px;top:8px;padding:2px 9px;border-radius:7px;background:#0b0a09cc;color:#f0e6d8;font-size:11px;pointer-events:none}.th:hover .hidm,.th.sel .hidm{left:40px}.th:has(.hidm) img{opacity:.42}@media(hover:none){.hidm{left:auto;right:8px;top:auto;bottom:8px}}
+@media(min-width:1080px){
+ .gpage.hasbig.tab-design{grid-template-columns:clamp(288px,22vw,330px) clamp(290px,23vw,350px) minmax(0,1fr)!important}
+ .gpage.hasbig.tab-design .slot.dzc{grid-column:2;grid-row:2!important;margin:0;padding:0 18px;border:0;border-right:1px solid var(--line2);border-radius:0;background:none;overflow:auto}
+ .tab-design .slot.dzc .secnav{display:none!important}.tab-design .slot.dzc .dzbody{padding:20px 0 30px}
+ .gpage.hasbig.tab-design .gwork{grid-column:3;padding:16px 22px 22px}
+ .tab-settings .sform{max-width:none}.tab-settings .sdet{position:static;max-width:760px;margin:0;padding:24px 26px 26px}
+}
+</style><link rel="stylesheet" href="/admin/signin.css?v=3"><link rel="stylesheet" href="/assets/looks.css?v=20261229e"><script src="/assets/looks.js?v=20261229e"></script><script src="gallery-people.js?v=20270103a"></script><script src="gallery-finder.js?v=3"></script><script src="/assets/live.js?v=20261228"></script><script src="/assets/live-store.js?v=20261228v"></script></head><body>
 
 <header class="top">
   <div class="brand" id="brand">Client galleries</div><span class="bcount" id="bcount" aria-label="Number of galleries"></span>
@@ -1073,7 +1089,7 @@ function gridHTML(cx){
   return `<div class="grid cell ${up?'tall':''}" style="--col:${colOf()}px">`+cx.list.map((p,k)=>`<div class="th ${picked.has(k)?'sel':''} ${cx.kind==='client'&&k===bigAt(cx)?'cur':''}" draggable="true" data-k="${k}" ${gq&&!fname(p).toLowerCase().includes(gq)?'hidden':''}>
     <img loading="lazy" src="${esc(tsrc(p,520))}" data-fallback="${esc(rawThumb(p))}" onerror="if(this.dataset.fallback){const u=this.dataset.fallback;this.dataset.fallback='';this.src=u}" ${cx.kind==='client'?`style="object-position:${focusOf(p)}"`:''} draggable="false" alt="Photo ${k+1}">${(D.videos||{})[p]?'<i class="vbd" title="Video"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i>':''}
     <button class="chk" data-act="pick" data-k="${k}" aria-label="Select photo ${k+1}"></button>
-    ${cx.kind==='client'&&p===cx.c.cover?'<span class="badge">Cover</span>':''}<span class="n">${String(k+1).padStart(2,'0')}</span><span class="fn">${esc(fname(p))}</span></div>`).join('')+(cx.kind==='client'?`<button class="dropt2" data-act="upload"><svg viewBox="0 0 24 24"><path d="M12 16V5m0 0L7.5 9.5M12 5l4.500 4.500M5 19h14"/></svg>Drop photos here</button>`:'')+'</div>';
+    ${cx.kind==='client'&&p===cx.c.cover?'<span class="badge">Cover</span>':''}${cx.kind==='client'&&cx.c.cpin&&HID[cx.c.cpin]&&HID[cx.c.cpin].s.has(p)?'<span class="hidm" title="Your client has hidden this photo from guests">Hidden</span>':''}<span class="n">${String(k+1).padStart(2,'0')}</span><span class="fn">${esc(fname(p))}</span></div>`).join('')+(cx.kind==='client'?`<button class="dropt2" data-act="upload"><svg viewBox="0 0 24 24"><path d="M12 16V5m0 0L7.5 9.5M12 5l4.500 4.500M5 19h14"/></svg>Drop photos here</button>`:'')+'</div>';
 }
 const hintBar=t=>`<div class="hintbar"><span>${t}</span><div class="sp"></div><label class="opt"><input type="checkbox" id="optim" ${optim()?'checked':''}> Resize big photos on upload</label></div>`;
 
@@ -1139,6 +1155,15 @@ function sectionNav(c){
   else return '';
   return `<nav class="secnav">`+rows.map(r=>`<button class="nrow ${cur_===r[0]?'on':''}" data-act="${act_}" data-s="${r[0]}">${ICO(SI[r[0]])}<span><b>${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:''}</span>${r[3]||''}</button>`).join('')+'</nav>';
 }
+const GLI=(act,key,on,t,st)=>`<button class="gl ${on?'on':''}" data-act="${act}" data-s="${key}" ${on?'aria-current="true"':''}><span>${t}</span>${st?`<small>${st}</small>`:''}</button>`;
+const designList=()=>[['looks','Looks'],['cover','Cover'],['type','Fonts'],['color','Colour'],['look','Grid']].map(([k,t])=>GLI('dsec',k,dSec===k,t)).join('');
+function settingsList(c){
+  const o=x=>x?'On':'Off',w=wmCfg(),pins=[c.pinHash&&'Guest',c.cpin&&'Client'].filter(Boolean);
+  const L=(k,t,st)=>GLI('ssec',k,sSec===k,t,st);
+  return '<h3>Who can open it</h3>'+L('status',c.off?'Unpublished':'Published')+L('privacy',isCloud?'PINs':'PIN',isCloud?pins.length>1?'Client and guest':pins[0]||'Off':o(c.pinHash))+(isCloud?'':L('site','On my website'))
+    +'<h3>What they can do</h3>'+L('download','Download',o((c.download||'off')!=='off'))+(isCloud?L('favorites','Favorites',o(c.favorites!==false))+L('finder','Find my photos',o(c.finder))+L('email','Ask who they are',o(c.askName??c.askEmail??c.askPhone??c.emailGate)):'')
+    +'<h3>How it goes out</h3>'+L('general','Message and link')+L('link','Link preview',o(c.ogOn!==false))+L('watermark','Watermark',o(w&&w.src&&(c.wmOn||c.wmDl)));
+}
 const refreshPv=()=>pvSend();
 const MINI={masonry:[[2,2,17,22],[2,26,17,16],[21,2,17,14],[21,18,17,24],[40,2,17,26],[40,30,17,12]],rows:[[2,2,26,19],[30,2,28,19],[2,23,17,19],[21,23,37,19]],
  grid:[2,22,42].flatMap(x=>[2,16,30].map(y=>[x,y,16,12])),pair:[[2,2,26,19],[32,2,26,19],[2,23,26,19],[32,23,26,19]],story:[[2,2,26,20],[32,12,26,20],[2,24,26,18]],
@@ -1169,7 +1194,7 @@ function settingsHome(c){
   const group=(t,x)=>`<section class="sgrp"><h3>${t}</h3><div class="sgb">${x}</div></section>`;
   return group('Who can open it',
       `<div class="sr"><div class="srb"><span><b>${c.off?'Unpublished':'Published'}</b><small>${c.off?'Clients see that it is no longer available':isCloud?'Anyone with the link can open it':'It is on your website'}</small></span></div><button data-act="goff" class="${c.off?'primary':''}">${c.off?'Publish':'Unpublish'}</button></div>`
-      +SROW('privacy','PIN',c.pinHash?'On. They type it to open the gallery':'Off')
+      +SROW('privacy',isCloud?'PINs':'PIN',isCloud?c.pinHash&&c.cpin?'Client and guest PIN':c.cpin?'Client PIN':c.pinHash?'Guest PIN':'Off. Anyone with the link can open it':c.pinHash?'On. They type it to open the gallery':'Off')
       +(isCloud?'':SPLAIN('Show on the Galleries page',c.private?'Hidden. Only the link opens it':'Visitors can find it',`<label class="sw"><input type="checkbox" id="showsw" aria-label="Show on the Galleries page" ${c.private?'':'checked'}><i></i></label>`)+SPLAIN('Show on the home page',c.onHome?'Yes':'No',SSW('onHome',c.onHome,'Show on the home page'))))
     +group('What they can do',
       SROW('download','Download photos',dl==='off'?'Off':dq+(c.dlPinHash?', with a PIN':''),SSW('dlsw',dl!=='off','Download photos'))
@@ -1187,16 +1212,46 @@ function settingsDetail(c){
   return settingsPart(c);
 }
 function settingsForm(c){
-  if(wide()){if(sSec==='home')sSec='general';return `<div class="stwo"><div>${settingsHome(c)}</div><div class="sdet">${settingsDetail(c)}</div></div>`}
+  if(wide())return `<div class="sdet">${settingsDetail(c)}</div>`;
   if(sSec==='home')return settingsHome(c);
   const back='<button class="sback" data-act="ssec" data-s="home">‹ All settings</button>';
   return back+settingsDetail(c);
 }
+/* Two PINs for a client gallery. Guests open it with the guest PIN. The client PIN opens the same link,
+   shows every photo, and lets the client choose which ones guests can see. */
+const CLFN='https://kcihpkcpmklzytbsekhy.supabase.co/functions/v1/jp-client',cpinKey=c=>'jp_gallery_cpin_'+c.cpin,HID={};
+const clAsk=async b=>{let r;try{r=await fetch(CLFN+(b?'':'?id='+CUR().cpin),{cache:'no-store',headers:{'x-gh-token':token,...(b?{'Content-Type':'application/json'}:{})},...(b?{method:'POST',body:JSON.stringify(b)}:{})})}catch{throw Error('Check your internet and try again.')}const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Please try again.');return j};
+const loadHid=c=>{if(!c.cpin||HID[c.cpin]&&Date.now()-HID[c.cpin].t<60000)return;HID[c.cpin]={t:Date.now(),s:(HID[c.cpin]||{}).s||new Set()};clAsk().then(j=>{HID[c.cpin]={t:Date.now(),s:new Set(j.hidden)};if(view==='client'&&CUR()===c&&(gTab==='photos'||gTab==='settings')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))render()}).catch(()=>{})};
+const hidN=c=>c.cpin&&HID[c.cpin]?c.photos.filter(p=>HID[c.cpin].s.has(p)).length:0;
+const newPin=not=>{for(;;){const p=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);if(p!==not)return p}};
+async function saveGuestPin(c,v){localStorage.setItem(pinKey(c),v);const salt=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join(''),dg=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+v));c.pinSalt=salt;c.pinHash=Array.from(new Uint8Array(dg)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function saveClientPin(c,v){const id=c.cpin||crypto.randomUUID();await clAsk({action:'setpin',id,pin:v});c.cpin=id;localStorage.setItem(cpinKey(c),v)}
+const pinOk=v=>v.length>=4&&v.length<=10;
+async function pinAct(a,c){
+  if(window.JPTEAM&&!JPTEAM.edit('gallery')){JPTEAM.no();return}
+  const gp=localStorage.getItem(pinKey(c))||'',cp=c.cpin?localStorage.getItem(cpinKey(c))||'':'';
+  try{
+    if(a==='mkpins'){toast('Making the PINs…');const g=c.pinHash&&gp?gp:newPin();if(!(c.pinHash&&gp))await saveGuestPin(c,g);await saveClientPin(c,newPin(g));mark();render();toast('Both PINs are ready. Publish, then share.')}
+    else if(a==='setcpin'){const v=$('#cpin').value.trim();if(!pinOk(v)){toast('The PIN must be 4 to 10 characters');return}if(v===gp&&c.pinHash){toast('The client PIN must be different from the guest PIN');return}await saveClientPin(c,v);mark();render();toast('Client PIN saved. Publish to apply.')}
+    else if(a==='rmcpin'){const n=hidN(c);if(!await JPDialog.confirm((n?n+' photo'+(n===1?'':'s')+' your client has hidden will be visible to guests again. ':'')+'The client PIN stops working after you publish.',{title:'Remove the client PIN?',confirmText:'Remove',danger:true}))return;localStorage.removeItem(cpinKey(c));delete c.cpin;mark();render()}
+  }catch(e){toast(e.message)}
+}
+const pinBox=(on,known,t,d,id,set,rm)=>card0(`<div class="pinr"><span><b>${t}</b><small>${d}</small></span>${on?`<em>${known?esc(known):'Set'}</em>`:'<em class="no">Off</em>'}</div>${on&&!known?'<small class="pinw">You set this PIN on another device. Type it below to see it here, or make a new one.</small>':''}<div class="row"><input id="${id}" inputmode="numeric" autocomplete="off" maxlength="10" aria-label="${t}" placeholder="${on?'New PIN, 4 to 10 characters':'4 to 10 characters'}"><button data-act="${set}">${on?'Change':'Set'}</button>${on?`<button class="ghost danger" data-act="${rm}">Remove</button>`:''}</div>`),card0=x=>`<div class="scard">${x}</div>`;
+function pinsHTML(c){
+  const gp=c.pinHash?localStorage.getItem(pinKey(c))||'':'',cp=c.cpin?localStorage.getItem(cpinKey(c))||'':'',n=hidN(c),both=c.pinHash&&c.cpin;
+  return `<h2 class="sh">PINs</h2><p class="hp">One link, two PINs. Your client opens it with the client PIN and can hide photos. Guests use the guest PIN and never see the hidden ones.</p>`
+    +(both?card0(`<div class="pinr"><span><b>${n?n+' photo'+(n===1?'':'s')+' hidden by your client':'Nothing hidden by your client yet'}</b><small>Hidden photos have a small mark in Photos.</small></span><button class="primary" data-act="pop" data-p="share">Share link and PINs</button></div>`):card0(`<div class="pinr"><span><b>Make both in one tap</b><small>Two different six digit PINs, ready to send.</small></span><button class="primary" data-act="mkpins">Create PINs</button></div>`))
+    +pinBox(c.cpin,cp,'Client PIN','Only for your client. Opens everything and can hide photos.','cpin','setcpin','rmcpin')
+    +pinBox(c.pinHash,gp,'Guest PIN',c.pinHash?'For family and friends. Opens only what the client shows.':'Without it, anyone with the link can look.','pin','setpin','rmpin');
+}
 function settingsPart(c){
+  if(sSec==='status')return `<h2 class="sh">${c.off?'Unpublished':'Published'}</h2><p class="hp">${c.off?'Clients who open the link see that the gallery is no longer available.':isCloud?'Anyone with the link'+(c.pinHash?' and a PIN':'')+' can open this gallery.':'This gallery is on your website.'}</p>`+card0(`<div class="pinr"><span><b>${c.off?'Bring it back':'Take it offline'}</b><small>${c.off?'The link works again at once.':'Your photos and favorites stay safe. You can bring it back any time.'}</small></span><button data-act="goff" class="${c.off?'primary':''}">${c.off?'Publish':'Unpublish'}</button></div>`)+card0(`<div class="pinr"><span><b>Delete this gallery</b><small>${JPR2.deleteNote(c)}</small></span><button class="ghost danger" data-act="delclient">Delete</button></div>`);
+  if(sSec==='site')return '<h2 class="sh">On my website</h2><p class="hp">Where visitors can find this gallery.</p>'+card0(`<label class="swrow"><span><b>Show on the Galleries page</b><small>When off, only the link opens it.</small></span><span class="sw"><input type="checkbox" id="showsw" ${c.private?'':'checked'}><i></i></span></label>`+SW('Show on the home page','onHome',c.onHome));
+  if(sSec==='privacy'&&isCloud&&!c.r2)return pinsHTML(c);
   const url=shareUrl(c),H=(t,d)=>`<h2 class="sh">${t}</h2><p class="hp">${d}</p>`,card=x=>`<div class="scard">${x}</div>`;
   if(sSec==='finder'&&isCloud)return ffHTML(c);
   const sec=['general','privacy','download','watermark'].concat(isCloud?['favorites','email']:[]).includes(sSec)?sSec:'general';
-  if(sec==='general')return H('Message, story and link','What people read, and the address they open.')+card(`<div class="two">${F('Gallery name','name',c.name||'')}${F('Event date','date',c.date||'')}</div>${F('Short story','story',c.story||'',true)}${F('WhatsApp message','shareMessage',c.shareMessage||defaultGalleryShare,true)}<small>Personalize the message before sharing. Use {gallery} for the gallery name, {url} for its link, {pin} for the client PIN and {downloadPin} for the download PIN. PIN lines are included only when that protection is enabled.</small>`)
+  if(sec==='general')return H('Message, story and link','What people read, and the address they open.')+card(`<div class="two">${F('Gallery name','name',c.name||'')}${F('Event date','date',c.date||'')}</div>${F('Short story','story',c.story||'',true)}${F('WhatsApp message','shareMessage',c.shareMessage||defaultGalleryShare,true)}<small>Use {gallery} for the name and {url} for the link. The PINs are added at the end by themselves.</small>`)
     +(isCloud&&window.JPR2&&JPR2.pilot()?card(SW('Store new photos in Cloudflare','r2On',JPR2.wants(c),'Photos already in this gallery stay where they are.')):'')
     +(isCloud?card(SW('Show file names','showFileNames',!!c.showFileNames,'Display each photo’s original file name below it in the shared gallery.')):'')
     +card(`<div class="field"><label>Collection URL</label><div class="linkbox"><input readonly value="${esc(url)}" aria-label="Gallery link"><button class="primary" data-act="copyshare">Copy link</button></div></div><div class="actions" style="margin-top:0"><button data-act="pop" data-p="share">Send as a message</button><button data-act="viewlive">Open ↗</button></div><small>${isCloud?'Not listed on your website and hidden from search engines.':'This gallery is on your website.'}</small>`)
@@ -1210,12 +1265,12 @@ function settingsPart(c){
   return H('Client registration','Choose which details clients should provide before downloading or saving favorites.')+card(SW('Ask for name','askName',askName,'Collect the client’s name.')+SW('Ask for email address','askEmail',askEmail,'Use email to identify a client across devices.')+SW('Ask for phone number','askPhone',askPhone,'Collect a phone number without requiring email.'));
 }
 function viewClient(){
-  const cx=ctx(),c=cx.c,cv=c.cover||c.photos[0],I=ICO;
-  if(isCloud&&!actCache[c.slug])fetchActivity(c.slug).catch(()=>{});
+  const cx=ctx(),c=cx.c,cv=c.cover||c.photos[0],I=ICO;if(gTab==='settings'&&wide()&&sSec==='home')sSec='privacy';
+  if(isCloud&&!actCache[c.slug])fetchActivity(c.slug).catch(()=>{});if(isCloud)loadHid(c);
   const tools=`<button data-act="pop" data-p="look">View</button><button class="primary" data-act="pop" data-p="add">Add photos</button>`;
   const tabs=[['photos','Photos'],['design','Design'],['settings','Settings'],['activity','Activity']].map(([t,l])=>`<button data-act="gtab" data-t="${t}" class="${gTab===t?'on':''}">${I(GI[t])}<span>${l}</span></button>`).join('');
   let body;
-  const dz=gTab==='design'?`<div class="gdz">${sectionNav(c)}<div class="dzbody">${designControls(c)}</div></div>`:'',slot=dz&&!wide()?`<aside class="slot dzc">${dz}</aside>`:'';
+  const dz=gTab==='design'?`<div class="gdz">${sectionNav(c)}<div class="dzbody">${designControls(c)}</div></div>`:'',slot=dz?`<aside class="slot dzc">${dz}</aside>`:'';
   const fo=c.sets[Math.min(setIdx,c.sets.length-1)],nf=fo.photos.length,at=cv?(D.focus||{})[cv]||(ratioOf(cv)<1?'50% 30%':'50% 50%'):'',pic=w=>cv?`<img src="${esc(tsrc(cv,w))}" style="object-position:${at}" alt="">`:'';
   const cover=`<div class="gcv ${cv?'':'none'}">${pic(900)}<button data-act="${c.photos.length?'pickcover':'upload'}">${cv?'Change cover':c.photos.length?'Choose a cover':'Add photos'}</button></div>`;
   if(gTab==='photos')body=`${cv?cover.replace('gcv','gcv phone'):''}<div class="ptool"><div class="gttl"><b>${esc(fo.name)}</b><small>${nf} photo${nf===1?'':'s'}</small></div><button class="gpick" data-act="pop" data-p="folders" aria-haspopup="menu"><b>${esc(fo.name)}</b><small>${nf}</small>${CHEV}</button><input class="gsearch" id="gq" placeholder="Search" value="${esc(gq)}" aria-label="Search photos">${tools}</div>${gridHTML(cx)}`;
@@ -1229,7 +1284,7 @@ function viewClient(){
       <div class="gmeta"><input id="dateIn" class="cdate" value="${esc(c.date||'')}" placeholder="Add date" aria-label="Date"><span>${c.photos.length} photos</span>${c.off?'<span class="mode moff">Unpublished</span>':''}</div></div>
     <div class="gacts"><button class="gstat" data-act="gstat" title="See what is live">All changes live</button><button class="gprev" data-act="viewlive">Preview</button><button class="gshare" data-act="pop" data-p="share">Share</button><button class="primary gpub" data-act="gpub"><span>Publish<i> changes</i></span></button><button class="gmore" data-act="pop" data-p="more" aria-label="More options">⋯</button></div>
   </header>
-  <aside class="gpanel" aria-label="This gallery">${cover}<nav class="gsec" aria-label="Sections">${tabs}</nav>${dz?(wide()?dz:''):`<h3>Folders</h3>${rollsHTML(c)}`}</aside>
+  <aside class="gpanel" aria-label="This gallery">${cover}<nav class="gsec" aria-label="Sections">${tabs}</nav>${gTab==='design'?designList():gTab==='settings'?settingsList(c):`<h3>Folders</h3>${rollsHTML(c)}`}</aside>
   <div class="gwork gmain2">${body}</div>${slot}<nav class="gsec gbot" aria-label="Sections">${tabs}</nav></div>`;
 }
 
@@ -1515,6 +1570,7 @@ async function act(a,el){
   else if(a==='setdrive'){setIdx=+el.dataset.i;render();driveDialog()}
   else if(a==='dsec'){dSec=el.dataset.s;render(true)}
   else if(a.startsWith('ff'))ffAct(a);
+  else if(['mkpins','setcpin','rmcpin'].includes(a))pinAct(a,c);
   else if(a==='goff')setOff(c,!c.off);
   else if(a==='ssec'){sSec=el.dataset.s;render(!wide())}
   else if(a==='asec'){aSec=el.dataset.s;actSel='';render(true)}
@@ -1552,12 +1608,9 @@ async function act(a,el){
     picked.clear();tree=null;render();
   }
   else if(a==='setpin'){
-    const v=$('#pin').value.trim();if(v.length<4||v.length>10){toast('PIN must be 4–10 characters');return}
-    localStorage.setItem(pinKey(c),v);
-    const salt=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x=>x.toString(16).padStart(2,'0')).join('');
-    const dg=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+v));
-    c.pinSalt=salt;c.pinHash=Array.from(new Uint8Array(dg)).map(x=>x.toString(16).padStart(2,'0')).join('');
-    mark();toast('PIN set. Publish to apply.');render();
+    const v=$('#pin').value.trim();if(!pinOk(v)){toast('PIN must be 4–10 characters');return}
+    if(c.cpin&&v===localStorage.getItem(cpinKey(c))){toast('The guest PIN must be different from the client PIN');return}
+    await saveGuestPin(c,v);mark();toast('PIN set. Publish to apply.');render();
   }
   else if(a==='rmpin'){if(await JPDialog.confirm('Anyone with the link can open this gallery without a PIN.',{title:'Remove the PIN?',confirmText:'Remove PIN',danger:true})){delete c.pinHash;delete c.pinSalt;localStorage.removeItem(pinKey(c));mark();render()}}
   else if(a==='delclient'){if(await JPR2.askDelete(c)){const i=D.clients.findIndex(x=>x.slug===c.slug);if(i>=0){D.clients.splice(i,1);mark();go(homeOf());toast('Gallery removed. Press Publish changes to finish.')}}}
@@ -1714,25 +1767,12 @@ const shareUrl=c=>location.origin+'/g/'+c.slug+'/';
 const defaultGalleryShare='Heyyy! The {gallery} gallery is here! Hope you love it!\n\nHave a look at the pictures:\n{url}\n\nClient PIN: {pin}';
 const pinKey=c=>'jp_gallery_pin_'+(c.slug||c.id||'gallery');
 const downloadPinKey=c=>'jp_gallery_download_pin_'+(c.slug||c.id||'gallery');
-const galleryShareText=(c,url,pin=localStorage.getItem(pinKey(c))||'',downloadPin=localStorage.getItem(downloadPinKey(c))||'')=>{
- const lines=String(c.shareMessage||defaultGalleryShare).replaceAll('{gallery}',c.name||'your gallery').replaceAll('{url}',url).split('\n');
- let hasClientPinLine=false,hasDownloadPinLine=false;
- const output=[];
- for(let line of lines){
-  if(/^\s*Client PIN\s*:/i.test(line)){
-   if(!c.pinHash)continue;
-   hasClientPinLine=true;output.push('Client PIN: '+(pin||'{pin}'));continue;
-  }
-  if(/^\s*Download PIN\s*:/i.test(line)){
-   if(!c.dlPinHash)continue;
-   hasDownloadPinLine=true;output.push('Download PIN: '+(downloadPin||'{downloadPin}'));continue;
-  }
-  line=line.replaceAll('{pin}',c.pinHash?(pin||'{pin}'):'').replaceAll('{downloadPin}',c.dlPinHash?(downloadPin||'{downloadPin}'):'').replaceAll('{dlPin}',c.dlPinHash?(downloadPin||'{downloadPin}'):'');
-  output.push(line);
- }
- if(c.pinHash&&!hasClientPinLine)output.push('Client PIN: '+(pin||'{pin}'));
- if(c.dlPinHash&&!hasDownloadPinLine)output.push('Download PIN: '+(downloadPin||'{downloadPin}'));
- return output.filter(line=>line.trim()).join('\n').trim();
+/* who: 'client' gets both PINs, 'guest' only the guest PIN. PINs this device does not know stay as {pin} and the share box asks for them. */
+const galleryShareText=(c,url,who='client')=>{
+ const g=k=>localStorage.getItem(k)||'',pin=c.pinHash?g(pinKey(c))||'{pin}':'',dl=c.dlPinHash?g(downloadPinKey(c))||'{downloadPin}':'',cp=c.cpin&&who==='client'?g(cpinKey(c))||'{clientPin}':'';
+ const body=String(c.shareMessage||defaultGalleryShare).split('\n').filter(l=>!/^\s*((client|guest|download|gallery)\s+)?pin\s*:/i.test(l)).map(l=>l.replaceAll('{gallery}',c.name||'your gallery').replaceAll('{url}',url).replaceAll('{pin}',pin).replaceAll('{clientPin}',cp).replaceAll('{downloadPin}',dl).replaceAll('{dlPin}',dl)).join('\n').replace(/\n\s*\n(\s*\n)+/g,'\n\n').trim();
+ const add=[];if(cp)add.push('Client PIN: '+cp+' (only for you, hide any photo from guests)');if(pin)add.push(cp?'Guest PIN: '+pin+' (for family and friends)':'PIN: '+pin);if(dl)add.push('Download PIN: '+dl);
+ return body+(add.length?'\n\n'+add.join('\n'):'');
 };
 function setsBar(c){return `<div class="sets">${c.sets.map((x,i)=>`<button data-act="set" data-i="${i}" class="${i===setIdx?'on':''}">${esc(x.name)} <i>${x.photos.length}</i></button>`).join('')}<button class="ghost" data-act="addset">＋ Add set</button><div class="sp"></div><button class="ghost" data-act="renset">Rename</button><button class="ghost danger" data-act="delset">Delete set</button></div>`}
 function cloudPanel(c){

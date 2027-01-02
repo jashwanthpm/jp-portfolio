@@ -48,12 +48,12 @@ document.addEventListener('input',e=>{if(e.target.id==='bkq'||e.target.id==='bkg
 let shCh=localStorage.getItem('gm_share')==='mail'?'mail':'wa';
 function shareBox(c){
  if(c.off){JPDialog.confirm('The link shows that the gallery is no longer available. Publish it first, then share.',{title:'This gallery is unpublished',confirmText:'Publish gallery'}).then(y=>{if(y)setOff(c,false)});return}
- const d=$('#dlg'),url=shareUrl(c),pin0=[localStorage.getItem(pinKey(c))||'',localStorage.getItem(downloadPinKey(c))||''],plain=String(c.name||'Your gallery').replace(/&amp;/g,'&').trim();
- let text=galleryShareText({...c,name:plain},url).replace(/\n(?=https?:)/g,'\n'),subject=plain+', your photos are ready',to='',pins=[...pin0],img=ogCover(c),small=c.cover||(c.photos||[])[0],blob=null;
+ const d=$('#dlg'),url=shareUrl(c),pin0=[localStorage.getItem(pinKey(c))||'',localStorage.getItem(downloadPinKey(c))||'',c.cpin?localStorage.getItem(cpinKey(c))||'':''],two=!!(c.cpin&&c.pinHash),plain=String(c.name||'Your gallery').replace(/&amp;/g,'&').trim();
+ let who='client';const write=()=>galleryShareText({...c,name:plain},url,who);let text=write(),subject=plain+', your photos are ready',to='',pins=[...pin0],img=ogCover(c),small=c.cover||(c.photos||[])[0],blob=null;
  const cover=small?tsrc(small,900):'';
- const need=()=>[[/\{pin\}/,'Client PIN',0],[/\{(downloadPin|dlPin)\}/,'Download PIN',1]].filter(([r,,i])=>r.test(text)||(i?c.dlPinHash:c.pinHash)&&!pin0[i]);
- const full=()=>text.replace(/\{pin\}/g,pins[0]||'{pin}').replace(/\{(downloadPin|dlPin)\}/g,pins[1]||'{downloadPin}');
- const link=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,m=>`<u>${m}</u>`).replace(/\{(pin|downloadPin)\}/g,'<mark>type the PIN</mark>');
+ const need=()=>[[/\{clientPin\}/,'Client PIN',2],[/\{pin\}/,c.cpin?'Guest PIN':'PIN',0],[/\{(downloadPin|dlPin)\}/,'Download PIN',1]].filter(([r])=>r.test(text));
+ const full=()=>text.replace(/\{clientPin\}/g,pins[2]||'{clientPin}').replace(/\{pin\}/g,pins[0]||'{pin}').replace(/\{(downloadPin|dlPin)\}/g,pins[1]||'{downloadPin}');
+ const link=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,m=>`<u>${m}</u>`).replace(/\{(pin|clientPin|downloadPin)\}/g,'<mark>type the PIN</mark>');
  const host=location.host.replace(/^www\./,'');
  const preview=()=>shCh==='wa'?`<div class="shwa"><div class="shb">${full().includes(url)?`<div class="shl">${cover?`<img src="${esc(cover)}" style="object-position:${focusOf(small)}" alt="">`:''}<b>${esc(plain)}</b><small>${esc(host)}</small></div>`:''}<p>${link(full())}</p><time>${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</time></div></div>`
   :`<div class="shml"><p class="shs">${esc(subject)}</p>${cover?`<img src="${esc(cover)}" style="object-position:${focusOf(small)}" alt="">`:''}<h3>${esc(plain)}</h3><p>${link(full())}</p></div>`;
@@ -61,17 +61,18 @@ function shareBox(c){
  const draw=()=>{const wa=shCh==='wa',N=need(),P=people(),pub=dirty;
   d.innerHTML=`<div class="dbox shr" role="dialog" aria-modal="true" aria-label="Share ${esc(plain)}"><button class="shx" data-s="x" aria-label="Close">✕</button><div class="shp">${preview()}</div><div class="shc"><h2>Share ${esc(plain)}</h2>
    ${pub?'<div class="shpub"><p>You have changes that are not live yet. Publish them, then send.</p><button class="primary" data-s="pub">Publish now</button></div>':''}
+   ${two?`<div class="shseg shwho" role="group" aria-label="Who it is for"><button data-s="client" class="${who==='client'?'on':''}" aria-pressed="${who==='client'}">For the client</button><button data-s="guest" class="${who==='guest'?'on':''}" aria-pressed="${who==='guest'}">For guests</button></div>`:''}
    <div class="shseg" role="group" aria-label="Send with"><button data-s="wa" class="${wa?'on':''}" aria-pressed="${wa}">WhatsApp</button><button data-s="mail" class="${wa?'':'on'}" aria-pressed="${!wa}">Email</button></div>
    <div class="field"><label for="shto">${wa?'Phone number':'Email address'} <i>(optional)</i></label><input id="shto" type="${wa?'tel':'email'}" value="${esc(to)}" autocomplete="off" placeholder="${wa?'Leave empty to choose in WhatsApp':'Leave empty to choose later'}"><div class="shch">${P.map(x=>`<button data-s="to" data-v="${esc(wa?x.phone:x.email)}">${esc(x.name||x.email||x.phone)}</button>`).join('')}</div></div>
    ${N.map(([,t,i])=>`<div class="field"><label for="shpin${i}">${t}</label><input id="shpin${i}" data-pin="${i}" inputmode="numeric" autocomplete="off" value="${esc(pins[i])}" placeholder="Type it once, it goes in the message"></div>`).join('')}
    ${wa?'':`<div class="field"><label for="shsu">Subject</label><input id="shsu" value="${esc(subject)}"></div>`}
-   <div class="field"><label for="shtx">Message</label><textarea id="shtx" rows="6">${esc(text)}</textarea></div>
+   <div class="field"><label for="shtx">Message</label><textarea id="shtx" rows="9">${esc(text)}</textarea></div>
    <div class="sha"><a class="btn2 primary ${pub?'off':''}" id="shgo" target="_blank" rel="noopener">${wa?'Open WhatsApp':'Open email'}</a>${wa?(touchy()&&navigator.canShare?'<button data-s="pic">Send with photo</button>':'<button data-s="copy">Copy message</button>'):'<button data-s="rich">Copy with picture</button>'}</div>
    <small class="shn">${wa?'WhatsApp adds the picture from the link by itself.':'To put the picture in the email, press Copy with picture and paste it in the message.'}</small></div></div>`;
   go()};
  const go=()=>{const a=$('#shgo');if(!a)return;a.href=shCh==='wa'?`https://wa.me/${waNum(to)}?text=${encodeURIComponent(full())}`:mailUrl(to,subject,full())};
  const upd=()=>{const p=d.querySelector('.shp');if(p)p.innerHTML=preview();go()};
- const ready=()=>{if(dirty){toast('Publish your changes first.');return false}if(/\{(pin|downloadPin|dlPin)\}/.test(full())){toast('Type the PIN first.');const i=d.querySelector('[data-pin]');if(i)i.focus();return false}pins.forEach((p,i)=>{if(p&&p.length>=4&&p.length<=10&&text.match(i?/\{(downloadPin|dlPin)\}/:/\{pin\}/))localStorage.setItem(i?downloadPinKey(c):pinKey(c),p)});localStorage.setItem('gm_share',shCh);return true};
+ const ready=()=>{if(dirty){toast('Publish your changes first.');return false}if(/\{(pin|clientPin|downloadPin|dlPin)\}/.test(full())){toast('Type the PIN first.');const i=d.querySelector('[data-pin]');if(i)i.focus();return false}pins.forEach((p,i)=>{if(p&&p.length>=4&&p.length<=10&&text.match([/\{pin\}/,/\{(downloadPin|dlPin)\}/,/\{clientPin\}/][i]))localStorage.setItem([pinKey,downloadPinKey,cpinKey][i](c),p)});localStorage.setItem('gm_share',shCh);return true};
  const close=()=>{d.classList.remove('on');d.oninput=null};
  draw();d.classList.add('on');loadBook().then(()=>{const b=d.querySelector('.shch');if(b&&d.classList.contains('on')&&!b.children.length&&people().length){const v=document.activeElement,f=v&&v.id,s=v&&v.selectionStart;draw();const n=f&&document.getElementById(f);if(n){n.focus();try{n.setSelectionRange(s,s)}catch{}}}}).catch(()=>{});
  if(img&&touchy())fetch(img).then(r=>r.ok?r.blob():null).then(b=>{blob=b}).catch(()=>{});
@@ -80,6 +81,7 @@ function shareBox(c){
   const b=e.target.closest('[data-s]');if(!b)return;const s=b.dataset.s;
   if(s==='x')return close();
   if(s==='wa'||s==='mail'){if(shCh!==s){shCh=s;to='';draw();const n=d.querySelector(`[data-s="${s}"]`);n&&n.focus()}return}
+  if(s==='client'||s==='guest'){if(who!==s){who=s;text=write();draw();const n=d.querySelector(`[data-s="${s}"]`);n&&n.focus()}return}
   if(s==='to'){to=b.dataset.v;$('#shto').value=to;go();return}
   if(s==='pub'){b.disabled=true;b.textContent='Publishing';await publish();if(d.classList.contains('on')&&d.querySelector('.shr')){draw();if(!dirty)toast('Published. You can send it now.')}return}
   if(!ready())return;
@@ -99,6 +101,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .shml{width:calc(100% - 44px);max-width:380px;margin:26px 0;background:#fff;color:#1b1a18;border-radius:12px;overflow:hidden;font:400 14px/1.55 Inter,system-ui,sans-serif}.shml .shs{margin:0;padding:13px 18px;font-weight:600;border-bottom:1px solid #e6e2dc}.shml img{display:block;width:100%;aspect-ratio:1.91;object-fit:cover}.shml h3{font:500 27px/1.15 var(--client);margin:18px 18px 6px;color:inherit}.shml p:last-child{margin:0 18px 20px;white-space:pre-line;overflow-wrap:anywhere}.shml u{color:#0a5a9c}
 .shc{padding:24px 24px 20px}.shc h2{margin:0 44px 14px 0!important;font-size:27px!important;line-height:1.15}.shc .field{margin-top:13px}.shc .field label i{font-style:normal;opacity:.7}.shc textarea,.ctd textarea{width:100%;resize:vertical;font-size:14px;line-height:1.5}
 .shseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:13px}.shseg button{min-height:42px;border:0;border-radius:10px;background:none;color:var(--muted);font-weight:500}.shseg button.on{background:var(--p3);color:var(--fg)}
+.shwho{margin-bottom:9px}
 .shch{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.shch:empty{display:none}.shch button{min-height:36px;padding:0 13px;border-radius:99px;font-size:13px}
 .sha{display:grid;grid-template-columns:1.35fr 1fr;gap:9px;margin-top:16px}.sha>*{display:flex!important;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:600;font-size:14px;text-align:center}.sha .btn2.primary{background:var(--gold);border-color:var(--gold);color:#17120b}.sha .off{opacity:.45}.shn{display:block;margin-top:10px;color:var(--muted);font-size:12.5px}
 .shpub{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:12px 14px;border:1px solid var(--gold);border-radius:12px}.shpub p{margin:0;font-size:13px;flex:1}.shpub button{flex:none}
